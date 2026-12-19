@@ -19,6 +19,7 @@ const fs=require('node:fs');
  await page.route('**/*',route=>route.request().url().startsWith('http://localhost:8080/')?route.continue():route.abort());
  await page.goto('http://localhost:8080/',{waitUntil:'domcontentloaded'});
  await page.locator('.bottomTabs').waitFor({state:'visible',timeout:30000});
+ assert.equal(errors.length,0,errors.join('\n'));
  for(const button of await page.locator('.bottomTabs button[data-page]').all()){
   const id=await button.getAttribute('data-page');
   console.log('Opening',id);
