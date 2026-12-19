@@ -13,14 +13,17 @@ const fs=require('node:fs');
  try{
  const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,deviceScaleFactor:2,hasTouch:true});
  const errors=[],cloud=[];
- page.on('pageerror',e=>errors.push(e.message));
+ page.on('pageerror',e=>{errors.push(e.message);console.error('PAGE ERROR:',e.stack||e.message)});
+ page.on('console',m=>{if(m.type()==='error')console.error('BROWSER:',m.text())});
  page.on('request',r=>{if(r.url().includes('supabase.co'))cloud.push(r.url())});
  await page.route('**/*',route=>route.request().url().startsWith('http://localhost:8080/')?route.continue():route.abort());
  await page.goto('http://localhost:8080/',{waitUntil:'domcontentloaded'});
  await page.locator('.bottomTabs').waitFor({state:'visible',timeout:30000});
  for(const button of await page.locator('.bottomTabs button[data-page]').all()){
   const id=await button.getAttribute('data-page');
+  console.log('Opening',id);
   await button.click();
+  console.log(await page.evaluate(()=>({page:document.documentElement.dataset.currentPage,active:[...document.querySelectorAll('.page.active')].map(p=>p.id),runtime:window.__mzpRuntimeSettings,ready:document.readyState})));
   await page.locator('#page-'+id).waitFor({state:'visible'});
  }
  assert.equal(cloud.length,0,cloud.join('\n'));
