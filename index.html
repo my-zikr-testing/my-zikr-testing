@@ -2536,7 +2536,7 @@ body.adminFullscreenOpen .bottom{display:none!important}
 'use strict';
 const APP_VERSION='1.2.126';
 const $=id=>document.getElementById(id);
-document.querySelector('script[src]').addEventListener('load',()=>window.dispatchEvent(new Event('mzp-supabase-ready')),{once:true});
+document.querySelector('script[src]')?.addEventListener('load',()=>window.dispatchEvent(new Event('mzp-supabase-ready')),{once:true});
 const installBanner=document.querySelector('.azkarInstallBanner');
 installBanner.addEventListener('click',()=>openInstallExperience());
 installBanner.addEventListener('keydown',event=>{
@@ -4083,6 +4083,7 @@ async function loadPublicAdCampaigns(){
 }
 
 async function initPersonalCloudSync(){
+ if(!PUSH_ANON_KEY){setPersonalCloudStatus('Облачная синхронизация отключена на тестовом стенде');return;}
  if(!window.supabase?.createClient){
   // The Supabase SDK is loaded with async; wait for its onload event instead of
   // permanently skipping cloud initialization when this script runs first.
