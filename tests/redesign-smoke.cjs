@@ -27,6 +27,32 @@ const fs=require('node:fs');
   console.log(await page.evaluate(()=>({page:document.documentElement.dataset.currentPage,active:[...document.querySelectorAll('.page.active')].map(p=>p.id),runtime:window.__mzpRuntimeSettings,ready:document.readyState})));
   await page.locator('#page-'+id).waitFor({state:'visible'});
  }
+
+ await page.locator('.bottomTabs [data-page="adhkar"]').click();
+ await page.locator('#eveningTab').click();
+ assert(await page.locator('#eveningTab').evaluate(e=>e.classList.contains('active')));
+ await page.locator('#morningTab').click();
+ assert(await page.locator('#morningTab').evaluate(e=>e.classList.contains('active')));
+ await page.locator('#statsExpandButton').click();
+ assert.equal(await page.locator('#statsExpandButton').getAttribute('aria-expanded'),'true');
+ await page.locator('.bottomTabs [data-page="home"]').click();
+ const repeat=page.locator('#zikrList [data-repeat]').first();
+ await repeat.waitFor({state:'visible'});
+ const id=await repeat.getAttribute('data-repeat');
+ const count=()=>page.locator('#zikrList [data-repeat="'+id+'"]').locator('xpath=ancestor::article').locator('.count').innerText();
+ const before=Number(await count());
+ await repeat.click();
+ assert.equal(Number(await count()),before+1);
+ await page.reload({waitUntil:'domcontentloaded'});
+ await page.locator('.bottomTabs [data-page="home"]').click();
+ assert.equal(Number(await count()),before+1);
+ const theme=await page.locator('html').getAttribute('data-theme');
+ await page.locator('#themeQuickToggle').evaluate(e=>e.click());
+ const changed=await page.locator('html').getAttribute('data-theme');
+ assert.notEqual(changed,theme);
+ await page.reload({waitUntil:'domcontentloaded'});
+ assert.equal(await page.locator('html').getAttribute('data-theme'),changed);
+ console.log('Functional checks: morning/evening, statistics, counter persistence, theme persistence passed');
  assert.equal(cloud.length,0,cloud.join('\n'));
  assert.equal(errors.length,0,errors.join('\n'));
  }finally{await browser.close()}
