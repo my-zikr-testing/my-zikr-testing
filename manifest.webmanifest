@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "AZKAR",
+  "short_name": "AZKAR",
+  "description": "Твой личный помощник в поминании Аллаха",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101b2a",
+  "theme_color": "#101b2a",
+  "icons": [
+    {
+      "src": "./icons/azkar-v1-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/azkar-v1-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/azkar-v1-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
