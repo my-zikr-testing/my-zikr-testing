@@ -1,0 +1,56 @@
+const refreshRamadanCountdown=(()=>{
+ const root=document.getElementById('ramadanCountdown');
+ const label=document.getElementById('ramadanCountdownLabel');
+ const value=document.getElementById('ramadanCountdownValue');
+ if(!root||!label||!value)return ()=>{};
+ let hijriFormatter=null;
+ try{hijriFormatter=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric'});}catch(_){}
+ function hijriParts(date){
+  if(!hijriFormatter)return null;
+  try{
+   const parts=hijriFormatter.formatToParts(date);
+   return {day:Number(parts.find(part=>part.type==='day')?.value),month:Number(parts.find(part=>part.type==='month')?.value)};
+  }catch(_){return null;}
+ }
+ function nextRamadanStart(today){
+  const base=new Date(today.getFullYear(),today.getMonth(),today.getDate(),12);
+  if(hijriFormatter){
+   for(let offset=0;offset<=370;offset++){
+    const candidate=new Date(base.getFullYear(),base.getMonth(),base.getDate()+offset,12);
+    const parts=hijriParts(candidate);
+    if(parts&&parts.month===9&&parts.day===1)return new Date(candidate.getFullYear(),candidate.getMonth(),candidate.getDate());
+   }
+  }
+  let fallback=new Date(2027,1,8);
+  while(fallback<=today)fallback.setDate(fallback.getDate()+354);
+  return fallback;
+ }
+ let dayStart,target,lastMinute;
+ function render(){
+  if(document.hidden)return;
+  const now=new Date();
+  const minute=Math.floor(now.getTime()/60000);
+  if(minute===lastMinute)return;
+  lastMinute=minute;
+  const today=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
+  if(today!==dayStart){
+   dayStart=today;
+   target=hijriParts(now)?.month===9?null:nextRamadanStart(now);
+  }
+  if(!target){
+   label.textContent='БЛАГОСЛОВЕННЫЙ МЕСЯЦ';
+   value.textContent='Рамадан Мубарак';
+   root.setAttribute('aria-label','Рамадан наступил. Рамадан Мубарак.');
+   return;
+  }
+  const remaining=Math.max(0,target.getTime()-now.getTime());
+  const days=Math.floor(remaining/86400000);
+  const hours=Math.floor((remaining%86400000)/3600000);
+  const minutes=Math.floor((remaining%3600000)/60000);
+  label.textContent='ДО РАМАДАНА';
+  value.textContent=days+' дн · '+hours+' ч · '+minutes+' мин';
+  root.setAttribute('aria-label','До ожидаемого начала Рамадана осталось '+days+' дней, '+hours+' часов и '+minutes+' минут. Дата ориентировочная и зависит от наблюдения луны.');
+  root.title='Ожидаемое начало Рамадана: '+target.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})+'. Окончательная дата зависит от наблюдения луны.';
+ }
+ return render;
+})();

@@ -1,0 +1,97 @@
+/* v1.1.32 — expandable fourth community metric */
+#page-adhkar > .metrics{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:clamp(5px,1vw,10px)!important;margin:0 0 8px}
+#page-adhkar > .metrics .metric{min-width:0;padding:clamp(7px,1.8vw,13px);background:var(--surface);border:1px solid var(--line);border-radius:clamp(15px,3vw,20px);box-shadow:var(--shadow)}
+#page-adhkar > .metrics .metric b{font-size:clamp(18px,4.7vw,25px)}
+#page-adhkar > .metrics .metric span{font-size:clamp(9px,2.1vw,11px);overflow-wrap:anywhere}
+.statsExpandButton{width:100%;margin:0;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;text-align:left;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.statsExpandButton svg{width:24px;height:24px;color:var(--green)}
+.statsExpandButton strong{font-size:clamp(10px,2.4vw,13px);line-height:1.2}
+.statsExpandButton small{font-size:clamp(9px,2vw,11px);color:var(--muted);line-height:1.2}
+.statsExpandButton[aria-expanded=true]{border-color:var(--green);background:color-mix(in srgb,var(--green) 11%,var(--surface))}
+.statsExpandPanel{display:grid;grid-template-rows:0fr;opacity:0;pointer-events:none;margin-top:0;transition:grid-template-rows .38s cubic-bezier(.22,1,.36,1),opacity .3s ease,margin-top .38s ease}
+.statsExpandPanel.open{grid-template-rows:1fr;opacity:1;pointer-events:auto;margin-top:12px}
+.statsExpandClip{min-height:0;overflow:hidden}
+.statsExpandCard{padding:clamp(14px,3vw,20px);background:var(--surface);border:1px solid var(--line);border-radius:20px;color:var(--ink)}
+.statsExpandCard h3{margin:0 0 12px;font-size:17px}
+.statsExpandSection{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:750}
+.statsExpandSection span{font-size:10px;color:var(--muted);font-weight:400;text-align:right}
+.statsExpandRow{padding:10px 0 3px}
+.statsExpandNumbers{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px}
+.statsExpandNumbers strong{font-size:18px;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
+.statsExpandRow small{display:block;color:var(--muted);font-size:10px;margin:6px 0 3px}
+.statsExpandGauge{height:7px;margin-top:8px;background:var(--surface2);border-radius:20px;overflow:hidden}
+.statsExpandGauge i{display:block;height:100%;width:0;background:var(--green);border-radius:20px;transition:width .6s cubic-bezier(.22,1,.36,1)}
+.statsExpandNote{font-size:11px;color:var(--muted);line-height:1.5;margin:10px 0}
+.statsExpandDays{margin-top:14px}
+#page-adhkar > .statsExpandPanel.open{margin-bottom:14px}
+@media(max-width:365px){#page-adhkar > .metrics .metric{padding:7px 5px}.statsExpandButton svg{width:21px;height:21px}}
+@media(prefers-reduced-motion:reduce){.statsExpandPanel,.statsExpandGauge i{transition:none!important}}
+
+/* Visual separation of community and personal statistics; data and update logic unchanged. */
+.statsVisualGroup{padding:12px 13px 10px;border:1px solid var(--line);border-radius:15px;background:var(--surface2)}
+.statsVisualGroup+.statsVisualGroup{margin-top:12px}
+.statsVisualGroup .statsExpandSection{padding:2px 0 10px;border-bottom-color:color-mix(in srgb,var(--ink) 10%,transparent)}
+.statsVisualGroup .statsExpandRow{padding-top:10px}
+.statsVisualGroup .statsExpandNote{margin-bottom:2px}
+.statsPersonalGroup{background:color-mix(in srgb,var(--greenSoft) 52%,var(--surface))}
+
+/* v1.1.34 — prayer settings use the same branded selection cards as Appearance. */
+#page-settings .mzpSettingsGroupTitle{margin:15px 0 8px;color:var(--muted);font-size:12px;font-weight:750;line-height:1.4}
+#page-settings .mzpPrayerChoices{gap:8px;margin:0 0 16px}
+#page-settings .mzpPrayerChoices .mzpCategory{min-width:0}
+#page-settings .mzpPrayerChoices .mzpCategoryContent{min-height:50px;border-radius:13px;padding:12px;gap:11px}
+#page-settings .mzpPrayerChoices .mzpCategoryContent > span:nth-child(2){min-width:0;white-space:normal;overflow-wrap:anywhere}
+#page-settings .mzpPrayerChoices .mzpCategoryContent > svg{width:22px;height:22px;flex-shrink:0}
+#page-settings .mzpPrayerChoices .mzpRadioMark{margin-left:auto}
+
+/* v1.1.35 — centre only the three numeric community-stat cards. */
+#page-adhkar > .metrics > .metric:not(.statsExpandButton){
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  text-align:center;
+}
+#page-adhkar > .metrics > .metric:not(.statsExpandButton) > b{
+  display:block;
+  width:100%;
+  margin:0;
+  line-height:1.15;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+#page-adhkar > .metrics > .metric:not(.statsExpandButton) > span{
+  display:block;
+  width:100%;
+  margin:0;
+  text-align:center;
+  line-height:1.3;
+}
+
+/* v1.1.37: four equal navigation tabs and on-brand sound controls */
+.bottomTabs{grid-template-columns:repeat(4,minmax(0,1fr))!important;justify-content:stretch!important}
+#page-settings .mzpSoundBody{display:grid;gap:12px}
+#page-settings .mzpSoundIntro{margin:0 0 2px;line-height:1.55}
+#page-settings .mzpSoundChoices{gap:9px}
+#page-settings .mzpSoundChoice{min-width:0}
+#page-settings .mzpSoundChoice .mzpCategoryContent{padding:13px 12px;min-height:54px;border-radius:14px}
+#page-settings .mzpSoundChoice .mzpRadioMark{border-radius:7px;flex-shrink:0}
+#page-settings .mzpSoundChoice .mzpCategoryContent>span:nth-child(2){font-weight:650;font-size:14px}
+#page-settings .mzpSoundVolumeCard{padding:14px 13px 12px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
+#page-settings .mzpSoundVolumeHead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 13px}
+#page-settings .mzpSoundVolumeHead label{margin:0;font-size:14px;color:var(--ink);font-weight:650}
+#page-settings .mzpSoundValue{padding:5px 9px;border-radius:9px;background:var(--greenSoft);color:var(--green);font-size:12px;font-weight:750;min-width:45px;text-align:center;font-variant-numeric:tabular-nums}
+#page-settings .mzpSoundSlider{display:block;width:100%;height:30px;padding:0;margin:0;box-sizing:border-box;cursor:pointer;appearance:none;-webkit-appearance:none;border:0;border-radius:0;background:transparent;outline:none;touch-action:pan-y}
+#page-settings .mzpSoundSlider::-webkit-slider-runnable-track{height:7px;border-radius:20px;background:linear-gradient(to right,var(--green) 0%,var(--green) var(--mzp-sound-fill,35%),var(--surface2) var(--mzp-sound-fill,35%),var(--surface2) 100%);box-shadow:inset 0 1px 1px rgba(0,0,0,.06)}
+#page-settings .mzpSoundSlider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;height:20px;width:20px;border-radius:50%;border:3px solid var(--green);background:#fff;box-shadow:0 0 0 2px var(--surface),0 0 10px color-mix(in srgb,var(--green) 58%,transparent),0 2px 6px rgba(0,0,0,.18);margin-top:-6.5px;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s ease}
+#page-settings .mzpSoundSlider:active::-webkit-slider-thumb{transform:scaleX(1.3) scaleY(.86);box-shadow:0 0 0 2px var(--surface),0 0 15px color-mix(in srgb,var(--green) 75%,transparent),0 2px 7px rgba(0,0,0,.2)}
+#page-settings .mzpSoundSlider::-moz-range-track{height:7px;border-radius:20px;background:linear-gradient(to right,var(--green) 0%,var(--green) var(--mzp-sound-fill,35%),var(--surface2) var(--mzp-sound-fill,35%),var(--surface2) 100%);box-shadow:inset 0 1px 1px rgba(0,0,0,.06)}
+#page-settings .mzpSoundSlider::-moz-range-thumb{height:14px;width:14px;border-radius:50%;border:3px solid var(--green);background:#fff;box-shadow:0 0 0 2px var(--surface),0 0 10px color-mix(in srgb,var(--green) 58%,transparent),0 2px 6px rgba(0,0,0,.18);transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s ease}
+#page-settings .mzpSoundSlider:active::-moz-range-thumb{transform:scaleX(1.3) scaleY(.86);box-shadow:0 0 0 2px var(--surface),0 0 15px color-mix(in srgb,var(--green) 75%,transparent),0 2px 7px rgba(0,0,0,.2)}
+#page-settings .mzpSoundSlider:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#page-settings .mzpSoundSlider::-webkit-slider-thumb,#page-settings .mzpSoundSlider::-moz-range-thumb{transition:none}}
+#page-settings .mzpSoundScale{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted);padding-top:2px}
+#page-settings .mzpSoundTest{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:47px;margin:0;padding:11px 12px;border-radius:13px;background:var(--greenSoft);color:var(--green);border:1px solid color-mix(in srgb,var(--green) 24%,var(--line));font-weight:750}
+#page-settings .mzpSoundTest svg{flex-shrink:0}
+#page-settings .mzpSoundStatus{margin:0;line-height:1.45}

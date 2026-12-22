@@ -1,0 +1,56 @@
+/* iPhone installation guide miniatures */
+.iphoneInstall{margin-top:14px}
+.installTitle{font-size:19px;font-weight:750}
+.installSteps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.installStep{display:flex;flex-direction:column;gap:9px;min-width:0}
+.installVisual{height:190px;border:1px solid var(--line);border-radius:18px;background:var(--surface2);display:grid;place-items:center;overflow:hidden;padding:8px}
+.miniPhone{width:105px;height:174px;border:3px solid #22272b;border-radius:19px;background:#fff;overflow:hidden;position:relative;box-shadow:0 4px 12px #0002;color:#15191d;font:6px/1.2 -apple-system,BlinkMacSystemFont,sans-serif}
+.miniStatus{height:16px;padding:5px 8px 0;font-weight:700}
+.miniAddress{margin:4px 8px 0;background:#eef0f2;border-radius:7px;text-align:center;padding:5px;font-size:6px;color:#444}
+.miniPage{padding:10px 8px}.miniPage b{font-size:9px}.miniLine{height:6px;background:#e7eaed;border-radius:4px;margin-top:7px}.miniLine.short{width:65%}.miniTile{height:22px;border:1px solid #e8eaed;border-radius:6px;margin-top:7px}
+.miniSafari{position:absolute;bottom:0;height:24px;width:100%;display:flex;align-items:center;justify-content:space-around;border-top:1px solid #e7e7e7;color:#2879db;font-size:13px}
+.shareGlyph{font-size:16px;font-weight:800;color:#2879db}
+.miniSheet{position:absolute;inset:30px 4px 5px;background:#f5f5f7;border-radius:12px;padding:7px 5px}
+.miniHandle{width:22px;height:3px;border-radius:4px;background:#bbb;margin:0 auto 12px}
+.miniShareRow{display:flex;justify-content:space-around;align-items:center;height:30px;border-bottom:1px solid #ddd;font-size:6px}
+.miniMenuItem{height:25px;padding:7px 4px;border-bottom:1px solid #ddd;font-size:7px}
+.miniMenuItem.selected{background:#dcecff;border-radius:5px;color:#1768c4;font-weight:700}
+.miniMenuItem b{float:right}
+.miniHomePreview{position:absolute;inset:42px 8px 8px;text-align:center;font-size:8px}
+.miniAppIcon{width:42px;height:42px;margin:12px auto 8px;border-radius:11px;background:#49b8c5;color:#fff;display:grid;place-items:center;font-size:25px}
+.miniAdd{position:absolute;bottom:2px;left:0;right:0;background:#2879db;color:#fff;border-radius:6px;padding:7px;font-size:8px;font-weight:700}
+.installCopy b{font-size:14px;line-height:1.35}
+.installCopy p{margin:5px 0 0}
+.installUrl{display:inline-block;margin-top:6px;padding:5px 7px;border-radius:7px;background:var(--surface2);font-size:9px;overflow-wrap:anywhere;color:var(--green)}
+.installNote{margin-top:16px;padding:12px;border-radius:13px;background:var(--surface2)}
+@media(max-width:390px){.installSteps{grid-template-columns:1fr}.installStep{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:10px}.installVisual{height:170px}.miniPhone{transform:scale(.9)}}
+
+
+
+/* Unified installation guide for iOS and Android */
+.installPlatformHead{display:flex;align-items:center;gap:11px;padding:13px 14px;margin:12px 0;border:1px solid var(--line);border-radius:15px;background:var(--surface2)}
+.installPlatformHead>div{display:flex;flex-direction:column;gap:3px}.installPlatformHead b{font-size:15px}.installPlatformHead small{font-size:12px;color:var(--muted)}
+.installPlatformIcon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--surface);color:var(--green);font-size:21px;font-weight:800;flex:none}
+.androidIcon{font-size:24px}.installAndroid{margin-top:20px;padding-top:5px;border-top:1px solid var(--line)}
+.installAndroidSteps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.installAndroidStep{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface2);min-width:0}
+.installNumber{width:27px;height:27px;border-radius:9px;display:grid;place-items:center;background:var(--green);color:white;font-size:13px;font-weight:800;flex:none}
+.installAndroidStep b{font-size:13px;line-height:1.35}.installAndroidStep p{margin:5px 0 0}.installAndroidStep .installUrl{font-size:10px}
+@media(max-width:390px){.installAndroidSteps{grid-template-columns:1fr}}
+
+/* Android installation miniatures, matching the iPhone guide */
+.installAndroidSteps{grid-template-columns:1fr 1fr;gap:14px}
+.miniAndroidPhone{background:#f8f9fc;color:#20242a;border-color:#263238}
+.miniAndroidStatus{height:16px;padding:5px 8px 0;font-weight:700;font-size:6px}
+.miniChromeBar{margin:4px 6px;padding:5px 6px;border-radius:12px;background:#e9edf3;color:#4c5664;font-size:6px}
+.miniAndroidPage{padding:9px 7px}.miniAndroidPage b{font-size:9px}.miniAndroidLine{height:6px;background:#dce4e8;border-radius:4px;margin-top:7px}.miniAndroidLine.short{width:65%}.miniAndroidTile{height:21px;border:1px solid #dfe5e9;border-radius:6px;margin-top:7px;background:white}
+.miniChromeNav{position:absolute;bottom:0;height:20px;left:0;right:0;background:#edf0f5;text-align:center;padding:5px;color:#58636e;font-size:9px}
+.miniChromeMenu{position:absolute;right:3px;top:24px;width:86px;padding:5px;background:#fff;border-radius:9px;box-shadow:0 3px 12px #0003;font-size:6px}
+.miniChromeMenu div{padding:8px 4px;border-bottom:1px solid #edf0f2}.miniChromeMenu .chosen{background:#e8f2ff;color:#2879db;font-weight:700;border-radius:5px}
+.miniAndroidDim{position:absolute;inset:16px 0 0;background:#0005;display:grid;place-items:center;padding:6px}
+.miniInstallDialog{width:100%;padding:10px 6px 7px;background:#fff;border-radius:10px;text-align:center;font-size:7px;box-shadow:0 3px 10px #0002}
+.miniAndroidAppIcon{width:34px;height:34px;border-radius:10px;background:#4385d5;color:white;display:grid;place-items:center;font-size:22px;margin:0 auto 8px}
+.miniInstallDialog p{margin:5px 0 10px;color:#667085}.miniDialogActions{border-top:1px solid #e8ebee;padding-top:8px;color:#667085}.miniDialogActions strong{color:#2879db}
+.miniAndroidHome{position:absolute;inset:25px 0 0;text-align:center;padding-top:20px;font-size:8px;background:linear-gradient(#e9f1f5,#f7f8fa)}
+.miniAndroidHome .miniAndroidAppIcon{width:43px;height:43px;margin-bottom:8px}.miniAndroidDock{position:absolute;bottom:8px;left:8px;right:8px;border-radius:14px;background:#e3e9ee;padding:8px;color:#667085}
+@media(max-width:390px){.installAndroidSteps{grid-template-columns:1fr}}

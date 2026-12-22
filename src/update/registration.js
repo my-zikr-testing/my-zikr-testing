@@ -1,0 +1,72 @@
+// Worker lifecycle and explicit manual check.
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  // Service Worker updates take effect without reloading the active page.
+  // Never reload automatically on controllerchange: it can restart the startup
+  // loader repeatedly on mobile browsers and installed PWAs.
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    const status = $('offlineStatus');
+    if (status) status.textContent = 'Обновление готово — новая версия будет использована при следующем запуске';
+  });
+
+  navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+    .then(registration => {
+      if(!registration)return;
+      refreshWorkerLabel(registration);
+      navigator.serviceWorker.ready.then(refreshWorkerLabel);
+      navigator.serviceWorker.addEventListener('controllerchange',()=>refreshWorkerLabel(registration));
+      preparePushDependencies();
+      $('offlineStatus').textContent = 'Офлайн-режим и проверка обновлений включены';
+      // Проверяем обновления при запуске, возвращении в приложение и периодически.
+      const checkAppUpdate = () => {
+        if (document.visibilityState === 'visible' && navigator.onLine) {
+          checkAppRelease(registration);
+        }
+      };
+      // Сначала подключаем обработчики установки, и только потом запускаем проверку.
+      // registration.update() может обнаружить новую версию ещё до завершения регистрации
+      // обработчика updatefound — поэтому также проверяем уже существующий installing.
+      const watchInstallingWorker = installing => {
+        if(!installing)return;
+        const onStateChange = () => {
+          if(installing.state==='redundant'||installing.state==='installed')installing.removeEventListener('statechange',onStateChange);
+          if(installing.state==='installed'){
+            $('offlineStatus').textContent='Доступно обновление приложения';
+            // Состояние installed может наступить раньше, чем registration.waiting станет доступен.
+            // Запускаем полный цикл проверки здесь, чтобы не оставить пользователя только с объявлением.
+            if(registration.waiting)showWaitingAppUpdate(registration);
+            else checkAppRelease(registration);
+          }
+        };
+        installing.addEventListener('statechange',onStateChange);
+        onStateChange();
+      };
+      registration.addEventListener('updatefound',()=>{
+        watchInstallingWorker(registration.installing);
+      });
+      if(registration.installing)watchInstallingWorker(registration.installing);
+      if(registration.waiting&&navigator.serviceWorker.controller)showWaitingAppUpdate(registration);
+      window.addEventListener('focus', checkAppUpdate);
+      window.addEventListener('pageshow', checkAppUpdate);
+      window.addEventListener('online', checkAppUpdate);
+      document.addEventListener('visibilitychange', checkAppUpdate);
+      setInterval(checkAppUpdate, 30000);
+      checkAppUpdate();
+    })
+    .catch(() => $('offlineStatus').textContent = 'Не удалось включить офлайн-режим и автообновление');
+}
+$('manualAppUpdate').onclick=async()=>{
+ const button=$('manualAppUpdate'),status=$('manualAppUpdateStatus');
+ button.disabled=true;
+ try{
+  if(!navigator.onLine)throw Error('Нет интернета');
+  const release=await readAppRelease();
+  if(!isNewerAppRelease(release.version)){status.textContent='Установлена последняя версия';return}
+  const registration=await navigator.serviceWorker?.getRegistration();
+  if(!registration)throw Error('Сервис обновлений недоступен');
+  snoozedRelease=null;
+  try{sessionStorage.removeItem('mzp_update_snoozed_version')}catch(_){}
+  await findAppUpdate(registration,release);
+  status.textContent='Проверка обновления завершена.';
+ }catch(error){status.textContent=error.message}
+ finally{button.disabled=false}
+};

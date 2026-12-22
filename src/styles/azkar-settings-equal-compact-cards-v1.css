@@ -1,0 +1,50 @@
+/* Keep every settings row the same compact size as the Personal Cabinet row. */
+#page-settings .settingsGrid{gap:8px!important}
+#page-settings .settingsGrid>.mzpSettingsItem{padding:0!important;min-height:0!important}
+#page-settings .settingsGrid>.mzpSettingsItem>summary{
+  min-height:64px!important;height:64px!important;box-sizing:border-box!important;
+  padding:8px 12px!important;gap:10px!important;align-items:center!important
+}
+#page-settings .settingsGrid>.mzpSettingsItem .mzpSettingIcon{
+  width:40px!important;height:40px!important;flex:0 0 40px!important;
+  border-radius:12px!important
+}
+#page-settings .settingsGrid>.mzpSettingsItem .mzpSettingCopy{gap:2px!important}
+#page-settings .settingsGrid>.mzpSettingsItem .mzpSettingCopy strong{
+  font-size:15px!important;line-height:1.2!important;letter-spacing:-.2px!important
+}
+#page-settings .settingsGrid>.mzpSettingsItem .mzpSettingCopy small{
+  font-size:11px!important;line-height:1.25!important
+}
+#page-settings .settingsGrid>.mzpSettingsItem .mzpChevron{font-size:23px!important;line-height:1!important}
+@media(max-width:380px){
+ #page-settings .settingsGrid>.mzpSettingsItem>summary{min-height:64px!important;height:64px!important;padding:8px 10px!important;gap:9px!important}
+ #page-settings .settingsGrid>.mzpSettingsItem .mzpSettingIcon{width:38px!important;height:38px!important;flex-basis:38px!important}
+ #page-settings .settingsGrid>.mzpSettingsItem .mzpSettingCopy strong{font-size:14px!important}
+}
+/* Administration and invite sit outside settingsGrid; match the cabinet without touching fullscreen. */
+#page-settings>#adminPanelCard:not(.adminFullscreen){
+ padding:0!important;margin:0 0 8px!important;min-height:0!important;border-radius:16px!important
+}
+#page-settings>#adminPanelCard:not(.adminFullscreen)>summary{
+ display:flex;align-items:center!important;box-sizing:border-box!important;
+ min-height:64px!important;height:64px!important;padding:8px 12px!important;gap:10px!important
+}
+#page-settings>#adminPanelCard:not(.adminFullscreen)>summary>.mzpSettingIcon{
+ width:40px!important;height:40px!important;flex:0 0 40px!important;border-radius:12px!important
+}
+#page-settings>#adminPanelCard:not(.adminFullscreen)>summary>.mzpSettingIcon svg{width:20px;height:20px;display:block}
+#page-settings>#adminPanelCard:not(.adminFullscreen)>summary>.mzpSettingCopy{gap:2px!important}
+#page-settings>#adminPanelCard:not(.adminFullscreen)>summary>.mzpSettingCopy strong{font-size:15px!important;line-height:1.2!important;letter-spacing:-.2px!important}
+#page-settings>#adminPanelCard:not(.adminFullscreen)>summary>.mzpSettingCopy small{font-size:11px!important;line-height:1.25!important}
+#page-settings>#adminPanelCard:not(.adminFullscreen)>summary>.mzpChevron{font-size:23px!important;line-height:1!important}
+#page-settings>.shareInviteCard{box-sizing:border-box;min-height:66px;padding:8px 12px!important;gap:10px;margin:0 0 8px!important;border-radius:16px!important}
+#page-settings>.shareInviteCard strong{font-size:15px;line-height:1.2}
+#page-settings>.shareInviteCard small{font-size:11px;line-height:1.25;margin-top:2px}
+#page-settings>.shareInviteCard .btn{min-height:40px;padding:8px 12px;font-size:13px;border-radius:12px}
+@media(max-width:380px){
+ #page-settings>#adminPanelCard:not(.adminFullscreen)>summary{padding:8px 10px!important;gap:9px!important}
+ #page-settings>#adminPanelCard:not(.adminFullscreen)>summary>.mzpSettingIcon{width:38px!important;height:38px!important;flex-basis:38px!important}
+ #page-settings>#adminPanelCard:not(.adminFullscreen)>summary>.mzpSettingCopy strong,#page-settings>.shareInviteCard strong{font-size:14px!important}
+ #page-settings>.shareInviteCard{padding:8px 10px!important;gap:9px}
+}

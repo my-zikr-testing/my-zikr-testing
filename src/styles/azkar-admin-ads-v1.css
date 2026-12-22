@@ -1,0 +1,23 @@
+#page-settings #adminAdEditor{margin:12px 0;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--surface2)}
+#page-settings #adminAdEditor>strong{display:block;margin-bottom:8px}
+#page-settings #adminAdEditor input:not([type=checkbox]),#page-settings #adminAdEditor textarea,#page-settings #adminAdEditor select{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin:5px 0 9px}
+#page-settings .adminAdCard{padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--card);margin:8px 0}
+#page-settings .adminAdCardHead{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+#page-settings .adminAdCard p{font-size:11px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+#page-settings .adminAdMeta{font-size:10px;color:var(--muted);margin:6px 0}
+#page-settings .adminAdActions{display:flex;gap:7px;flex-wrap:wrap}
+#page-settings .adminAdActions .btn{flex:1}
+#page-settings .adminAdAnalytics{display:grid;gap:10px;margin:12px 0 16px}
+#page-settings .adminAdKpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#page-settings .adminAdKpi{padding:10px 8px;border:1px solid var(--line);border-radius:11px;background:var(--card);min-width:0}
+#page-settings .adminAdKpi span{display:block;color:var(--muted);font-size:9px;line-height:1.3}
+#page-settings .adminAdKpi strong{display:block;margin-top:4px;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
+#page-settings .adminAdChart{display:flex;align-items:stretch;gap:4px;height:104px;padding:8px 8px 0;border:1px solid var(--line);border-radius:11px;background:var(--card);overflow:hidden}
+#page-settings .adminAdChartCol{display:flex;flex:1;min-width:0;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+#page-settings .adminAdChartBar{width:100%;max-width:18px;min-height:2px;border-radius:4px 4px 0 0;background:var(--accent,#2879DB)}
+#page-settings .adminAdChartCol small{font-size:8px;color:var(--muted);white-space:nowrap}
+#page-settings .adminAdCampaignStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:9px 0}
+#page-settings .adminAdCampaignStats span{display:block;padding:7px;border-radius:8px;background:var(--surface2);font-size:9px;color:var(--muted)}
+#page-settings .adminAdCampaignStats b{display:block;margin-top:3px;color:var(--ink);font-size:13px}
+#page-settings .adminAdHistoryTitle{margin:18px 0 7px;font-size:13px;font-weight:800}
+@media(max-width:360px){#page-settings .adminAdKpi strong{font-size:14px}#page-settings .adminAdCampaignStats{gap:4px}}

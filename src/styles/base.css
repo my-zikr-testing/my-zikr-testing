@@ -1,0 +1,149 @@
+:root{color-scheme:light;--bg:#f3f6f4;--surface:#fff;--surface2:#eaf1ed;--ink:#17231e;--muted:#75817d;--line:#e1e9e4;--green:#2879db;--green2:#4385d5;--greenSoft:#e8f2ff;--red:#b84444;--shadow:0 8px 26px rgba(20,50,40,.055)}
+[data-theme=dark]{color-scheme:dark;--bg:#101916;--surface:#19231f;--surface2:#25332d;--ink:#edf5f0;--muted:#a1b0a8;--line:#304139;--green:#8ebeff;--green2:#4385d5;--greenSoft:#20364c;--red:#ff7777;--shadow:0 8px 26px rgba(0,0,0,.18)}
+*{box-sizing:border-box}html{scroll-behavior:auto;touch-action:manipulation}body{touch-action:manipulation;margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-feature-settings:"cv11","ss01";padding-bottom:calc(88px + env(safe-area-inset-bottom));transition:background .2s,color .2s}
+button,input,select,textarea{font:inherit;touch-action:manipulation}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #53a8ff;outline-offset:2px}
+.hero{background:var(--surface);color:var(--ink);padding:18px 18px 16px;border-bottom:1px solid var(--line)}
+.shell{max-width:820px;margin:auto;padding:15px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:23px;font-weight:850;letter-spacing:-.7px}.sub{font-size:12px;color:var(--muted);margin-top:3px}.moon{font-size:24px;color:var(--muted)}.dateLine{font-size:12px;color:var(--muted);margin-top:15px}.menuToggle{width:42px;height:42px;flex:none;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--ink);font-size:21px;display:grid;place-items:center}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:11px}.metric{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:10px}.metric b{display:block;font-size:21px;font-variant-numeric:tabular-nums}.metric span{font-size:10px;color:var(--muted)}
+.heroProgress{height:7px;background:var(--surface2);border-radius:20px;overflow:hidden;margin-top:14px}.heroProgress i{display:block;height:100%;background:var(--muted);border-radius:20px;width:0}.heroFoot{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:11px;color:var(--muted)}
+.nav{display:flex;flex-direction:column;gap:7px;padding:0;scrollbar-width:none}.nav button{width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--ink);padding:13px 14px;font-size:14px;font-weight:700}.nav button.active{background:var(--surface);color:var(--ink);border-color:var(--ink)}
+.page{display:none}.page.active{display:block}.sectionHead{display:flex;justify-content:space-between;align-items:center;gap:8px}h2{font-size:18px;margin:20px 0 12px}h3{font-size:16px;margin:0 0 10px}.muted,.small{color:var(--muted)}.small{font-size:12px;line-height:1.5}.tiny{font-size:10px;color:var(--muted)}
+.card,.zikrCard,.empty{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:13px;box-shadow:none}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.row.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}.pill{display:inline-flex;align-items:center;gap:5px;border-radius:30px;padding:5px 9px;background:var(--surface2);color:var(--muted);font-size:11px;font-weight:800;white-space:nowrap}
+.btn{border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:var(--surface2);color:var(--ink);font-weight:700;font-size:13px}.btn.primary{background:var(--surface2);color:var(--ink);border-color:var(--line)}.btn.soft{background:var(--surface2);color:var(--ink)}.btn.danger{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}[data-theme=dark] .btn.danger{background:var(--surface2)}.btn.outline{border:1px solid var(--line);background:transparent}.btn.round{width:43px;height:43px;padding:0;border-radius:50%;font-size:22px}.btn.big{width:100%;padding:20px;border-radius:18px;font-size:18px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--surface);color:var(--ink);margin:5px 0 10px;min-width:0}label{display:block;color:var(--muted);font-size:11px;font-weight:750;margin-top:5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hidden{display:none!important}
+.name{font-size:16px;font-weight:800}.arabic{font-family:"Geeza Pro","Noto Naskh Arabic",serif;font-size:27px;line-height:1.8;text-align:right;margin:7px 0}.count{font-size:31px;font-weight:850;letter-spacing:-1px;font-variant-numeric:tabular-nums}.bar{height:7px;background:var(--surface2);border-radius:20px;overflow:hidden;margin:9px 0 12px}.bar i{display:block;height:100%;background:var(--muted);border-radius:20px}
+.actions{display:flex;align-items:center;gap:7px}.actions .grow{flex:1}.filters{display:flex;gap:12px;align-items:stretch;margin:12px 0 16px}.filters select{width:auto;margin:0;padding:8px}.filterControl{position:relative;flex:1 1 0;min-width:0}.filterLabel{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:flex-end;text-align:right;line-height:1.3;font-size:clamp(12px,3.3vw,15px)}.filterTrigger{min-height:48px;padding:0 15px;border-radius:15px;font-size:15px}.filterMenu{right:auto;left:0;transform-origin:top left}
+.list{display:grid;grid-template-columns:1fr;gap:0}.zikrCard{margin-bottom:10px}.desc{font-size:12px;font-weight:400;color:var(--muted);line-height:1.5}
+.taskRow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.taskRow:last-child{border:0}.taskRow input{width:19px;height:19px;margin:0;accent-color:var(--muted)}
+.daychips{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 12px}.daychips label{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;padding:7px 9px;margin:0}.daychips input{width:auto;margin:0 4px 0 0}
+.prayerGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.prayer{border:1px solid var(--line);border-radius:13px;padding:10px}.prayer b{display:block;font-size:15px}.prayer span{font-size:11px;color:var(--muted)}.prayer.next{border-color:var(--green);background:var(--greenSoft)}
+.bigCounter{border-radius:22px;background:var(--surface2);color:var(--ink);padding:24px 18px;text-align:center;border:1px solid var(--line);box-shadow:none}.bigCounter .counterNum{font-size:64px;font-weight:850;line-height:1.15;font-variant-numeric:tabular-nums}.bigCounter .btn{background:var(--surface);color:var(--ink);border:1px solid var(--line)}.tapCircle{width:min(230px,65vw);height:min(230px,65vw);border-radius:50%;border:8px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;font-weight:800;margin:18px auto 8px;display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:none;user-select:none;touch-action:manipulation}.tapCircle:active{transform:scale(.97);background:var(--surface2)}
+.chartRow{display:grid;grid-template-columns:80px 1fr 44px;gap:8px;align-items:center;margin:12px 0;font-size:12px}.chartTrack{height:8px;border-radius:20px;background:var(--surface2);overflow:hidden}.chartTrack i{display:block;height:100%;background:var(--green);border-radius:20px}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:5;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line)}.bottom button{display:block;width:100%;max-width:790px;margin:auto;padding:13px}
+.toast{position:fixed;z-index:10;bottom:88px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 15px;border-radius:30px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}.toast.show{opacity:1}
+footer{padding:10px 0 22px;text-align:center}.dangerText{color:var(--red)}.settingLine{padding:10px 0;border-bottom:1px solid var(--line)}.settingLine:last-child{border:0}
+@media(min-width:650px){.shell{padding:20px}.list{grid-template-columns:1fr 1fr;gap:0 10px}.prayerGrid{grid-template-columns:repeat(5,1fr)}}
+
+.zikrCard.is-current{border:2px solid var(--green);background:var(--greenSoft)}
+.zikrCard.is-current .pill{background:var(--green);color:#fff}
+.zikrCard.is-current .bar i{background:var(--green)}
+.zikrCard.is-done{opacity:.72}
+.zikrCard.is-done .pill,.zikrCard.is-waiting .pill{background:var(--surface2);color:var(--muted)}
+.zikrCard .btn:disabled{opacity:.42;cursor:not-allowed}
+.drawerBackdrop{position:fixed;inset:0;background:#0008;z-index:20;opacity:0;pointer-events:none;transition:opacity .22s}
+.drawer{position:fixed;z-index:21;top:0;bottom:0;left:0;width:min(330px,88vw);padding:calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));background:var(--bg);border-right:1px solid var(--line);transform:translateX(-105%);transition:transform .22s;overflow:auto}
+body.menu-open .drawer{transform:translateX(0)}body.menu-open .drawerBackdrop{opacity:1;pointer-events:auto}
+.drawerHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.drawerTitle{font-size:18px;font-weight:850}
+.prayer.next{border-color:var(--line);background:var(--surface2)}
+.chartTrack i{background:var(--muted)}
+
+/* Лёгкие микроанимации интерфейса */
+:root {
+  --motion-fast: 140ms;
+  --motion-base: 190ms;
+  --motion-ease: cubic-bezier(.2, .75, .25, 1);
+}
+
+.page.active {
+  animation: page-enter-forward 360ms cubic-bezier(.22,1,.36,1) both;
+  will-change: opacity, transform;
+}
+html[data-nav-direction="back"] .page.active { animation-name: page-enter-back; }
+@keyframes page-enter-forward {
+  from { opacity: .55; transform: translate3d(22px,0,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@keyframes page-enter-back {
+  from { opacity: .55; transform: translate3d(-22px,0,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@media(prefers-reduced-motion:reduce){.page.active{animation:none;will-change:auto}}
+
+.card, .zikrCard, .empty, .metric, .prayer, .bigCounter {
+  transition:
+    background-color var(--motion-base) var(--motion-ease),
+    border-color var(--motion-base) var(--motion-ease),
+    box-shadow var(--motion-base) var(--motion-ease);
+}
+
+.btn, .menuToggle, .nav button, .tapCircle {
+  transition:
+    transform var(--motion-fast) var(--motion-ease),
+    background-color var(--motion-base) var(--motion-ease),
+    border-color var(--motion-base) var(--motion-ease),
+    color var(--motion-base) var(--motion-ease),
+    opacity var(--motion-fast) ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.btn:active, .menuToggle:active, .nav button:active {
+  transform: scale(.97);
+}
+
+.tapCircle:active {
+  transform: scale(.975);
+}
+
+.btn:disabled {
+  transform: none;
+}
+
+.zikrCard.is-current {
+  box-shadow: 0 3px 14px rgba(8, 121, 87, .07);
+}
+
+.zikrCard.is-done {
+  transition: opacity 220ms ease, background-color var(--motion-base) ease;
+}
+
+input, select, textarea {
+  transition:
+    border-color var(--motion-fast) ease,
+    box-shadow var(--motion-fast) ease,
+    background-color var(--motion-base) ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--muted);
+}
+
+.nav button.active {
+  transition:
+    background-color var(--motion-base) ease,
+    border-color var(--motion-base) ease,
+    transform var(--motion-fast) var(--motion-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(:disabled):hover, .menuToggle:hover, .nav button:hover {
+    transform: translateY(-1px);
+  }
+  .zikrCard:hover, .card:hover {
+    border-color: color-mix(in srgb, var(--line) 55%, var(--muted));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+.adhkarTabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.adhkarTabs button{border:1px solid var(--line);border-radius:13px;padding:12px;background:var(--surface2);color:var(--ink);font-weight:800}
+.adhkarTabs button.active{background:var(--surface);border-color:var(--ink)}
+.adhkarItem{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:15px;margin:10px 0}
+.adhkarItem.is-current{border:2px solid var(--green);background:var(--greenSoft);box-shadow:0 8px 22px rgba(40,121,219,.10)}
+.adhkarItem.is-current .pill{background:var(--green);color:#fff}
+.adhkarItem.is-current .adhkarDone{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 4px 12px rgba(40,121,219,.22);font-weight:850}
+.adhkarItem.is-current .adhkarDone:active{transform:scale(.97)}
+.adhkarItem.done{opacity:.72}
+.adhkarItem.done .adhkarDone{background:var(--surface2);color:var(--muted)}
+.adhkarItem .arabic{font-size:25px;line-height:2;margin:13px 0}

@@ -1,0 +1,8 @@
+/* Admin header belongs to the page flow: scrolls away down and returns naturally up. */
+#adminPanelCard.adminFullscreen .adminFullscreenTop{
+  position:relative!important;
+  top:auto!important;
+  z-index:auto!important;
+  inset:auto!important;
+  transform:none!important;
+}

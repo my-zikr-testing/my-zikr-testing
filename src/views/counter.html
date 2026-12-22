@@ -1,0 +1,15 @@
+<section id="page-home" class="page">
+<div class="sectionHead"><h2>Мои зикры</h2><button class="btn primary" id="addBtn">＋ Добавить</button></div>
+<div id="publicAdsZikr" class="publicAdSlot" aria-label="Рекламные предложения"></div>
+<section class="dailyAyah" aria-label="Аят дня"><div class="dailyAyahLabel">АЯТ</div><p class="dailyAyahText">«Поминайте Меня, и Я буду помнить о вас. Благодарите Меня и не будьте неблагодарны Мне».</p><span class="dailyAyahSource">Коран · сура «Аль-Бакара», аят 152</span></section>
+
+<div class="card hidden" id="addForm"><h3>Новый зикр</h3>
+<label for="fName">Название</label><input id="fName" placeholder="Например, Субханаллах">
+<label for="fArabic">Арабский текст</label><input id="fArabic" dir="auto" placeholder="سبحان الله">
+<label for="fTrans">Транскрипция или перевод</label><input id="fTrans" placeholder="Пречист Аллах">
+<div class="grid2"><div><label for="fTarget">Цель повторений</label><input id="fTarget" type="number" min="1" value="99"></div><div><label for="fGroup">Список</label><select id="fGroup"><option value="custom">Мои зикры</option><option value="morning">Утренний азкар</option><option value="evening">Вечерний азкар</option></select></div></div>
+<div class="actions"><button class="btn primary grow" id="saveZikr">Сохранить зикр</button><button class="btn" id="cancelZikr">Отмена</button></div></div>
+<div class="filters"><div class="filterControl" id="filterControl"><button class="filterTrigger" id="filterTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="filterMenu"><span id="filterCurrent">Все</span></button><div class="filterMenu" id="filterMenu" role="listbox" aria-label="Фильтр зикров"><button class="filterOption" type="button" role="option" data-filter="all" aria-selected="true">Все</button><button class="filterOption" type="button" role="option" data-filter="active" aria-selected="false">В процессе</button><button class="filterOption" type="button" role="option" data-filter="done" aria-selected="false">Цель достигнута</button></div></div><span class="small filterLabel">Без ограничений по количеству</span><select id="filter" class="filterNative" tabindex="-1" aria-hidden="true"><option value="all">Все</option><option value="active">В процессе</option><option value="done">Цель достигнута</option></select></div>
+<div class="list" id="zikrList"></div>
+
+</section>

@@ -1,0 +1,98 @@
+.bottomTabs .tabIcon{width:25px;height:25px;display:grid;place-items:center;line-height:1}
+.bottomTabs .tabIcon svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s ease,filter .18s ease}
+.bottomTabs button.active .tabIcon svg{transform:translateY(-1px);filter:drop-shadow(0 1px 2px color-mix(in srgb,#2b7ddd 25%,transparent))}
+.bottomTabs button.active{color:#2b7ddd;background:color-mix(in srgb,#2b7ddd 14%,transparent)}
+[data-theme=dark] .bottomTabs button.active{color:#8ebeff;background:rgba(43,125,221,.22)}
+
+/* v1.1.82 — compact expandable administration section, matching AZKAR settings. */
+#page-settings .adminPanelAccordion{overflow:hidden;border-color:color-mix(in srgb,var(--green) 24%,var(--line))}
+#page-settings .adminPanelAccordion[hidden]{display:none!important}
+#page-settings .adminPanelAccordion>summary{min-height:74px}
+#page-settings .adminPanelAccordion .mzpSettingsBody{display:grid;gap:12px}
+#page-settings .adminPanelBrandHead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+#page-settings .adminPanelEyebrow{font-size:10px;font-weight:850;letter-spacing:.13em;color:var(--green)}
+#page-settings .adminPanelActions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#page-settings .adminPanelActions .btn{min-width:0;padding:10px 8px;font-size:12px}
+#page-settings .adminDashboardContent{display:grid;gap:9px}
+#page-settings .adminDashboardContent>.grid2{gap:8px}
+#page-settings .adminDashboardContent>.grid2 .metric{min-width:0;padding:10px}
+#page-settings .adminDashboardContent>.grid2 .metric b{font-size:19px}
+#page-settings .adminDashboardContent>.grid2 .metric span{font-size:10px;line-height:1.35}
+#page-settings .adminDashboardContent h3{margin:8px 0 2px!important}
+#page-settings .adminAuditPanel,#page-settings .adminAddMemberBox{margin-top:6px;padding-top:13px;border-top:1px solid var(--line)}
+#page-settings .adminAddMemberBox p{margin:7px 0}
+#page-settings .adminPanelAccordion[open]>summary .mzpChevron{transform:rotate(90deg)}
+@media(max-width:360px){#page-settings .adminPanelActions .btn{font-size:11px;padding-inline:5px}}
+
+/* AZKAR administrator dashboard — premium navy and gold, scoped to admin only */
+#page-settings .adminPanelAccordion{background:linear-gradient(145deg,#111d2b,#18283a);border:1px solid rgba(201,169,105,.34);color:#f5f1e8;box-shadow:0 16px 38px rgba(8,18,30,.18)}
+#page-settings .adminPanelAccordion>summary{background:transparent;color:#f5f1e8}
+#page-settings .adminPanelAccordion .mzpSettingCopy strong{color:#f5f1e8}
+#page-settings .adminPanelAccordion .mzpSettingCopy small{color:#b9c3cf}
+#page-settings .adminPanelAccordion .mzpSettingIcon{color:#d5b779}
+#page-settings .adminPanelAccordion .mzpChevron{color:#d5b779}
+#page-settings .adminPanelAccordion .mzpSettingsBody{background:transparent;color:#f5f1e8;padding:14px}
+#page-settings .adminPanelBrandHead{border-color:rgba(213,183,121,.24)}
+#page-settings .adminPanelEyebrow{color:#dfc58e;letter-spacing:.17em}
+#page-settings .adminPanelAccordion .pill{background:rgba(213,183,121,.13);color:#e8d6ae;border:1px solid rgba(213,183,121,.2)}
+#page-settings .adminPanelActions .btn{border-color:rgba(213,183,121,.3);background:rgba(255,255,255,.07);color:#f5f1e8}
+#page-settings .adminPanelActions .btn.primary{background:#c9a969;border-color:#c9a969;color:#172333}
+#page-settings .adminModuleGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#page-settings .adminModuleTile{min-width:0;min-height:112px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:13px;border:1px solid rgba(213,183,121,.2);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.035));color:#f5f1e8;text-align:left;transition:transform .16s ease,border-color .16s ease,background .16s ease}
+#page-settings .adminModuleTile:active{transform:scale(.98)}
+#page-settings .adminModuleTile:focus-visible{outline:2px solid #dfc58e;outline-offset:2px}
+#page-settings .adminModuleIcon{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:rgba(213,183,121,.14);color:#dfc58e;font-size:19px}
+#page-settings .adminModuleTile strong{font-size:13px;font-weight:800;line-height:1.25}
+#page-settings .adminModuleTile small{font-size:10px;line-height:1.35;color:#b9c3cf}
+#page-settings .adminDashboardContent{color:#f5f1e8}
+#page-settings .adminDashboardContent .metric{background:rgba(255,255,255,.07);border-color:rgba(213,183,121,.16);box-shadow:none}
+#page-settings .adminDashboardContent .metric b{color:#f5f1e8}
+#page-settings .adminDashboardContent .metric span,#page-settings .adminDashboardContent .small{color:#b9c3cf}
+#page-settings .adminDashboardContent h3{color:#dfc58e}
+#page-settings .adminDashboardContent .card{background:rgba(255,255,255,.055);border-color:rgba(213,183,121,.16);color:#f5f1e8}
+#page-settings .adminDashboardContent .btn{border-color:rgba(213,183,121,.25);background:rgba(255,255,255,.08);color:#f5f1e8}
+#page-settings .adminDashboardContent .btn.primary{background:#c9a969;border-color:#c9a969;color:#172333}
+#page-settings .adminDashboardContent input,#page-settings .adminDashboardContent select,#page-settings .adminDashboardContent textarea{background:#f8f7f2;color:#172333;border-color:#d6c49c}
+#page-settings .adminDashboardContent label{color:#c4cbd3}
+#page-settings .adminDashboardContent .adminContentEditor{background:#172638;border-color:rgba(213,183,121,.28)}
+#page-settings .adminDashboardContent .adminContentRow{background:rgba(255,255,255,.055);border-color:rgba(213,183,121,.18)}
+#page-settings .adminDashboardContent .adminContentRowCopy small{color:#b9c3cf}
+#page-settings .adminDashboardContent .settingLine{border-color:rgba(213,183,121,.15)}
+@media(max-width:360px){#page-settings .adminModuleGrid{gap:7px}#page-settings .adminModuleTile{min-height:104px;padding:10px}}
+@media(min-width:650px){#page-settings .adminModuleGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Admin user directory */
+#page-settings .adminUsersHeader{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#page-settings .adminUsersHeader h3{margin:0!important}
+#page-settings .adminUsersHeader p{margin:4px 0 0}
+#page-settings .adminUsersHeader>strong{font-size:20px;color:#dfc58e}
+#page-settings .adminUsersList{display:grid;gap:8px;margin-top:10px}
+#page-settings .adminUserRow{padding:11px;border:1px solid rgba(213,183,121,.18);border-radius:13px;background:rgba(255,255,255,.045);min-width:0}
+#page-settings .adminUserTop{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+#page-settings .adminUserTop strong{font-size:12px;overflow-wrap:anywhere}
+#page-settings .adminUserStatus{flex-shrink:0;padding:4px 7px;border-radius:20px;background:rgba(90,180,130,.14);color:#9bd7b0;font-size:10px}
+#page-settings .adminUserStatus.blocked{background:rgba(220,90,90,.14);color:#ffaaaa}
+#page-settings .adminUserMeta{display:grid;gap:3px;margin:7px 0;color:#b9c3cf;font-size:10px}
+#page-settings .adminUserRow>small{display:block;color:#8795a4;font-size:9px;overflow-wrap:anywhere}
+#page-settings [data-admin-panel="users"]>input{width:100%;box-sizing:border-box;margin:10px 0;padding:11px;border:1px solid rgba(213,183,121,.25);border-radius:11px;background:#f8f7f2;color:#172333}
+/* AZKAR content manager */
+#page-settings .adminContentSection{margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
+#page-settings .adminContentHeading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#page-settings .adminContentHeading p{margin:4px 0 0;max-width:250px;line-height:1.4}
+#page-settings .adminContentHeading .btn{flex-shrink:0;padding:9px 12px}
+#page-settings .adminContentTabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:14px 0 10px}
+#page-settings .adminContentTabs button{min-height:42px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:750}
+#page-settings .adminContentTabs button.active{background:var(--blue,#2879DB);border-color:var(--blue,#2879DB);color:#fff}
+#page-settings .adminContentList{display:grid;gap:7px;margin-top:10px}
+#page-settings .adminContentRow{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:10px 11px;border:1px solid var(--line);border-radius:13px;background:var(--card)}
+#page-settings .adminContentRowCopy{display:grid;gap:3px;min-width:0}
+#page-settings .adminContentRowCopy strong{font-size:13px;overflow-wrap:anywhere}
+#page-settings .adminContentRowCopy small{font-size:11px;color:var(--muted)}
+#page-settings .adminContentRow .btn{flex-shrink:0;padding:8px 11px;font-size:12px}
+#page-settings .adminContentEditor{margin-top:12px;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
+#page-settings .adminContentEditor label{display:block;margin:10px 0 5px;font-size:12px;font-weight:650;color:var(--muted)}
+#page-settings .adminContentEditor input:not([type=checkbox]),#page-settings .adminContentEditor textarea,#page-settings .adminContentEditor select{width:100%;min-width:0;box-sizing:border-box}
+#page-settings .adminContentEditor textarea{resize:vertical}
+#page-settings .adminContentPublish{display:flex!important;align-items:center;gap:8px;color:var(--ink)!important}
+#page-settings .adminContentPublish input{width:18px;height:18px;accent-color:var(--green)}
+#page-settings .adminContentFormActions{display:flex;gap:8px;margin-top:14px}
+#page-settings .adminContentFormActions .btn{min-width:0}

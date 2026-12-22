@@ -1,0 +1,24 @@
+<section id="page-namaz" class="page">
+<div class="sectionHead"><h2>Время намаза</h2><button class="btn soft" id="refreshPrayer">Обновить</button></div>
+<div class="prayerHero"><div class="prayerHeroLabel">СЛЕДУЮЩИЙ НАМАЗ</div><div class="prayerHeroName" id="prayerNext">—</div><div class="prayerCountdown" id="prayerCountdown">--:--:--</div><div class="prayerHeroNote" id="prayerCaption">Расписание молитв на сегодня</div></div>
+<div class="card prayerScheduleCard"><div class="sectionHead"><div><b>Расписание на сегодня</b><div class="small">Время зависит от местоположения</div></div><span class="pill" id="prayerDateLabel">Сегодня</span></div><div class="prayerGrid" id="prayerGrid"><div class="small">Добавь местоположение в настройках, чтобы получить расписание.</div></div></div>
+<div class="card qiblaEntryCard">
+ <div class="qiblaEntryTop"><span class="qiblaEntryIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.5 5.1-5.1 2.5 2.5-5.1 5.1-2.5Z"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2"/></svg></span><span class="qiblaEntryCopy"><b>Направление киблы</b><small>Определи направление на Каабу с помощью компаса</small></span></div>
+ <button class="btn primary qiblaOpenButton" id="qiblaOpenButton" type="button"><span>Открыть компас киблы</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+ <div class="qiblaPanel" id="qiblaPanel" hidden>
+  <div class="qiblaCompass" id="qiblaCompass" aria-label="Компас направления киблы">
+   <div class="qiblaCompassRing" id="qiblaCompassRing"><span class="qiblaNorth">С</span><span class="qiblaEast">В</span><span class="qiblaSouth">Ю</span><span class="qiblaWest">З</span><span class="qiblaTick qiblaTick1"></span><span class="qiblaTick qiblaTick2"></span><span class="qiblaTick qiblaTick3"></span><span class="qiblaTick qiblaTick4"></span></div>
+   <div class="qiblaNeedle" id="qiblaNeedle"><span class="qiblaNeedleTip"></span><span class="qiblaKaabaMark">⌂</span></div>
+   <div class="qiblaCompassCenter"><span>КИБЛА</span></div>
+  </div>
+  <div class="qiblaBearing" id="qiblaBearing">—°</div>
+  <div class="qiblaDistance" id="qiblaDistance">Определяем местоположение…</div>
+  <div class="qiblaStatus" id="qiblaStatus" role="status">Разреши доступ к геолокации и датчикам компаса.</div>
+  <div class="qiblaPanelActions"><button class="btn primary" id="qiblaCalibrate" type="button">Включить компас</button><button class="btn" id="qiblaRetry" type="button">Обновить местоположение</button></div>
+  <p class="qiblaNote">Держи телефон горизонтально. Металлические предметы и магнитные помехи могут влиять на точность. Если компас недоступен, ориентируйся по рассчитанному углу относительно севера.</p>
+ </div>
+</div>
+<div class="card prayerConfigCard">
+<div class="prayerConfigTop"><span class="prayerConfigIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="prayerConfigHeading"><b>Настройка расписания</b><small>Местоположение и метод расчёта</small></span></div>
+<div class="prayerConfigBody"><p class="prayerConfigHint">Выбери местоположение и метод расчёта. Сверяй время молитв с расписанием местной мечети.</p><div class="prayerConfigStatus" data-prayer-status role="status">Местоположение не задано.</div><button class="btn primary prayerConfigButton" type="button"><span>Открыть настройки</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
+</section>

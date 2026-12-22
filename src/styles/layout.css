@@ -1,0 +1,66 @@
+/* Modern interface refresh — presentation only; storage and application logic remain unchanged */
+:root{--bg:#f4f6f4;--surface:#fff;--surface2:#eef2ef;--ink:#17231e;--muted:#78847d;--line:#e4eae6;--green:#2879db;--green2:#4385d5;--greenSoft:#e8f2ff;--shadow:0 12px 32px rgba(20,48,35,.055)}
+[data-theme=dark]{--bg:#0e1512;--surface:#17211c;--surface2:#202d26;--ink:#edf4ef;--muted:#9eada4;--line:#2b3b32;--green:#8ebeff;--green2:#4385d5;--greenSoft:#20364c;--shadow:0 12px 32px rgba(0,0,0,.22)}
+body{padding-bottom:calc(86px + env(safe-area-inset-bottom));letter-spacing:-.01em}
+.hero{padding:calc(14px + env(safe-area-inset-top)) 18px 14px;background:var(--bg);border:0}
+.hero .shell{max-width:920px}
+.brand{font-size:21px;letter-spacing:-.8px}
+.sub{font-size:11px}
+.menuToggle,.themeQuick{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font-size:19px}
+.themeQuick{flex:none}
+.dateLine{margin-top:13px}
+.metrics{gap:9px;margin-top:12px}
+.metric{padding:12px 10px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
+.metric b{font-size:20px;letter-spacing:-.5px}
+.metric span{font-size:10px;line-height:1.35;display:block;margin-top:3px}
+.heroFoot{margin-top:9px}
+.shell{max-width:920px;padding:17px}
+h2{font-size:21px;letter-spacing:-.55px;margin:17px 0 14px}
+h3{letter-spacing:-.25px}
+.card,.zikrCard,.empty{border-radius:20px;padding:16px;border-color:var(--line);box-shadow:var(--shadow);margin-bottom:13px}
+.zikrCard{padding:16px}
+.name{font-size:16px;letter-spacing:-.2px}
+.btn{border-radius:13px;padding:11px 14px;font-size:13px}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+[data-theme=dark] .btn.primary{background:#2879db;border-color:#2879db;color:#fff}
+.btn.primary:disabled{background:var(--surface2);border-color:var(--line);color:var(--muted)}
+.btn.round{width:42px;height:42px}
+input,select,textarea{border-radius:13px;padding:12px;background:var(--surface)}
+.bigCounter{border-radius:24px;padding:22px 16px;background:var(--surface);box-shadow:var(--shadow)}
+.tapCircle{border:7px solid var(--greenSoft);background:var(--green);color:#fff;box-shadow:0 10px 24px rgba(23,107,75,.14)}
+[data-theme=dark] .tapCircle{background:#2879db;border-color:#20364c}
+.zikrCard.is-current{border:1.5px solid var(--green);background:var(--greenSoft)}
+.zikrCard.is-current .pill{background:var(--green);color:#fff}
+.zikrCard.is-current .bar i{background:var(--green)}
+.bar{height:6px}
+.prayer{background:var(--surface);border-color:var(--line);border-radius:15px}
+.prayer.next{background:var(--greenSoft);border-color:var(--green)}
+.adhkarTabs button{border-radius:14px;padding:13px}
+.adhkarTabs button.active{background:var(--green);border-color:var(--green);color:#fff}
+.adhkarItem{border-radius:20px;padding:17px;box-shadow:var(--shadow)}
+.bottom{padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--surface) 92%,transparent);border-top:1px solid var(--line)}
+.bottomTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;max-width:790px;margin:auto}
+.bottomTabs button{min-width:0;border:0;border-radius:11px;background:transparent;color:var(--muted);padding:6px 1px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:9px;font-weight:700;line-height:1.2}
+.bottomTabs button.active{color:var(--green);background:var(--greenSoft)}
+[data-theme=dark] .bottomTabs button.active{color:#8ebeff}
+.tabIcon{font-size:20px;line-height:1.2}
+#bottomAdd{display:none!important}
+.toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+.drawer{background:var(--surface)}
+.drawer .nav button{background:var(--surface);border-radius:14px}
+.drawer .nav button.active{background:var(--greenSoft);border-color:var(--green);color:var(--green)}
+[data-theme=dark] .drawer .nav button.active{color:#8ebeff}
+@media(min-width:760px){
+ .hero .shell,.shell{max-width:1040px}
+ .bottomTabs{gap:4px}
+ .bottomTabs button{flex-direction:column;gap:3px;font-size:10px;padding:7px 2px}
+ .tabIcon{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){.page.active{animation:none}}
+
+.counterAdjust{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}.counterAdjust .btn{width:100%;min-height:46px;font-size:16px;font-weight:800}.counterAdjust #plusOne{background:var(--green);border-color:var(--green);color:#fff}[data-theme=dark] .counterAdjust #plusOne{background:#2879db;border-color:#2879db;color:#fff}#resetTap{width:100%;min-height:40px}
+
+.freeTasbihCard{padding:14px;border:0;background:transparent;box-shadow:none}.freeTasbihCounter{padding:30px 18px 22px;border-radius:26px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}.freeCounterLabel{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:1.5px}.freeCounterDot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px var(--greenSoft)}.freeTasbihCounter .counterNum{font-size:clamp(64px,15vw,82px);margin:14px 0 5px;color:var(--ink);font-variant-numeric:tabular-nums}.freeTasbihCounter .tapCircle{margin:18px auto 22px;width:min(220px,62vw);height:min(220px,62vw);border:8px solid var(--greenSoft);background:var(--green);color:white;box-shadow:0 12px 28px rgba(23,107,75,.18);transition:transform .12s,filter .12s}.freeTasbihCounter .tapCircle:active{transform:scale(.96);filter:brightness(.94)}.resetTasbih{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;max-width:250px;min-height:46px;margin:0 auto;border:1px solid color-mix(in srgb,#c65a5a 22%,var(--line));border-radius:14px;background:color-mix(in srgb,#c65a5a 7%,var(--surface));color:#b65353;font-size:13px;font-weight:750;transition:background .15s,transform .15s}.resetTasbih:active{transform:scale(.98);background:color-mix(in srgb,#c65a5a 13%,var(--surface))}.resetIcon{font-size:19px;line-height:1;font-weight:500}.freeTasbihHint{text-align:center;max-width:330px;margin:14px auto 4px;line-height:1.6}[data-theme=dark] .resetTasbih{color:#e49a9a;border-color:#754444;background:#382727}
+
+.zikrControls{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:9px;align-items:center;margin-top:13px}.zikrControls .btn{width:100%;min-height:54px;font-size:15px;font-weight:850;padding:10px 12px;border-radius:16px}.zikrControls .zikrPlus{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--green);border:1px solid var(--green);color:#fff;box-shadow:0 6px 16px rgba(40,121,219,.18)}.zikrControls .zikrPlus .tapPlusIcon{font-size:24px;line-height:1;font-weight:500}.zikrControls .zikrPlus:active{transform:scale(.975);filter:brightness(.94)}.zikrControls .zikrPlus:disabled{opacity:.38;box-shadow:none}[data-theme=dark] .zikrControls .zikrPlus{background:#2879db;border-color:#2879db;color:#fff}.zikrControls .zikrSettings{min-width:46px;min-height:54px;padding:0;font-size:22px;border-radius:16px}.freeTasbihCounter{padding-bottom:26px}
+.settingsGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.settingsGrid>.card{margin:0;min-width:0}.settingsGrid input,.settingsGrid select{font-size:13px}@media(max-width:600px){.settingsGrid{grid-template-columns:1fr}}.freeTasbihCounter .resetTasbih{margin-top:24px}

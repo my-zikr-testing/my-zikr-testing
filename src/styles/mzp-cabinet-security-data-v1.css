@@ -1,0 +1,11 @@
+#page-settings #mzpCabinetSecurityDataHost{display:grid;gap:8px;min-width:0}
+#page-settings #mzpCabinetSecurityDataHost>.mzpCabinetNestedSettings{display:block;min-width:0;margin:0;border:1px solid var(--line);border-radius:13px;background:var(--surface2);overflow:hidden}
+#page-settings #mzpCabinetSecurityDataHost>.mzpCabinetNestedSettings>summary{display:flex;align-items:center;gap:10px;min-height:54px;padding:10px 12px;list-style:none;cursor:pointer}
+#page-settings #mzpCabinetSecurityDataHost>.mzpCabinetNestedSettings>summary::-webkit-details-marker{display:none}
+#page-settings #mzpCabinetSecurityDataHost>.mzpCabinetNestedSettings>summary .mzpSettingIcon{width:36px;height:36px;flex:0 0 36px}
+#page-settings #mzpCabinetSecurityDataHost>.mzpCabinetNestedSettings>summary .mzpSettingCopy{flex:1;min-width:0}
+#page-settings #mzpCabinetSecurityDataHost>.mzpCabinetNestedSettings>summary .mzpSettingCopy strong{font-size:13px}
+#page-settings #mzpCabinetSecurityDataHost>.mzpCabinetNestedSettings>summary .mzpSettingCopy small{font-size:10px}
+#page-settings #mzpCabinetSecurityDataHost>.mzpCabinetNestedSettings>.mzpSettingsBody{display:block;margin:0;padding:12px;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;min-width:0;box-sizing:border-box}
+#page-settings #mzpCabinetSecurityDataHost>#appDataSettings>.mzpSettingsBody{padding:10px}
+#page-settings #mzpCabinetSecurityDataHost>#appDataSettings .mzpDataPanel{padding:10px}

@@ -1,14 +1,14 @@
 {
   "id": "./",
-  "name": "AZKAR",
-  "short_name": "AZKAR",
+  "name": "AZKAR · Тест",
+  "short_name": "AZKAR Тест",
   "description": "Твой личный помощник в поминании Аллаха",
   "lang": "ru",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#101b2a",
-  "theme_color": "#101b2a",
+  "background_color": "#063e3c",
+  "theme_color": "#063e3c",
   "icons": [
     {
       "src": "./icons/azkar-v1-192.png",

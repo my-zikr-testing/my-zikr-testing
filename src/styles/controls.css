@@ -1,0 +1,91 @@
+/* Фирменные элементы фильтра и редактирования зикра */
+.filters{position:relative;z-index:8}
+.filters .filterLabel{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:flex-end;text-align:right;line-height:1.3}
+.filterControl{position:relative;flex:1 1 0;min-width:0}
+.filterTrigger{width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;border:1px solid var(--line);border-radius:15px;background:var(--surface);color:var(--ink);font-weight:650;font-size:14px;box-shadow:0 3px 12px rgba(20,50,40,.045);text-align:left}
+.filterTrigger:after{content:'';width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-2px);transition:transform .18s}
+.filterControl.open .filterTrigger{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 13%,transparent)}
+.filterControl.open .filterTrigger:after{transform:rotate(225deg) translate(-2px,-1px)}
+.filterMenu{position:absolute;top:calc(100% + 9px);right:0;width:100%;min-width:205px;padding:7px;border:1px solid var(--line);border-radius:19px;background:var(--surface);box-shadow:0 14px 38px rgba(15,35,27,.16);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:top right;transition:opacity .16s ease,transform .16s ease,visibility .16s;z-index:30}
+.filterControl.open .filterMenu{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.filterOption{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:10px 12px;border:0;border-radius:12px;background:transparent;color:var(--ink);font-size:14px;text-align:left}
+.filterOption:before{content:'';width:18px;height:18px;flex:none;border:1.5px solid var(--line);border-radius:50%}
+.filterOption[aria-selected="true"]{background:var(--greenSoft);color:var(--green);font-weight:750}
+.filterOption[aria-selected="true"]:before{content:'✓';display:grid;place-items:center;border-color:var(--green);background:var(--green);color:#fff;font-size:12px}
+.filterNative{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.zikrEditPanel{text-align:left;width:min(100%,430px);max-height:min(86vh,680px);max-height:min(86dvh,680px);overflow:auto;padding:23px 20px calc(18px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.zikrEditPanel .appModalMark{margin:0 0 13px}
+.zikrEditPanel h3{margin:0 0 19px;text-align:left}
+.zikrEditPanel label{display:block;margin:12px 0 5px;color:var(--muted);font-size:12px;font-weight:700}
+.zikrEditPanel input,.zikrEditPanel select{width:100%;min-height:49px;margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface2);color:var(--ink);font-size:15px;outline:none}
+.zikrEditPanel input:focus,.zikrEditPanel select:focus{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 13%,transparent)}
+.zikrEditPanel .appModalActions{margin-top:22px}
+.zikrEditPanel .appModalActions .btn.primary{background:var(--green);border-color:var(--green)}
+@media(max-width:390px){.filters{gap:8px}.filterControl{flex-basis:48%;min-width:132px}.filterTrigger{padding:0 11px;font-size:13px}.filterMenu{min-width:190px}.zikrEditPanel{padding:20px 17px calc(16px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.filterMenu,.filterTrigger:after{transition:none}}
+
+
+/* Update dialog: scoped layout, independent scrolling and fixed actions. */
+#appUpdateModal .updateModalPanel{width:min(100%,420px);max-height:min(86vh,680px);max-height:min(86dvh,680px);padding:20px 16px 16px;gap:0}
+#appUpdateModal .appModalMark{flex-shrink:0;margin-bottom:12px}
+#appUpdateModal #appUpdateTitle{font-size:20px;line-height:1.25}
+#appUpdateModal .updateVersionLine{margin:12px 0 8px}
+#appUpdateModal #appUpdateDescription{margin:4px 0 14px}
+#appUpdateModal #appUpdateChanges{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;gap:12px;padding:2px 2px 6px;margin:0 0 10px;list-style:none}
+#appUpdateModal #appUpdateChanges > .updateReleaseEntry{flex:0 0 auto;padding:14px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--green) 5%,var(--surface))}
+#appUpdateModal .updateReleaseEntryHead{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding-bottom:12px;margin-bottom:12px}
+#appUpdateModal .releaseVersion{justify-self:start;padding:5px 9px;border-radius:8px;background:color-mix(in srgb,var(--green) 13%,var(--surface));font-size:12px}
+#appUpdateModal .releaseDate{font-weight:500;font-size:11px}
+#appUpdateModal .releaseTitle{grid-column:1/-1;font-size:15px;line-height:1.35}
+#appUpdateModal .updateReleaseEntryChanges{display:grid;gap:10px;padding:0;list-style:none}
+#appUpdateModal .updateReleaseEntryChanges li{padding:0;display:flex;align-items:flex-start;gap:9px;font-weight:400;font-size:13px;line-height:1.5}
+#appUpdateModal #appUpdateChanges li:before{content:none}
+#appUpdateModal .releaseChangeIcon{width:24px;height:24px;flex:0 0 24px;border-radius:7px}
+#appUpdateModal .releaseChangeText{padding-top:2px;font-weight:400}
+#appUpdateModal .appModalActions{flex:0 0 auto;margin:0;padding-top:12px;background:var(--surface)}
+#appUpdateModal .appModalActions .btn{min-height:46px}
+@media(max-height:550px){#appUpdateModal .updateModalPanel{padding:10px 12px;max-height:92dvh}#appUpdateModal .appModalMark{display:none}#appUpdateModal #appUpdateDescription{margin:2px 0 6px}#appUpdateModal .updateVersionLine{margin:6px 0}}
+
+/* v1.1.31 — fully rounded floating bottom navigation on all screens.
+   Keep the five tab widths and controls unchanged; leave the iPhone home indicator outside the card. */
+body{
+  padding-bottom:calc(clamp(84px,11dvh,105px) + env(safe-area-inset-bottom)) !important;
+}
+.bottom{
+  position:fixed !important;
+  left:max(8px,env(safe-area-inset-left)) !important;
+  right:max(8px,env(safe-area-inset-right)) !important;
+  bottom:calc(8px + env(safe-area-inset-bottom)) !important;
+  width:auto !important;
+  max-width:none !important;
+  transform:none !important;
+  height:auto !important;
+  min-height:0 !important;
+  box-sizing:border-box !important;
+  padding:clamp(5px,1.2dvh,9px) clamp(7px,2vw,14px) !important;
+  border:1px solid var(--line) !important;
+  border-radius:clamp(16px,4vw,24px) !important;
+  background:color-mix(in srgb,var(--surface) 92%,transparent) !important;
+  box-shadow:0 10px 26px rgba(0,0,0,.10) !important;
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  overflow:hidden !important;
+}
+@media(min-width:650px){
+  body{padding-bottom:94px !important}
+  .bottom{
+    left:50% !important;
+    right:auto !important;
+    width:min(820px,calc(100% - 32px)) !important;
+    transform:translateX(-50%) !important;
+    bottom:12px !important;
+    border-radius:22px !important;
+    padding:6px 12px !important;
+  }
+}
+@media(max-height:650px) and (max-width:649px){
+  body{padding-bottom:calc(74px + env(safe-area-inset-bottom)) !important}
+}
+@supports not (height:1dvh){
+  body{padding-bottom:calc(95px + env(safe-area-inset-bottom)) !important}
+}

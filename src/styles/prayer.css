@@ -1,0 +1,101 @@
+/* v1.1.38 — centered prayer time cards and uniform branded schedule settings */
+#page-namaz .prayerScheduleCard .prayer{position:relative;display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:0;min-height:112px;padding:24px 10px 14px;text-align:center}
+#page-namaz .prayerScheduleCard .prayerCardCopy{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-width:0;gap:7px;text-align:center}
+#page-namaz .prayerScheduleCard .prayerCardLabel{display:block;width:100%;margin:0;color:var(--muted);font-size:clamp(12px,2.8vw,15px);line-height:1.25;text-align:center}
+#page-namaz .prayerScheduleCard .prayerCardTime{display:block;width:100%;margin:0;color:var(--ink);font-size:clamp(19px,4.8vw,24px);font-weight:750;line-height:1.2;font-variant-numeric:tabular-nums;text-align:center}
+#page-namaz .prayerScheduleCard .prayerCardIcon{position:absolute;right:10px;top:10px;display:grid;place-items:center;width:23px;height:23px;color:var(--muted);opacity:.75;pointer-events:none}
+#page-namaz .prayerScheduleCard .prayerCardIcon svg{display:block;width:21px;height:21px}
+#page-namaz .prayerScheduleCard .prayer.next .prayerCardIcon{color:var(--green);opacity:1}
+#page-namaz .prayerConfigCard{padding:0;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
+#page-namaz .prayerConfigTop{display:flex;align-items:center;gap:12px;padding:15px 16px}
+#page-namaz .prayerConfigIcon{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:13px;background:var(--surface2);color:var(--ink)}
+#page-namaz .prayerConfigIcon svg{width:24px;height:24px}
+#page-namaz .prayerConfigHeading{display:grid;gap:4px;min-width:0}
+#page-namaz .prayerConfigHeading b{font-size:clamp(15px,3.8vw,18px);font-weight:750;line-height:1.25}
+#page-namaz .prayerConfigHeading small{font-size:12px;color:var(--muted);line-height:1.3}
+#page-namaz .prayerConfigBody{display:grid;gap:13px;padding:14px 16px 16px;border-top:1px solid var(--line)}
+#page-namaz .prayerConfigHint{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+#page-namaz .prayerConfigStatus{min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--muted);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+#page-namaz .prayerConfigButton{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:46px;margin:0;padding:12px 14px;border-radius:13px;font-size:14px;font-weight:750}
+#page-namaz .prayerConfigButton svg{flex:none}
+@media(max-width:350px){#page-namaz .prayerScheduleCard .prayer{min-height:106px;padding:23px 6px 12px}#page-namaz .prayerScheduleCard .prayerCardIcon{top:8px;right:8px;width:19px;height:19px}#page-namaz .prayerScheduleCard .prayerCardIcon svg{width:19px;height:19px}#page-namaz .prayerConfigTop{padding:13px 12px}#page-namaz .prayerConfigBody{padding:13px 12px}}
+.zikrRoundPill{background:var(--greenSoft);color:var(--green);border:1px solid color-mix(in srgb,var(--green) 18%,var(--line));font-weight:800;letter-spacing:.1px}
+[data-theme=dark] .zikrRoundPill{color:#8ebeff}
+
+/* Персональное приглашение */
+.shareInviteCard{display:flex;align-items:center;gap:12px;padding:13px 14px;margin:12px 0 15px}
+.communityTodayLabel{margin:2px 2px 15px;text-align:left;color:var(--muted);font-size:9px;font-weight:400;letter-spacing:0;line-height:1.3}
+.dailyAyah{margin:0 0 12px;padding:10px 13px 9px;border:1px solid color-mix(in srgb,var(--green) 25%,var(--line));border-radius:16px;background:var(--greenSoft)}.dailyAyahLabel{display:inline-flex;margin:0 0 4px;padding:3px 7px;border-radius:20px;background:color-mix(in srgb,var(--green) 12%,transparent);color:var(--green);font-size:9px;font-weight:800;letter-spacing:.5px}.dailyAyahText{margin:0;color:var(--ink);font-size:14px;font-weight:600;line-height:1.42;letter-spacing:-.1px}.dailyAyahSource{display:block;margin-top:5px;color:var(--green);font-size:10px;font-weight:700;line-height:1.3}
+.shareInviteCard .shareInviteCopy{flex:1;min-width:0}
+.shareInviteCard strong{display:block;font-size:14px}
+.shareInviteCard small{display:block;margin-top:3px;color:var(--muted);font-size:11px;line-height:1.4}
+.shareInviteCard .btn{flex:none;white-space:nowrap}
+.shareInviteModal .appModalPanel{width:min(100%,370px);transform:scale(.82);transform-origin:center center;transition:transform .24s cubic-bezier(.2,.75,.25,1)}
+.shareInviteModal.visible .appModalPanel{transform:scale(1)}
+.shareInviteModal .appModalPanel p{margin-bottom:15px}
+.shareInviteCount{display:grid;gap:3px;margin:14px 0 16px;padding:15px;border:1px solid var(--line);border-radius:16px;background:var(--surface2)}
+.shareInviteCount strong{font-size:36px;line-height:1.15;font-variant-numeric:tabular-nums}
+.shareInviteCount span{font-size:12px;color:var(--muted)}
+.shareInviteModal .shareLinkLabel{text-align:left;margin:0 0 5px}
+.shareInviteModal .shareLinkInput{margin:0 0 13px;font-size:12px;text-align:center}
+.shareInviteActions{display:grid;gap:8px}
+.shareInviteActions .btn{width:100%;min-height:46px}
+.shareInviteActions .btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+@media(prefers-reduced-motion:reduce){.shareInviteModal .appModalPanel{transition:none}}
+
+#page-namaz .prayerScheduleCard .prayer.next{
+ border:1px solid var(--green);
+ background:var(--greenSoft);
+}
+#page-namaz .prayerScheduleCard .prayer.next .prayerCardIcon{
+ color:var(--green);
+ opacity:1;
+}
+#page-namaz .prayerConfigButton.primary,
+#page-namaz .prayerConfigButton.btn.primary{
+ background:var(--green);
+ border-color:var(--green);
+ color:#fff;
+}
+#page-namaz .prayerConfigButton.primary svg,
+#page-namaz .prayerConfigButton.btn.primary svg{color:currentColor}
+
+/* v1.1.45 — all settings menu icons use the same blue treatment as Support. */
+#page-settings .mzpSettingIcon{
+  background:var(--greenSoft)!important;
+  color:var(--green)!important;
+}
+.adhkarControls .adhkarRepeat{min-height:46px;padding:9px 16px;border-radius:14px;background:var(--green);border-color:var(--green);color:#fff;font-size:14px;font-weight:850;box-shadow:0 5px 14px rgba(40,121,219,.15)}.adhkarControls .adhkarRepeat span{font-size:20px;vertical-align:-1px;margin-right:5px}.adhkarControls .adhkarRepeat:active{transform:scale(.975);filter:brightness(.94)}.adhkarCustomControls{display:grid;grid-template-columns:1fr auto}.adhkarControls .adhkarDone{min-height:46px;border-radius:14px;padding:9px 14px;font-weight:800}.adhkarItem.is-current .adhkarRepeat{background:var(--green);border-color:var(--green);color:#fff}
+@keyframes mzp-counter-press{0%{transform:scale(1)}45%{transform:scale(.965)}100%{transform:scale(1)}}
+.zikrControls .zikrPlus:active,.adhkarControls .adhkarRepeat:active{animation:mzp-counter-press 180ms ease-out}
+
+/* Qibla compass — compact AZKAR card and responsive compass. */
+.qiblaEntryCard{padding:14px}
+.qiblaEntryTop{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.qiblaEntryIcon{width:43px;height:43px;flex:none;display:grid;place-items:center;border-radius:13px;background:var(--greenSoft);color:var(--green)}
+.qiblaEntryIcon svg{width:24px;height:24px}
+.qiblaEntryCopy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.qiblaEntryCopy b{font-size:14px}.qiblaEntryCopy small{font-size:11px;line-height:1.45;color:var(--muted)}
+.qiblaOpenButton{width:100%;display:flex;align-items:center;justify-content:space-between}
+.qiblaPanel{padding-top:17px;border-top:1px solid var(--line);margin-top:14px;text-align:center}
+.qiblaCompass{position:relative;width:min(270px,76vw);height:min(270px,76vw);margin:2px auto 12px;border-radius:50%;background:var(--surface2);border:1px solid var(--line);box-shadow:inset 0 0 0 9px var(--surface),inset 0 0 0 10px var(--line);overflow:hidden}
+.qiblaCompassRing{position:absolute;inset:0;border-radius:50%;transition:transform .18s ease-out}
+.qiblaCompassRing:before{content:"";position:absolute;inset:17%;border:1px dashed var(--line);border-radius:50%}
+.qiblaCompassRing span{position:absolute;font-size:12px;font-weight:800;color:var(--muted)}
+.qiblaNorth{top:8%;left:50%;transform:translateX(-50%);color:var(--red)!important}
+.qiblaSouth{bottom:8%;left:50%;transform:translateX(-50%)}
+.qiblaEast{right:9%;top:50%;transform:translateY(-50%)}
+.qiblaWest{left:9%;top:50%;transform:translateY(-50%)}
+.qiblaTick{width:2px;height:9px;background:var(--muted);left:50%;top:4%;transform-origin:50% 129px}
+.qiblaTick2{transform:rotate(90deg)}.qiblaTick3{transform:rotate(180deg)}.qiblaTick4{transform:rotate(270deg)}
+.qiblaNeedle{position:absolute;inset:0;transform:rotate(0deg);transition:transform .18s ease-out;pointer-events:none}
+.qiblaNeedleTip{position:absolute;left:calc(50% - 3px);top:17%;width:6px;height:34%;background:var(--green);border-radius:8px 8px 2px 2px;clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 2px 3px #0002)}
+.qiblaKaabaMark{position:absolute;left:50%;top:15%;transform:translateX(-50%);font-size:18px;color:var(--green)}
+.qiblaCompassCenter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);box-shadow:0 2px 10px #0001}
+.qiblaCompassCenter span{font-size:9px;font-weight:900;letter-spacing:.7px;color:var(--green)}
+.qiblaBearing{font-size:28px;font-weight:850;font-variant-numeric:tabular-nums}
+.qiblaDistance{font-size:12px;color:var(--muted);margin-top:3px}
+.qiblaStatus{font-size:12px;line-height:1.5;margin:12px 0;color:var(--muted)}
+.qiblaPanelActions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qiblaNote{font-size:10px;line-height:1.5;color:var(--muted);text-align:left;margin:12px 0 0}
+@media(max-width:360px){.qiblaPanelActions{grid-template-columns:1fr}.qiblaCompass{width: min(250px,72vw);height:min(250px,72vw)}}

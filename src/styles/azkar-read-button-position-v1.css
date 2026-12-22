@@ -1,0 +1,15 @@
+/* Keep the read action consistently anchored to the lower-right corner. */
+.adhkarControls{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.adhkarControls .count{margin-right:auto}
+.adhkarControls .btn{margin-left:auto}
+
+/* Support form: keep the iPhone layout usable while the software keyboard is open. */
+@media(max-width:649px){
+ body.support-keyboard-open .bottom{display:none!important}
+ body.support-keyboard-open{padding-bottom:env(safe-area-inset-bottom)!important}
+ body.support-keyboard-open #supportForm{
+  max-height:calc(var(--mzp-visual-height,100dvh) - env(safe-area-inset-top) - 18px);
+  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  padding-bottom:calc(18px + env(safe-area-inset-bottom));
+ }
+}

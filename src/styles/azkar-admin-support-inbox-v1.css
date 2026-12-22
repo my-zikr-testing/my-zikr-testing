@@ -1,0 +1,15 @@
+#page-settings .adminSupportToolbar{display:flex;gap:8px;margin:12px 0}
+#page-settings .adminSupportToolbar select{flex:1;min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+#page-settings .adminSupportInbox{display:grid;gap:9px;margin-top:10px}
+#page-settings .adminSupportTicket{padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--card);min-width:0}
+#page-settings .adminSupportTicketHead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+#page-settings .adminSupportTicketHead strong{font-size:12px}
+#page-settings .adminSupportTicketMeta{display:flex;flex-wrap:wrap;gap:5px 10px;margin:7px 0;color:var(--muted);font-size:10px}
+#page-settings .adminSupportTicketMessage{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.5}
+#page-settings .adminSupportTicketDetails{display:grid;gap:4px;color:var(--muted);font-size:10px;overflow-wrap:anywhere}
+#page-settings .adminSupportTicketActions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#page-settings .adminSupportTicketActions .btn{flex:1;min-width:95px;padding:8px 9px;font-size:10px}
+#page-settings .adminSupportStatus{flex-shrink:0;padding:4px 7px;border-radius:20px;background:var(--surface2);font-size:10px}
+#page-settings .adminSupportStatus.new{color:#c78337}
+#page-settings .adminSupportStatus.in_progress{color:#4b91d1}
+#page-settings .adminSupportStatus.resolved{color:#3a9a69}

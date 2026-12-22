@@ -1,0 +1,55 @@
+<section id="page-dashboard" class="page active">
+ <div class="meta">
+  <div class="date"><i data-icon="calendar"></i><b id="azDay"></b><small id="azHijri"></small></div>
+  <button id="azCity"><i data-icon="pin"></i><span id="azCityName">Мой город</span><i data-icon="down"></i></button>
+ </div>
+ <section id="schedule" class="surface" aria-label="Время намаза">
+  <div class="azLandscape">
+   <div id="azScheduled" hidden>
+    <div class="caption" id="azNextLabel">Следующий намаз</div>
+    <h1><span id="azNext"></span><span id="azTime"></span></h1>
+    <button class="timer" id="azOpenPrayer"><i data-icon="clock"></i>Через <time id="azRemaining"></time></button>
+   </div>
+   <div id="azSetup">
+    <div class="caption" id="azIntro">Расписание на сегодня</div>
+    <h1>Время намаза</h1>
+    <button class="timer" id="azChoose"><i data-icon="pin"></i>Выбрать город</button>
+   </div>
+  </div>
+  <div id="times" hidden></div>
+ </section>
+ <div id="dashboard">
+    <div class="heading">
+      <h2>Мой день</h2>
+      <button class="link" id="azStats"><i data-icon="stats"></i>Статистика<i data-icon="right"></i></button>
+    </div>
+    <div class="tiles">
+      <button class="tile morning" data-collection="morning"><i data-icon="sun"></i><strong>Утренние азкары</strong><span></span><progress></progress></button>
+      <button class="tile evening" data-collection="evening"><i data-icon="stars"></i><strong>Вечерние азкары</strong><span></span><progress></progress></button>
+      <button class="tile zikr" data-collection="zikr"><i data-icon="beads"></i><strong>Мои зикры</strong><span></span><progress></progress></button>
+    </div>
+    <article class="verse surface">
+      <div><i data-icon="book"></i>Аят дня</div>
+      <blockquote>«Поминайте Меня, и Я буду помнить о вас. Благодарите Меня и не будьте неблагодарны Мне».</blockquote>
+      <cite>Коран · сура «Аль-Бакара», аят 152</cite>
+      <button class="round" id="azCopy" aria-label="Скопировать аят"><i data-icon="copy"></i></button>
+    </article>
+ </div>
+ <div id="azCommunity" class="surface">
+  <h3>Общая статистика пользователей сегодня<small>Тестовые профили в этом браузере</small></h3>
+  <div class="azFigures">
+   <div><b id="azZikr">—</b><span>Зикров сегодня</span></div>
+   <div><b id="azRead">—</b><span>Азкары сегодня</span></div>
+   <div><b id="azPeople">—</b><span>Участников</span></div>
+  </div>
+ </div>
+ <div id="publicAdsHome" class="publicAdSlot" aria-label="Рекламные предложения"></div>
+ <div class="ramadanCountdown" id="ramadanCountdown" role="status" aria-live="off" title="Ориентировочная дата начала Рамадана 1448 года. Окончательная дата зависит от наблюдения луны."><span class="ramadanCrescent" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M25.8 4.7A15.4 15.4 0 1 0 35 31.5 16.8 16.8 0 0 1 25.8 4.7Z" fill="currentColor"/><path d="m31.5 7 .9 2.1 2.2.2-1.7 1.4.5 2.2-1.9-1.2-1.9 1.2.5-2.2-1.7-1.4 2.2-.2.9-2.1Z" fill="currentColor" opacity=".9"/></svg></span><span class="ramadanCopy"><small id="ramadanCountdownLabel">ДО РАМАДАНА</small><strong id="ramadanCountdownValue">Загрузка…</strong></span><span class="ramadanArrow" aria-hidden="true">›</span></div>
+</section>
+<dialog id="azPlaces" aria-labelledby="azTitle">
+ <form method="dialog"><h2 id="azTitle">Местоположение</h2><button aria-label="Закрыть"><i data-icon="close"></i></button></form>
+ <button id="azGPS" class="btn primary"><i data-icon="pin"></i>Определить по GPS</button>
+ <div id="azCities"></div>
+ <p class="small">Выбери город в своём часовом поясе. Сверяй время молитв с расписанием местной мечети.</p>
+ <button class="btn" id="azMethods">Настройки расписания</button>
+</dialog>

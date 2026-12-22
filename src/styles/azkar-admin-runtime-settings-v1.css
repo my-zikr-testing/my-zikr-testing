@@ -1,0 +1,9 @@
+#page-settings #adminRuntimeSettingsEditor{margin:12px 0;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--surface2)}
+#page-settings #adminRuntimeSettingsEditor>strong{display:block;margin:4px 0 9px}
+#page-settings #adminRuntimeSettingsEditor textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin:5px 0 9px}
+#page-settings .adminRuntimeDivider{height:1px;background:var(--line);margin:14px 0}
+.bottomTabs button[hidden]{display:none!important}
+#page-settings .adminRuntimeVersion{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13px}
+#adminMaintenanceOverlay{position:fixed;inset:0;z-index:100000;background:var(--bg,#f4f6fa);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+#adminMaintenanceOverlay .adminMaintenanceCard{max-width:420px;padding:26px;border:1px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:var(--shadow)}
+#adminMaintenanceOverlay .adminMaintenanceCard h2{margin:0 0 10px}

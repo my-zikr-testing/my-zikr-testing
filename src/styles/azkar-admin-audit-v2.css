@@ -1,0 +1,9 @@
+#page-settings .adminAuditToolbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+#page-settings .adminAuditToolbar select,#page-settings #adminAuditSearch{width:100%;min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+#page-settings .adminAuditList{display:grid;gap:8px;margin-top:10px}
+#page-settings .adminAuditEntry{padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-width:0}
+#page-settings .adminAuditEntryHead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+#page-settings .adminAuditEntryHead strong{font-size:12px;overflow-wrap:anywhere}
+#page-settings .adminAuditEntry time{font-size:10px;color:var(--muted);white-space:nowrap}
+#page-settings .adminAuditEntryMeta{font-size:10px;color:var(--muted);margin:6px 0}
+#page-settings .adminAuditEntryDetails{font-size:11px;line-height:1.45;overflow-wrap:anywhere}

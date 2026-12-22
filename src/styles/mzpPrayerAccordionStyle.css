@@ -1,0 +1,16 @@
+.mzpPrayerAccordion{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface2);overflow:hidden}
+.mzpPrayerAccordion>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:10px 13px;cursor:pointer}
+.mzpPrayerAccordion>summary::-webkit-details-marker{display:none}
+.mzpPrayerAccordionCopy{display:block;min-width:0}
+.mzpPrayerAccordionCopy strong,.mzpPrayerAccordionCopy small{display:block}
+.mzpPrayerAccordionCopy strong{font-size:13px;font-weight:750;color:var(--ink);line-height:1.35}
+.mzpPrayerAccordionCopy small{margin-top:3px;font-size:11px;color:var(--muted);line-height:1.35}
+.mzpPrayerAccordionChevron{color:var(--muted);font-size:20px;line-height:1;transition:transform .2s ease}
+.mzpPrayerAccordion[open]>.mzpPrayerAccordion summary{}
+.mzpPrayerAccordion[open]>summary{border-bottom:1px solid var(--line)}
+.mzpPrayerAccordion[open] .mzpPrayerAccordionChevron{transform:rotate(180deg)}
+.mzpPrayerAccordionBody{padding:10px;display:grid;gap:8px}
+.mzpPrayerAccordionBody .mzpPrayerChoices{margin:0;gap:7px}
+.mzpPrayerAccordionBody .mzpCategory{min-height:48px;border-radius:12px}
+.mzpPrayerAccordionBody .mzpCategoryContent{padding:9px 10px;gap:9px;font-size:12px}
+.mzpPrayerAccordionBody .mzpCategoryContent svg{width:19px;height:19px;flex:0 0 19px}

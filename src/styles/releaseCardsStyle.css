@@ -1,0 +1,27 @@
+#appUpdateModal .updateModalPanel{width:min(100%,420px);padding:22px 18px 16px}
+#appUpdateModal .updateVersionLine span:first-child,#appUpdateModal .updateVersionLine strong{padding:6px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+#appUpdateModal .updateVersionLine strong{background:color-mix(in srgb,var(--green) 12%,var(--surface));border-color:color-mix(in srgb,var(--green) 25%,var(--line))}
+#appUpdateModal .updateReleaseList{display:flex;flex-direction:column;gap:10px;padding:2px 3px 4px;scrollbar-width:thin}
+#appUpdateModal .updateReleaseEntry{flex:none;padding:13px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--green) 4%,var(--surface));overflow-wrap:anywhere}
+#appUpdateModal .updateReleaseEntry:before{content:none}
+#appUpdateModal .updateReleaseEntryHead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+#appUpdateModal .releaseVersion{font-size:13px;font-weight:800;color:var(--green)}
+#appUpdateModal .releaseDate{font-size:11px;color:var(--muted);font-weight:600}
+#appUpdateModal .releaseTitle{flex-basis:100%;font-size:15px;color:var(--ink);font-weight:800}
+#appUpdateModal .updateReleaseEntryChanges{list-style:none;padding:0;gap:10px}
+#appUpdateModal .updateReleaseEntryChanges li{display:flex;align-items:flex-start;gap:9px;color:var(--ink);font-size:13px;line-height:1.5}
+#appUpdateModal .releaseChangeIcon{flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:color-mix(in srgb,var(--green) 12%,var(--surface));color:var(--green)}
+#appUpdateModal .releaseChangeText{flex:1;min-width:0;padding-top:4px}
+#appUpdateModal .appModalActions{flex-shrink:0}
+@media(max-height:550px){#appUpdateModal .updateModalPanel{padding:12px 14px}}
+
+#appUpdateModal #appUpdateChanges .releaseChangeRow{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:13px;background:var(--surface);list-style:none;min-width:0;flex-shrink:0}
+#appUpdateModal #appUpdateChanges .releaseChangeRow:before{content:none}
+#appUpdateModal #appUpdateChanges .releaseChangeIcon{width:38px;height:38px;flex:0 0 38px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--green) 13%,var(--surface));color:var(--green)}
+#appUpdateModal #appUpdateChanges .releaseChangeText{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;padding:0;text-align:left}
+#appUpdateModal #appUpdateChanges .releaseChangeTitle{font-size:13px;line-height:1.35;font-weight:700;color:var(--ink)}
+#appUpdateModal #appUpdateChanges .releaseChangeDescription{font-size:12px;line-height:1.45;font-weight:400;color:var(--muted);overflow-wrap:anywhere}
+@media(max-width:350px){#appUpdateModal #appUpdateChanges .releaseChangeRow{padding:8px;gap:8px}#appUpdateModal #appUpdateChanges .releaseChangeIcon{width:32px;height:32px;flex-basis:32px}}
+
+#appUpdateModal #appUpdateChanges .releaseChangeIcon{box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0;align-self:center;line-height:0}
+#appUpdateModal #appUpdateChanges .releaseChangeIcon > svg{display:block;width:20px;height:20px;min-width:20px;max-width:20px;flex:none;margin:0;padding:0;transform:none;overflow:visible}

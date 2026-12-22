@@ -1,0 +1,23 @@
+body.adminFullscreenOpen .bottom{display:none!important}
+#adminPanelCard.adminFullscreen>.mzpSettingsBody{margin:0!important;border:0!important;border-radius:0!important;padding:0 16px max(24px,env(safe-area-inset-bottom))!important;scrollbar-gutter:auto}
+#adminPanelCard.adminFullscreen .adminFullscreenTop{position:sticky;top:0;z-index:5;background:var(--bg);padding:max(12px,env(safe-area-inset-top)) 0 12px;margin:0 0 14px;min-height:44px}
+#adminPanelCard.adminFullscreen .adminFullscreenTop strong{font-size:16px!important;line-height:1.25}
+#adminPanelCard.adminFullscreen .adminFullscreenTop small{font-size:11px}
+#adminPanelCard.adminFullscreen .adminFullscreenBack{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;cursor:pointer;background:var(--greenSoft)!important;color:var(--green)!important}
+#adminPanelCard.adminFullscreen .adminFullscreenBack svg{width:22px;height:22px;display:block}
+#adminPanelCard.adminFullscreen #adminRefreshButton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;width:100%;padding:10px 14px;border:1px solid var(--green)!important;background:var(--greenSoft)!important;color:var(--green)!important;border-radius:14px;font-weight:750}
+#adminPanelCard.adminFullscreen #adminRefreshButton svg{width:18px;height:18px;flex:none}
+#adminPanelCard.adminFullscreen .adminPanelActions{margin:0 0 8px}
+#adminPanelCard.adminFullscreen #adminDashboardStatus{margin:0 0 14px!important;color:var(--muted);font-size:11px}
+#adminPanelCard.adminFullscreen #adminModuleNav{grid-template-columns:1fr;gap:8px}
+#adminPanelCard.adminFullscreen .adminModuleTile{min-height:64px;grid-template-columns:40px minmax(0,1fr) 16px;gap:12px;padding:10px 12px;border-radius:15px}
+#adminPanelCard.adminFullscreen .adminModuleIcon{width:40px;height:40px;border-radius:12px}
+#adminPanelCard.adminFullscreen .adminModuleIcon svg{width:21px;height:21px}
+#adminPanelCard.adminFullscreen .adminModuleTile strong{font-size:14px!important}
+#adminPanelCard.adminFullscreen .adminModuleTile small{font-size:11px}
+#adminPanelCard.adminFullscreen #adminModuleNav[hidden],#adminPanelCard.adminFullscreen #adminDashboardContent[hidden],#adminPanelCard.adminFullscreen .adminViewPanel[hidden]{display:none!important}
+#adminPanelCard.adminFullscreen #adminDashboardContent{margin-top:12px!important}
+#adminPanelCard.adminFullscreen #adminStatsGrid .metric b{font-size:18px;line-height:1.25}
+#adminPanelCard.adminFullscreen #adminStatsGrid .metric span{overflow-wrap:anywhere}
+#adminPanelCard.adminFullscreen .adminSecondaryStats{margin-top:12px}
+@media(min-width:700px){#adminPanelCard.adminFullscreen>.mzpSettingsBody{padding-left:max(24px,calc((100vw - 900px)/2))!important;padding-right:max(24px,calc((100vw - 900px)/2))!important}}
