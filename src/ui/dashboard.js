@@ -1,5 +1,9 @@
 const dailyView=(()=>{
 const paths = {
+  plus:'M12 5v14M5 12h14',left:'m15 6-6 6 6 6',
+  grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+  share:'M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2',
+  pen:'m15 5 4 4M4 20l5-1L21 7l-4-4L5 15z',
   home:'M3 10q0-1 1-2l6-5q2-1.6 4 0l6 5q1 1 1 2v8q0 3-3 3h-4v-6a2 2 0 0 0-4 0v6H6q-3 0-3-3Z',
   book:'M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2v15',
   mosque:'M2 21V7l1.5-3L5 7v14m14 0V7l1.5-3L22 7v14H2m3-8h14M7 13c-2-5 3-6 5-9 2 3 7 4 5 9m-7 8v-3a2 2 0 1 1 4 0v3M12 4V2',
@@ -57,10 +61,10 @@ function progress(key=periodKey()){
  const round=currentZikrRound(key),active=currentZikr(round,key);
  for(const tile of tiles){
   const group=tile.dataset.collection;
-  const items=BUILTIN_ADHKAR[group]||[];
+  const items=(BUILTIN_ADHKAR[group]||[]).concat(db.items.filter(x=>x.group===group).map(x=>({...x,custom:true})));
   const zikr=group==='zikr';
   const max=zikr?Number(active?.target||0):items.length;
-  const value=zikr?(active?getRoundCount(active,round,getCount(active,key)):0):items.filter(item=>getAdhkarCount(item,key)>=item.target).length;
+  const value=zikr?(active?getRoundCount(active,round,getCount(active,key)):0):items.filter(item=>(item.custom?getCount(item,key):getAdhkarCount(item,key))>=item.target).length;
   const bar=tile.querySelector('progress'),label=tile.querySelector('span');
   bar.max=max||1;
   bar.value=value;
@@ -99,7 +103,7 @@ function sections(allowed){
 function prayerSettings(){
  navigate('settings');
  const details=$('locatePrayer').closest('details.mzpSettingsItem');
- if(details){details.open=true;scrollReadingItemIntoView(details)}
+ if(details){settingsScreens.open(details)}
 }
 $('azMethods').onclick=()=>{places.close();prayerSettings()};
 $('azCity').onclick=$('azChoose').onclick=()=>places.showModal();
@@ -120,7 +124,7 @@ $('azSettings').onclick=()=>navigate('settings');
 $('azStats').onclick=()=>{
  navigate('adhkar');
  if(currentPage!=='adhkar')return;
- if($('statsExpandButton').getAttribute('aria-expanded')!=='true')$('statsExpandButton').click();
+ readingDeck.showStats();
  schedulePageScroll('adhkar',0);
 };
 for(const tile of tiles)tile.onclick=()=>{
@@ -131,15 +135,13 @@ for(const tile of tiles)tile.onclick=()=>{
   if(!db.items.length){openAdd();return}
   if($('filter').value!=='all')document.querySelector('[data-filter="all"]').click();
   schedulePageScroll('home',0);
-  const card=document.querySelector('#zikrList .is-current');
-  if(card&&card.previousElementSibling)scrollReadingItemIntoView(card);
+  readingDeck.resume($('zikrList'));
  }else{
   navigate('adhkar');
   if(currentPage!=='adhkar')return;
   setAdhkarTab(group);
   schedulePageScroll('adhkar',0);
-  const card=document.querySelector('#adhkarItems .is-current');
-  if(card?.previousElementSibling)scrollReadingItemIntoView(card);
+  readingDeck.resume($('adhkarItems'));
  }
 };
 $('azCopy').onclick=async()=>{
@@ -157,5 +159,5 @@ $('azCopy').onclick=async()=>{
  }
 };
 function refresh(){refreshDate();progress()}
-return {refresh,refreshDate,progress,sections,schedule,prayerSettings};
+return {icon,refresh,refreshDate,progress,sections,schedule,prayerSettings};
 })();

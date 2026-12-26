@@ -14,7 +14,10 @@ function refreshAzkarInstallUI(){
 }
 window.__azkarRefreshInstallUI=()=>{deferredAzkarInstallPrompt=window.__azkarEarlyInstallPrompt;azkarInstallDone=window.__azkarInstallCompleted===true;refreshAzkarInstallUI();};
 function closeAzkarInstallModal(){const modal=$('azkarInstallModal');modal.classList.remove('visible');modal.setAttribute('aria-hidden','true');}
-function openInstallInstructions(){closeAzkarInstallModal();navigate('settings');requestAnimationFrame(()=>{setTimeout(()=>{const panel=$('installInstructionsSettings');if(!panel)return;panel.open=true;panel.scrollIntoView({behavior:'smooth',block:'start'});},260)})}
+function openInstallInstructions(){
+ closeAzkarInstallModal();navigate('settings');
+ settingsScreens.open($('installInstructionsSettings'));
+}
 function openInstallExperience(){
  const modal=$('azkarInstallModal');if(!modal)return;
  modal.classList.add('visible');modal.setAttribute('aria-hidden','false');refreshAzkarInstallUI();
@@ -30,7 +33,7 @@ async function requestAzkarInstall(){
  }catch(_){openInstallExperience();const hint=$('azkarInstallHint');if(hint)hint.textContent='Не удалось открыть системное окно. Используй инструкцию.';}
  finally{azkarInstallBusy=false;const action=$('azkarInstallAction');if(action)action.disabled=false;const setting=$('azkarInstallSettingsHint');if(setting&&!azkarInstallDone&&!deferredAzkarInstallPrompt)setting.textContent='Android и iPhone';}
 }
-$('installInstructionsSettings')?.querySelector('summary')?.addEventListener('click',event=>{event.preventDefault();requestAzkarInstall();});
+$('installInstructionsSettings')?.querySelector('summary')?.addEventListener('click',event=>{if(!$('installInstructionsSettings').open){event.preventDefault();requestAzkarInstall()}});
 $('azkarInstallAction')?.addEventListener('click',requestAzkarInstall);
 $('azkarInstallGuide')?.addEventListener('click',openInstallInstructions);
 refreshAzkarInstallUI();

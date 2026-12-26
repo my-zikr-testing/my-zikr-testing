@@ -1,10 +1,7 @@
-<section id="page-adhkar" class="page">
-<div class="metrics"><div class="metric"><b id="totalMetric">—</b><span>Зикров сегодня</span></div><div class="metric"><b id="zikrMetric">—</b><span>Азкары сегодня</span></div><div class="metric"><b id="streakMetric">—</b><span>Участников</span></div><button id="statsExpandButton" class="metric statsExpandButton" type="button" aria-expanded="false" aria-controls="statsExpandPanel" aria-label="Раскрыть статистику за всё время"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-8M10 20V5M16 20v-9M22 20V8"/></svg><strong>Статистика</strong><small>За всё время</small></button></div>
+<section id="page-adhkar" class="page readerPage">
+<div class="readHead"><h2>Азкары</h2><button class="readAction" id="readStats"><i data-icon="stats"></i>Статистика</button></div>
+<div class="readTotals"><div class="metrics"><div class="metric"><b id="totalMetric">—</b><span>Зикров сегодня</span></div><div class="metric"><b id="zikrMetric">—</b><span>Азкары сегодня</span></div><div class="metric"><b id="streakMetric">—</b><span>Участников</span></div><button id="statsExpandButton" class="metric statsExpandButton" type="button" aria-expanded="false" aria-controls="statsExpandPanel" aria-label="Раскрыть статистику за всё время"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-8M10 20V5M16 20v-9M22 20V8"/></svg><strong>Статистика</strong><small>За всё время</small></button></div>
 <div class="communityTodayLabel">Общая статистика пользователей сегодня · Тестовые профили в этом браузере</div>
-<div id="publicAdsAzkar" class="publicAdSlot" aria-label="Рекламные предложения"></div>
-
-
-<div class="azkarInstallBanner" role="button" tabindex="0" aria-label="Установить AZKAR на устройство"><span class="azkarInstallIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4M11 19h2"/></svg></span><span class="azkarInstallCopy"><strong>Установить AZKAR на устройство</strong><small>Быстрый доступ к азкарам каждый день</small></span><svg class="azkarInstallDownload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg></div>
 <div class="statsExpandPanel" id="statsExpandPanel" aria-hidden="true"><div class="statsExpandClip"><section class="statsExpandCard" aria-label="Статистика за всё время"><h3>Статистика за всё время</h3>
 <div class="statsVisualGroup statsCommunityGroup"><div class="statsExpandSection">Общая статистика <span>Все пользователи</span></div>
 <div class="statsExpandRow"><div class="statsExpandNumbers"><span>Повторений зикров</span><strong id="globalZikrTotal">—</strong></div><div class="statsExpandGauge"><i id="globalZikrGauge"></i></div><small id="globalZikrToday">Сегодня: —</small></div>
@@ -15,9 +12,15 @@
 <div class="statsExpandRow"><div class="statsExpandNumbers"><span>Повторений зикров</span><strong id="myZikrTotal">0</strong></div><div class="statsExpandGauge"><i id="myZikrGauge"></i></div><small id="myZikrToday">Сегодня: 0</small></div>
 <div class="statsExpandRow"><div class="statsExpandNumbers"><span>Повторений азкаров</span><strong id="myAzkarTotal">0</strong></div><div class="statsExpandGauge"><i id="myAzkarGauge"></i></div><small id="myAzkarToday">Сегодня: 0</small></div>
 <div class="statsExpandNumbers statsExpandDays"><span>Дней с активностью</span><strong id="myDaysTotal">0</strong></div></div></section></div></div>
-<section class="dailyAyah zikrWisdom" aria-label="Слова Ибн аль-Кайима"><div class="dailyAyahLabel">НАСТАВЛЕНИЕ</div><p class="dailyAyahText">«Потребность человека в азкарах, оберегающих его от бед, больше, чем потребность в еде, в питье и одежде».</p><span class="dailyAyahSource">Ибн аль-Кайим</span></section>
-<div class="adhkarTabs"><button id="morningTab" class="active">Утро</button><button id="eveningTab">Вечер</button></div>
-<div class="card"><div class="row"><b id="adhkarHeading">Утренние азкары</b><span class="pill" id="adhkarProgress">0 / 0</span></div><div class="bar"><i id="adhkarBar" style="width:0%"></i></div><div class="small" id="adhkarHint">Отметь прочитанные азкары по мере выполнения.</div></div>
-<div id="adhkarItems"></div>
+</div>
+<div class="adhkarTabs"><button id="morningTab" class="active"><i data-icon="dawn"></i>Утро</button><button id="eveningTab"><i data-icon="stars"></i>Вечер</button></div>
+<div class="deckMeta"><b id="adhkarHeading"></b><span id="adhkarProgress"></span></div>
+<div id="adhkarItems" class="readingDeck"></div>
+<div class="readExtras"><section class="dailyAyah zikrWisdom" aria-label="Слова Ибн аль-Кайима"><div class="dailyAyahLabel">НАСТАВЛЕНИЕ</div><p class="dailyAyahText">«Потребность человека в азкарах, оберегающих его от бед, больше, чем потребность в еде, в питье и одежде».</p><span class="dailyAyahSource">Ибн аль-Кайим</span></section>
+<div id="publicAdsAzkar" class="publicAdSlot" aria-label="Рекламные предложения"></div>
+
+
+<div class="azkarInstallBanner" role="button" tabindex="0" aria-label="Установить AZKAR на устройство"><span class="azkarInstallIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4M11 19h2"/></svg></span><span class="azkarInstallCopy"><strong>Установить AZKAR на устройство</strong><small>Быстрый доступ к азкарам каждый день</small></span><svg class="azkarInstallDownload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg></div>
 <div class="small" style="text-align:center;margin:15px 0">Источник текстов: <a href="https://azkar.ru/category/morning" target="_blank" rel="noopener">Azkar.ru — утро</a> · <a href="https://azkar.ru/category/evening" target="_blank" rel="noopener">вечер</a></div>
+</div>
 </section>

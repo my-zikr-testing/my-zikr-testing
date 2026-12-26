@@ -5,7 +5,7 @@ const {execFileSync}=require('node:child_process');
 const origin=process.env.AZKAR_TEST_ORIGIN||'http://localhost:8080/';
 const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'18:27',Isha:'19:56'};
 (async()=>{
- for(const args of [['tools/build.mjs','--check'],['tools/validate-update-contract.mjs'],['--check','sw.js']])
+ for(const args of [['tools/build.mjs','--check'],['.github/scripts/validate-update-contract.mjs'],['--check','sw.js']])
   execFileSync(process.execPath,args,{stdio:'inherit'});
  const html=fs.readFileSync('index.html','utf8');
  assert(!html.includes('.supabase.co')&&!html.includes('sb_publishable_'));
@@ -31,6 +31,68 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  const visible=s=>find(s).waitFor({state:'visible'});
  const nav=async id=>{await click('.bottomTabs [data-page="'+id+'"]');await visible('#page-'+id)};
  const noOverflow=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ // Each day starts on the first unread card. Browsing alone must never add an event.
+ await page.goto(origin+'?azkar=morning');
+ assert.equal(await value('#azRead'),'0');
+ const front='#adhkarItems .paper:not(.departing)';
+ const pos=async deck=>(await value(deck+' .pageNumber span')).split(' / ')[0];
+ const touch=await context.newCDPSession(page);
+ async function swipe(selector,sign){
+  const box=await find(selector+' .paper:not(.departing) .paperText').boundingBox();
+  const y=box.y+box.height/2;
+  for(let n=0;n<=8;n++){
+   const x=box.x+box.width*(.5+sign*(n-4)*.078);
+   await touch.send('Input.dispatchTouchEvent',{type:n?'touchMove':'touchStart',touchPoints:[{x,y}]});
+  }
+  await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  await page.waitForFunction(sel=>!document.querySelector(sel+' .departing'),selector);
+ }
+ await visible(front+' .moreText');
+ await click(front+' .moreText');
+ await page.waitForFunction(()=>document.querySelector('#adhkarItems .paperText').scrollTop>0);
+ await swipe('#adhkarItems',-1);
+ assert.equal(await pos('#adhkarItems'),'2');
+ await visible('#page-adhkar.active');
+ await swipe('#adhkarItems',1);
+ assert.equal(await pos('#adhkarItems'),'1');
+ assert.equal(await value('#azRead'),'0');
+ await click(front+' [data-adhkar]');
+ await visible('#adhkarItems .departing');
+ assert.equal(await pos('#adhkarItems'),'2');
+ await click(front+' [data-adhkar]');
+ assert.equal(await pos('#adhkarItems'),'2');
+ assert.equal(await value(front+' .count'),'1');
+ await click('#adhkarItems .pageNumber');
+ await click('.cardPicker button.picked');
+ await page.reload();
+ assert.equal(await pos('#adhkarItems'),'2');
+ assert.equal(await value(front+' .count'),'1');
+ await click('#eveningTab');assert.equal(await pos('#adhkarItems'),'1');
+ await nav('home');
+ const z='#zikrList .paper:not(.departing)';
+ await swipe('#zikrList',-1);assert.equal(await pos('#zikrList'),'2');
+ await click(z+' .resumeDeck');assert.equal(await pos('#zikrList'),'1');
+ await click(z+' [data-edit]');await find('#editZikrTarget').fill('2');
+ await click('#saveEditZikr');
+ await click(z+' [data-repeat]');assert.equal(await pos('#zikrList'),'1');
+ await click(z+' [data-repeat]');assert.equal(await pos('#zikrList'),'2');
+ await nav('dashboard');assert.equal(await value('#azZikr'),'2');await nav('home');
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await click('#zikrList [data-turn="-1"]');
+ assert(!await find('#zikrList .departing').isVisible());
+ assert(await find(z+' .readButton').isDisabled());
+ await click('#filterTrigger');await click('[data-filter=active]');await visible(z+' [data-repeat]');
+ await click('#filterTrigger');await click('[data-filter=done]');assert(await find(z+' .readButton').isDisabled());
+ await nav('settings');
+ for(const id of ['appearanceSettings','daySettings','feedbackSettings','automaticRemindersSettings','appDataSettings','installInstructionsSettings']){
+  await click('#'+id+'>summary');
+  if(id==='installInstructionsSettings')await click('#azkarInstallGuide');
+  await visible('#'+id+'[open]>.mzpSettingsBody');await noOverflow();await click('#settingsBack');
+ }
+ await noOverflow();
+ console.log('Touch swipes, auto advance, partial counts, round order, filters, motion and settings screens OK');
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.evaluate(()=>localStorage.clear());
  await page.goto(origin);
  await visible('#page-dashboard');
  for(const w of [320,390,768,1440,390]){
@@ -86,6 +148,7 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
   assert(!await find('#adminModuleNav').isVisible());
  };
  const back=()=>click('#adminFullscreenBack');
+ await click('#settingsBack');
  await click('#adminPanelCard>summary');
  for(const name of ['overview','statistics','users','support','team','content','notifications','app-settings','ads','audit','access']){
   console.log('Admin:',name);
