@@ -2198,28 +2198,26 @@ body.adminFullscreenOpen .bottom{display:none!important}
  <p class="small">Выбери город в своём часовом поясе. Сверяй время молитв с расписанием местной мечети.</p>
  <button class="btn" id="azMethods">Настройки расписания</button>
 </dialog>
-<section id="page-home" class="page">
-<div class="sectionHead"><h2>Мои зикры</h2><button class="btn primary" id="addBtn">＋ Добавить</button></div>
-<div id="publicAdsZikr" class="publicAdSlot" aria-label="Рекламные предложения"></div>
-<section class="dailyAyah" aria-label="Аят дня"><div class="dailyAyahLabel">АЯТ</div><p class="dailyAyahText">«Поминайте Меня, и Я буду помнить о вас. Благодарите Меня и не будьте неблагодарны Мне».</p><span class="dailyAyahSource">Коран · сура «Аль-Бакара», аят 152</span></section>
-
+<section id="page-home" class="page readerPage">
+<div class="readHead"><h2>Мои зикры</h2><button class="readAction" id="addBtn"><i data-icon="plus"></i>Добавить</button></div>
 <div class="card hidden" id="addForm"><h3>Новый зикр</h3>
 <label for="fName">Название</label><input id="fName" placeholder="Например, Субханаллах">
 <label for="fArabic">Арабский текст</label><input id="fArabic" dir="auto" placeholder="سبحان الله">
 <label for="fTrans">Транскрипция или перевод</label><input id="fTrans" placeholder="Пречист Аллах">
 <div class="grid2"><div><label for="fTarget">Цель повторений</label><input id="fTarget" type="number" min="1" value="99"></div><div><label for="fGroup">Список</label><select id="fGroup"><option value="custom">Мои зикры</option><option value="morning">Утренний азкар</option><option value="evening">Вечерний азкар</option></select></div></div>
 <div class="actions"><button class="btn primary grow" id="saveZikr">Сохранить зикр</button><button class="btn" id="cancelZikr">Отмена</button></div></div>
-<div class="filters"><div class="filterControl" id="filterControl"><button class="filterTrigger" id="filterTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="filterMenu"><span id="filterCurrent">Все</span></button><div class="filterMenu" id="filterMenu" role="listbox" aria-label="Фильтр зикров"><button class="filterOption" type="button" role="option" data-filter="all" aria-selected="true">Все</button><button class="filterOption" type="button" role="option" data-filter="active" aria-selected="false">В процессе</button><button class="filterOption" type="button" role="option" data-filter="done" aria-selected="false">Цель достигнута</button></div></div><span class="small filterLabel">Без ограничений по количеству</span><select id="filter" class="filterNative" tabindex="-1" aria-hidden="true"><option value="all">Все</option><option value="active">В процессе</option><option value="done">Цель достигнута</option></select></div>
-<div class="list" id="zikrList"></div>
+<div class="filters"><div class="filterControl" id="filterControl"><button class="filterTrigger" id="filterTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="filterMenu"><span id="filterCurrent">Все</span></button><div class="filterMenu" id="filterMenu" role="listbox" aria-label="Фильтр зикров"><button class="filterOption" type="button" role="option" data-filter="all" aria-selected="true">Все</button><button class="filterOption" type="button" role="option" data-filter="active" aria-selected="false">В процессе</button><button class="filterOption" type="button" role="option" data-filter="done" aria-selected="false">Цель достигнута</button></div></div><span id="zikrRound"></span><select id="filter" class="filterNative" tabindex="-1" aria-hidden="true"><option value="all">Все</option><option value="active">В процессе</option><option value="done">Цель достигнута</option></select></div>
+<div class="readingDeck" id="zikrList"></div>
+<div class="readExtras"><div id="publicAdsZikr" class="publicAdSlot" aria-label="Рекламные предложения"></div>
+<section class="dailyAyah" aria-label="Аят дня"><div class="dailyAyahLabel">АЯТ</div><p class="dailyAyahText">«Поминайте Меня, и Я буду помнить о вас. Благодарите Меня и не будьте неблагодарны Мне».</p><span class="dailyAyahSource">Коран · сура «Аль-Бакара», аят 152</span></section>
+
+</div>
 
 </section>
-<section id="page-adhkar" class="page">
-<div class="metrics"><div class="metric"><b id="totalMetric">—</b><span>Зикров сегодня</span></div><div class="metric"><b id="zikrMetric">—</b><span>Азкары сегодня</span></div><div class="metric"><b id="streakMetric">—</b><span>Участников</span></div><button id="statsExpandButton" class="metric statsExpandButton" type="button" aria-expanded="false" aria-controls="statsExpandPanel" aria-label="Раскрыть статистику за всё время"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-8M10 20V5M16 20v-9M22 20V8"/></svg><strong>Статистика</strong><small>За всё время</small></button></div>
+<section id="page-adhkar" class="page readerPage">
+<div class="readHead"><h2>Азкары</h2><button class="readAction" id="readStats"><i data-icon="stats"></i>Статистика</button></div>
+<div class="readTotals"><div class="metrics"><div class="metric"><b id="totalMetric">—</b><span>Зикров сегодня</span></div><div class="metric"><b id="zikrMetric">—</b><span>Азкары сегодня</span></div><div class="metric"><b id="streakMetric">—</b><span>Участников</span></div><button id="statsExpandButton" class="metric statsExpandButton" type="button" aria-expanded="false" aria-controls="statsExpandPanel" aria-label="Раскрыть статистику за всё время"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-8M10 20V5M16 20v-9M22 20V8"/></svg><strong>Статистика</strong><small>За всё время</small></button></div>
 <div class="communityTodayLabel">Общая статистика пользователей сегодня · Тестовые профили в этом браузере</div>
-<div id="publicAdsAzkar" class="publicAdSlot" aria-label="Рекламные предложения"></div>
-
-
-<div class="azkarInstallBanner" role="button" tabindex="0" aria-label="Установить AZKAR на устройство"><span class="azkarInstallIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4M11 19h2"/></svg></span><span class="azkarInstallCopy"><strong>Установить AZKAR на устройство</strong><small>Быстрый доступ к азкарам каждый день</small></span><svg class="azkarInstallDownload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg></div>
 <div class="statsExpandPanel" id="statsExpandPanel" aria-hidden="true"><div class="statsExpandClip"><section class="statsExpandCard" aria-label="Статистика за всё время"><h3>Статистика за всё время</h3>
 <div class="statsVisualGroup statsCommunityGroup"><div class="statsExpandSection">Общая статистика <span>Все пользователи</span></div>
 <div class="statsExpandRow"><div class="statsExpandNumbers"><span>Повторений зикров</span><strong id="globalZikrTotal">—</strong></div><div class="statsExpandGauge"><i id="globalZikrGauge"></i></div><small id="globalZikrToday">Сегодня: —</small></div>
@@ -2230,11 +2228,17 @@ body.adminFullscreenOpen .bottom{display:none!important}
 <div class="statsExpandRow"><div class="statsExpandNumbers"><span>Повторений зикров</span><strong id="myZikrTotal">0</strong></div><div class="statsExpandGauge"><i id="myZikrGauge"></i></div><small id="myZikrToday">Сегодня: 0</small></div>
 <div class="statsExpandRow"><div class="statsExpandNumbers"><span>Повторений азкаров</span><strong id="myAzkarTotal">0</strong></div><div class="statsExpandGauge"><i id="myAzkarGauge"></i></div><small id="myAzkarToday">Сегодня: 0</small></div>
 <div class="statsExpandNumbers statsExpandDays"><span>Дней с активностью</span><strong id="myDaysTotal">0</strong></div></div></section></div></div>
-<section class="dailyAyah zikrWisdom" aria-label="Слова Ибн аль-Кайима"><div class="dailyAyahLabel">НАСТАВЛЕНИЕ</div><p class="dailyAyahText">«Потребность человека в азкарах, оберегающих его от бед, больше, чем потребность в еде, в питье и одежде».</p><span class="dailyAyahSource">Ибн аль-Кайим</span></section>
-<div class="adhkarTabs"><button id="morningTab" class="active">Утро</button><button id="eveningTab">Вечер</button></div>
-<div class="card"><div class="row"><b id="adhkarHeading">Утренние азкары</b><span class="pill" id="adhkarProgress">0 / 0</span></div><div class="bar"><i id="adhkarBar" style="width:0%"></i></div><div class="small" id="adhkarHint">Отметь прочитанные азкары по мере выполнения.</div></div>
-<div id="adhkarItems"></div>
+</div>
+<div class="adhkarTabs"><button id="morningTab" class="active"><i data-icon="dawn"></i>Утро</button><button id="eveningTab"><i data-icon="stars"></i>Вечер</button></div>
+<div class="deckMeta"><b id="adhkarHeading"></b><span id="adhkarProgress"></span></div>
+<div id="adhkarItems" class="readingDeck"></div>
+<div class="readExtras"><section class="dailyAyah zikrWisdom" aria-label="Слова Ибн аль-Кайима"><div class="dailyAyahLabel">НАСТАВЛЕНИЕ</div><p class="dailyAyahText">«Потребность человека в азкарах, оберегающих его от бед, больше, чем потребность в еде, в питье и одежде».</p><span class="dailyAyahSource">Ибн аль-Кайим</span></section>
+<div id="publicAdsAzkar" class="publicAdSlot" aria-label="Рекламные предложения"></div>
+
+
+<div class="azkarInstallBanner" role="button" tabindex="0" aria-label="Установить AZKAR на устройство"><span class="azkarInstallIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4M11 19h2"/></svg></span><span class="azkarInstallCopy"><strong>Установить AZKAR на устройство</strong><small>Быстрый доступ к азкарам каждый день</small></span><svg class="azkarInstallDownload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg></div>
 <div class="small" style="text-align:center;margin:15px 0">Источник текстов: <a href="https://azkar.ru/category/morning" target="_blank" rel="noopener">Azkar.ru — утро</a> · <a href="https://azkar.ru/category/evening" target="_blank" rel="noopener">вечер</a></div>
+</div>
 </section>
 <section id="page-namaz" class="page">
 <div class="sectionHead"><h2>Время намаза</h2><button class="btn soft" id="refreshPrayer">Обновить</button></div>
@@ -2264,12 +2268,16 @@ body.adminFullscreenOpen .bottom{display:none!important}
 <h2>Настройки приложения</h2>
 
 <details class="card mzpSettingsItem adminPanelAccordion" id="adminPanelCard" hidden>
- <summary><span class="mzpSettingIcon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="mzpSettingCopy"><strong>Администрирование</strong><small id="adminRoleLabel">Проверка прав…</small></span><span class="mzpChevron" aria-hidden="true">›</span></summary>
+ <summary><span class="mzpSettingIcon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="mzpSettingCopy"><strong>Панель управления</strong><small id="adminRoleLabel">Проверка прав…</small></span><span class="mzpChevron" aria-hidden="true">›</span></summary>
  <div class="mzpSettingsBody">
   <div class="adminFullscreenTop"><button class="adminFullscreenBack" id="adminFullscreenBack" type="button" aria-label="Вернуться в настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><div><strong id="adminScreenTitle">Административная панель</strong><small id="adminScreenSubtitle">AZKAR · Управление приложением</small></div></div>
   <div class="adminPanelBrandHead"><span class="adminPanelEyebrow">AZKAR · ПАНЕЛЬ УПРАВЛЕНИЯ</span><span class="pill">TEAM</span></div>
-  <div class="adminPanelActions"><button class="btn primary" id="adminRefreshButton" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 8a7 7 0 0 1 11-2l3 6M4 12l3 6a7 7 0 0 0 11-2"/></svg>Обновить данные</button></div>
+  <div class="adminPanelActions"><button class="btn primary" id="adminRefreshButton" type="button" aria-label="Обновить данные"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 8a7 7 0 0 1 11-2l3 6M4 12l3 6a7 7 0 0 0 11-2"/></svg></button></div>
   <div class="small" id="adminDashboardStatus" role="status">Загружаем административные данные…</div>
+  <button id="adminPulse" type="button">
+   <span class="pulseTitle">Активность <i data-icon="right"></i></span>
+   <span class="pulseRow"><span><b>0</b>Активны сегодня</span><span><b>0</b>Зикры · 7 дней</span><span><b>0</b>Азкары · 7 дней</span></span>
+  </button>
   <nav class="adminModuleGrid" id="adminModuleNav" aria-label="Разделы панели администратора">
    <button class="adminModuleTile" type="button" data-admin-view="overview"><span class="adminModuleIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg></span><span><strong>Обзор</strong><small>Состояние и обновление данных</small></span><span class="adminModuleArrow">›</span></button>
    <button class="adminModuleTile" type="button" data-admin-view="statistics"><span class="adminModuleIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4v16h16M8 16v-4m5 4V8m5 8V5"/></svg></span><span><strong>Статистика</strong><small>Пользователи, активность и динамика</small></span><span class="adminModuleArrow">›</span></button>
@@ -2279,7 +2287,7 @@ body.adminFullscreenOpen .bottom{display:none!important}
    <button class="adminModuleTile" type="button" id="adminRuntimeSettingsNav" data-admin-view="app-settings"><span class="adminModuleIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 1.7-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2h-2.4v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1L8 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H6.7v-2.4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9L8 8.6l1.7-1.7.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.2h2.4v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.7 1.7-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2V14h-.2a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span><strong>Настройки приложения</strong><small>Обслуживание, разделы и версия</small></span><span class="adminModuleArrow">›</span></button>
    <button class="adminModuleTile" type="button" id="adminAdsNav" data-admin-view="ads"><span class="adminModuleIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7 15 3-3 2 2 3-4 3 5M8 9h.01"/></svg></span><span><strong>Реклама</strong><small>Кампании и баннеры</small></span><span class="adminModuleArrow">›</span></button>
    <button class="adminModuleTile" type="button" data-admin-view="notifications"><span class="adminModuleIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span><span><strong>Уведомления</strong><small>Предпросмотр сообщения</small></span><span class="adminModuleArrow">›</span></button>
-   <button class="adminModuleTile" type="button" id="adminSupportNav" data-admin-view="support"><span class="adminModuleIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4z"/><path d="M8 9h8M8 13h5"/></svg></span><span><strong>Обратная связь</strong><small>Входящие обращения пользователей</small></span><span class="adminModuleArrow">›</span></button>
+   <button class="adminModuleTile" type="button" id="adminSupportNav" data-admin-view="support"><span id="inboxCount" hidden></span><span class="adminModuleIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4z"/><path d="M8 9h8M8 13h5"/></svg></span><span><strong>Обратная связь</strong><small>Входящие обращения пользователей</small></span><span class="adminModuleArrow">›</span></button>
    <button class="adminModuleTile" type="button" data-admin-view="audit"><span class="adminModuleIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span><strong>Журнал действий</strong><small>История изменений</small></span><span class="adminModuleArrow">›</span></button>
    <button class="adminModuleTile" type="button" data-admin-view="access" id="adminAccessNav"><span class="adminModuleIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5.5c0 4.8-3.2 7.8-8 9.5-4.8-1.7-8-4.7-8-9.5V6z"/><path d="M12 8v8M8 12h8"/></svg></span><span><strong>Права доступа</strong><small>Назначение ролей</small></span><span class="adminModuleArrow">›</span></button>
   </nav>
@@ -2437,7 +2445,7 @@ body.adminFullscreenOpen .bottom{display:none!important}
 
 </div></details>
 <details class="card mzpSettingsItem" id="azkarLanguageSettings"><summary><span class="mzpSettingIcon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span><span class="mzpSettingCopy"><strong>Язык</strong><small id="azkarLanguageCurrent">Русский</small></span><span class="mzpChevron" aria-hidden="true">›</span></summary><div class="mzpSettingsBody"><div class="mzpCategories" role="radiogroup" aria-label="Язык приложения"><label class="mzpCategory"><input type="radio" name="azkarLanguage" value="ru" checked><span class="mzpCategoryContent"><b>Русский</b></span></label><label class="mzpCategory"><input type="radio" name="azkarLanguage" value="en"><span class="mzpCategoryContent"><b>English</b></span></label><label class="mzpCategory"><input type="radio" name="azkarLanguage" value="uz"><span class="mzpCategoryContent"><b>Oʻzbekcha</b></span></label><label class="mzpCategory"><input type="radio" name="azkarLanguage" value="uzc"><span class="mzpCategoryContent"><b>Ўзбекча (кириллица)</b></span></label></div></div></details>
-<details class="card mzpSettingsItem"><summary><span class="mzpSettingIcon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg></span><span class="mzpSettingCopy"><strong>Оформление</strong><small>Тема приложения</small></span><span class="mzpChevron" aria-hidden="true">›</span></summary><div class="mzpSettingsBody"><div class="mzpCategories" role="radiogroup" aria-label="Тема приложения"><label class="mzpCategory"><input type="radio" name="mzpThemeChoice" value="light"><span class="mzpCategoryContent"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><span>Светлая тема</span><span class="mzpRadioMark"></span></span></label><label class="mzpCategory"><input type="radio" name="mzpThemeChoice" value="dark"><span class="mzpCategoryContent"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11z"/></svg><span>Тёмная тема</span><span class="mzpRadioMark"></span></span></label><label class="mzpCategory"><input type="radio" name="mzpThemeChoice" value="system" checked><span class="mzpCategoryContent"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 19h4"/></svg><span>Как на устройстве</span><span class="mzpRadioMark"></span></span></label></div></div></details><details class="card mzpSettingsItem"><summary><span class="mzpSettingIcon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg></span><span class="mzpSettingCopy"><strong>Звук и вибрация</strong><small>Настройки отклика</small></span><span class="mzpChevron" aria-hidden="true">›</span></summary><div class="mzpSettingsBody mzpSoundBody">
+<details class="card mzpSettingsItem" id="appearanceSettings"><summary><span class="mzpSettingIcon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg></span><span class="mzpSettingCopy"><strong>Оформление</strong><small>Тема приложения</small></span><span class="mzpChevron" aria-hidden="true">›</span></summary><div class="mzpSettingsBody"><div class="mzpCategories" role="radiogroup" aria-label="Тема приложения"><label class="mzpCategory"><input type="radio" name="mzpThemeChoice" value="light"><span class="mzpCategoryContent"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><span>Светлая тема</span><span class="mzpRadioMark"></span></span></label><label class="mzpCategory"><input type="radio" name="mzpThemeChoice" value="dark"><span class="mzpCategoryContent"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11z"/></svg><span>Тёмная тема</span><span class="mzpRadioMark"></span></span></label><label class="mzpCategory"><input type="radio" name="mzpThemeChoice" value="system" checked><span class="mzpCategoryContent"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 19h4"/></svg><span>Как на устройстве</span><span class="mzpRadioMark"></span></span></label></div></div></details><details class="card mzpSettingsItem" id="feedbackSettings"><summary><span class="mzpSettingIcon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg></span><span class="mzpSettingCopy"><strong>Звук и вибрация</strong><small>Настройки отклика</small></span><span class="mzpChevron" aria-hidden="true">›</span></summary><div class="mzpSettingsBody mzpSoundBody">
 <p class="small mzpSoundIntro">Мягкая обратная связь при нажатиях, этапах зикра и завершении азкаров.</p>
 <div class="mzpCategories mzpSoundChoices">
 <label class="mzpCategory mzpSoundChoice"><input id="soundEnabled" type="checkbox"><span class="mzpCategoryContent"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg><span>Звуковые эффекты</span><span class="mzpRadioMark"></span></span></label>
@@ -2449,7 +2457,7 @@ body.adminFullscreenOpen .bottom{display:none!important}
 <div class="mzpSoundScale" aria-hidden="true"><span>0%</span><span>100%</span></div></div>
 <button class="btn mzpSoundTest" id="soundTest" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg> Проверить звук и вибрацию</button>
 <div class="small mzpSoundStatus" id="soundStatus" role="status">Настройки звука и вибрации сохраняются на этом устройстве.</div>
-</div></details><details class="card mzpSettingsItem"><summary><span class="mzpSettingIcon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="mzpSettingCopy"><strong>Начало нового дня</strong><small>Расписание и местоположение</small></span><span class="mzpChevron" aria-hidden="true">›</span></summary><div class="mzpSettingsBody"><p class="small">Новый дневной период начинается по расчётному времени Магриба. Расписание загружается автоматически по местоположению устройства.</p><div class="actions"><button class="btn primary grow" id="locatePrayer">Определить по GPS</button></div><details class="mzpPrayerAccordion" id="mzpMethodAccordion"><summary><span class="mzpPrayerAccordionCopy"><strong>Метод расчёта времени молитв</strong><small id="mzpMethodAccordionValue">ДУМ РФ (метод AlAdhan)</small></span><span class="mzpPrayerAccordionChevron" aria-hidden="true">⌄</span></summary><div class="mzpPrayerAccordionBody">
+</div></details><details class="card mzpSettingsItem" id="daySettings"><summary><span class="mzpSettingIcon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="mzpSettingCopy"><strong>Начало нового дня</strong><small>Расписание и местоположение</small></span><span class="mzpChevron" aria-hidden="true">›</span></summary><div class="mzpSettingsBody"><p class="small">Новый дневной период начинается по расчётному времени Магриба. Расписание загружается автоматически по местоположению устройства.</p><div class="actions"><button class="btn primary grow" id="locatePrayer">Определить по GPS</button></div><details class="mzpPrayerAccordion" id="mzpMethodAccordion"><summary><span class="mzpPrayerAccordionCopy"><strong>Метод расчёта времени молитв</strong><small id="mzpMethodAccordionValue">ДУМ РФ (метод AlAdhan)</small></span><span class="mzpPrayerAccordionChevron" aria-hidden="true">⌄</span></summary><div class="mzpPrayerAccordionBody">
 <select id="calcMethod" hidden tabindex="-1" aria-hidden="true"><option value="14">ДУМ РФ (метод AlAdhan)</option><option value="3">Мусульманская мировая лига</option><option value="2">ISNA</option><option value="4">Умм аль-Кура, Мекка</option><option value="5">Египетское управление</option><option value="1">Карачи</option></select>
 <div class="mzpCategories mzpPrayerChoices" role="radiogroup" aria-labelledby="mzpCalcMethodLabel">
 <label class="mzpCategory"><input type="radio" name="mzpPrayerMethodChoice" value="14" checked><span class="mzpCategoryContent"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M6 21V10l6-6 6 6v11M9 14h6M10 21v-4h4v4"/></svg><span>ДУМ РФ (метод AlAdhan)</span><span class="mzpRadioMark"></span></span></label>
@@ -2589,7 +2597,7 @@ body.adminFullscreenOpen .bottom{display:none!important}
 </script>
 <script>
 'use strict';
-const APP_VERSION='1.2.129';
+const APP_VERSION='1.2.131';
 const $=id=>document.getElementById(id);
 document.querySelector('script[src]')?.addEventListener('load',()=>window.dispatchEvent(new Event('mzp-supabase-ready')),{once:true});
 const installBanner=document.querySelector('.azkarInstallBanner');
@@ -2978,6 +2986,7 @@ async function requestAllTime(){
 $('statsExpandButton').addEventListener('click',()=>{
  const button=$('statsExpandButton'),opened=button.getAttribute('aria-expanded')!=='true';
  button.setAttribute('aria-expanded',String(opened));
+ $('page-adhkar').classList.toggle('showTotals',opened);
  button.setAttribute('aria-label',opened?'Свернуть статистику':'Раскрыть статистику за всё время');
  $('statsExpandPanel').classList.toggle('open',opened);
  $('statsExpandPanel').setAttribute('aria-hidden',String(!opened));
@@ -3650,6 +3659,10 @@ function renderAdminDashboard(){
  ];
  $('adminStatsGrid').innerHTML=statItems.map(([label,value])=>'<div class="metric"><b>'+adminFormatCount(value)+'</b><span>'+label+'</span></div>').join('');
  renderAdminAnalytics();
+ const figures=[stats.active_users_today,stats.zikr_repeats_7d,stats.azkar_repeats_7d];
+ $('adminPulse').querySelectorAll('b').forEach((el,i)=>el.textContent=adminFormatCount(figures[i]));
+ $('inboxCount').textContent=adminFormatCount(stats.support_new);
+ $('inboxCount').hidden=!stats.support_new;
  const canManage=['owner','co_owner'].includes(data.role);
  $('adminAdsNav').hidden=!canManage;
  $('adminRuntimeSettingsNav').hidden=!canManage;
@@ -3669,6 +3682,9 @@ function renderAdminDashboard(){
  }).join(''):'<p class="small">В команде пока никого нет.</p>';
 }
 const adminPanelCard=$('adminPanelCard');
+$('adminPulse').onclick=()=>openAdminView('statistics');
+$('adminScreenTitle').closest('.adminFullscreenTop').append($('adminRefreshButton'));
+$('adminPanelCard').querySelector('.adminPanelActions').remove();
 let adminCurrentView='home';
 adminPanelCard?.querySelector(':scope > summary')?.addEventListener('click',event=>{
  event.preventDefault();
@@ -3687,9 +3703,10 @@ function openAdminView(view){
  const selected=home?null:nav?.querySelector('[data-admin-view="'+view+'"]');
  if(!home&&(!selected||selected.hidden))return;
  adminCurrentView=view;
+ $('adminPulse').hidden=!home;
  nav.hidden=!home;
  $('adminDashboardContent').hidden=home;
- $('adminScreenTitle').textContent=home?'Административная панель':selected.querySelector('strong').textContent;
+ $('adminScreenTitle').textContent=home?'Управление':selected.querySelector('strong').textContent;
  $('adminScreenSubtitle').textContent=home?(PUSH_PROJECT_URL?'AZKAR · Управление приложением':'AZKAR · Только на этом устройстве'):selected.querySelector('small').textContent;
  $('adminFullscreenBack').setAttribute('aria-label',home?'Вернуться в настройки':'Вернуться в административную панель');
  nav.querySelectorAll('[data-admin-view]').forEach(button=>{
@@ -4235,24 +4252,6 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cloudClie
 window.addEventListener('focus',()=>{if(cloudClient&&navigator.onLine){syncPersonalCloud();loadPublicAdCampaigns()}});
 
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1900)}
-function scrollReadingItemIntoView(element){
- if(!element)return;
- requestAnimationFrame(()=>requestAnimationFrame(()=>{
-  if(!element.isConnected)return;
-  const rect=element.getBoundingClientRect();
-  const viewportHeight=window.visualViewport?.height||window.innerHeight||document.documentElement.clientHeight;
-  const safeTop=18,safeBottom=96;
-  const available=Math.max(160,viewportHeight-safeTop-safeBottom);
-  const targetTop=rect.height>available
-   ? (window.scrollY||document.documentElement.scrollTop)+rect.top-safeTop
-   : (window.scrollY||document.documentElement.scrollTop)+rect.top-(available-rect.height)/2-safeTop;
-  window.scrollTo({top:Math.max(0,targetTop),behavior:'smooth'});
- }));
-}
-function scrollToNextZikr(){
- const next=document.querySelector('.zikrCard.is-current');
- if(next)scrollReadingItemIntoView(next);
-}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 // Compare the values used to draw each row, never translated DOM text or mutable profiles.
 // Detached cards can be collected even after a catalog or account change.
@@ -4270,6 +4269,195 @@ function renderCards(list,rows){
   paintedCards.set(list.children[i],row);
  });
 }
+// Browse independently of repetitions. Only the original counter handlers write progress.
+const readingDeck=(()=>{
+ const states=new Map();
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const icon=name=>dailyView.icon(name);
+ const keyOf=row=>(row.custom?'personal:':'')+row.id;
+ const done=row=>row.count>=row.target;
+ const firstOpen=rows=>Math.max(0,rows.findIndex(x=>!done(x)));
+ const picker=document.createElement('dialog');
+ picker.className='cardPicker';
+ picker.setAttribute('aria-labelledby','cardPickerTitle');
+ document.body.append(picker);
+ function pick(state){
+  picker.innerHTML='<header><b id="cardPickerTitle">'+(state.kind==='zikr'?'Мои зикры':esc($('adhkarHeading').textContent))+'</b><button aria-label="Закрыть">'+icon('close')+'</button></header><div class="pickGrid"></div>';
+  picker.querySelector('header button').onclick=()=>picker.close();
+  const grid=picker.lastElementChild;
+  for(const [i,row] of state.rows.entries()){
+   const button=document.createElement('button');
+   button.textContent=state.kind==='zikr'?row.name:i+1;
+   button.setAttribute('aria-label',(row.name||row.title)+(done(row)?' ✓':''));
+   button.classList.toggle('picked',i===state.i);
+   if(done(row))button.insertAdjacentHTML('beforeend',icon('check'));
+   button.onclick=()=>{picker.close();go(state,i)};
+   grid.append(button);
+  }
+  grid.classList.toggle('byName',state.kind==='zikr');
+  picker.showModal();
+ }
+ function markup(x,kind){
+  const zikr=kind==='zikr',complete=done(x);
+  const sacred=zikr||x.custom?null:azkarThreeSuraText(x);
+  const arabic=sacred??x.arabic;
+  const showTranslation=x.translation&&(!zikr||normalizeZikrLabel(x.name)!==normalizeZikrLabel(x.translation));
+  const pct=Math.min(100,x.count*100/x.target);
+  const action=zikr?'data-repeat':x.custom?'data-custom':'data-adhkar';
+  const edit=zikr?'<button class="editInDeck" data-edit="'+esc(x.id)+'" aria-label="Настроить зикр">'+icon('pen')+'</button>':'';
+  const label=complete?'Прочитано':zikr?'Повторить':x.target>1?'Прочитано +1':'Прочитано';
+  const button=zikr&&!complete&&!x.current
+   ? '<button class="readButton resumeDeck">К текущему зикру</button>'
+   : '<button class="readButton" '+(complete?'disabled':action+'="'+esc(x.id)+'"')+'>'+icon(zikr&&!complete?'plus':'check')+'<span>'+label+'</span></button>';
+  return `<article class="paper ${zikr?'zikrCard':'adhkarItem'} ${complete?'done':!zikr||x.current?'is-current':''}">
+   <div class="paperTop"><span class="paperEmblem">${icon(zikr?'beads':kind==='morning'?'sun':'stars')}</span>
+    <b class="name">${esc(x.title||x.name)}</b>${edit}</div>
+   <div class="paperText" tabindex="0">
+    ${arabic?'<div dir="rtl" lang="ar" class="arabic'+(sacred!==null?' quran-three-suras':'')+'">'+esc(arabic)+'</div>':''}
+    ${showTranslation?'<div class="adhkarTranslation">'+esc(x.translation)+'</div>':''}
+    ${x.translit?'<div class="adhkarTranslit">'+esc(x.translit)+'</div>':''}
+    ${x.source?'<div class="adhkarSource">Источник: '+esc(x.source)+'</div>':''}
+   </div>
+   ${zikr?`<div class="countRing" style="--filled:${pct}%"><strong class="count">${x.count}</strong><small>из ${x.target}</small></div>
+    <div class="roundTotal">За день: ${x.total}</div>`:''}
+   <button class="moreText" hidden aria-label="Читать дальше">${icon('down')}</button>
+   <div class="paperFoot">${!zikr&&x.target>1?`<div class="stepCount"><b class="count">${x.count}</b> / ${x.target}</div>`:''}${button}</div>
+  </article>`;
+ }
+ function paint(s,direction=0){
+  const {root,rows,i,kind}=s;
+  const old=root.querySelector('article');
+  if(!rows.length){
+   s.observer?.disconnect();
+   root.innerHTML='<div class="empty small">'+(db.items.length?'Нет зикров с таким фильтром':'Здесь пока пусто. Добавь свой первый зикр.')+'</div>';
+   return;
+  }
+  const row=rows[i],backCount=Math.min(2,rows.length-1);
+  const scroll=old?.querySelector('.paperText').scrollTop||0;
+  const focus=old?.querySelector('.readButton:focus');
+  const card=markup(row,kind);
+  if(!direction&&s.html===card&&s.size===rows.length&&s.position===i&&root.dataset.kind===kind&&old)return;
+  s.html=card;s.size=rows.length;s.position=i;
+  root.dataset.kind=kind;
+  root.innerHTML=`<div class="fan" data-backs="${backCount}">${card}</div>
+   <div class="turns">
+    <button aria-label="Предыдущая карточка" data-turn="-1">${icon('left')}</button>
+    <button aria-label="Выбрать карточку" class="pageNumber">${icon('grid')}<span aria-live="polite">${i+1} / ${rows.length}</span></button>
+    <button aria-label="Следующая карточка" data-turn="1">${icon('right')}</button>
+   </div>`;
+  const current=root.querySelector('article');
+  if(rows.length===1)root.querySelectorAll('[data-turn]').forEach(b=>b.disabled=true);
+  if(!direction&&old&&s.last===keyOf(row))current.querySelector('.paperText').scrollTop=scroll;
+  s.last=keyOf(row);
+  if(focus)(current.querySelector('.readButton:not(:disabled)')||current.querySelector('.paperText')).focus({preventScroll:true});
+  const body=current.querySelector('.paperText'),more=current.querySelector('.moreText');
+  const hint=()=>{
+   more.hidden=body.scrollTop+body.clientHeight>=body.scrollHeight-4;
+   if(!more.hidden)more.style.top=(body.offsetTop+body.clientHeight-34)+'px';
+   body.classList.toggle('hasMore',!more.hidden);
+  };
+  s.observer?.disconnect();
+  s.observer=new ResizeObserver(hint);
+  s.observer.observe(body);
+  body.onscroll=hint;
+  more.onclick=()=>body.scrollBy({top:body.clientHeight*.8,behavior:reduced.matches?'instant':'smooth'});
+  if(!direction||!old||reduced.matches||!root.offsetWidth||!old.animate)return;
+  // Keep the outgoing element's actual scroll position and drag offset.
+  old.classList.add('departing');old.inert=true;old.setAttribute('aria-hidden','true');
+  old.querySelectorAll('button').forEach(b=>b.disabled=true);
+  current.after(old);
+  old.querySelector('.paperText').scrollTop=scroll;
+  const side=direction>0?-1:1;
+  const flight=old.animate([
+   {transform:old.style.transform||'translate(0,0)',opacity:1},
+   {transform:`translate(${side*72}%,10%) rotate(${side*14}deg)`,opacity:.88,offset:.55},
+   {transform:`translate(${side*104}%,44%) rotate(${side*23}deg)`,opacity:0}
+  ],{duration:365,easing:'cubic-bezier(.22,.62,.34,1)',fill:'forwards'});
+  flight.onfinish=flight.oncancel=()=>old.remove();
+  current.animate([{transform:'translateY(17px) scale(.96) rotate(2deg)'},{transform:'none'}],{duration:310,easing:'ease-out'});
+ }
+ function go(s,index,direction){
+  if(!s.rows.length)return;
+  const next=(index+s.rows.length)%s.rows.length;
+  if(next===s.i)return;
+  const sign=direction||Math.sign(next-s.i);
+  const active=s.root.querySelector('.turns button:focus');
+  s.i=next;paint(s,sign);
+  if(active)s.root.querySelectorAll('.turns button')[Array.from(active.parentElement.children).indexOf(active)]?.focus({preventScroll:true});
+ }
+ function bind(root){
+  const s={root,rows:[],i:0};
+  states.set(root,s);
+  const turn=d=>go(s,s.i+d,d);
+  root.addEventListener('click',e=>{
+   const b=e.target.closest('button');
+   if(!b||b.disabled)return;
+   if(b.dataset.turn)turn(Number(b.dataset.turn));
+   if(b.classList.contains('pageNumber'))pick(s);
+   if(b.classList.contains('resumeDeck'))resume(root);
+  });
+  root.addEventListener('keydown',e=>{
+   if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();turn(e.key==='ArrowRight'?1:-1)}
+  });
+  let drag;
+  function cancel(){
+   if(drag)drag.card.style.transform='';
+   drag=null;
+  }
+  root.addEventListener('pointerdown',e=>{
+   if(!e.isPrimary||e.button!==0||e.target.closest('button'))return;
+   const card=e.target.closest('article');
+   if(card&&s.rows.length>1)drag={card,x:e.clientX,y:e.clientY,id:e.pointerId};
+  });
+  root.addEventListener('pointermove',e=>{
+   if(drag?.id!==e.pointerId)return;
+   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+   if(!drag.horizontal){
+    if(Math.max(Math.abs(dx),Math.abs(dy))<9)return;
+    if(Math.abs(dx)<Math.abs(dy)*1.3)return cancel();
+    drag.horizontal=true;root.setPointerCapture(e.pointerId);
+   }
+   if(!reduced.matches)drag.card.style.transform=`translate(${dx}px,${Math.abs(dx)*.08}px) rotate(${dx*.035}deg)`;
+  });
+  root.addEventListener('pointerup',e=>{
+   if(drag?.id!==e.pointerId)return;
+   const dx=e.clientX-drag.x;
+   if(!drag.horizontal||Math.abs(dx)<Math.min(68,root.clientWidth*.17))return cancel();
+   drag=null;turn(dx<0?1:-1);
+  });
+  root.addEventListener('pointercancel',cancel);
+  root.addEventListener('lostpointercapture',e=>{if(e.target===root&&e.pointerId===drag?.id)cancel()});
+  return s;
+ }
+ function render(root,rows,kind,key,round=1){
+  const s=states.get(root)||bind(root);
+  const prev=s.rows[s.i],same=s.kind===kind&&s.key===key;
+  const at=same&&prev?rows.findIndex(r=>keyOf(r)===keyOf(prev)):-1;
+  const completed=same&&prev&&!done(prev)&&(round!==s.round||at<0||done(rows[at]));
+  let i=at<0?firstOpen(rows):at;
+  if(completed){
+   i=firstOpen(rows);
+   if(kind!=='zikr'){
+    const next=rows.findIndex((r,n)=>n>at&&!done(r));
+    if(next>=0)i=next;
+    if(rows.every(done)){i=Math.max(0,at);toast('Все азкары прочитаны')}
+   }
+  }
+  Object.assign(s,{rows,kind,key,i,round});
+  paint(s,completed?(s.i%2?1:-1):0);
+ }
+ function resume(root){const s=states.get(root);if(s)go(s,firstOpen(s.rows))}
+ function selectLast(root){const s=states.get(root);if(s)go(s,s.rows.length-1)}
+ function showStats(){
+  $('page-adhkar').classList.add('showTotals');
+  if($('statsExpandButton').getAttribute('aria-expanded')!=='true')$('statsExpandButton').click();
+ }
+ $('readStats').onclick=()=>{
+  if($('page-adhkar').classList.contains('showTotals'))$('statsExpandButton').click();
+  else showStats();
+ };
+ return {render,resume,selectLast,showStats};
+})();
 function syncDailyHistory(k=periodKey(),added=0){
  db.history=db.history||{};
  const total=db.items.reduce((sum,item)=>sum+(Number(item.counts?.[k])||0),0);
@@ -4283,7 +4471,7 @@ function changeCount(id,n,fromCollection=false){let x=db.items.find(z=>String(z.
  round=1;
  limit=Number(x.target);
  if(getCount(x)>=limit)return;
-}else if(currentZikr(round)?.id!==x.id){toast("Сначала заверши предыдущий зикр");return}let k=periodKey();x.counts=x.counts||{};let old=Number(x.counts[k])||0,next=Math.max(0,Math.min(limit,old+amount)),actual=next-old;x.counts[k]=next;if(actual>0){addToHistory(actual,k);recordCommunityActivity('zikr_repeat',actual);let before=getRoundCount({...x,counts:{[k]:old}},round),after=getRoundCount(x,round);if(before<33&&after>=33){playAppSound('milestone33');playAppVibration('milestone33')}if(before<66&&after>=66){playAppSound('milestone66');playAppVibration('milestone66')}if(after>=Number(x.target)||old<Number(x.target)&&next>=Number(x.target)){playAppSound('zikrComplete');playAppVibration('zikrComplete')}}let completedCurrent=next>=limit;persist();if(completedCurrent&&!fromCollection)scrollToNextZikr()}
+}else if(currentZikr(round)?.id!==x.id){toast("Сначала заверши предыдущий зикр");return}let k=periodKey();x.counts=x.counts||{};let old=Number(x.counts[k])||0,next=Math.max(0,Math.min(limit,old+amount)),actual=next-old;x.counts[k]=next;if(actual>0){addToHistory(actual,k);recordCommunityActivity('zikr_repeat',actual);let before=getRoundCount({...x,counts:{[k]:old}},round),after=getRoundCount(x,round);if(before<33&&after>=33){playAppSound('milestone33');playAppVibration('milestone33')}if(before<66&&after>=66){playAppSound('milestone66');playAppVibration('milestone66')}if(after>=Number(x.target)||old<Number(x.target)&&next>=Number(x.target)){playAppSound('zikrComplete');playAppVibration('zikrComplete')}}persist()}
 function deleteZikr(id){if(!confirm('Удалить этот зикр и его счётчики?'))return;db.items=db.items.filter(x=>x.id!==id);persist()}
 function normalizeZikrLabel(value){return String(value||'').toLocaleLowerCase('ru').replace(/[ъьʻʼ'’`]/g,'').replace(/[\s\u200b\u200c\u200d\uFEFF\-‐‑‒–—.,:;!?()\[\]{}]/g,'')}
 $('zikrList').addEventListener('click',event=>{
@@ -4301,7 +4489,6 @@ $('adhkarItems').addEventListener('click',event=>{
  const button=event.target.closest('button[data-adhkar]');
  if(button&&!button.disabled)changeAdhkar(button.dataset.adhkar,1);
 });
-function emptyZikrList(){return '<div class="empty small">Здесь пока пусто. Добавь свой первый зикр.</div>'}
 function renderZikrList(key){
  const round=currentZikrRound(key),active=currentZikr(round,key),filter=$('filter').value;
  const rows=[];
@@ -4309,14 +4496,10 @@ function renderZikrList(key){
   const {id,name,target,arabic,translation}=item;
   const total=getCount(item,key),count=getRoundCount(item,round,total);
   if(filter==='active'&&count>=target||filter==='done'&&count<target)continue;
-  rows.push({draw:zikrCard,id,name,target,arabic,translation,round,total,count,current:active?.id===id});
+  rows.push({id,name,target,arabic,translation,round,total,count,current:active?.id===id});
  }
- renderCards($('zikrList'),rows.length?rows:[{draw:emptyZikrList}]);
-}
-function zikrCard(x){
- const {round,current}=x,percent=pct(x,round,x.count),done=x.count>=x.target;
- const state=done?'is-done':current?'is-current':'is-waiting',sameLabel=x.translation&&normalizeZikrLabel(x.name)===normalizeZikrLabel(x.translation);
- return `<article class="zikrCard ${state}"><div class="row"><b class="name">${esc(x.name)}</b><span class="pill">${percent}%</span></div>${x.arabic?`<div class="arabic" dir="rtl" lang="ar">${esc(x.arabic)}</div>`:''}${x.translation&&!sameLabel?`<div class="desc">${esc(x.translation)}</div>`:''}<div class="row" style="margin-top:8px"><b class="count">${x.count}</b><span class="small">цель: ${esc(x.target)}</span></div><div class="row" style="margin:2px 0 7px"><span class="pill zikrRoundPill" title="Текущий круг за сегодня">◉ Круг ${round}</span><span class="tiny">За день: ${x.total}</span></div><div class="bar"><i style="width:${percent}%"></i></div><div class="zikrControls"><button class="btn zikrPlus" ${current?`data-repeat="${esc(x.id)}"`:'disabled title="Сначала заверши предыдущий зикр"'} aria-label="Добавить одно повторение"><span>Нажми</span></button><button class="btn outline zikrSettings" aria-label="Настроить зикр" data-edit="${esc(x.id)}">⋯</button></div></article>`;
+ $('zikrRound').textContent='◉ Круг '+round;
+ readingDeck.render($('zikrList'),rows,'zikr',key+'/'+filter,round);
 }
 
 // Встроенные тексты утренних и вечерних азкаров по страницам Azkar.ru.
@@ -4372,54 +4555,29 @@ let activeAdhkarTab='morning';
 db.adhkarCounts=db.adhkarCounts||{};
 function getAdhkarCount(item,key=communityDateKey()){return Number(db.adhkarCounts[key]?.[item.id]||0)}
 function setAdhkarCount(id,value){let k=communityDateKey(),items=BUILTIN_ADHKAR[activeAdhkarTab],wasComplete=items.every(x=>getAdhkarCount(x,k)>=x.target);db.adhkarCounts[k]=db.adhkarCounts[k]||{};let item=items.find(x=>x.id===id);if(!item)return;let old=Number(db.adhkarCounts[k][id]||0),next=Math.max(0,Number(value)||0),added=Math.max(0,next-old);db.adhkarCounts[k][id]=next;if(added>0)recordCommunityActivity('azkar_repeat',added);if(old<item.target&&next>=item.target)recordCommunityActivity('azkar_complete',1);let isComplete=items.every(x=>getAdhkarCount(x,k)>=x.target);if(!wasComplete&&isComplete){playAppSound('azkarComplete');playAppVibration('azkarComplete')};persist()}
-function changeAdhkar(id,delta){let items=BUILTIN_ADHKAR[activeAdhkarTab]||[],item=items.find(x=>x.id===id);if(!item||Number(delta)<=0)return;let wasComplete=getAdhkarCount(item)>=item.target;setAdhkarCount(id,Math.min(item.target,getAdhkarCount(item)+Number(delta)));if(!wasComplete&&getAdhkarCount(item)>=item.target){let next=items.find(x=>getAdhkarCount(x)<x.target);if(next)scrollReadingItemIntoView(document.getElementById('adhkar-'+next.id))}}
-function markAdhkar(id,checked){let items=BUILTIN_ADHKAR[activeAdhkarTab]||[],item=items.find(x=>x.id===id);if(!item)return;setAdhkarCount(id,checked?item.target:0);if(checked){let next=items.find(x=>x.id!==id&&getAdhkarCount(x)<x.target);if(next)scrollReadingItemIntoView(document.getElementById('adhkar-'+next.id))}}
-function setAdhkarTab(tab){activeAdhkarTab=tab;renderAdhkar()}
-function customAdhkarHeading(){return '<h3 style="margin:18px 0 8px">Добавленные тобой азкары</h3>'}
-function adhkarCard(x){
- const {custom,target,count,current}=x,complete=count>=target;
- const quranText=custom?null:azkarThreeSuraText(x);
- const pill=custom||target>1?count+' / '+target:'Не прочитано';
- const action=complete?'disabled aria-disabled="true"':(custom?'data-custom':'data-adhkar')+'="'+esc(x.id)+'"';
- const article=custom?'<article class="adhkarItem">':`<article id="adhkar-${esc(x.id)}" class="adhkarItem ${complete?'done':''} ${current?'is-current':''}">`;
- return article+`<div class="row"><b class="name">${esc(x.title)}</b>${!custom&&complete?'':`<span class="pill">${pill}</span>`}</div>`+
-  (custom&&!x.arabic?'':`<div class="arabic${quranText!==null?' quran-three-suras':''}" dir="rtl" lang="ar">${esc(quranText??x.arabic)}</div>`)+
-  (custom&&!x.translation?'':`<div class="adhkarTranslation">${esc(x.translation)}</div>`)+
-  (custom?'':`<div class="adhkarTranslit">${esc(x.translit)}</div><div class="adhkarSource">Источник: ${esc(x.source)}</div>`)+
-  `<div class="adhkarControls">${(custom||target>1)&&!complete?`<b class="count grow" style="font-size:24px">${count} / ${target}</b>`:''}<button class="btn ${complete?'adhkarDone':'adhkarRepeat'}" ${action} aria-label="${complete?'Прочитано':'Отметить прочтение'}">Прочитано</button></div></article>`;
+function changeAdhkar(id,delta){
+ const item=BUILTIN_ADHKAR[activeAdhkarTab]?.find(x=>x.id===id);
+ if(!item||Number(delta)<=0)return;
+ setAdhkarCount(id,Math.min(item.target,getAdhkarCount(item)+Number(delta)));
 }
-let renderingAdhkar=false;
+function setAdhkarTab(tab){
+ activeAdhkarTab=tab;
+ renderAdhkar();
+}
 function renderAdhkar(key=communityDateKey()){
- if(renderingAdhkar)return;
- renderingAdhkar=true;
- try{
-  const items=BUILTIN_ADHKAR[activeAdhkarTab]||[];
-  let done=0,hasCurrent=false;
-  const rows=items.map(item=>{
-   const {id,title,arabic,translation,translit,source,target}=item;
-   const count=getAdhkarCount(item,key),current=!hasCurrent&&count<target;
-   if(count>=target)done++;
-   if(current)hasCurrent=true;
-   return {draw:adhkarCard,id,title,arabic,translation,translit,source,target,count,current,custom:false};
-  });
-  $('morningTab').classList.toggle('active',activeAdhkarTab==='morning');$('eveningTab').classList.toggle('active',activeAdhkarTab==='evening');
-  for(const tab of ['morning','evening'])$(tab+'Tab').setAttribute('aria-pressed',String(tab===activeAdhkarTab));
-  $('adhkarHeading').textContent=activeAdhkarTab==='morning'?'Утренние азкары':'Вечерние азкары';
-  $('adhkarProgress').textContent=`${done} / ${items.length} прочитано`;$('adhkarBar').style.width=(items.length?done/items.length*100:0)+'%';
-  const custom=Array.isArray(db.items)?db.items.filter(x=>x&&x.group===activeAdhkarTab):[];
-  if(custom.length)rows.push({draw:customAdhkarHeading});
-  for(const item of custom){
-   const {id,name,arabic,translation,target}=item;
-   rows.push({draw:adhkarCard,id,title:name,arabic,translation,target:Number(target)||99,count:getCount(item,key),custom:true});
-  }
-  renderCards($('adhkarItems'),rows);
- }catch(error){
-  console.error('Azkar rendering failed:',error);
-  const target=$('adhkarItems');
-  if(target)target.textContent='Не удалось отобразить азкары. Перезапусти приложение.';
- }finally{
-  renderingAdhkar=false;
+ const rows=BUILTIN_ADHKAR[activeAdhkarTab].map(item=>({...item,count:getAdhkarCount(item,key)}));
+ for(const item of db.items.filter(x=>x.group===activeAdhkarTab)){
+  rows.push({...item,title:item.name,count:getCount(item,key),custom:true});
  }
+ const done=rows.filter(x=>x.count>=x.target).length;
+ for(const tab of ['morning','evening']){
+  const active=tab===activeAdhkarTab;
+  $(tab+'Tab').classList.toggle('active',active);
+  $(tab+'Tab').setAttribute('aria-pressed',String(active));
+ }
+ $('adhkarHeading').textContent=activeAdhkarTab==='morning'?'Утренние азкары':'Вечерние азкары';
+ $('adhkarProgress').textContent=done+' / '+rows.length+' прочитано';
+ readingDeck.render($('adhkarItems'),rows,activeAdhkarTab,key);
 }
 function render(){
  const key=periodKey();
@@ -4627,7 +4785,10 @@ function refreshAzkarInstallUI(){
 }
 window.__azkarRefreshInstallUI=()=>{deferredAzkarInstallPrompt=window.__azkarEarlyInstallPrompt;azkarInstallDone=window.__azkarInstallCompleted===true;refreshAzkarInstallUI();};
 function closeAzkarInstallModal(){const modal=$('azkarInstallModal');modal.classList.remove('visible');modal.setAttribute('aria-hidden','true');}
-function openInstallInstructions(){closeAzkarInstallModal();navigate('settings');requestAnimationFrame(()=>{setTimeout(()=>{const panel=$('installInstructionsSettings');if(!panel)return;panel.open=true;panel.scrollIntoView({behavior:'smooth',block:'start'});},260)})}
+function openInstallInstructions(){
+ closeAzkarInstallModal();navigate('settings');
+ settingsScreens.open($('installInstructionsSettings'));
+}
 function openInstallExperience(){
  const modal=$('azkarInstallModal');if(!modal)return;
  modal.classList.add('visible');modal.setAttribute('aria-hidden','false');refreshAzkarInstallUI();
@@ -4643,7 +4804,7 @@ async function requestAzkarInstall(){
  }catch(_){openInstallExperience();const hint=$('azkarInstallHint');if(hint)hint.textContent='Не удалось открыть системное окно. Используй инструкцию.';}
  finally{azkarInstallBusy=false;const action=$('azkarInstallAction');if(action)action.disabled=false;const setting=$('azkarInstallSettingsHint');if(setting&&!azkarInstallDone&&!deferredAzkarInstallPrompt)setting.textContent='Android и iPhone';}
 }
-$('installInstructionsSettings')?.querySelector('summary')?.addEventListener('click',event=>{event.preventDefault();requestAzkarInstall();});
+$('installInstructionsSettings')?.querySelector('summary')?.addEventListener('click',event=>{if(!$('installInstructionsSettings').open){event.preventDefault();requestAzkarInstall()}});
 $('azkarInstallAction')?.addEventListener('click',requestAzkarInstall);
 $('azkarInstallGuide')?.addEventListener('click',openInstallInstructions);
 refreshAzkarInstallUI();
@@ -4668,10 +4829,12 @@ function navigate(page){
  if(window.__mzpRuntimeSettings?.sections?.[page]===false&&page!=='settings'){
   toast('Этот раздел временно отключён');return;
  }
+ if(currentPage==='settings')settingsScreens.close();
  if(page===currentPage){schedulePageScroll(page,0);return;}
  const previous=navEntries.get(currentPage);
  document.documentElement.dataset.navDirection=previous&&next.index<previous.index?'back':'forward';
  if(page!=='adhkar'){
+  $('page-adhkar').classList.remove('showTotals');
   const statsButton=$('statsExpandButton'),statsPanel=$('statsExpandPanel');
   if(statsButton&&statsPanel){
    statsButton.setAttribute('aria-expanded','false');
@@ -4689,9 +4852,9 @@ function navigate(page){
  next.tab.classList.add('active');
  next.tab.setAttribute('aria-current','page');
  next.panel.classList.add('active');
- schedulePageScroll(page,pageScrollPositions.get(page)||0);
+ schedulePageScroll(page,['home','adhkar','settings'].includes(page)?0:pageScrollPositions.get(page)||0);
  if(page==='dashboard')dailyView.refresh();
- if(page==='settings'&&!PUSH_PROJECT_URL)refreshAdminPanelAccess();
+ if(page==='settings'){settingsScreens.refresh();if(!PUSH_PROJECT_URL)refreshAdminPanelAccess()}
  if(appServices()&&navigator.onLine&&['adhkar','home','dashboard'].includes(page))loadPublicAdCampaigns();
  syncPrayerClock();
  if((page==='adhkar'||page==='dashboard')&&!document.hidden)loadCommunityStats();
@@ -4702,7 +4865,7 @@ navTabs.forEach(tab=>tab.addEventListener('click',()=>navigate(tab.dataset.page)
 (function initSwipeNavigation(){
  let startX=0,startY=0,startTarget=null,startAt=0,multi=false;
  const threshold=64,ratio=1.35;
- const ignored='input,textarea,select,button,a,[role="button"],[contenteditable="true"],.tapCircle,.bottom,.drawer,.appModal';
+ const ignored='input,textarea,select,button,a,[role="button"],[contenteditable="true"],.tapCircle,.readingDeck,.bottom,.drawer,.appModal';
  function adminSwipe(direction){
   const card=$('adminPanelCard');
   if(!card?.classList.contains('adminFullscreen'))return false;
@@ -4734,12 +4897,17 @@ navTabs.forEach(tab=>tab.addEventListener('click',()=>navigate(tab.dataset.page)
   if(target.closest?.(ignored)||target.closest?.('.drawerBackdrop'))return;
   const direction=dx<0?-1:1;
   if(adminSwipe(direction))return;
+  if(currentPage==='settings'&&$('page-settings').classList.contains('inSection')){if(direction>0)settingsScreens.close();return}
   pageSwipe(direction);
  },{passive:true});
  document.addEventListener('touchcancel',()=>{startTarget=null;multi=false},{passive:true});
 })();
 const dailyView=(()=>{
 const paths = {
+  plus:'M12 5v14M5 12h14',left:'m15 6-6 6 6 6',
+  grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+  share:'M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2',
+  pen:'m15 5 4 4M4 20l5-1L21 7l-4-4L5 15z',
   home:'M3 10q0-1 1-2l6-5q2-1.6 4 0l6 5q1 1 1 2v8q0 3-3 3h-4v-6a2 2 0 0 0-4 0v6H6q-3 0-3-3Z',
   book:'M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2v15',
   mosque:'M2 21V7l1.5-3L5 7v14m14 0V7l1.5-3L22 7v14H2m3-8h14M7 13c-2-5 3-6 5-9 2 3 7 4 5 9m-7 8v-3a2 2 0 1 1 4 0v3M12 4V2',
@@ -4797,10 +4965,10 @@ function progress(key=periodKey()){
  const round=currentZikrRound(key),active=currentZikr(round,key);
  for(const tile of tiles){
   const group=tile.dataset.collection;
-  const items=BUILTIN_ADHKAR[group]||[];
+  const items=(BUILTIN_ADHKAR[group]||[]).concat(db.items.filter(x=>x.group===group).map(x=>({...x,custom:true})));
   const zikr=group==='zikr';
   const max=zikr?Number(active?.target||0):items.length;
-  const value=zikr?(active?getRoundCount(active,round,getCount(active,key)):0):items.filter(item=>getAdhkarCount(item,key)>=item.target).length;
+  const value=zikr?(active?getRoundCount(active,round,getCount(active,key)):0):items.filter(item=>(item.custom?getCount(item,key):getAdhkarCount(item,key))>=item.target).length;
   const bar=tile.querySelector('progress'),label=tile.querySelector('span');
   bar.max=max||1;
   bar.value=value;
@@ -4839,7 +5007,7 @@ function sections(allowed){
 function prayerSettings(){
  navigate('settings');
  const details=$('locatePrayer').closest('details.mzpSettingsItem');
- if(details){details.open=true;scrollReadingItemIntoView(details)}
+ if(details){settingsScreens.open(details)}
 }
 $('azMethods').onclick=()=>{places.close();prayerSettings()};
 $('azCity').onclick=$('azChoose').onclick=()=>places.showModal();
@@ -4860,7 +5028,7 @@ $('azSettings').onclick=()=>navigate('settings');
 $('azStats').onclick=()=>{
  navigate('adhkar');
  if(currentPage!=='adhkar')return;
- if($('statsExpandButton').getAttribute('aria-expanded')!=='true')$('statsExpandButton').click();
+ readingDeck.showStats();
  schedulePageScroll('adhkar',0);
 };
 for(const tile of tiles)tile.onclick=()=>{
@@ -4871,15 +5039,13 @@ for(const tile of tiles)tile.onclick=()=>{
   if(!db.items.length){openAdd();return}
   if($('filter').value!=='all')document.querySelector('[data-filter="all"]').click();
   schedulePageScroll('home',0);
-  const card=document.querySelector('#zikrList .is-current');
-  if(card&&card.previousElementSibling)scrollReadingItemIntoView(card);
+  readingDeck.resume($('zikrList'));
  }else{
   navigate('adhkar');
   if(currentPage!=='adhkar')return;
   setAdhkarTab(group);
   schedulePageScroll('adhkar',0);
-  const card=document.querySelector('#adhkarItems .is-current');
-  if(card?.previousElementSibling)scrollReadingItemIntoView(card);
+  readingDeck.resume($('adhkarItems'));
  }
 };
 $('azCopy').onclick=async()=>{
@@ -4897,11 +5063,12 @@ $('azCopy').onclick=async()=>{
  }
 };
 function refresh(){refreshDate();progress()}
-return {refresh,refreshDate,progress,sections,schedule,prayerSettings};
+return {icon,refresh,refreshDate,progress,sections,schedule,prayerSettings};
 })();
 function openAdd(){navigate('home');$('addForm').classList.remove('hidden');$('fName').focus()}
 $('addBtn').onclick=()=>openAdd();$('cancelZikr').onclick=()=>$('addForm').classList.add('hidden');
-$('saveZikr').onclick=()=>{let name=$('fName').value.trim(),target=Number($('fTarget').value);if(!name||!Number.isSafeInteger(target)||target<1){toast('Укажи название и цель больше нуля');return}db.items.push({id:db.nextId++,name,arabic:$('fArabic').value.trim(),translation:$('fTrans').value.trim(),target,group:$('fGroup').value,counts:{}});['fName','fArabic','fTrans'].forEach(id=>$(id).value='');$('fTarget').value=99;$('addForm').classList.add('hidden');persist();toast('Зикр добавлен')};
+$('saveZikr').onclick=()=>{let name=$('fName').value.trim(),target=Number($('fTarget').value);if(!name||!Number.isSafeInteger(target)||target<1){toast('Укажи название и цель больше нуля');return}db.items.push({id:db.nextId++,name,arabic:$('fArabic').value.trim(),translation:$('fTrans').value.trim(),target,group:$('fGroup').value,counts:{}});['fName','fArabic','fTrans'].forEach(id=>$(id).value='');$('fTarget').value=99;$('addForm').classList.add('hidden');if($('filter').value!=='all')document.querySelector('[data-filter="all"]').click();
+persist();readingDeck.selectLast($('zikrList'));schedulePageScroll('home',0);toast('Зикр добавлен')};
 function closeZikrFilter(){
  const control=$('filterControl');control.classList.remove('open');$('filterTrigger').setAttribute('aria-expanded','false');
 }
@@ -6002,6 +6169,81 @@ $('manualAppUpdate').onclick=async()=>{
  finally{button.disabled=false}
 };
 
+const settingsScreens=(()=>{
+ const page=$('page-settings'),grid=page.querySelector('.settingsGrid'),cabinet=$('personalCabinetSettings');
+ const profile=cabinet.querySelector('summary .mzpSettingCopy');
+ const security=$('accountSecuritySettings');
+ security.classList.add('mzpCabinetNestedSettings');
+ $('mzpCabinetSecurityDataHost').append(security);
+ const share=$('openShareInvite');
+ share.innerHTML=dailyView.icon('share');
+ share.setAttribute('aria-label','Поделиться');
+ const title=page.querySelector('h2');
+ title.textContent='Настройки';
+ title.append(share);
+ page.querySelector('.shareInviteCard').remove();
+ const back=document.createElement('button');
+ back.id='settingsBack';back.setAttribute('aria-label','Назад');back.innerHTML=dailyView.icon('left');
+ title.before(back);
+ page.insertBefore(grid,$('adminPanelCard'));
+ const sections=[
+  ['Параметры',['azkarLanguageSettings','appearanceSettings','daySettings','automaticRemindersSettings','feedbackSettings']],
+  ['Приложение',['appDataSettings','supportCard','installInstructionsSettings']]
+ ];
+ let opened,position=0;
+ function refresh(){
+  profile.querySelector('strong').textContent=db.profileName||'Личный кабинет';
+  const {days}=personalAllTime();
+  const units={one:'активный день',few:'активных дня',many:'активных дней'};
+  profile.querySelector('small').textContent=days?days+' '+units[new Intl.PluralRules('ru').select(days)]:'Профиль, статистика и достижения';
+  $('appearanceSettings').querySelector('summary small').textContent={system:'Системная',dark:'Тёмная',light:'Светлая'}[db.theme||'system'];
+  $('automaticRemindersSettings').querySelector('summary small').textContent=db.standReminders?'Включены':'Выключены';
+  $('appDataSettings').querySelector('summary small').textContent='AZKAR '+APP_VERSION;
+ }
+ function close(){
+  if(!opened)return;
+  const prev=opened;
+  opened=null;prev.open=false;
+  page.classList.remove('inSection');
+  refresh();
+  prev.querySelector('summary').focus({preventScroll:true});
+  schedulePageScroll('settings',position);
+ }
+ function open(item){
+  if(opened===item)return;
+  position=window.scrollY;
+  opened=item;item.open=true;
+  page.classList.add('inSection');
+  schedulePageScroll('settings',0);
+  back.focus({preventScroll:true});
+ }
+ for(const [name,ids] of sections){
+  const heading=document.createElement('h3');
+  heading.textContent=name;heading.className='preferenceLabel';
+  grid.append(heading);
+  ids.forEach((id,index)=>{
+   const item=$(id);
+   if(!index)item.classList.add('groupFirst');
+   if(index===ids.length-1)item.classList.add('groupLast');
+   grid.append(item);
+  });
+ }
+ for(const item of grid.querySelectorAll(':scope > details')){
+  item.querySelector('summary').addEventListener('click',e=>{
+   if(e.defaultPrevented)return;
+   e.preventDefault();
+   if(opened===item)close();else open(item);
+  });
+ }
+ back.onclick=close;
+ document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape'||document.querySelector('.appModal.visible, dialog[open]'))return;
+  if($('adminPanelCard').classList.contains('adminFullscreen'))$('adminFullscreenBack').click();
+  else if(opened)close();
+ });
+ refresh();
+ return {close,open,refresh};
+})();
 render();
 saveSettingsBackup();
 if(PUSH_PROJECT_URL)initPersonalCloudSync();else startStand();
@@ -6151,47 +6393,6 @@ supportForm?.addEventListener('submit',async event=>{
   catch(error){byId('mzpCabinetProfileStatus').textContent='Не удалось сохранить имя на устройстве.'}
  });
 
-})();
-/* AZKAR_SETTINGS_ORDER_V3: compact settings order and single data/update section. */
-(function(){
- const grid=document.querySelector('#page-settings .settingsGrid');
- if(!grid)return;
- const order=[
-  'Личный кабинет',
-  'Язык',
-  'Оформление',
-  'Начало нового дня',
-  'Автоматические уведомления',
-  'Звук и вибрация',
-  'Защита аккаунта',
-  'Данные приложения',
-  'Поддержка',
-  'Установка приложения'
- ];
- const items=Array.from(grid.querySelectorAll(':scope > details.mzpSettingsItem')).filter(item=>item.id!=='accountSecuritySettings');
- const byTitle=new Map(items.map(item=>[
-  item.querySelector(':scope > summary .mzpSettingCopy strong')?.textContent.trim(),
-  item
- ]));
- order.forEach(title=>{
-  const item=byTitle.get(title);
-  if(item){item.open=false;grid.appendChild(item);byTitle.delete(title);}
- });
- byTitle.forEach(item=>grid.appendChild(item));
- const cabinetHost=document.getElementById('mzpCabinetSecurityDataHost');
- ['accountSecuritySettings'].forEach(id=>{const panel=grid.querySelector('#'+id);if(panel&&cabinetHost){panel.classList.add('mzpCabinetNestedSettings');cabinetHost.appendChild(panel);}});
- const settings=document.getElementById('page-settings');
- if(settings){
-  settings.querySelectorAll('details').forEach(panel=>{
-   panel.addEventListener('toggle',()=>{
-    if(!panel.open||panel.hidden)return;
-    window.setTimeout(()=>{
-     if(!panel.open||panel.hidden||!settings.classList.contains('active'))return;
-     panel.scrollIntoView({behavior:'smooth',block:'start'});
-    },120);
-   });
-  });
- }
 })();
 
 /* iOS keyboard-aware support form layout; independent from update lifecycle. */
@@ -6517,6 +6718,17 @@ body.adminFullscreenOpen{position:fixed!important;inset:0!important;width:100%!i
 (function(){
  const dictionary={"Язык":["Language","Til"],"Язык приложения":["App language","Ilova tili"],"Загружаем приложение…":["Loading app…","Ilova yuklanmoqda…"],"Твой личный помощник в поминании Аллаха":["Your personal companion in remembering Allah","Allohni zikr qilishda shaxsiy yordamchingiz"],"Мои зикры":["My dhikr","Mening zikrlarim"],"＋ Добавить":["＋ Add","＋ Qoʻshish"],"АЯТ":["VERSE","OYAT"],"«Поминайте Меня, и Я буду помнить о вас. Благодарите Меня и не будьте неблагодарны Мне».":["“Remember Me, and I will remember you. Be grateful to Me and do not be ungrateful to Me.”","«Meni zikr qiling, Men ham sizlarni zikr qilaman. Menga shukr qiling va noshukurlik qilmang»."],"Коран · сура «Аль-Бакара», аят 152":["Quran · Al-Baqarah, verse 152","Qurʼon · Baqara surasi, 152-oyat"],"Новый зикр":["New dhikr","Yangi zikr"],"Название":["Name","Nomi"],"Арабский текст":["Arabic text","Arabcha matn"],"Транскрипция или перевод":["Transliteration or translation","Transkripsiya yoki tarjima"],"Цель повторений":["Repetition goal","Takrorlash maqsadi"],"Список":["List","Roʻyxat"],"Утренний азкар":["Morning adhkar","Ertalabki azkor"],"Вечерний азкар":["Evening adhkar","Kechki azkor"],"Сохранить зикр":["Save dhikr","Zikrni saqlash"],"Отмена":["Cancel","Bekor qilish"],"Все":["All","Barchasi"],"В процессе":["In progress","Jarayonda"],"Цель достигнута":["Goal reached","Maqsadga erishildi"],"Без ограничений по количеству":["Unlimited repetitions","Cheklanmagan takrorlar"],"Зикров сегодня":["Dhikr today","Bugungi zikrlar"],"Азкары сегодня":["Adhkar today","Bugungi azkorlar"],"Участников":["Participants","Ishtirokchilar"],"Статистика":["Statistics","Statistika"],"За всё время":["All time","Barcha vaqt"],"Общая статистика пользователей сегодня":["Community statistics today","Bugungi umumiy statistika"],"Установить AZKAR на устройство":["Install AZKAR on your device","AZKARʼni qurilmaga oʻrnatish"],"Быстрый доступ к азкарам каждый день":["Quick access to daily adhkar","Har kuni azkorlarga tezkor kirish"],"Статистика за всё время":["All-time statistics","Barcha vaqt statistikasi"],"Общая статистика":["Community statistics","Umumiy statistika"],"Все пользователи":["All users","Barcha foydalanuvchilar"],"Повторений зикров":["Dhikr repetitions","Zikr takrorlari"],"Повторений азкаров":["Adhkar repetitions","Azkor takrorlari"],"Загружаем суммарные данные сообщества…":["Loading community totals…","Umumiy maʼlumotlar yuklanmoqda…"],"Мой вклад":["My contribution","Mening hissam"],"Личная статистика":["Personal statistics","Shaxsiy statistika"],"Дней с активностью":["Active days","Faol kunlar"],"НАСТАВЛЕНИЕ":["REMINDER","NASIHAT"],"«Потребность человека в азкарах, оберегающих его от бед, больше, чем потребность в еде, в питье и одежде».":["“A person's need for adhkar that protect them from harm is greater than their need for food, drink and clothing.”","«Insonning balolardan asraydigan azkorlarga ehtiyoji taom, ichimlik va kiyimga ehtiyojidan ham koʻproqdir»."],"Ибн аль-Кайим":["Ibn al-Qayyim","Ibn Qayyim"],"Утро":["Morning","Ertalab"],"Вечер":["Evening","Kechqurun"],"Утренние азкары":["Morning adhkar","Ertalabki azkorlar"],"Вечерние азкары":["Evening adhkar","Kechki azkorlar"],"Отметь прочитанные азкары по мере выполнения.":["Mark each adhkar as read when you finish it.","Oʻqib boʻlgan azkorlarni belgilab boring."],"Источник текстов:":["Text source:","Matn manbasi:"],"Azkar.ru — утро":["Azkar.ru — morning","Azkar.ru — ertalab"],"вечер":["evening","kechqurun"],"Время намаза":["Prayer times","Namoz vaqtlari"],"Обновить":["Refresh","Yangilash"],"СЛЕДУЮЩИЙ НАМАЗ":["NEXT PRAYER","KEYINGI NAMOZ"],"Расписание молитв на сегодня":["Today's prayer schedule","Bugungi namoz jadvali"],"Расписание на сегодня":["Today's schedule","Bugungi jadval"],"Время зависит от местоположения":["Times depend on your location","Vaqt joylashuvga bogʻliq"],"Сегодня":["Today","Bugun"],"Добавь местоположение в настройках, чтобы получить расписание.":["Set your location in settings to get the schedule.","Jadvalni olish uchun sozlamalarda joylashuvni belgilang."],"Направление киблы":["Qibla direction","Qibla yoʻnalishi"],"Определи направление на Каабу с помощью компаса":["Find the direction of the Kaaba using the compass","Kompas orqali Kaʼba yoʻnalishini aniqlang"],"Открыть компас киблы":["Open Qibla compass","Qibla kompasini ochish"],"С":["N","Sh"],"В":["E","Shq"],"Ю":["S","J"],"З":["W","Gʻ"],"КИБЛА":["QIBLA","QIBLA"],"Определяем местоположение…":["Finding your location…","Joylashuv aniqlanmoqda…"],"Разреши доступ к геолокации и датчикам компаса.":["Allow access to location and compass sensors.","Joylashuv va kompas sensorlariga ruxsat bering."],"Включить компас":["Enable compass","Kompasni yoqish"],"Обновить местоположение":["Update location","Joylashuvni yangilash"],"Держи телефон горизонтально. Металлические предметы и магнитные помехи могут влиять на точность. Если компас недоступен, ориентируйся по рассчитанному углу относительно севера.":["Keep your phone flat. Metal objects and magnetic interference may affect accuracy. If the compass is unavailable, use the calculated bearing from north.","Telefonni gorizontal tuting. Metall buyumlar va magnit xalaqitlar aniqlikka taʼsir qilishi mumkin. Kompas ishlamasa, shimolga nisbatan hisoblangan burchakdan foydalaning."],"Настройка расписания":["Schedule settings","Jadval sozlamalari"],"Местоположение и метод расчёта":["Location and calculation method","Joylashuv va hisoblash usuli"],"Выбери местоположение и метод расчёта. Сверяй время молитв с расписанием местной мечети.":["Choose a location and calculation method. Check prayer times against your local mosque's schedule.","Joylashuv va hisoblash usulini tanlang. Namoz vaqtlarini mahalliy masjid jadvali bilan solishtiring."],"Местоположение не задано.":["Location not set.","Joylashuv belgilanmagan."],"Открыть настройки":["Open settings","Sozlamalarni ochish"],"Настройки приложения":["App settings","Ilova sozlamalari"],"Администрирование":["Administration","Boshqaruv"],"Проверка прав…":["Checking permissions…","Ruxsatlar tekshirilmoqda…"],"Административная панель":["Admin panel","Administrator paneli"],"AZKAR · Управление приложением":["AZKAR · App management","AZKAR · Ilovani boshqarish"],"AZKAR · ПАНЕЛЬ УПРАВЛЕНИЯ":["AZKAR · CONTROL PANEL","AZKAR · BOSHQARUV PANELI"],"Обновить данные":["Refresh data","Maʼlumotlarni yangilash"],"Загружаем административные данные…":["Loading admin data…","Boshqaruv maʼlumotlari yuklanmoqda…"],"Обзор":["Overview","Umumiy koʻrinish"],"Состояние и обновление данных":["Data status and refresh","Maʼlumotlar holati va yangilanishi"],"Пользователи, активность и динамика":["Users, activity and trends","Foydalanuvchilar, faollik va dinamika"],"Пользователи":["Users","Foydalanuvchilar"],"Аккаунты и последняя активность":["Accounts and recent activity","Hisoblar va oxirgi faollik"],"Команда":["Team","Jamoa"],"Участники и роли":["Members and roles","Aʼzolar va rollar"],"Контент":["Content","Kontent"],"Управление азкарами":["Manage adhkar","Azkorlarni boshqarish"],"Обслуживание, разделы и версия":["Maintenance, sections and version","Xizmat, boʻlimlar va versiya"],"Реклама":["Advertising","Reklama"],"Кампании и баннеры":["Campaigns and banners","Kampaniyalar va bannerlar"],"Уведомления":["Notifications","Bildirishnomalar"],"Рассылка сообщений пользователям":["Send messages to users","Foydalanuvchilarga xabar yuborish"],"Обратная связь":["Feedback","Fikr-mulohaza"],"Входящие обращения пользователей":["Incoming user requests","Foydalanuvchi murojaatlari"],"Журнал действий":["Activity log","Harakatlar jurnali"],"История изменений":["Change history","Oʻzgarishlar tarixi"],"Права доступа":["Access permissions","Kirish huquqlari"],"Назначение ролей":["Assign roles","Rollarni belgilash"],"Обращения пользователей":["User requests","Foydalanuvchi murojaatlari"],"Состояние приложения":["App status","Ilova holati"],"Динамика приложения":["App trends","Ilova dinamikasi"],"7 дней":["7 days","7 kun"],"30 дней":["30 days","30 kun"],"90 дней":["90 days","90 kun"],"Год":["Year","Yil"],"Новые пользователи":["New users","Yangi foydalanuvchilar"],"За 7 дней":["Last 7 days","Oxirgi 7 kun"],"Активность сообщества":["Community activity","Hamjamiyat faolligi"],"Активные участники":["Active participants","Faol ishtirokchilar"],"По дням":["By day","Kunlar boʻyicha"],"Зарегистрированные аккаунты AZKAR":["Registered AZKAR accounts","Roʻyxatdan oʻtgan AZKAR hisoblari"],"Загрузка списка…":["Loading list…","Roʻyxat yuklanmoqda…"],"Ошибки, предложения, жалобы и вопросы":["Bugs, suggestions, complaints and questions","Xatolar, takliflar, shikoyatlar va savollar"],"Все обращения":["All requests","Barcha murojaatlar"],"Новые":["New","Yangi"],"В работе":["In progress","Jarayonda"],"Решённые":["Resolved","Hal qilingan"],"Загрузка обращений…":["Loading requests…","Murojaatlar yuklanmoqda…"],"Команда AZKAR":["AZKAR team","AZKAR jamoasi"],"Управление текстами азкаров и зикров":["Manage adhkar and dhikr texts","Azkor va zikr matnlarini boshqarish"],"Добавить":["Add","Qoʻshish"],"Азкары":["Adhkar","Azkorlar"],"Зикры":["Dhikr","Zikrlar"],"Загрузка каталога…":["Loading catalog…","Katalog yuklanmoqda…"],"Новый азкар":["New adhkar","Yangi azkor"],"Закрыть":["Close","Yopish"],"Категория":["Category","Toifa"],"Перевод":["Translation","Tarjima"],"Транскрипция":["Transliteration","Transkripsiya"],"Источник":["Source","Manba"],"Повторений":["Repetitions","Takrorlar"],"Порядок":["Order","Tartib"],"Опубликовано":["Published","Nashr qilingan"],"Сохранить":["Save","Saqlash"],"Снять с публикации":["Unpublish","Nashrdan olish"],"Рассылка уведомлений":["Notification broadcast","Bildirishnomalarni yuborish"],"Сервер выбирает до 5000 активных подписок за одну рассылку. Адрес перехода задаёт сервер. Число отправленных сообщений не подтверждает доставку на устройства.":["The server selects up to 5,000 active subscriptions per broadcast and sets the destination. Sent counts do not confirm delivery.","Server har safar 5000 tagacha faol obunani tanlaydi va manzilni belgilaydi. Yuborilgan xabarlar soni yetkazib berilganini tasdiqlamaydi."],"Заголовок":["Title","Sarlavha"],"Текст сообщения":["Message text","Xabar matni"],"Получатели: загрузка…":["Recipients: loading…","Qabul qiluvchilar yuklanmoqda…"],"Отправить уведомление":["Send notification","Bildirishnoma yuborish"],"Централизованные параметры для всех пользователей":["Central settings for all users","Barcha foydalanuvchilar uchun markaziy sozlamalar"],"Режим обслуживания":["Maintenance mode","Texnik xizmat rejimi"],"Временно закрыть приложение для пользователей":["Temporarily close app to users","Ilovani foydalanuvchilar uchun vaqtincha yopish"],"Сообщение при обслуживании":["Maintenance message","Texnik xizmat xabari"],"Приложение временно недоступно. Попробуйте позже.":["The app is temporarily unavailable. Try again later.","Ilova vaqtincha ishlamayapti. Keyinroq urinib koʻring."],"Доступность разделов":["Section availability","Boʻlimlarning mavjudligi"],"Отключённые разделы будут скрыты из нижней навигации и не будут открываться по внутренней навигации.":["Disabled sections will be hidden from navigation and cannot be opened within the app.","Oʻchirilgan boʻlimlar navigatsiyadan yashiriladi va ilova ichida ochilmaydi."],"Намаз":["Prayer","Namoz"],"Сохранить настройки":["Save settings","Sozlamalarni saqlash"],"Версия приложения":["App version","Ilova versiyasi"],"Установленная версия":["Installed version","Oʻrnatilgan versiya"],"Номер версии берётся из сборки приложения. Здесь он отображается для контроля, но не меняет механизм выпуска обновлений.":["The version number comes from the app build. It is displayed here for reference and does not change the release mechanism.","Versiya raqami ilova yigʻilmasidan olinadi. Bu yerda nazorat uchun koʻrsatiladi va yangilanish mexanizmini oʻzgartirmaydi."],"Рекламные кампании":["Ad campaigns","Reklama kampaniyalari"],"Создание и управление баннерами приложения":["Create and manage app banners","Ilova bannerlarini yaratish va boshqarish"],"Статистика фиксирует уникальные показы и переходы по рекламным кампаниям. Данные накапливаются с момента запуска нового учёта.":["Statistics track unique impressions and clicks on ad campaigns. Data accumulates from the start of tracking.","Statistika reklama kampaniyalarining noyob koʻrishlari va bosishlarini qayd etadi. Maʼlumotlar hisob boshlanganidan yigʻiladi."],"Показы":["Impressions","Koʻrishlar"],"Переходы":["Clicks","Bosishlar"],"Загружаем статистику…":["Loading statistics…","Statistika yuklanmoqda…"],"Активность за последние 14 дней":["Activity over the last 14 days","Oxirgi 14 kundagi faollik"],"Новая кампания":["New campaign","Yangi kampaniya"],"Текст объявления":["Ad text","Reklama matni"],"Ссылка на изображение (необязательно)":["Image link (optional)","Rasm havolasi (ixtiyoriy)"],"Ссылка перехода":["Destination link","Oʻtish havolasi"],"Размещение":["Placement","Joylashtirish"],"Главная":["Home","Bosh sahifa"],"Приоритет":["Priority","Ustuvorlik"],"Начало показа":["Start date","Boshlanish sanasi"],"Окончание":["End date","Tugash sanasi"],"Кампания активна":["Campaign active","Kampaniya faol"],"Сохранить кампанию":["Save campaign","Kampaniyani saqlash"],"Очистить":["Clear","Tozalash"],"История рекламных кампаний":["Ad campaign history","Reklama kampaniyalari tarixi"],"Загрузка кампаний…":["Loading campaigns…","Kampaniyalar yuklanmoqda…"],"История изменений в административной панели":["Admin panel change history","Administrator panelidagi oʻzgarishlar tarixi"],"Все действия":["All actions","Barcha harakatlar"],"Обращения":["Requests","Murojaatlar"],"Остальное":["Other","Boshqa"],"Загрузка журнала…":["Loading log…","Jurnal yuklanmoqda…"],"Управление доступом":["Access management","Kirishni boshqarish"],"Назначение роли аккаунту AZKAR с подтверждённой почтой.":["Assign a role to an AZKAR account with verified email.","Emaili tasdiqlangan AZKAR hisobiga rol belgilash."],"Email участника":["Member email","Aʼzo emaili"],"Роль":["Role","Rol"],"Главный администратор":["Lead administrator","Bosh administrator"],"Редактор":["Editor","Muharrir"],"Поддержка":["Support","Yordam"],"Аналитик":["Analyst","Tahlilchi"],"Совладелец":["Co-owner","Hammuallif"],"Владелец":["Owner","Egasi"],"Добавить в команду":["Add to team","Jamoaga qoʻshish"],"Поделись «Azkar»":["Share Azkar","Azkarʼni ulashing"],"Пригласи близких и помоги им чаще поминать Аллаха":["Invite loved ones and help them remember Allah more often","Yaqinlaringizni taklif qiling va Allohni koʻproq zikr qilishlariga yordam bering"],"Поделиться":["Share","Ulashish"],"Личный кабинет":["My account","Shaxsiy kabinet"],"Профиль, статистика и достижения":["Profile, statistics and achievements","Profil, statistika va yutuqlar"],"Мой профиль":["My profile","Mening profilim"],"Проверяем аккаунт…":["Checking account…","Hisob tekshirilmoqda…"],"Имя в приложении":["Display name","Ilovadagi ism"],"Имя профиля синхронизируется вместе с данными аккаунта.":["Your profile name syncs with your account data.","Profil ismi hisob maʼlumotlari bilan sinxronlanadi."],"Моя статистика":["My statistics","Mening statistikam"],"Зикров":["Dhikr","Zikrlar"],"Азкаров":["Adhkar","Azkorlar"],"Активных дней":["Active days","Faol kunlar"],"Отчёт за период":["Period report","Davr hisoboti"],"Мои достижения":["My achievements","Mening yutuqlarim"],"Посмотреть":["View","Koʻrish"],"Безопасность и данные":["Security and data","Xavfsizlik va maʼlumotlar"],"Оформление":["Appearance","Koʻrinish"],"Тема приложения":["App theme","Ilova mavzusi"],"Светлая тема":["Light theme","Yorugʻ mavzu"],"Тёмная тема":["Dark theme","Qorongʻi mavzu"],"Как на устройстве":["System default","Qurilma sozlamasi"],"Звук и вибрация":["Sound and vibration","Ovoz va vibratsiya"],"Настройки отклика":["Feedback settings","Javob sozlamalari"],"Мягкая обратная связь при нажатиях, этапах зикра и завершении азкаров.":["Gentle feedback for taps, dhikr milestones and completed adhkar.","Bosishlar, zikr bosqichlari va azkor yakunida yumshoq signal."],"Звуковые эффекты":["Sound effects","Ovoz effektlari"],"Вибрация":["Vibration","Vibratsiya"],"Громкость звука":["Volume","Ovoz balandligi"],"Проверить звук и вибрацию":["Test sound and vibration","Ovoz va vibratsiyani tekshirish"],"Настройки звука и вибрации сохраняются на этом устройстве.":["Sound and vibration settings are saved on this device.","Ovoz va vibratsiya sozlamalari shu qurilmada saqlanadi."],"Начало нового дня":["Start of a new day","Yangi kun boshlanishi"],"Расписание и местоположение":["Schedule and location","Jadval va joylashuv"],"Новый дневной период начинается по расчётному времени Магриба. Расписание загружается автоматически по местоположению устройства.":["A new daily period begins at the calculated Maghrib time. The schedule loads automatically based on device location.","Yangi kun hisoblangan shom vaqtidan boshlanadi. Jadval qurilma joylashuviga qarab avtomatik yuklanadi."],"Определить по GPS":["Locate via GPS","GPS orqali aniqlash"],"Метод расчёта времени молитв":["Prayer time calculation method","Namoz vaqtini hisoblash usuli"],"ДУМ РФ (метод AlAdhan)":["Russia Muslim Spiritual Board (AlAdhan)","Rossiya musulmonlari idorasi (AlAdhan)"],"Мусульманская мировая лига":["Muslim World League","Musulmonlar jahon ligasi"],"Умм аль-Кура, Мекка":["Umm al-Qura, Makkah","Umm al-Quro, Makka"],"Египетское управление":["Egyptian General Authority","Misr boshqarmasi"],"Карачи":["Karachi","Karachi"],"Поправка для высоких широт":["High-latitude adjustment","Yuqori kengliklar uchun tuzatish"],"Середина ночи":["Middle of the night","Tun yarmi"],"Одна седьмая ночи":["One seventh of the night","Tunning yettidan biri"],"По углу":["Angle based","Burchak boʻyicha"],"Расчётное время необходимо сверять с расписанием местной мечети.":["Check calculated prayer times against your local mosque's schedule.","Hisoblangan vaqtlarni mahalliy masjid jadvali bilan solishtiring."],"Защита аккаунта":["Account security","Hisob himoyasi"],"Привязка email для сохранения доступа":["Link email to retain access","Kirishni saqlash uchun emailni bogʻlash"],"Проверяем статус аккаунта…":["Checking account status…","Hisob holati tekshirilmoqda…"],"Электронная почта":["Email","Elektron pochta"],"Отправить ссылку подтверждения":["Send verification link","Tasdiqlash havolasini yuborish"],"После подтверждения email текущий аккаунт и облачные данные сохранятся.":["Your current account and cloud data will be retained after email verification.","Email tasdiqlangach, joriy hisob va bulutdagi maʼlumotlar saqlanadi."],"Автоматические уведомления":["Automatic notifications","Avtomatik bildirishnomalar"],"Пять намазов и азкары":["Five prayers and adhkar","Besh vaqt namoz va azkorlar"],"Намазы и азкары":["Prayers and adhkar","Namozlar va azkorlar"],"Напоминания по вашему расписанию":["Reminders based on your schedule","Jadvalingiz boʻyicha eslatmalar"],"Включить уведомления":["Enable notifications","Bildirishnomalarni yoqish"],"Уведомления выключены.":["Notifications are off.","Bildirishnomalar oʻchirilgan."],"Данные приложения":["App data","Ilova maʼlumotlari"],"Хранение, синхронизация и обновления":["Storage, sync and updates","Saqlash, sinxronlash va yangilanishlar"],"Последнее обновление":["Last update","Oxirgi yangilanish"],"Хранение":["Storage","Saqlash"],"На устройстве + облако":["Device + cloud","Qurilma + bulut"],"Синхронизация":["Sync","Sinxronlash"],"Подключение…":["Connecting…","Ulanmoqda…"],"Офлайн-режим":["Offline mode","Oflayn rejim"],"Проверка…":["Checking…","Tekshirilmoqda…"],"Проверить обновления":["Check for updates","Yangilanishlarni tekshirish"],"Данные сохраняются на устройстве и синхронизируются с защищённым облаком. Уведомления привязаны к этому устройству.":["Data is stored on your device and synced to the secure cloud. Notifications are linked to this device.","Maʼlumotlar qurilmada saqlanadi va himoyalangan bulut bilan sinxronlanadi. Bildirishnomalar shu qurilmaga bogʻlangan."],"Обнулить текущие счётчики":["Reset current counters","Joriy hisoblagichlarni nolga tushirish"],"Помощь и обратная связь":["Help and feedback","Yordam va fikr-mulohaza"],"Сообщи об ошибке, предложи улучшение или задай вопрос. Обращение сохранится в службе поддержки Azkar.":["Report a bug, suggest an improvement or ask a question. Your request will be saved by Azkar support.","Xato haqida xabar bering, taklif yuboring yoki savol bering. Murojaatingiz Azkar yordam xizmatida saqlanadi."],"Написать в поддержку":["Contact support","Yordam xizmatiga yozish"],"Тема обращения":["Request topic","Murojaat mavzusi"],"Сообщить об ошибке":["Report a bug","Xato haqida xabar berish"],"Предложить улучшение":["Suggest an improvement","Taklif bildirish"],"Оставить жалобу":["Submit a complaint","Shikoyat yuborish"],"Задать вопрос":["Ask a question","Savol berish"],"Сообщение":["Message","Xabar"],"Контакт для ответа (необязательно)":["Contact for reply (optional)","Javob uchun aloqa (ixtiyoriy)"],"Скриншот (необязательно, до 3 МБ)":["Screenshot (optional, up to 3 MB)","Skrinshot (ixtiyoriy, 3 MB gacha)"],"Не указывай пароли, коды подтверждения и другие секретные данные.":["Do not include passwords, verification codes or other confidential data.","Parollar, tasdiqlash kodlari va boshqa maxfiy maʼlumotlarni yozmang."],"Отправить обращение":["Send request","Murojaatni yuborish"],"Установить на главный экран":["Install on home screen","Bosh ekranga oʻrnatish"],"Android и iPhone":["Android and iPhone","Android va iPhone"],"iPhone и iPad":["iPhone and iPad","iPhone va iPad"],"Установка через Safari":["Install using Safari","Safari orqali oʻrnatish"],"Добавь Azkar на экран «Домой» — тогда приложение будет открываться отдельно, как обычное приложение.":["Add Azkar to your home screen to open it like a regular app.","Azkarʼni bosh ekranga qoʻshing, shunda u oddiy ilova kabi alohida ochiladi."],"1. Открой Safari":["1. Open Safari","1. Safariʼni oching"],"Запусти именно Safari и перейди по адресу:":["Open Safari and go to:","Safariʼni ochib, quyidagi manzilga oʻting:"],"Копировать":["Copy","Nusxalash"],"В закладки":["Bookmarks","Xatchoʻplarga"],"Сообщения":["Messages","Xabarlar"],"Почта":["Mail","Pochta"],"2. Нажми «Поделиться»":["2. Tap Share","2. «Ulashish»ni bosing"],"Кнопка находится внизу Safari — квадрат со стрелкой вверх.":["The button is at the bottom of Safari: a square with an upward arrow.","Tugma Safari pastida: yuqoriga oʻqli kvadrat."],"✉　Отправить копию":["✉　Send a copy","✉　Nusxani yuborish"],"☆　Добавить закладку":["☆　Add bookmark","☆　Xatchoʻp qoʻshish"],"⊞　На экран «Домой»":["⊞　Add to Home Screen","⊞　Bosh ekranga qoʻshish"],"⌕　Найти на странице":["⌕　Find on page","⌕　Sahifadan qidirish"],"3. Выбери «На экран “Домой”»":["3. Choose Add to Home Screen","3. «Bosh ekranga qoʻshish»ni tanlang"],"Если пункта не видно, прокрути меню вниз.":["If the option is not visible, scroll down.","Band koʻrinmasa, menyuni pastga suring."],"4. Нажми «Добавить»":["4. Tap Add","4. «Qoʻshish»ni bosing"],"Подтверди название кнопкой «Добавить» вверху. Иконка приложения появится на экране «Домой».":["Confirm the name by tapping Add at the top. The app icon will appear on your home screen.","Yuqoridagi «Qoʻshish» tugmasi bilan nomni tasdiqlang. Ilova belgisi bosh ekranda paydo boʻladi."],"Важно: на iPhone/iPad устанавливай приложение через Safari, а на Android — через Google Chrome. Для Web Push на iPhone/iPad требуется iOS/iPadOS 16.4 или новее и запуск с иконки на экране «Домой».":["Important: use Safari on iPhone/iPad and Google Chrome on Android. Web Push on iPhone/iPad requires iOS/iPadOS 16.4 or newer and opening the app from the home screen.","Muhim: iPhone/iPadʼda Safari, Androidʼda Google Chromeʼdan foydalaning. iPhone/iPadʼda Web Push uchun iOS/iPadOS 16.4 yoki yangiroq versiya va ilovani bosh ekrandan ochish talab qilinadi."],"Установка через Google Chrome":["Install using Google Chrome","Google Chrome orqali oʻrnatish"],"На Android приложение можно добавить на главный экран. Для установки используй Google Chrome.":["On Android you can add the app to the home screen. Use Google Chrome to install it.","Androidʼda ilovani bosh ekranga qoʻshish mumkin. Oʻrnatish uchun Google Chromeʼdan foydalaning."],"1. Открой Google Chrome":["1. Open Google Chrome","1. Google Chromeʼni oching"],"Перейди на страницу приложения:":["Go to the app page:","Ilova sahifasiga oʻting:"],"Новая вкладка":["New tab","Yangi varaq"],"История":["History","Tarix"],"Установить приложение　↓":["Install app　↓","Ilovani oʻrnatish　↓"],"Настройки":["Settings","Sozlamalar"],"2. Открой меню Chrome":["2. Open Chrome menu","2. Chrome menyusini oching"],"Нажми на три точки ⋮ в правом верхнем углу браузера.":["Tap the three dots ⋮ in the upper-right corner of the browser.","Brauzerning yuqori oʻng burchagidagi uch nuqtani ⋮ bosing."],"Установить приложение?":["Install app?","Ilova oʻrnatilsinmi?"],"Установить":["Install","Oʻrnatish"],"3. Выбери «Установить приложение»":["3. Choose Install app","3. «Ilovani oʻrnatish»ni tanlang"],"Если такого пункта нет, выбери «Добавить на главный экран».":["If the option is missing, choose Add to Home Screen.","Bu band boʻlmasa, «Bosh ekranga qoʻshish»ni tanlang."],"4. Готово":["4. Done","4. Tayyor"],"Иконка «Azkar» появится на главном экране или в списке приложений.":["The Azkar icon will appear on the home screen or in the app list.","Azkar belgisi bosh ekranda yoki ilovalar roʻyxatida paydo boʻladi."],"Если Chrome предлагает только «Добавить на главный экран», используй этот пункт. Названия пунктов могут немного отличаться в зависимости от модели телефона и версии Android.":["If Chrome only offers Add to Home Screen, use that option. Menu labels may vary by device and Android version.","Chrome faqat «Bosh ekranga qoʻshish»ni taklif qilsa, shu bandni tanlang. Menyu nomlari telefon modeli va Android versiyasiga qarab farq qilishi mumkin."],"Azkar · Личные данные хранятся под твоим контролем":["Azkar · Your personal data stays under your control","Azkar · Shaxsiy maʼlumotlaringiz oʻz nazoratingizda"],"Доступно новое обновление":["New update available","Yangi yangilanish mavjud"],"В новой версии:":["In this version:","Yangi versiyada:"],"Позже":["Later","Keyinroq"],"Редактировать зикр":["Edit dhikr","Zikrni tahrirlash"],"Название зикра":["Dhikr name","Zikr nomi"],"Установить AZKAR":["Install AZKAR","AZKARʼni oʻrnatish"],"Добавь приложение на главный экран для быстрого доступа к азкарам.":["Add the app to the home screen for quick access to adhkar.","Azkorlarga tez kirish uchun ilovani bosh ekranga qoʻshing."],"Инструкция":["Instructions","Yoʻriqnoma"],"Установка выполняется с подтверждением на устройстве.":["Installation requires confirmation on your device.","Oʻrnatish qurilmada tasdiqlashni talab qiladi."],"Всего приглашено":["Total invited","Jami taklif qilinganlar"],"Твоя персональная ссылка":["Your personal link","Shaxsiy havolangiz"],"Копировать ссылку":["Copy link","Havolani nusxalash"],"Прочитано":["Read","Oʻqildi"],"Не прочитано":["Unread","Oʻqilmagan"],"Отметить прочтение":["Mark as read","Oʻqilgan deb belgilash"],"Добавленные тобой азкары":["Your custom adhkar","Siz qoʻshgan azkorlar"],"Здесь пока пусто. Добавь свой первый зикр.":["Nothing here yet. Add your first dhikr.","Hozircha boʻsh. Birinchi zikringizni qoʻshing."],"Онлайн":["Online","Onlayn"],"Офлайн":["Offline","Oflayn"],"Зикр":["Dhikr","Zikr"],"Фаджр":["Fajr","Bomdod"],"Восход":["Sunrise","Quyosh chiqishi"],"Зухр":["Dhuhr","Peshin"],"Аср":["Asr","Asr"],"Магриб":["Maghrib","Shom"],"Иша":["Isha","Xufton"],"Расписание не задано":["Schedule not set","Jadval belgilanmagan"],"Добавь местоположение в настройках приложения.":["Set your location in app settings.","Ilova sozlamalarida joylashuvni belgilang."],"Нет данных":["No data","Maʼlumot yoʻq"],"Приложение установлено":["App installed","Ilova oʻrnatilgan"],"Инструкция для iPhone и iPad":["Instructions for iPhone and iPad","iPhone va iPad uchun yoʻriqnoma"],"Установка одним нажатием":["One-tap installation","Bir bosishda oʻrnatish"],"AZKAR уже установлен.":["AZKAR is already installed.","AZKAR allaqachon oʻrnatilgan."],"Открой AZKAR с главного экрана.":["Open AZKAR from your home screen.","AZKARʼni bosh ekrandan oching."],"Нажми «Поделиться» в браузере → «На экран Домой» → «Добавить».":["Tap Share in your browser → Add to Home Screen → Add.","Brauzerda «Ulashish» → «Bosh ekranga qoʻshish» → «Qoʻshish»ni bosing."],"iPhone требует подтверждения через меню браузера.":["iPhone requires confirmation in the browser menu.","iPhone brauzer menyusida tasdiqlashni talab qiladi."],"Нажми «Установить» и подтверди системный запрос.":["Tap Install and confirm the system prompt.","«Oʻrnatish»ni bosing va tizim soʻrovini tasdiqlang."],"Иконка AZKAR появится на главном экране.":["The AZKAR icon will appear on the home screen.","AZKAR belgisi bosh ekranda paydo boʻladi."],"Браузер пока не предоставил автоматическую установку.":["Automatic installation is not available yet.","Avtomatik oʻrnatish hali mavjud emas."],"Открой обычную вкладку Chrome (не инкогнито), взаимодействуй со страницей и повтори попытку через 30 секунд. Если браузер разрешит установку, кнопка появится здесь.":["Open a regular Chrome tab (not Incognito), interact with the page and try again after 30 seconds. If installation becomes available, the button will appear here.","Chromeʼning oddiy varagʻini oching (inkognito emas), sahifadan foydalaning va 30 soniyadan keyin qayta urining. Oʻrnatish mumkin boʻlsa, tugma shu yerda chiqadi."],"Запрос на установку AZKAR принят":["AZKAR installation request accepted","AZKARʼni oʻrnatish soʻrovi qabul qilindi"],"Установка отменена. Можно повторить позже.":["Installation cancelled. Try again later.","Oʻrnatish bekor qilindi. Keyinroq urinib koʻring."],"Установка отменена. Повтори попытку, когда браузер разрешит установку.":["Installation cancelled. Try again when the browser allows installation.","Oʻrnatish bekor qilindi. Brauzer ruxsat berganda qayta urining."],"Не удалось открыть системное окно. Используй инструкцию.":["Could not open the system prompt. Use the instructions.","Tizim oynasi ochilmadi. Yoʻriqnomadan foydalaning."],"Загрузка приложения":["Loading app","Ilova yuklanmoqda"],"Переключить тему":["Switch theme","Mavzuni almashtirish"],"Рекламные предложения":["Sponsored offers","Reklama takliflari"],"Аят дня":["Verse of the day","Kun oyati"],"Например, Субханаллах":["E.g. Subhanallah","Masalan, Subhanalloh"],"Пречист Аллах":["Glory be to Allah","Alloh pokdir"],"Фильтр зикров":["Filter dhikr","Zikrlarni filtrlash"],"Раскрыть статистику за всё время":["Expand all-time statistics","Barcha vaqt statistikasini ochish"],"Свернуть статистику":["Collapse statistics","Statistikani yopish"],"Слова Ибн аль-Кайима":["Words of Ibn al-Qayyim","Ibn Qayyim soʻzlari"],"Компас направления киблы":["Qibla compass","Qibla kompasi"],"Вернуться в настройки":["Back to settings","Sozlamalarga qaytish"],"Вернуться в административную панель":["Back to admin panel","Administrator paneliga qaytish"],"Разделы панели администратора":["Admin panel sections","Administrator paneli boʻlimlari"],"Период аналитики":["Analytics period","Tahlil davri"],"Регистрации пользователей по дням":["User registrations by day","Kunlik roʻyxatdan oʻtishlar"],"Повторения зикров и азкаров, завершения по дням":["Daily dhikr and adhkar repetitions and completions","Kunlik zikr, azkor takrorlari va yakunlari"],"Число активных участников по дням":["Daily active participants","Kunlik faol ishtirokchilar"],"Поиск по email или ID пользователя":["Search by email or user ID","Email yoki foydalanuvchi ID boʻyicha qidirish"],"Поиск пользователей":["Search users","Foydalanuvchilarni qidirish"],"Фильтр обращений":["Filter requests","Murojaatlarni filtrlash"],"Тип контента":["Content type","Kontent turi"],"Название азкара":["Adhkar name","Azkor nomi"],"Перевод на русский":["Russian translation","Ruscha tarjima"],"Например: Бухари, Муслим":["E.g. Bukhari, Muslim","Masalan: Buxoriy, Muslim"],"Например: Новость AZKAR":["E.g. AZKAR news","Masalan: AZKAR yangiligi"],"Введите сообщение для пользователей":["Enter a message for users","Foydalanuvchilar uchun xabar kiriting"],"График показов рекламы за последние 14 дней":["Ad impressions over the last 14 days","Oxirgi 14 kun reklama koʻrishlari grafigi"],"Название кампании":["Campaign name","Kampaniya nomi"],"Краткое описание":["Short description","Qisqa tavsif"],"Период журнала":["Log period","Jurnal davri"],"Тип действий":["Action type","Harakat turi"],"Поиск по действию, администратору или деталям":["Search by action, administrator or details","Harakat, administrator yoki tafsilotlar boʻyicha qidirish"],"Поиск в журнале":["Search log","Jurnaldan qidirish"],"Профиль":["Profile","Profil"],"Как к тебе обращаться":["Your preferred name","Sizga qanday murojaat qilaylik"],"Достижения":["Achievements","Yutuqlar"],"Опиши ситуацию подробнее (не менее 10 символов)":["Describe the issue (at least 10 characters)","Vaziyatni batafsil yozing (kamida 10 belgi)"],"Email или Telegram":["Email or Telegram","Email yoki Telegram"],"Основная навигация":["Main navigation","Asosiy navigatsiya"],"Персональная ссылка для приглашения":["Personal invitation link","Shaxsiy taklif havolasi"],"Получено":["Earned","Olindi"],"Ещё впереди":["Not yet earned","Hali oldinda"],"Гостевой режим":["Guest mode","Mehmon rejimi"],"Гостевой аккаунт · привяжи email для восстановления":["Guest account · link email for recovery","Mehmon hisobi · tiklash uchun emailni bogʻlang"],"Подтверждённый аккаунт":["Verified account","Tasdiqlangan hisob"],"Локальный профиль":["Local profile","Mahalliy profil"],"Профиль обновлён":["Profile updated","Profil yangilandi"],"Имя профиля сохранено и добавлено в синхронизацию аккаунта.":["Profile name saved and included in account sync.","Profil ismi saqlandi va hisob sinxronlashiga qoʻshildi."],"Имя должно быть не длиннее 40 символов.":["Name must be no more than 40 characters.","Ism 40 belgidan oshmasligi kerak."],"Не удалось сохранить имя на устройстве.":["Could not save your name on this device.","Ismni qurilmada saqlab boʻlmadi."],"Звук включён.":["Sound enabled.","Ovoz yoqildi."],"Звук выключен.":["Sound disabled.","Ovoz oʻchirildi."],"Вибрация включена.":["Vibration enabled.","Vibratsiya yoqildi."],"Вибрация выключена.":["Vibration disabled.","Vibratsiya oʻchirildi."],"Включи звук или вибрацию":["Enable sound or vibration","Ovoz yoki vibratsiyani yoqing"],"Синхронизировано с облаком":["Synced to cloud","Bulut bilan sinxronlandi"],"На этом устройстве":["On this device","Shu qurilmada"],"Синхронизация…":["Syncing…","Sinxronlanmoqda…"],"Данные восстановлены из облака":["Data restored from cloud","Maʼlumotlar bulutdan tiklandi"],"Облако недоступно — данные сохранены на устройстве":["Cloud unavailable — data saved on device","Bulut mavjud emas — maʼlumotlar qurilmada saqlandi"],"Облачная синхронизация недоступна":["Cloud sync unavailable","Bulutli sinxronlash mavjud emas"],"Нет интернета":["No internet connection","Internet yoʻq"],"Сначала заверши предыдущий зикр":["Complete the previous dhikr first","Avval oldingi zikrni yakunlang"],"Удалить этот зикр и его счётчики?":["Delete this dhikr and its counters?","Ushbu zikr va hisoblagichlari oʻchirilsinmi?"],"Текущий круг за сегодня":["Current round today","Bugungi joriy davra"],"Добавить одно повторение":["Add one repetition","Bitta takror qoʻshish"],"Настроить зикр":["Configure dhikr","Zikrni sozlash"],"Не удалось отобразить азкары. Перезапусти приложение.":["Could not display adhkar. Restart the app.","Azkorlarni koʻrsatib boʻlmadi. Ilovani qayta ishga tushiring."],"Нет интернета. Личная статистика доступна по сохранённой истории.":["No internet. Personal statistics are available from saved history.","Internet yoʻq. Shaxsiy statistika saqlangan tarixdan olinadi."],"Получаем суммарные данные сообщества…":["Getting community totals…","Umumiy maʼlumotlar olinmoqda…"],"Не удалось загрузить общую статистику. Проверь интернет и открой этот раздел ещё раз.":["Could not load community statistics. Check your internet and reopen this section.","Umumiy statistika yuklanmadi. Internetni tekshiring va boʻlimni qayta oching."],"Шкалы показывают долю сегодняшних результатов в общих показателях.":["Bars show today's share of all-time totals.","Shkalalar bugungi natijalarning umumiy koʻrsatkichlardagi ulushini bildiradi."],"Создаём ссылку…":["Creating link…","Havola yaratilmoqda…"],"Ссылка появится при подключении к интернету":["The link will appear when connected to the internet","Internetga ulanganda havola chiqadi"],"Персональная ссылка скопирована":["Personal link copied","Shaxsiy havola nusxalandi"],"Не удалось скопировать ссылку":["Could not copy link","Havolani nusxalab boʻlmadi"],"Скопируй ссылку вручную":["Copy the link manually","Havolani qoʻlda nusxalang"],"Не удалось открыть меню отправки":["Could not open sharing menu","Ulashish menyusini ochib boʻlmadi"],"Не удалось загрузить приглашение":["Could not load invitation","Taklifni yuklab boʻlmadi"],"Угол рассчитан. Для поворота стрелки вместе с телефоном включи датчик компаса.":["Bearing calculated. Enable the compass sensor to rotate the arrow with your phone.","Burchak hisoblandi. Oʻq telefon bilan birga aylanishi uchun kompas sensorini yoqing."],"Компас активен. Поверни телефон так, чтобы стрелка указывала вверх.":["Compass active. Turn your phone so the arrow points upward.","Kompas faol. Oʻq yuqoriga qaraguncha telefonni aylantiring."],"Датчик компаса не поддерживается этим браузером. Используй угол относительно севера.":["Compass sensor is unsupported. Use the bearing from north.","Kompas sensori qoʻllanmaydi. Shimolga nisbatan burchakdan foydalaning."],"Доступ к датчикам не разрешён.":["Sensor access denied.","Sensorlarga ruxsat berilmagan."],"Ожидаем данные компаса… Держи телефон горизонтально.":["Waiting for compass data… Keep your phone flat.","Kompas maʼlumotlari kutilmoqda… Telefonni gorizontal tuting."],"Не удалось включить компас. Проверь разрешения браузера.":["Could not enable compass. Check browser permissions.","Kompasni yoqib boʻlmadi. Brauzer ruxsatlarini tekshiring."],"Геолокация не поддерживается этим браузером.":["Geolocation is unsupported by this browser.","Brauzer geolokatsiyani qoʻllamaydi."],"Нет доступа к геолокации. Разреши её в настройках браузера.":["Location access denied. Allow it in browser settings.","Joylashuvga ruxsat yoʻq. Brauzer sozlamalarida ruxsat bering."],"Не удалось определить местоположение. Проверь GPS и попробуй снова.":["Could not locate you. Check GPS and try again.","Joylashuv aniqlanmadi. GPSʼni tekshiring va qayta urining."],"Истекло время ожидания геолокации. Попробуй ещё раз.":["Location request timed out. Try again.","Joylashuvni aniqlash vaqti tugadi. Qayta urining."],"Не удалось определить местоположение.":["Could not determine location.","Joylashuvni aniqlab boʻlmadi."],"Письмо отправлено":["Email sent","Xat yuborildi"],"Повторить отправку":["Send again","Qayta yuborish"],"Введи корректный адрес электронной почты.":["Enter a valid email address.","Toʻgʻri email manzilini kiriting."],"Облачная авторизация пока недоступна.":["Cloud authentication is unavailable.","Bulutli autentifikatsiya mavjud emas."],"Запрашиваем подтверждение…":["Requesting verification…","Tasdiqlash soʻralmoqda…"],"Сессия не найдена. Перезагрузи приложение и повтори попытку.":["Session not found. Restart the app and try again.","Sessiya topilmadi. Ilovani qayta oching va urinib koʻring."],"Не удалось отправить письмо. Проверь адрес и попробуй снова.":["Could not send email. Check the address and try again.","Xat yuborilmadi. Manzilni tekshiring va qayta urining."],"Сейчас используется гостевой аккаунт. Привяжи подтверждённый email, чтобы иметь возможность восстановить доступ. Текущие данные сохранятся.":["You are using a guest account. Link a verified email to recover access. Your current data will be retained.","Mehmon hisobidan foydalanyapsiz. Kirishni tiklash uchun tasdiqlangan emailni bogʻlang. Joriy maʼlumotlar saqlanadi."],"Для этого аккаунта ещё не подтверждён постоянный способ входа.":["No permanent sign-in method has been verified for this account.","Bu hisob uchun doimiy kirish usuli hali tasdiqlanmagan."],"Не удалось проверить аккаунт. Повтори попытку при подключённом интернете.":["Could not check the account. Try again when online.","Hisobni tekshirib boʻlmadi. Internetga ulanib qayta urining."],"Аккаунт не найден. Проверь подключение к облаку.":["Account not found. Check cloud connection.","Hisob topilmadi. Bulutga ulanishni tekshiring."],"Сохраняем локальный прогресс азкаров в облако":["Saving local adhkar progress to cloud","Mahalliy azkor jarayoni bulutga saqlanmoqda"],"Отправляем…":["Sending…","Yuborilmoqda…"],"Отправлено":["Sent","Yuborildi"],"Передаём обращение в службу поддержки…":["Sending request to support…","Murojaat yordam xizmatiga yuborilmoqda…"],"Добавь немного больше подробностей (минимум 10 символов).":["Add more detail (at least 10 characters).","Batafsilroq yozing (kamida 10 belgi)."],"Можно прикрепить JPG, PNG или WebP размером до 3 МБ.":["Attach JPG, PNG or WebP up to 3 MB.","3 MB gacha JPG, PNG yoki WebP biriktiring."],"Ошибка отправки. Попробуй ещё раз.":["Sending failed. Try again.","Yuborish xatosi. Qayta urining."],"Не удалось отправить обращение. Проверь интернет и попробуй ещё раз.":["Could not send the request. Check internet and try again.","Murojaat yuborilmadi. Internetni tekshiring va qayta urining."],"Файл слишком большой.":["File is too large.","Fayl juda katta."],"Проверь тему, текст и прикреплённый файл.":["Check the topic, text and attachment.","Mavzu, matn va biriktirilgan faylni tekshiring."],"Установлена последняя версия":["Latest version installed","Eng soʻnggi versiya oʻrnatilgan"],"Проверка обновления завершена.":["Update check complete.","Yangilanish tekshiruvi tugadi."],"Сервис обновлений недоступен":["Update service unavailable","Yangilanish xizmati mavjud emas"],"Накопились обновления":["Multiple updates available","Bir nechta yangilanish mavjud"],"Улучшения стабильности и работы приложения":["App stability and performance improvements","Ilova barqarorligi va ishlashi yaxshilandi"],"Предыдущая":["Previous","Avvalgi"],"Новая":["New","Yangi"],"Повторить обновление":["Retry update","Yangilanishni takrorlash"],"Проверяем установленную версию…":["Checking installed version…","Oʻrnatilgan versiya tekshirilmoqda…"],"Не удалось установить обновление. Проверь интернет и повтори попытку.":["Update failed. Check your internet and try again.","Yangilanish oʻrnatilmadi. Internetni tekshiring va qayta urining."],"Офлайн-режим и проверка обновлений включены":["Offline mode and update checking enabled","Oflayn rejim va yangilanish tekshiruvi yoqilgan"],"Доступно обновление приложения":["App update available","Ilova yangilanishi mavjud"],"Не удалось включить офлайн-режим и автообновление":["Could not enable offline mode and automatic update checks","Oflayn rejim va avtomatik yangilanish tekshiruvi yoqilmadi"],"Обновление готово — новая версия будет использована при следующем запуске":["Update ready — the new version will be used on next launch","Yangilanish tayyor — yangi versiya keyingi ishga tushirishda qoʻllanadi"],"СубхьаналлохI":["Subhanallah","Subhanalloh"],"«Пречист Аллах»":["“Glory be to Allah”","«Alloh pokdir»"],"Ла илахIа иллалохI":["La ilaha illa Allah","La ilaha illalloh"],"«Нет божества, достойного поклонения, кроме Аллаха»":["“None is worthy of worship except Allah”","«Allohdan boshqa ibodatga loyiq iloh yoʻq»"],"АстагIфируллохI":["Astaghfirullah","Astagʻfirulloh"],"«Прошу прощения у Аллаха»":["“I seek Allah’s forgiveness”","«Allohdan magʻfirat soʻrayman»"],"АллахIу Акбар":["Allahu Akbar","Allohu akbar"],"«Аллах Велик»":["“Allah is the Greatest”","«Alloh eng buyukdir»"],"АльхIамдуллахI":["Alhamdulillah","Alhamdulillah"],"«Хвала Аллаху»":["“Praise be to Allah”","«Hamd Allohgadir»"],"Ла хьавла вала къуввата илла биллах1":["La hawla wa la quwwata illa billah","La havla va la quvvata illa billah"],"«Нет силы и мощи ни у кого, кроме Аллаха»":["“There is no might or power except through Allah”","«Kuch va quvvat faqat Alloh bilandir»"],"Субханаллах":["Subhanallah","Subhanalloh"],"Ля иляха илляллах":["La ilaha illa Allah","La ilaha illalloh"],"Астагфируллах":["Astaghfirullah","Astagʻfirulloh"],"Аллаху Акбар":["Allahu Akbar","Allohu akbar"],"Альхамдулиллях":["Alhamdulillah","Alhamdulillah"],"Бухари":["Bukhari","Buxoriy"],"Муслим":["Muslim","Muslim"],"Ахмад":["Ahmad","Ahmad"],"Абу Дауд":["Abu Dawud","Abu Dovud"],"Ахмад, Абу Дауд":["Ahmad, Abu Dawud","Ahmad, Abu Dovud"],"Ахмад, Ат-Тирмизи":["Ahmad, al-Tirmidhi","Ahmad, Termiziy"],"Ахмад, Абу Дауд, Ат-Тирмизи":["Ahmad, Abu Dawud, al-Tirmidhi","Ahmad, Abu Dovud, Termiziy"],"Ахмад, Ад-Дарими":["Ahmad, al-Darimi","Ahmad, Dorimiy"],"Ан-Насаи":["Al-Nasa’i","Nasoiy"],"Azkar.ru · сура Аль-Ихляс":["Azkar.ru · Al-Ikhlas","Azkar.ru · Ixlos surasi"],"Azkar.ru · сура Аль-Фаляк":["Azkar.ru · Al-Falaq","Azkar.ru · Falaq surasi"],"Azkar.ru · сура Ан-Нас":["Azkar.ru · An-Nas","Azkar.ru · Nos surasi"],"Бухари и Муслим · Azkar.ru":["Bukhari and Muslim · Azkar.ru","Buxoriy va Muslim · Azkar.ru"],"Сура «Аль-Ихляс»":["Surah Al-Ikhlas","Ixlos surasi"],"Сура «Аль-Фаляк»":["Surah Al-Falaq","Falaq surasi"],"Сура «Ан-Нас»":["Surah An-Nas","Nos surasi"],"Последние два аята суры «Аль-Бакара»":["Last two verses of Al-Baqarah","Baqara surasining oxirgi ikki oyati"],"О Аллах, Ты — Господь мой, и нет достойного поклонения, кроме Тебя, Ты создал меня, а я — Твой раб, и я буду хранить верность Тебе, пока у меня хватит сил. Прибегаю к Тебе от зла того, что я сделал, признаю милость, оказанную Тобой мне, и признаю грех свой. Прости же меня, ибо никто не прощает грехов, кроме Тебя!":["O Allah, You are my Lord. None is worthy of worship except You. You created me and I am Your servant, and I uphold Your covenant and promise as much as I can. I seek refuge in You from the evil of what I have done. I acknowledge Your favor upon me and acknowledge my sin. Forgive me, for none forgives sins except You.","Allohim, Sen mening Rabbimsan. Sendan boshqa ibodatga loyiq iloh yoʻq. Sen meni yaratding, men Sening bandangman. Qoʻlimdan kelganicha Senga bergan ahdim va vaʼdamga sodiqman. Qilgan ishlarimning yomonligidan Sening panohingga sigʻinaman. Menga bergan neʼmatlaringni va gunohimni eʼtirof etaman. Meni magʻfirat qil, chunki gunohlarni Sendan boshqa hech kim kechirmaydi."],"Аллахумма, Анта Рабби, ля иляха илля Анта, халякта-ни ва ана ‘абду-кя, ва ана ‘аля ‘ахди-кя ва ва‘ди-кя ма-стата‘ту. А‘узу би-кя мин шарри ма сана‘ту, абу‘у ля-кя би-ни‘мати-кя ‘аляййя, ва абу‘у би-занби, фа-гфир ли, фа-инна-ху ля йагфи-ру-з-зунуба илля Анта!":["Allāhumma anta rabbī, lā ilāha illā anta, khalaqtanī wa anā ʿabduka, wa anā ʿalā ʿahdika wa waʿdika mā istaṭaʿtu. Aʿūdhu bika min sharri mā ṣanaʿtu, abūʾu laka biniʿmatika ʿalayya, wa abūʾu bidhanbī, faghfir lī fa-innahu lā yaghfirudh-dhunūba illā anta.","Allohumma anta rabbi, la ilaha illa anta, xalaqtani va ana ʼabduka, va ana ʼala ʼahdika va vaʼdika ma istataʼtu. Aʼuzu bika min sharri ma sanaʼtu, abuʼu laka biniʼmatika ʼalayya, va abuʼu bizanbi, fagʻfir li fa-innahu la yagʻfiruz-zunuba illa anta."],"Нет достойного поклонения, кроме одного лишь Аллаха, у которого нет сотоварища. Ему принадлежит владычество, Ему хвала, Он всё может.":["None is worthy of worship except Allah alone, without partner. His is the dominion and His is the praise, and He has power over all things.","Yagona Allohdan boshqa ibodatga loyiq iloh yoʻq. Uning sherigi yoʻq. Mulk va hamd Unikidir. U har narsaga qodirdir."],"Ля иляха илля-Ллаху вахда-ху ля шарикя ля-ху, ля-ху-ль-мульку ва ля-ху-ль-хамду ва хуа ‘аля кулли шайин кадир.":["Lā ilāha illallāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu wa huwa ʿalā kulli shayʾin qadīr.","La ilaha illallohu vahdahu la sharika lah, lahul-mulku va lahul-hamdu va huva ʼala kulli shayʼin qadir."],"Пречист Аллах и хвала Ему.":["Glory and praise be to Allah.","Alloh pokdir va hamd Ungadir."],"Субхана-Ллахи ва би-хамди-хи.":["Subḥānallāhi wa biḥamdih.","Subhanallohi va bihamdih."],"Мы дожили до утра, и этим утром владычество принадлежит Аллаху и хвала Аллаху. Нет достойного поклонения, кроме одного лишь Аллаха, у которого нет сотоварища. Ему принадлежит владычество, Ему хвала, Он всё может. Господь мой, прошу Тебя о благе этого дня и того, что за ним последует, и прибегаю к Тебе от его зла и зла того, что за ним последует. Господь мой, прибегаю к Тебе от нерадения, старческой дряхлости, мучений в огне и мучений в могиле.":["We have entered the morning, and the dominion belongs to Allah this morning. Praise be to Allah. None is worthy of worship except Allah alone, without partner. His is the dominion and His is the praise, and He has power over all things. My Lord, I ask You for the good of this day and what follows it, and seek refuge in You from its evil and the evil that follows it. My Lord, I seek refuge in You from laziness and the evils of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave.","Tong ottirdik, bu tongda mulk Allohnikidir va hamd Allohgadir. Yagona Allohdan boshqa ibodatga loyiq iloh yoʻq, Uning sherigi yoʻq. Mulk va hamd Unikidir. U har narsaga qodirdir. Rabbim, bu kunning va undan keyingi kunlarning yaxshiligini Sendan soʻrayman. Bu kunning va undan keyingi kunlarning yomonligidan Senga sigʻinaman. Rabbim, dangasalik va keksalikning yomonligidan Senga sigʻinaman. Rabbim, doʻzax azobi va qabr azobidan Senga sigʻinaman."],"Асбахна ва асбаха-ль-мульку ли-Лляхи ва-ль-хамду ли-Лляхи, ля иляха илля Ллаху вахда-ху ля шарикя ля-ху, ля-ху-ль-мульку ва ля-ху-ль-хамду ва хуа ‘аля кулли шайин кадирун. Рабби, ас’алю-кя хайра ма фи хаза-ль-йауми ва хайра ма ба‘да-ху ва а‘узу би-кя мин шарри ма фи хаза-ль-йауми ва шарри ма ба‘да-ху. Рабби, а‘узу би-кя мин аль-кясали ва суи-ль-кибари, Рабби, а‘узу би-кя мин ‘азабин фи-н-нари ва ‘азабин фи-ль-кабри!":["Aṣbaḥnā wa aṣbaḥal-mulku lillāh, wal-ḥamdu lillāh. Lā ilāha illallāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu wa huwa ʿalā kulli shayʾin qadīr. Rabbi asʾaluka khayra mā fī hādhal-yawmi wa khayra mā baʿdah, wa aʿūdhu bika min sharri mā fī hādhal-yawmi wa sharri mā baʿdah. Rabbi aʿūdhu bika minal-kasali wa sūʾil-kibar. Rabbi aʿūdhu bika min ʿadhābin fin-nāri wa ʿadhābin fil-qabr.","Asbahna va asbahal-mulku lilloh, val-hamdu lilloh. La ilaha illallohu vahdahu la sharika lah, lahul-mulku va lahul-hamdu va huva ʼala kulli shayʼin qadir. Rabbi asʼaluka xayra ma fi hazal-yavmi va xayra ma baʼdah, va aʼuzu bika min sharri ma fi hazal-yavmi va sharri ma baʼdah. Rabbi aʼuzu bika minal-kasali va suʼil-kibar. Rabbi aʼuzu bika min ʼazabin fin-nari va ʼazabin fil-qabr."],"О Аллах, благодаря Тебе мы дожили до утра и благодаря Тебе мы дожили до вечера. Ты даёшь нам жизнь, и Ты лишаешь нас её, и Ты воскресишь нас для отчёта.":["O Allah, by You we enter the morning, by You we enter the evening, by You we live and by You we die, and to You is the resurrection.","Allohim, Sen bilan tong ottiramiz, Sen bilan kechga yetamiz, Sen bilan yashaymiz va Sen bilan vafot etamiz. Qayta tirilish Sengadir."],"Аллахумма, би-кя асбахна, ва би-кя амсайна, ва би-кя нахйа, ва би-кя наму-ту ва иляй-кя-н-нушуру.":["Allāhumma bika aṣbaḥnā, wa bika amsaynā, wa bika naḥyā, wa bika namūtu, wa ilaykan-nushūr.","Allohumma bika asbahna, va bika amsayna, va bika nahya, va bika namutu, va ilaykan-nushur."],"С именем Аллаха, с именем Которого ничто не причинит вред ни на земле, ни на небе, ведь Он — Слышащий, Знающий!":["In the name of Allah, with whose name nothing on earth or in heaven can cause harm. He is the All-Hearing, the All-Knowing.","Allohning nomi bilan. Uning nomi bilan yerda ham, osmonda ham hech narsa zarar yetkaza olmaydi. U eshituvchi va biluvchidir."],"Би-сми-Лляхи аллязи ля йадурру ма‘а исми-хи шайун фи-ль-арди ва ля фи-с-самаи ва хуа-с-Сами‘у-ль-‘Алиму.":["Bismillāhilladhī lā yaḍurru maʿa ismihi shayʾun fil-arḍi wa lā fis-samāʾi wa huwas-samīʿul-ʿalīm.","Bismillohillazi la yazurru maʼa ismihi shayʼun fil-arzi va la fis-samaʼi va huvas-samiʼul-ʼalim."],"О Аллах, я прошу Тебя о благополучии в этом мире и в мире ином; о прощении и благополучии в моей религии, мирских делах, семье и имуществе. Прикрой мои недостатки и огради меня от страха. Защити меня спереди, сзади, справа, слева и сверху. Прибегаю к Твоему величию от внезапной гибели снизу.":["O Allah, I ask You for well-being in this world and the Hereafter. O Allah, I ask You for pardon and well-being in my religion, worldly affairs, family and wealth. O Allah, conceal my faults and calm my fears. O Allah, protect me from before me, behind me, on my right, on my left and above me. I seek refuge in Your greatness from being suddenly destroyed from beneath me.","Allohim, Sendan dunyo va oxiratda ofiyat soʻrayman. Allohim, Sendan dinimda, dunyoviy ishlarimda, oilamda va molimda afv hamda ofiyat soʻrayman. Allohim, ayblarimni berkit va qoʻrquvlarimdan omon qil. Allohim, meni oldimdan, orqamdan, oʻngimdan, chapimdan va ustimdan asra. Ostimdan toʻsatdan halokatga uchrashdan Sening ulugʻliging bilan panoh soʻrayman."],"Аллахумма, инни асалю-кя-ль-афийата фи-д-дунья ва-ль-ахирати. Аллахумма, инни асалю-кя-ль-афуа ва-ль-афийата фи дини ва дуньяйа ва ахли ва мали. Аллахумма-стур ау рати ва амин рауати. Аллахумма-хфазни мин байни ядайя ва мин хальфи ва ан ямини ва ан шимали ва мин фауки, ва аузу би-азамати-кя ан угталя мин тахти.":["Allāhumma innī asʾalukal-ʿāfiyata fid-dunyā wal-ākhirah. Allāhumma innī asʾalukal-ʿafwa wal-ʿāfiyata fī dīnī wa dunyāya wa ahlī wa mālī. Allāhummastur ʿawrātī wa āmin rawʿātī. Allāhummaḥfaẓnī min bayni yadayya wa min khalfī wa ʿan yamīnī wa ʿan shimālī wa min fawqī, wa aʿūdhu biʿaẓamatika an ughtāla min taḥtī.","Allohumma inni asʼalukal-ʼafiyata fid-dunya val-axirah. Allohumma inni asʼalukal-ʼafva val-ʼafiyata fi dini va dunyaya va ahli va mali. Allohummastur ʼavrati va amin ravʼati. Allohummahfazni min bayni yadayya va min xalfi va ʼan yamini va ʼan shimali va min favqi, va aʼuzu biʼazamatika an ugʻtala min tahti."],"О Аллах, Знающий сокрытое и явное, Творец небес и земли, Господь и Владыка всего! Свидетельствую, что нет достойного поклонения, кроме Тебя. Прибегаю к Тебе от зла своей души, от зла шайтана и его многобожия, а также от того, чтобы причинить зло себе или другому мусульманину.":["O Allah, Knower of the unseen and the witnessed, Creator of the heavens and the earth, Lord and Sovereign of everything. I bear witness that none is worthy of worship except You. I seek refuge in You from the evil of my soul and from the evil of Satan and his shirk, and from committing evil against myself or bringing it upon a Muslim.","Allohim, gʻayb va oshkorni biluvchi, osmonlar va yerning Yaratuvchisi, barcha narsaning Rabbi va Podshohi! Sendan boshqa ibodatga loyiq iloh yoʻqligiga guvohlik beraman. Nafsimning yomonligidan, shaytonning yomonligi va shirkidan, oʻzimga yoki boshqa musulmonga yomonlik yetkazishdan Senga sigʻinaman."],"Аллахумма, Алима-ль-гайби ва-ш-шахадати, Фатыра-с-самавати ва-ль-арди, Рабба кулли шайин ва Малика-ху, ашхаду алля иляха илля Анта. Аузу би-кя мин шарри нафси ва мин шарри-ш-шайтани ва ширки-хи ва ан актарифа аля нафси суан ау аджурра-ху иля муслим.":["Allāhumma ʿālimal-ghaybi wash-shahādati, fāṭiras-samāwāti wal-arḍ, rabba kulli shayʾin wa malīkah, ashhadu an lā ilāha illā anta. Aʿūdhu bika min sharri nafsī wa min sharrish-shayṭāni wa shirkih, wa an aqtarifa ʿalā nafsī sūʾan aw ajurrahu ilā muslim.","Allohumma ʼalimal-gʻaybi vash-shahadati, fatiras-samavati val-arz, rabba kulli shayʼin va malikah, ashhadu an la ilaha illa anta. Aʼuzu bika min sharri nafsi va min sharrish-shaytani va shirkih, va an aqtarifa ʼala nafsi suʼan av ajurrahu ila muslim."],"Мы дожили до утра в лоне ислама, согласно слову искренности, исповедуя религию нашего пророка Мухаммада, мир ему и благословение Аллаха, и религию нашего отца Ибрахима — ханифа и мусульманина, который не был многобожником.":["We have entered the morning upon the natural disposition of Islam, upon the word of sincerity, upon the religion of our Prophet Muhammad, may Allah bless him and grant him peace, and upon the way of our father Ibrahim, a monotheist and Muslim who was not among the polytheists.","Islom fitrati, ixlos kalimasi, Paygʻambarimiz Muhammad sollallohu alayhi vasallamning dini va mushriklardan boʻlmagan, haq dinga yuzlangan musulmon otamiz Ibrohimning millati uzra tong ottirdik."],"Асбахна аля фитрати-ль-ислями ва аля калимати-ль-ихляси, ва аля дини набиййина Мухаммадин салля-Ллаху алейхи ва салляма, ва аля миллати абина Ибрахима ханифан муслиман ва ма кана миналь-мушрикин.":["Aṣbaḥnā ʿalā fiṭratil-islāmi wa ʿalā kalimatil-ikhlāṣi, wa ʿalā dīni nabiyyinā Muḥammadin ṣallallāhu ʿalayhi wa sallama, wa ʿalā millati abīnā Ibrāhīma ḥanīfan musliman wa mā kāna minal-mushrikīn.","Asbahna ʼala fitratil-islami va ʼala kalimatil-ixlasi, va ʼala dini nabiyyina Muhammadin sallallohu ʼalayhi va sallama, va ʼala millati abina Ibrahima hanifan musliman va ma kana minal-mushrikin."],"Доволен я Аллахом как Господом, исламом — как религией и Мухаммадом — как пророком!":["I am pleased with Allah as my Lord, Islam as my religion and Muhammad, may Allah bless him and grant him peace, as my prophet.","Allohni Rabbim, Islomni dinim va Muhammad sollallohu alayhi vasallamni paygʻambarim deb rozi boʻldim."],"Радийту би-Лляхи Раббан, ва би-ль-ислями динан, ва би-Мухаммадин салля-Ллаху алейхи ва салляма набийян.":["Raḍītu billāhi rabban, wa bil-islāmi dīnan, wa bi-Muḥammadin ṣallallāhu ʿalayhi wa sallama nabiyyan.","Razitu billohi rabban, va bil-islami dinan, va bi-Muhammadin sallallohu ʼalayhi va sallama nabiyyan."],"О Живой, о Вечносущий! Обращаюсь за помощью к Твоему милосердию. Приведи в порядок все мои дела и не предоставляй меня самому себе даже на мгновение.":["O Ever-Living, O Sustainer of all, by Your mercy I seek help. Set all my affairs right and do not leave me to myself even for the blink of an eye.","Ey abadiy Tirik, ey barcha narsani tutib turuvchi Zot! Rahmating bilan yordam soʻrayman. Barcha ishlarimni isloh qil va meni koʻz ochib yumguncha ham oʻz holimga tashlab qoʻyma."],"Йа Хаййу, йа Каййум, би-рахмати-кя астагису, аслих ли шаъни кулля-ху ва ля такильни иля нафси тарфата айнин.":["Yā Ḥayyu yā Qayyūm, biraḥmatika astaghīth, aṣliḥ lī shaʾnī kullahu wa lā takilnī ilā nafsī ṭarfata ʿayn.","Ya Ḥayyu ya Qayyum, birahmatika astagʻis, aslih li shaʼni kullahu va la takilni ila nafsi tarfata ʼayn."],"Пречист Аллах и хвала Ему столько раз, сколько существует Его творений, сколько угодно Ему, сколько весит Его трон и сколько чернил потребовалось бы для записи Его слов.":["Glory and praise be to Allah, as many times as the number of His creation, as much as pleases Him, as heavy as His Throne, and as much as the ink of His words.","Alloh yaratgan narsalar sonicha, Oʻzi rozi boʻlganicha, Arshining ogʻirligicha va kalimalarining siyohicha Allohga tasbeh va hamd aytaman."],"Субхана-Ллахи ва би-хамди-хи адада хальки-хи, ва рида нафси-хи, ва зината арши-хи, ва мидада калимати-хи.":["Subḥānallāhi wa biḥamdihi ʿadada khalqihi wa riḍā nafsihi wa zinata ʿarshihi wa midāda kalimātih.","Subhanallohi va bihamdihi ʼadada xalqihi va riza nafsihi va zinata ʼarshihi va midada kalimatih."],"Достаточно мне Аллаха. Нет достойного поклонения, кроме Него. На Него я уповаю, и Он — Господь великого трона.":["Allah is sufficient for me. None is worthy of worship except Him. In Him I place my trust, and He is the Lord of the mighty Throne.","Menga Alloh kifoya. Undan boshqa ibodatga loyiq iloh yoʻq. Unga tavakkul qildim. U ulugʻ Arshning Rabbidir."],"Хасбия-Ллаху, ля иляха илля хуа, алей-хи таваккяльту ва хуа Раббу-ль-арши-ль-азым.":["Ḥasbiyallāhu lā ilāha illā huwa, ʿalayhi tawakkaltu wa huwa rabbul-ʿarshil-ʿaẓīm.","Ḥasbiyallohu la ilaha illa huva, ʼalayhi tavakkaltu va huva rabbul-ʼarshil-ʼazim."],"Во имя Аллаха, Милостивого, Милующего. Скажи: «Он — Аллах Единый, Аллах Самодостаточный. Он не родил и не был рождён, и нет никого равного Ему».":["In the name of Allah, the Most Compassionate, the Most Merciful. Say: He is Allah, the One. Allah, the Self-Sufficient. He neither begets nor is born, and there is none equal to Him.","Mehribon va rahmli Alloh nomi bilan. Ayting: U Alloh yagonadir. Alloh behojatdir. U tugʻmagan va tugʻilmagan. Unga teng hech kim yoʻq."],"Куль хува-Ллаху ахад. Аллаху-с-самад. Лям ялид ва лям юляд. Ва лям якулляху куфуван ахад.":["Bismillāhir-raḥmānir-raḥīm. Qul huw-allāhu aḥad. Allāhuṣ-ṣamad. Lam yalid wa lam yūlad. Wa lam yakun lahu kufuwan aḥad.","Bismillohir-rahmanir-rahim. Qul huv-allohu ahad. Allohus-samad. Lam yalid va lam yulad. Wa lam yakun lahu kufuvan ahad."],"Во имя Аллаха, Милостивого, Милующего. Скажи: «Прибегаю к защите Господа рассвета от зла того, что Он сотворил, от зла мрака, когда он наступает, от зла колдуний, поплёвывающих на узлы, и от зла завистника, когда он завидует».":["In the name of Allah, the Most Compassionate, the Most Merciful. Say: I seek refuge in the Lord of daybreak from the evil of what He created, from the evil of darkness when it settles, from the evil of those who blow on knots, and from the evil of an envier when he envies.","Mehribon va rahmli Alloh nomi bilan. Ayting: Tong Rabbidan U yaratgan narsalarning yomonligidan, zulmat choʻkkandagi yomonlikdan, tugunlarga dam soluvchilarning yomonligidan va hasad qilgan hasadgoʻyning yomonligidan panoh soʻrayman."],"Куль аузу би-Рабби-ль-фаляк. Мин шарри ма халяк. Ва мин шарри гасикин иза вакаб. Ва мин шарри-н-наффасати филь-укад. Ва мин шарри хасидин иза хасад.":["Bismillāhir-raḥmānir-raḥīm. Qul aʿūdhu birabbil-falaq. Min sharri mā khalaq. Wa min sharri ghāsiqin idhā waqab. Wa min sharrin-naffāthāti fil-ʿuqad. Wa min sharri ḥāsidin idhā ḥasad.","Bismillohir-rahmanir-rahim. Qul aʼuzu birabbil-falaq. Min sharri ma xalaq. Wa min sharri gʻasiqin iza vaqab. Wa min sharrin-naffasati fil-ʼuqad. Wa min sharri hasidin iza hasad."],"Во имя Аллаха, Милостивого, Милующего. Скажи: «Прибегаю к защите Господа людей, Царя людей, Бога людей, от зла искусителя, исчезающего при поминании Аллаха, который наущает в груди людей и бывает из джиннов и людей».":["In the name of Allah, the Most Compassionate, the Most Merciful. Say: I seek refuge in the Lord of mankind, the King of mankind, the God of mankind, from the evil of the retreating whisperer who whispers into the hearts of mankind, from among jinn and mankind.","Mehribon va rahmli Alloh nomi bilan. Ayting: Insonlarning Rabbi, insonlarning Podshohi, insonlarning Ilohidan, insonlar qalbiga vasvasa soladigan, chekinuvchi vasvasachining yomonligidan — jinlar va insonlardan boʻlgan vasvasachidan panoh soʻrayman."],"Куль аузу би-Рабби-н-нас. Малики-н-нас. Иляхи-н-нас. Мин шарри-ль-васваси-ль-ханнас. Аллязи ювасвису фи судури-н-нас. Миналь-джиннати ва-н-нас.":["Bismillāhir-raḥmānir-raḥīm. Qul aʿūdhu birabbin-nās. Malikin-nās. Ilāhin-nās. Min sharril-waswāsil-khannās. Alladhī yuwaswisu fī ṣudūrin-nās. Minal-jinnati wan-nās.","Bismillohir-rahmanir-rahim. Qul aʼuzu birabbin-nas. Malikin-nas. Ilahin-nas. Min sharril-vasvasil-xannas. Allazi yuvasvisu fi sudurin-nas. Minal-jinnati van-nas."],"Прибегаю к совершенным словам Аллаха от зла того, что Он сотворил.":["I seek refuge in the perfect words of Allah from the evil of what He has created.","Allohning mukammal kalimalari bilan U yaratgan narsalarning yomonligidan panoh soʻrayman."],"А‘узу би-кялимати Лляхи-т-таммати мин шарри ма халяка.":["Aʿūdhu bikalimātillāhit-tāmmāti min sharri mā khalaq.","Aʼuzu bikalimatillohit-tammati min sharri ma xalaq."],"Мы дожили до вечера, и этим вечером владычество принадлежит Аллаху, и хвала Аллаху. Нет достойного поклонения, кроме одного лишь Аллаха, у которого нет сотоварища. Ему принадлежит владычество, Ему хвала, Он всё может. Господь мой, прошу Тебя о благе этой ночи и того, что за ней последует, и прибегаю к Тебе от её зла и зла того, что за ней последует. Господь мой, прибегаю к Тебе от нерадения, старческой дряхлости, мучений в огне и мучений в могиле.":["We have entered the evening, and the dominion belongs to Allah this evening. Praise be to Allah. None is worthy of worship except Allah alone, without partner. His is the dominion and His is the praise, and He has power over all things. My Lord, I ask You for the good of this night and what follows it, and seek refuge in You from its evil and the evil that follows it. My Lord, I seek refuge in You from laziness and the evils of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave.","Kechga yetdik, bu kechda mulk Allohnikidir va hamd Allohgadir. Yagona Allohdan boshqa ibodatga loyiq iloh yoʻq, Uning sherigi yoʻq. Mulk va hamd Unikidir. U har narsaga qodirdir. Rabbim, bu kechaning va undan keyingisining yaxshiligini Sendan soʻrayman. Bu kechaning va undan keyingisining yomonligidan Senga sigʻinaman. Rabbim, dangasalik va keksalikning yomonligidan Senga sigʻinaman. Rabbim, doʻzax azobi va qabr azobidan Senga sigʻinaman."],"Амсайна ва амса-ль-мульку ли-Лляхи ва-ль-хамду ли-Лляхи, ля иляха илля Ллаху вахда-ху ля шарикя ля-ху, ля-ху-ль-мульку ва ля-ху-ль-хамду ва хуа ‘аля кулли шайин кадирун. Рабби ас’алюкя хайра ма фи хазихи-ль-лейляти ва хайра ма ба‘адаха ва а‘узу бикя мин шарри ма фи хазихи-ль-лейляти ва шарри ма ба‘адаха. Рабби, а‘узу би-кя мин аль-кясали ва суи-ль-кибари, Рабби, а‘узу би-кя мин ‘азабин фи-н-нари ва ‘азабин фи-ль-кабри!":["Amsaynā wa amsal-mulku lillāh, wal-ḥamdu lillāh. Lā ilāha illallāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu wa huwa ʿalā kulli shayʾin qadīr. Rabbi asʾaluka khayra mā fī hādhihil-laylati wa khayra mā baʿdahā, wa aʿūdhu bika min sharri mā fī hādhihil-laylati wa sharri mā baʿdahā. Rabbi aʿūdhu bika minal-kasali wa sūʾil-kibar. Rabbi aʿūdhu bika min ʿadhābin fin-nāri wa ʿadhābin fil-qabr.","Amsayna va amsal-mulku lilloh, val-hamdu lilloh. La ilaha illallohu vahdahu la sharika lah, lahul-mulku va lahul-hamdu va huva ʼala kulli shayʼin qadir. Rabbi asʼaluka xayra ma fi hazihil-laylati va xayra ma baʼdaha, va aʼuzu bika min sharri ma fi hazihil-laylati va sharri ma baʼdaha. Rabbi aʼuzu bika minal-kasali va suʼil-kibar. Rabbi aʼuzu bika min ʼazabin fin-nari va ʼazabin fil-qabr."],"О Аллах, благодаря Тебе мы дожили до вечера. Ты даёшь нам жизнь, и Ты лишаешь нас её, и Ты воскресишь нас для отчёта.":["O Allah, by You we enter the evening, by You we live, by You we die, and to You is the final return.","Allohim, Sen bilan kechga yetamiz, Sen bilan yashaymiz va Sen bilan vafot etamiz. Qaytish Sengadir."],"Аллахума, би-ка амсайна, ва би-ка нахйа, ва би-ка намуту ва иляй-ка-ль-масыру.":["Allāhumma bika amsaynā, wa bika naḥyā, wa bika namūtu, wa ilaykal-maṣīr.","Allohumma bika amsayna, va bika nahya, va bika namutu, va ilaykal-masir."],"Би-сми-Лляхи аллязи ля йадурру маа исми-хи шайун филь-арди ва ля фис-самаи ва хуа-с-Самиу-ль-Алиму.":["Bismillāhilladhī lā yaḍurru maʿa ismihi shayʾun fil-arḍi wa lā fis-samāʾi wa huwas-samīʿul-ʿalīm.","Bismillohillazi la yazurru maʼa ismihi shayʼun fil-arzi va la fis-samaʼi va huvas-samiʼul-ʼalim."],"Посланник и верующие уверовали в ниспосланное ему от Господа. Все уверовали в Аллаха, Его ангелов, Писания и посланников. Они говорят: «Не делаем различий между Его посланниками». Они говорят: «Слушаем и повинуемся! Просим Твоего прощения, Господь наш, и к Тебе предстоит прибытие». Аллах не возлагает на человека сверх его возможностей. Ему достанется то, что он приобрёл, и против него будет то, что он приобрёл. Господь наш, не наказывай нас, если мы забыли или ошиблись. Не возлагай на нас бремя, которое возложил на предшественников. Не обременяй нас тем, что нам не под силу. Будь снисходителен к нам, прости нас и помилуй. Ты — наш Покровитель, помоги нам против неверующих людей.":["The Messenger believes in what has been revealed to him from his Lord, and so do the believers. All believe in Allah, His angels, His scriptures and His messengers. They say: We make no distinction between any of His messengers. And they say: We hear and obey. Your forgiveness, our Lord; to You is the final return. Allah does not burden a soul beyond its capacity. It will have the good it earns and bear the evil it earns. Our Lord, do not hold us to account if we forget or make a mistake. Our Lord, do not lay upon us a burden like that You laid upon those before us. Our Lord, do not burden us with what we cannot bear. Pardon us, forgive us and have mercy on us. You are our Protector, so help us against the disbelieving people.","Paygʻambar Rabbidan unga nozil qilingan narsaga iymon keltirdi, moʻminlar ham. Barchasi Allohga, Uning farishtalariga, kitoblariga va paygʻambarlariga iymon keltirdilar. Uning paygʻambarlaridan birortasini ajratmaymiz, dedilar. Eshitdik va itoat etdik. Rabbimiz, magʻfiratingni soʻraymiz. Qaytish Sengadir. Alloh hech bir jonga toqatidan tashqari yuk yuklamaydi. Qilgan yaxshiligi oʻz foydasiga, qilgan yomonligi oʻz zarariga. Rabbimiz, unutgan yoki xato qilgan boʻlsak, bizni jazolama. Rabbimiz, bizdan oldingilarga yuklaganing kabi ogʻir yukni bizga yuklama. Rabbimiz, toqatimiz yetmaydigan narsani bizga yuklama. Bizni afv et, magʻfirat qil va rahm qil. Sen bizning homiymizsan, bas, kofir qavm ustidan bizga yordam ber."],"Амана-р-расулю бима унзиля иляйхи мир-Раббихи валь-муъминун. Куллюн амана билляхи ва маляикатихи ва кутубихи ва русулихи, ля нуфаррику байна ахадим мир-русулих. Ва калю самиъна ва атаъна, гуфранака Раббана ва иляйкаль-масыр. Ля юкаллифуллаху нафсан илля вусаха. Ляха ма касабат ва алейха мактасабат. Раббана ля туахизна ин насина ау ахтаъна. Раббана ва ля тахмиль алейна исран кама хамальтаху аллязина мин каблина. Раббана ва ля тухаммильна ма ля таката ляна бих. Ваъфу анна, вагфир ляна, вархамна. Анта мавляна фансурна аля-ль-кавми-ль-кафирин.":["Āmanar-rasūlu bimā unzila ilayhi mir-rabbihi wal-muʾminūn. Kullun āmana billāhi wa malāʾikatihi wa kutubihi wa rusulih, lā nufarriqu bayna aḥadin mir-rusulih. Wa qālū samiʿnā wa aṭaʿnā, ghufrānaka rabbanā wa ilaykal-maṣīr. Lā yukallifullāhu nafsan illā wusʿahā, lahā mā kasabat wa ʿalayhā maktasabat. Rabbanā lā tuʾākhidhnā in nasīnā aw akhṭaʾnā. Rabbanā wa lā taḥmil ʿalaynā iṣran kamā ḥamaltahu ʿalal-ladhīna min qablinā. Rabbanā wa lā tuḥammilnā mā lā ṭāqata lanā bih. Waʿfu ʿannā, waghfir lanā, warḥamnā. Anta mawlānā fanṣurnā ʿalal-qawmil-kāfirīn.","Āmanar-rasulu bima unzila ilayhi mir-rabbihi val-muʼminun. Kullun amana billohi va malaʼikatihi va kutubihi va rusulih, la nufarriqu bayna ahadin mir-rusulih. Wa qalu samiʼna va ataʼna, gʻufranaka rabbana va ilaykal-masir. La yukallifullahu nafsan illa vusʼaha, laha ma kasabat va ʼalayha maktasabat. Rabbana la tuʼaxizna in nasina av axtaʼna. Rabbana va la tahmil ʼalayna isran kama hamaltahu ʼalal-lazina min qablina. Rabbana va la tuhammilna ma la taqata lana bih. Waʼfu ʼanna, vagʻfir lana, varhamna. Anta mavlana fansurna ʼalal-qavmil-kafirin."],"Утренний азкар №1":["Morning adhkar #1","Ertalabki azkor №1"],"Вечерний азкар №1":["Evening adhkar #1","Kechki azkor №1"],"Утренний азкар №2":["Morning adhkar #2","Ertalabki azkor №2"],"Вечерний азкар №2":["Evening adhkar #2","Kechki azkor №2"],"Утренний азкар №3":["Morning adhkar #3","Ertalabki azkor №3"],"Вечерний азкар №3":["Evening adhkar #3","Kechki azkor №3"],"Утренний азкар №4":["Morning adhkar #4","Ertalabki azkor №4"],"Вечерний азкар №4":["Evening adhkar #4","Kechki azkor №4"],"Утренний азкар №5":["Morning adhkar #5","Ertalabki azkor №5"],"Вечерний азкар №5":["Evening adhkar #5","Kechki azkor №5"],"Утренний азкар №6":["Morning adhkar #6","Ertalabki azkor №6"],"Вечерний азкар №6":["Evening adhkar #6","Kechki azkor №6"],"Утренний азкар №7":["Morning adhkar #7","Ertalabki azkor №7"],"Вечерний азкар №7":["Evening adhkar #7","Kechki azkor №7"],"Утренний азкар №8":["Morning adhkar #8","Ertalabki azkor №8"],"Вечерний азкар №8":["Evening adhkar #8","Kechki azkor №8"],"Утренний азкар №9":["Morning adhkar #9","Ertalabki azkor №9"],"Вечерний азкар №9":["Evening adhkar #9","Kechki azkor №9"],"Утренний азкар №10":["Morning adhkar #10","Ertalabki azkor №10"],"Вечерний азкар №10":["Evening adhkar #10","Kechki azkor №10"],"Утренний азкар №11":["Morning adhkar #11","Ertalabki azkor №11"],"Вечерний азкар №11":["Evening adhkar #11","Kechki azkor №11"],"Утренний азкар №12":["Morning adhkar #12","Ertalabki azkor №12"],"Вечерний азкар №12":["Evening adhkar #12","Kechki azkor №12"],"Утренний азкар №13":["Morning adhkar #13","Ertalabki azkor №13"],"Вечерний азкар №13":["Evening adhkar #13","Kechki azkor №13"],"Ошибка приложения:":["App error:","Ilova xatosi:"],"неизвестная ошибка":["unknown error","nomaʼlum xato"],"Неизвестная ошибка":["Unknown error","Nomaʼlum xato"],"Вс":["Sun","Yak"],"Пн":["Mon","Dush"],"Вт":["Tue","Sesh"],"Ср":["Wed","Chor"],"Чт":["Thu","Pay"],"Пт":["Fri","Jum"],"Сб":["Sat","Shan"],"СубханаЛлах":["Subhanallah","Subhanalloh"],"Это устройство или браузер не поддерживает вибрацию в веб-приложениях. На iPhone в Safari/PWA эта функция обычно недоступна.":["This device or browser does not support vibration in web apps. On iPhone in Safari/PWA, this feature is usually unavailable.","Qurilma yoki brauzer veb-ilovalarda vibratsiyani qoʻllamaydi. iPhone Safari/PWAʼda bu funksiya odatda mavjud emas."],"Звук проверен. Вибрация не поддерживается этим браузером или устройством.":["Sound tested. Vibration is not supported on this browser or device.","Ovoz tekshirildi. Brauzer yoki qurilma vibratsiyani qoʻllamaydi."],"Некорректная резервная копия":["Invalid backup","Notoʻgʻri zaxira nusxasi"],"Облачная синхронизация ещё не готова":["Cloud sync is not ready yet","Bulutli sinxronlash hali tayyor emas"],"Не удалось создать персональную ссылку":["Could not create personal link","Shaxsiy havola yaratilmadi"],"Активные push-подписки":["Active push subscriptions","Faol push obunalari"],"Опубликовано азкаров":["Published adhkar","Nashr qilingan azkorlar"],"Черновики":["Drafts","Qoralamalar"],"Загружаем настройки…":["Loading settings…","Sozlamalar yuklanmoqda…"],"Настройки ещё не изменялись":["Settings have not been changed yet","Sozlamalar hali oʻzgartirilmagan"],"Настройки загружены":["Settings loaded","Sozlamalar yuklandi"],"Не удалось загрузить настройки":["Could not load settings","Sozlamalar yuklanmadi"],"Сохраняем…":["Saving…","Saqlanmoqda…"],"Нельзя отключить все основные разделы одновременно":["Cannot disable all main sections at once","Barcha asosiy boʻlimlarni bir vaqtda oʻchirib boʻlmaydi"],"Настройки сохранены":["Settings saved","Sozlamalar saqlandi"],"Не удалось сохранить настройки":["Could not save settings","Sozlamalar saqlanmadi"],"Уникальные показы":["Unique impressions","Noyob koʻrishlar"],"Уникальные переходы":["Unique clicks","Noyob bosishlar"],"ошибка":["error","xato"],"Загружаем кампании…":["Loading campaigns…","Kampaniyalar yuklanmoqda…"],"История пока пуста":["History is empty","Tarix hozircha boʻsh"],"В архиве":["Archived","Arxivda"],"Активна":["Active","Faol"],"Завершена":["Completed","Yakunlangan"],"Выключена":["Disabled","Oʻchirilgan"],"без даты начала":["no start date","boshlanish sanasi yoʻq"],"без даты окончания":["no end date","tugash sanasi yoʻq"],"Не удалось загрузить кампании":["Could not load campaigns","Kampaniyalar yuklanmadi"],"Восстановление кампании":["Restore campaign","Kampaniyani tiklash"],"Редактирование кампании":["Edit campaign","Kampaniyani tahrirlash"],"Восстановить кампанию":["Restore campaign","Kampaniyani tiklash"],"Сохранить изменения":["Save changes","Oʻzgarishlarni saqlash"],"Укажите корректную ссылку, начинающуюся с http:// или https://":["Enter a valid link starting with http:// or https://","http:// yoki https:// bilan boshlanuvchi toʻgʻri havolani kiriting"],"Укажите название и ссылку перехода":["Enter a name and destination link","Nom va oʻtish havolasini kiriting"],"Кампания сохранена":["Campaign saved","Kampaniya saqlandi"],"Не удалось сохранить кампанию":["Could not save campaign","Kampaniya saqlanmadi"],"Не удалось архивировать кампанию":["Could not archive campaign","Kampaniya arxivlanmadi"],"Первичная настройка владельца":["Initial owner setup","Egasining dastlabki sozlamalari"],"Изменение роли администратора":["Admin role change","Administrator roli oʻzgartirildi"],"Отзыв доступа администратора":["Admin access revoked","Administrator ruxsati bekor qilindi"],"Сохранение материала":["Content saved","Material saqlandi"],"Архивация материала":["Content archived","Material arxivlandi"],"Изменение статуса обращения":["Request status changed","Murojaat holati oʻzgartirildi"],"Действие":["Action","Harakat"],"Загружаем журнал…":["Loading log…","Jurnal yuklanmoqda…"],"Не удалось загрузить журнал":["Could not load log","Jurnal yuklanmadi"],"Системное действие":["System action","Tizim harakati"],"Всего установок и сессий":["Total installs and sessions","Jami oʻrnatishlar va sessiyalar"],"Зарегистрированные аккаунты":["Registered accounts","Roʻyxatdan oʻtgan hisoblar"],"Гостевые аккаунты":["Guest accounts","Mehmon hisoblari"],"Активные сегодня":["Active today","Bugun faol"],"Новые регистрации сегодня":["New registrations today","Bugungi yangi roʻyxatdan oʻtishlar"],"Новые за 7 дней":["New in 7 days","7 kundagi yangilar"],"Активные за 7 дней":["Active in 7 days","7 kundagi faollar"],"Повторения зикров · 7 дней":["Dhikr repetitions · 7 days","Zikr takrorlari · 7 kun"],"Повторения азкаров · 7 дней":["Adhkar repetitions · 7 days","Azkor takrorlari · 7 kun"],"Завершённые наборы азкаров · 7 дней":["Completed adhkar sets · 7 days","Yakunlangan azkor toʻplamlari · 7 kun"],"Переходы по приглашениям":["Invitation clicks","Taklif havolasi bosishlari"],"Аккаунт без email":["Account without email","Emailsiz hisob"],"Активен":["Active","Faol"],"Отозван":["Revoked","Bekor qilingan"],"Загружаем обращения…":["Loading requests…","Murojaatlar yuklanmoqda…"],"Обращений в этой категории пока нет":["No requests in this category yet","Bu toifada hozircha murojaatlar yoʻq"],"Ошибка":["Error","Xato"],"Предложение":["Suggestion","Taklif"],"Жалоба":["Complaint","Shikoyat"],"Вопрос":["Question","Savol"],"Новое":["New","Yangi"],"Решено":["Resolved","Hal qilingan"],"Не удалось загрузить обращения":["Could not load requests","Murojaatlar yuklanmadi"],"Статус обращения обновлён":["Request status updated","Murojaat holati yangilandi"],"Не удалось обновить статус":["Could not update status","Holat yangilanmadi"],"Загружаем пользователей…":["Loading users…","Foydalanuvchilar yuklanmoqda…"],"Пользователи не найдены":["No users found","Foydalanuvchilar topilmadi"],"Ещё не входил":["Not signed in yet","Hali kirmagan"],"Анонимный пользователь":["Anonymous user","Anonim foydalanuvchi"],"Не удалось загрузить пользователей":["Could not load users","Foydalanuvchilar yuklanmadi"],"Получатели: проверяем активные подписки…":["Recipients: checking active subscriptions…","Qabul qiluvchilar: faol obunalar tekshirilmoqda…"],"Не удалось проверить получателей":["Could not check recipients","Qabul qiluvchilar tekshirilmadi"],"Количество получателей временно недоступно":["Recipient count is temporarily unavailable","Qabul qiluvchilar soni vaqtincha mavjud emas"],"Заполни заголовок и текст уведомления":["Enter notification title and message","Bildirishnoma sarlavhasi va matnini kiriting"],"Укажи внутренний адрес приложения":["Enter an internal app address","Ilova ichki manzilini kiriting"],"Отправить уведомление на устройства с активной подпиской (до 5000)?":["Send to devices with active subscriptions (up to 5,000)?","Faol obunali qurilmalarga (5000 tagacha) yuborilsinmi?"],"Выполняется рассылка…":["Broadcast in progress…","Xabarlar yuborilmoqda…"],"Не удалось выполнить рассылку":["Could not send broadcast","Xabarlar yuborilmadi"],"Рассылка завершена":["Broadcast completed","Xabarlar yuborildi"],"Ошибка отправки уведомлений":["Notification sending error","Bildirishnoma yuborish xatosi"],"Не удалось отправить уведомления":["Could not send notifications","Bildirishnomalar yuborilmadi"],"Убрать этого участника из команды AZKAR?":["Remove this member from the AZKAR team?","Bu aʼzo AZKAR jamoasidan chiqarilsinmi?"],"Доступ администратора отозван":["Admin access revoked","Administrator ruxsati bekor qilindi"],"Не удалось изменить права":["Could not change permissions","Ruxsatlar oʻzgartirilmadi"],"Укажи корректный email":["Enter a valid email","Toʻgʻri email kiriting"],"Добавляем…":["Adding…","Qoʻshilmoqda…"],"Не удалось назначить роль":["Could not assign role","Rol belgilanmadi"],"Этот раздел временно отключён":["This section is temporarily disabled","Bu boʻlim vaqtincha oʻchirilgan"],"Укажи название и цель больше нуля":["Enter a name and a goal greater than zero","Nom va noldan katta maqsadni kiriting"],"Проверь название и цель повторений":["Check the name and repetition goal","Nom va takrorlash maqsadini tekshiring"],"Зикр обновлён":["Dhikr updated","Zikr yangilandi"],"Настройки сохранены. Переподключи уведомления для обновления расписания на сервере.":["Settings saved. Reconnect notifications to update the server schedule.","Sozlamalar saqlandi. Serverdagi jadvalni yangilash uchun bildirishnomalarni qayta ulang."],"Загружаем расчётное расписание…":["Loading calculated schedule…","Hisoblangan jadval yuklanmoqda…"],"Расписание обновлено":["Schedule updated","Jadval yangilandi"],"Не удалось загрузить расписание. Проверь доступ к геолокации и подключение к интернету.":["Could not load schedule. Check location access and internet connection.","Jadval yuklanmadi. Joylashuv ruxsati va internetni tekshiring."],"Ошибка загрузки расписания":["Schedule loading error","Jadvalni yuklash xatosi"],"Геолокация недоступна":["Geolocation unavailable","Geolokatsiya mavjud emas"],"Запрашиваем разрешение на геолокацию…":["Requesting location permission…","Joylashuv ruxsati soʻralmoqda…"],"Доступ к геолокации не получен. Разреши геолокацию и повтори попытку.":["Location permission not granted. Allow location and try again.","Joylashuvga ruxsat berilmagan. Ruxsat bering va qayta urining."],"Не удалось определить местоположение":["Could not determine location","Joylashuv aniqlanmadi"],"Включить светлую тему":["Enable light theme","Yorugʻ mavzuni yoqish"],"Включить тёмную тему":["Enable dark theme","Qorongʻi mavzuni yoqish"],"Публичный каталог азкаров неполный":["Public adhkar catalog is incomplete","Ommaviy azkor katalogi toʻliq emas"],"запись":["entry","yozuv"],"записей":["entries","yozuv"],"азкаров":["adhkar","azkorlar"],"Опубликован":["Published","Nashr qilingan"],"Черновик":["Draft","Qoralama"],"Загружаем каталог…":["Loading catalog…","Katalog yuklanmoqda…"],"Не удалось загрузить каталог":["Could not load catalog","Katalog yuklanmadi"],"Редактирование":["Editing","Tahrirlash"],"Новая запись":["New entry","Yangi yozuv"],"Заполни название, арабский текст и перевод":["Enter name, Arabic text and translation","Nom, arabcha matn va tarjimani kiriting"],"Азкар сохранён":["Adhkar saved","Azkor saqlandi"],"Не удалось сохранить азкар":["Could not save adhkar","Azkor saqlanmadi"],"Снять этот азкар с публикации? История чтения пользователей останется сохранённой.":["Unpublish this adhkar? Users' reading history will be retained.","Ushbu azkor nashrdan olinsinmi? Foydalanuvchilarning oʻqish tarixi saqlanadi."],"Азкар снят с публикации":["Adhkar unpublished","Azkor nashrdan olindi"],"Не удалось снять с публикации":["Could not unpublish","Nashrdan olib boʻlmadi"],"Сервер не вернул публичный Push-ключ.":["The server did not return a public push key.","Server ommaviy push kalitini qaytarmadi."],"Выключить уведомления":["Disable notifications","Bildirishnomalarni oʻchirish"],"Этот браузер не поддерживает Web Push. Открой установленное приложение на современном устройстве.":["This browser does not support Web Push. Open the installed app on a compatible device.","Brauzer Web Pushʼni qoʻllamaydi. Ilovani mos qurilmada oʻrnatib oching."],"На iPhone Web Push работает только в приложении, добавленном на экран «Домой». Открой приложение с иконки на экране «Домой», не во вкладке Safari.":["On iPhone, Web Push works only in the home-screen app. Open the app from its home-screen icon, not a Safari tab.","iPhoneʼda Web Push faqat bosh ekranga qoʻshilgan ilovada ishlaydi. Safari varagʻidan emas, bosh ekrandagi belgidan oching."],"подготовка":["preparation","tayyorgarlik"],"Подготавливаем восстановление уведомлений…":["Preparing to restore notifications…","Bildirishnomalarni tiklashga tayyorlanmoqda…"],"Не удалось подготовить Push-службу. Проверь интернет и повтори попытку.":["Could not prepare push service. Check internet and try again.","Push xizmati tayyorlanmadi. Internetni tekshiring va qayta urining."],"разрешение уведомлений":["notification permission","bildirishnoma ruxsati"],"Запрашиваем разрешение на уведомления…":["Requesting notification permission…","Bildirishnoma ruxsati soʻralmoqda…"],"Разрешение на уведомления не получено. Разреши их в настройках iPhone.":["Notification permission not granted. Allow notifications in iPhone settings.","Bildirishnomalarga ruxsat berilmagan. iPhone sozlamalarida ruxsat bering."],"создание Push-подписки":["creating push subscription","push obunasi yaratilmoqda"],"Разрешение получено. Создаём Push-подписку на устройстве…":["Permission granted. Creating push subscription on device…","Ruxsat berildi. Qurilmada push obunasi yaratilmoqda…"],"iPhone не завершил создание Push-подписки за 20 секунд. Проверь, что приложение открыто с иконки на экране «Домой», и повтори попытку.":["iPhone did not finish creating the push subscription within 20 seconds. Open the app from its home-screen icon and try again.","iPhone 20 soniya ichida push obunasini yaratmadi. Ilovani bosh ekrandagi belgidan oching va qayta urining."],"определение местоположения":["determining location","joylashuvni aniqlash"],"Браузер не предоставляет доступ к геолокации.":["Browser does not provide location access.","Brauzer joylashuvga ruxsat bermaydi."],"Подписка создана. Определяем местоположение для расчёта времени намазов…":["Subscription created. Finding location to calculate prayer times…","Obuna yaratildi. Namoz vaqtlarini hisoblash uchun joylashuv aniqlanmoqda…"],"Не удалось определить местоположение за 20 секунд.":["Could not determine location within 20 seconds.","20 soniyada joylashuv aniqlanmadi."],"Не удалось сохранить координаты. Разреши доступ к геолокации и повтори попытку.":["Could not save coordinates. Allow location access and try again.","Koordinatalar saqlanmadi. Joylashuvga ruxsat bering va qayta urining."],"проверка расписания внутри приложения":["checking schedule in app","ilovadagi jadvalni tekshirish"],"Обновляем расписание намазов для сохранённого местоположения…":["Updating prayer schedule for the saved location…","Saqlangan joylashuv uchun namoz jadvali yangilanmoqda…"],"Не удалось получить актуальное расписание. Проверь интернет и доступ к геолокации во вкладке «Намаз».":["Could not get the current schedule. Check internet and location access in the Prayer tab.","Joriy jadval olinmadi. Namoz boʻlimida internet va joylashuv ruxsatini tekshiring."],"регистрация устройства":["device registration","qurilmani roʻyxatdan oʻtkazish"],"Регистрируем Push-подписку на сервере…":["Registering push subscription on server…","Push obunasi serverda roʻyxatdan oʻtkazilmoqda…"],"Сервер не ответил при регистрации устройства за 20 секунд.":["Server did not respond within 20 seconds during device registration.","Qurilmani roʻyxatdan oʻtkazishda server 20 soniyada javob bermadi."],"Уведомления о пяти намазах включены. На Фаджр и Аср также приходят напоминания об азкарах.":["Notifications for five prayers are enabled. Adhkar reminders also arrive at Fajr and Asr.","Besh vaqt namoz bildirishnomalari yoqildi. Bomdod va asrda azkor eslatmalari ham keladi."],"Автоматические уведомления включены":["Automatic notifications enabled","Avtomatik bildirishnomalar yoqildi"],"Доступ к местоположению запрещён. Разреши геолокацию в настройках устройства.":["Location access denied. Allow location in device settings.","Joylashuvga ruxsat yoʻq. Qurilma sozlamalarida geolokatsiyaga ruxsat bering."],"Настройка уведомлений не завершена":["Notification setup incomplete","Bildirishnomalarni sozlash tugallanmagan"],"Отключаем уведомления…":["Disabling notifications…","Bildirishnomalar oʻchirilmoqda…"],"Автоматические уведомления отключены.":["Automatic notifications disabled.","Avtomatik bildirishnomalar oʻchirildi."],"Уведомления отключены":["Notifications disabled","Bildirishnomalar oʻchirildi"],"Уведомления запрещены в настройках устройства. Разреши их, чтобы восстановить напоминания.":["Notifications are blocked in device settings. Allow them to restore reminders.","Qurilma sozlamalarida bildirishnomalar taqiqlangan. Eslatmalarni tiklash uchun ruxsat bering."],"Разрешение на уведомления больше не выдано. Проверь настройки уведомлений устройства.":["Notification permission is no longer granted. Check device notification settings.","Bildirishnomalarga ruxsat endi mavjud emas. Qurilma sozlamalarini tekshiring."],"Уведомления выключены. Их можно включить в любой момент.":["Notifications are off. You can enable them at any time.","Bildirishnomalar oʻchirilgan. Istalgan vaqtda yoqish mumkin."],"Проверяем и восстанавливаем Push-подписку…":["Checking and restoring push subscription…","Push obunasi tekshirilmoqda va tiklanmoqda…"],"Не удалось подготовить уведомления за 20 секунд.":["Could not prepare notifications within 20 seconds.","Bildirishnomalar 20 soniyada tayyorlanmadi."],"Не удалось проверить Push-подписку. Проверь интернет и повтори попытку позже.":["Could not check push subscription. Check internet and try later.","Push obunasi tekshirilmadi. Internetni tekshiring va keyinroq urining."],"Браузер не разрешил автоматически восстановить подписку.":["Browser did not allow automatic subscription restoration.","Brauzer obunani avtomatik tiklashga ruxsat bermadi."],"Разрешение на уведомления сохранено, но подписка устройства отсутствует. Нажми «Включить уведомления» для восстановления.":["Notification permission is saved but the device subscription is missing. Tap Enable notifications to restore it.","Bildirishnoma ruxsati saqlangan, ammo qurilma obunasi yoʻq. Tiklash uchun «Bildirishnomalarni yoqish»ni bosing."],"Push-подписка устройства найдена. Для восстановления расписания открой вкладку «Намаз» и укажи местоположение.":["Device push subscription found. To restore schedule, open Prayer and set your location.","Qurilmaning push obunasi topildi. Jadvalni tiklash uchun Namoz boʻlimida joylashuvni belgilang."],"Подписка найдена. Обновляем расписание без повторного запроса разрешения…":["Subscription found. Updating schedule without requesting permission again…","Obuna topildi. Qayta ruxsat soʻramasdan jadval yangilanmoqda…"],"Подписка устройства сохранена, но актуальное расписание не удалось обновить. Проверь интернет и повтори попытку.":["Device subscription saved but schedule could not be updated. Check internet and try again.","Qurilma obunasi saqlangan, ammo jadval yangilanmadi. Internetni tekshiring va qayta urining."],"Сервер не ответил при восстановлении Push-подписки за 20 секунд.":["Server did not respond within 20 seconds while restoring push subscription.","Push obunasini tiklashda server 20 soniyada javob bermadi."],"Уведомления о пяти намазах подключены и проверены. На Фаджр и Аср также приходят напоминания об азкарах.":["Notifications for five prayers are connected and verified. Adhkar reminders also arrive at Fajr and Asr.","Besh vaqt namoz bildirishnomalari ulandi va tekshirildi. Bomdod va asrda azkor eslatmalari ham keladi."],"Обнулить все счётчики за текущий период? История прошлых периодов останется.":["Reset all counters for the current period? Previous periods will be retained.","Joriy davrdagi barcha hisoblagichlar nolga tushirilsinmi? Oldingi davrlar tarixi saqlanadi."],"Текущий период обнулён":["Current period reset","Joriy davr nolga tushirildi"],"Определяется":["Determining","Aniqlanmoqda"],"Дата не сохранена":["Date not saved","Sana saqlanmagan"],"Зикры и азкары":["Dhikr and adhkar","Zikr va azkorlar"],"Расписание и время":["Schedule and time","Jadval va vaqt"],"Типографика":["Typography","Tipografiya"],"Адаптация интерфейса":["Interface adaptation","Interfeysni moslash"],"Иконки":["Icons","Belgilar"],"Оформление списка":["List appearance","Roʻyxat koʻrinishi"],"Оформление интерфейса":["Interface appearance","Interfeys koʻrinishi"],"Надёжность и исправления":["Reliability and fixes","Ishonchlilik va tuzatishlar"],"Система обновлений":["Update system","Yangilanish tizimi"],"Улучшение приложения":["App improvement","Ilovani yaxshilash"],"Версия не подтверждена. Повтори проверку обновлений.":["Version not confirmed. Check for updates again.","Versiya tasdiqlanmadi. Yangilanishlarni qayta tekshiring."],"Не удалось получить сведения о версии":["Could not get version information","Versiya maʼlumotlari olinmadi"],"Устанавливаем…":["Installing…","Oʻrnatilmoqda…"],"Перезапускаем приложение…":["Restarting app…","Ilova qayta ishga tushirilmoqda…"],"Не удалось проверить версию":["Could not check version","Versiya tekshirilmadi"],"Не удалось прочитать файл":["Could not read file","Fayl oʻqilmadi"],"Слишком много обращений с этого подключения. Попробуй позже.":["Too many requests from this connection. Try later.","Bu ulanishdan juda koʻp murojaat yuborildi. Keyinroq urining."],"Установка приложения":["App installation","Ilovani oʻrnatish"],"Ведутся технические работы":["Maintenance in progress","Texnik ishlar olib borilmoqda"],"Изменить":["Edit","Tahrirlash"],"В архив":["Archive","Arxivga"],"Записей по выбранным условиям нет.":["No entries match the selected filters.","Tanlangan shartlarga mos yozuvlar yoʻq."],"Убрать из команды":["Remove from team","Jamoadan chiqarish"],"В команде пока никого нет.":["No team members yet.","Jamoada hozircha hech kim yoʻq."],"Контакт для ответа не указан":["No reply contact provided","Javob uchun aloqa koʻrsatilmagan"],"В работу":["In progress","Ishga olish"],"Заблокирован":["Blocked","Bloklangan"],"Гость":["Guest","Mehmon"],"Записей пока нет.":["No entries yet.","Hozircha yozuvlar yoʻq."],"РЕКЛАМА":["ADVERTISEMENT","REKLAMA"],"Подробнее ↗":["Learn more ↗","Batafsil ↗"],"Нажми":["Tap","Bosing"],"Включи геолокацию в настройках, чтобы получить расписание.":["Enable location in settings to get the schedule.","Jadvalni olish uchun sozlamalarda joylashuvni yoqing."],"Зикры пока не добавлены":["No dhikr added yet","Zikrlar hali qoʻshilmagan"],"Азкары пока не добавлены":["No adhkar added yet","Azkorlar hali qoʻshilmagan"],"English и Oʻzbekcha":["English and Uzbek","Ingliz va oʻzbek tillari"],"Добавлен выбор языка интерфейса в настройках: русский, английский и узбекский (латиница).":["Added a language selector in settings: Russian, English and Uzbek (Latin script).","Sozlamalarda til tanlash qoʻshildi: rus, ingliz va oʻzbek (lotin yozuvi)."],"Добавлены английские и узбекские переводы и транскрипции 32 встроенных утренних и вечерних азкаров.":["Added English and Uzbek translations and transliterations for 32 built-in morning and evening adhkar.","32 ta ertalabki va kechki azkor uchun inglizcha va oʻzbekcha tarjima va transkripsiya qoʻshildi."],"Арабский текст, огласовки, прогресс и механизм обновлений сохранены.":["Arabic text, vowel marks, progress and update mechanism are preserved.","Arabcha matn, harakatlar, jarayon va yangilanish mexanizmi saqlandi."]};
  Object.assign(dictionary,{
+  'Предыдущая карточка':['Previous card','Oldingi karta'],'Следующая карточка':['Next card','Keyingi karta'],
+  'Читать дальше':['Read more','Davomini oʻqish'],
+  'Выбрать карточку':['Choose a card','Kartani tanlash'],'Прочитано +1':['Read +1','Oʻqildi +1'],
+  'К текущему зикру':['Current dhikr','Joriy zikrga'],'Повторить':['Repeat','Takrorlash'],
+  'Все азкары прочитаны':['All adhkar read','Barcha azkorlar oʻqildi'],
+  'Нет зикров с таким фильтром':['No matching dhikr','Bunday zikrlar yoʻq'],
+  'Параметры':['Preferences','Parametrlar'],'Приложение':['Application','Ilova'],
+  'Панель управления':['Admin panel','Boshqaruv paneli'],'Активность':['Activity','Faollik'],
+  'Активны сегодня':['Active today','Bugun faol'],'Зикры · 7 дней':['Dhikr · 7 days','Zikr · 7 kun'],
+  'Азкары · 7 дней':['Adhkar · 7 days','Azkor · 7 kun'],'Управление':['Admin panel','Boshqaruv'],
+  'Выключены':['Off','Oʻchiq'],'Включены':['On','Yoqilgan'],
   'AZKAR · Главная':['AZKAR · Home','AZKAR · Asosiy'],'Главная':['Home','Asosiy'],'Мой день':['My day','Bugun'],'Через':['In','Qoldi'],
   'Мой город':['My city','Shahrim'],'Моё место':['My location','Joylashuvim'],
   'Выбрать город':['Choose city','Shahar tanlash'],'Обнови расписание':['Update timetable','Jadvalni yangilang'],
@@ -6554,6 +6766,7 @@ body.adminFullscreenOpen{position:fixed!important;inset:0!important;width:100%!i
   return out.replace(/[a-zA-Z]/g,ch=>map[ch]||ch);
  }
    const patterns=[
+    [/^из (\d+)$/,['of $1','$1 dan']],
     [/^(\d+) из (\d+) прочитано$/,['$1 of $2 read','$1 / $2 oʻqildi']],
     [/^(\d+) из (\d+) повторений$/,['$1 of $2 repetitions','$1 / $2 takror']],
     [/^(\d+) дн · (\d+) ч · (\d+) мин$/,['$1 d · $2 h · $3 min','$1 kun · $2 soat · $3 daq']],
@@ -7161,6 +7374,220 @@ html body main #page-settings #adminPanelCard.adminFullscreen .adminFullscreenTo
  #page-settings #adminPanelCard.adminFullscreen #adminModuleNav .adminModuleTile{min-height:110px!important;padding:12px 8px!important}
  #page-settings #adminPanelCard.adminFullscreen #adminDashboardContent .adminViewPanel{padding:10px}
  #page-settings #adminPanelCard.adminFullscreen #adminModuleNav .adminModuleTile strong{font-size:14px!important}
+}
+html body main.shell>.readerPage{position:relative;max-width:620px;margin:18px auto 0}
+html:has(.readerPage.active),body:has(.readerPage.active){overflow-x:clip}
+.readHead,.deckMeta,.turns,.paperTop,.paperFoot,.readAction,.readButton,.cardPicker header,.readerPage .filters,.readerPage button,.cardPicker button{
+ display:flex;align-items:center;gap:10px;justify-content:space-between}
+.readerPage button,.cardPicker button{background:none;border:none;color:var(--ink);font-weight:750;justify-content:center;cursor:pointer}
+.readerPage svg,.cardPicker svg{width:21px;height:21px;flex-shrink:0}
+html body main .page .readHead h2{margin:0;font-size:26px;letter-spacing:-.04em}
+.readerPage .readAction{background:var(--pale);color:var(--green);font-size:14px;min-height:40px;padding:0 14px;border-radius:20px;gap:6px}
+.readerPage .readAction svg{width:18px}
+.readerPage .readTotals{display:none}
+.readerPage.showTotals .readTotals{display:block}
+.readerPage.showTotals #readStats{background:var(--green);color:var(--panel)}
+html body main .readerPage .adhkarTabs{display:flex;position:static;margin:14px 0 0;background:var(--line)!important;border:0;border-radius:17px;padding:4px;box-shadow:none}
+html body main .readerPage .adhkarTabs button{flex:1;min-height:38px;gap:8px;font-size:15px;padding:6px;color:var(--sub);border-radius:13px;border:0}
+html body main .readerPage .adhkarTabs button.active:not(:disabled){background:var(--panel)!important;color:var(--green)!important;box-shadow:0 2px 6px #18342a12!important}
+.readerPage .deckMeta,.readerPage .filters{font-size:13px;color:var(--sub);margin:14px 4px 12px}
+.readerPage .filters{margin:16px 3px 20px;position:relative;z-index:5}
+.readerPage .filterControl{max-width:215px}
+.readerPage .filterTrigger{font-size:14px;justify-content:space-between}
+.readerPage .filters #zikrRound{font-weight:700;white-space:nowrap;color:var(--green)}
+.readerPage .deckMeta b{color:var(--ink);font-size:15px}
+.readerPage .readExtras{margin-top:42px}
+.readingDeck{--wash:#cef1e4;--accent:var(--green);--paper-height:clamp(355px,calc(100svh - 408px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),585px)}
+.readingDeck[data-kind=morning]{--wash:#ffdfa9;--accent:#b86719}
+.readingDeck[data-kind=evening]{--wash:#e3dafc;--accent:#7957c9}
+[data-theme=dark] .readingDeck[data-kind=morning]{--accent:#ffc57c}
+[data-theme=dark] .readingDeck[data-kind=evening]{--accent:#c6a9ff}
+.readingDeck[data-kind=zikr]{--paper-height:clamp(374px,calc(100svh - 365px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),600px)}
+.readingDeck .fan{position:relative;margin:0 7px 34px;isolation:isolate}
+.fan:before,.fan:after{
+ content:'';position:absolute;inset:0 0 -12px;border-radius:25px;border:1px solid color-mix(in srgb,var(--accent) 23%,var(--line));box-shadow:0 7px 15px #082a2412;
+ background:color-mix(in srgb,var(--wash) 53%,var(--panel));transform:rotate(3.6deg) scale(.958);transform-origin:center 75%;z-index:-1}
+.fan:before{transform:rotate(-4.6deg) scale(.91);bottom:-30px;background:color-mix(in srgb,var(--accent) 31%,var(--panel));z-index:-2}
+.fan[data-backs="0"]:after,.fan:not([data-backs="2"]):before{display:none}
+html body main .page.readerPage .readingDeck .fan .paper{
+ position:relative;display:flex;flex-direction:column;gap:13px;padding:19px;margin:0!important;height:var(--paper-height);width:100%;isolation:isolate;
+ background:linear-gradient(154deg,color-mix(in srgb,var(--wash) 19%,var(--panel)),var(--panel) 32%)!important;
+ border-radius:25px!important;border:1px solid color-mix(in srgb,var(--accent) 20%,var(--line))!important;
+ opacity:1!important;box-shadow:0 8px 26px #102f3010,0 1px 5px #1138320a!important;touch-action:pan-y pinch-zoom;overflow:hidden;animation:none}
+html body main .page.readerPage .readingDeck .fan .paper.departing{position:absolute!important;inset:0;pointer-events:none;z-index:2}
+.paperTop{gap:10px;flex-shrink:0}
+.paperTop .paperEmblem,.paperTop .editInDeck{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:13px;background:color-mix(in srgb,var(--wash) 38%,var(--panel));color:var(--accent)}
+.paperTop .editInDeck{border-radius:50%;background:var(--quiet);color:var(--sub)}
+.paperTop .editInDeck svg{width:18px}
+.readerPage .paperTop .name{flex:1;min-width:0;font-size:17px;color:var(--ink);line-height:1.35;max-height:2.7em;overflow:auto;overflow-wrap:anywhere}
+.paperText{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior-y:contain;touch-action:pan-y pinch-zoom;overflow-wrap:anywhere}
+html body main .readerPage .paperText .arabic{font-family:"Geeza Pro","Traditional Arabic","Times New Roman",serif;font-size:clamp(25px,4.2vw,30px)!important;line-height:1.85!important;margin:0 0 12px;white-space:pre-line;text-align:right;color:var(--ink)}
+html body main .readerPage .paperText .adhkarTranslation{margin:0 0 14px;font-size:16px;line-height:1.58;color:var(--ink)}
+html body main .readerPage .paperText .adhkarTranslit{margin:0 0 14px;font-size:15px;line-height:1.55}
+.paperText .adhkarSource{margin-bottom:10px;font-size:13px}
+.paperFoot{flex:none;padding-top:1px}
+.readerPage .paperFoot .readButton{background:#087968;color:white;font-size:17px;font-weight:750;border-radius:16px;min-height:52px;flex:1;padding:8px;touch-action:manipulation;box-shadow:0 5px 13px #064d391c}
+.readerPage .paperFoot .readButton:active{transform:scale(.97)}
+.readerPage .paperFoot .readButton:disabled{background:var(--pale);color:var(--green);box-shadow:none;opacity:1}
+.stepCount{min-width:84px;font-variant-numeric:tabular-nums;color:var(--sub)}
+.stepCount .count{font-size:24px}
+.turns{justify-content:center;gap:18px}
+.turns button,.cardPicker header button{border:1px solid var(--line);border-radius:50%;width:44px;height:44px;background:var(--panel);box-shadow:var(--shadow)}
+.turns button:disabled{opacity:.35}
+.turns .pageNumber{border-radius:24px;width:auto;min-width:108px;padding:0 15px;font-size:14px;font-variant-numeric:tabular-nums}
+.turns .pageNumber svg{color:var(--green);width:17px}
+#zikrList .paperText{text-align:center;display:flex;flex-direction:column}
+#zikrList .paperText .arabic{flex:none;text-align:center;margin:auto 0 3px;font-size:32px!important}
+#zikrList .paperText .desc,#zikrList .paperText .adhkarTranslation{margin:0 0 auto;color:var(--sub)}
+#zikrList .paperText .adhkarTranslation:first-child{margin-top:auto}
+.countRing{
+ --size:clamp(104px,17svh,148px);flex:none;align-self:center;display:grid;align-content:center;justify-items:center;position:relative;
+ width:var(--size);height:var(--size);border-radius:50%;background:conic-gradient(var(--green) var(--filled),var(--pale) 0)}
+.countRing:before{content:'';position:absolute;inset:7px;background:var(--panel);border-radius:50%}
+.countRing strong,.countRing small{position:relative;line-height:1.2}
+.countRing strong.count{font-size:clamp(28px,5svh,42px)}
+.countRing small,.roundTotal{font-size:14px;color:var(--sub);text-align:center}
+.cardPicker{color:var(--ink);background:var(--panel);border:0;border-radius:26px;padding:18px;width:min(410px,94%);max-height:80svh}
+.cardPicker::backdrop{background:#06201d77;backdrop-filter:blur(6px)}
+.pickGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.pickGrid.byName{grid-template-columns:1fr}
+.pickGrid button{min-height:49px;overflow-wrap:anywhere;background:var(--quiet);border-radius:14px}
+.pickGrid button.picked{background:#087968;color:white}
+.pickGrid button svg{width:16px}
+@media(min-width:761px){.readingDeck{--paper-height:clamp(380px,calc(100svh - 345px),638px)}.readingDeck[data-kind=zikr]{--paper-height:clamp(398px,calc(100svh - 307px),600px)}}
+@media(max-width:760px){html body main.shell>.readerPage{margin-top:9px}}
+@media(max-width:370px),(max-height:740px){
+ .readerPage .deckMeta{margin:8px 1px}.readerPage .deckMeta b{font-size:13px}
+ .readerPage .adhkarTabs{margin-top:7px!important}
+ html body main .page.readerPage .readingDeck .fan .paper{gap:9px;padding:14px}
+ .countRing{--size:105px}
+}
+
+.paperText.hasMore{mask-image:linear-gradient(black calc(100% - 34px),transparent)}
+.readerPage .moreText:not([hidden]){position:absolute;left:50%;transform:translateX(-50%);z-index:1;background:var(--panel);color:var(--green);box-shadow:0 2px 9px #08312a24;width:46px;height:33px;border-radius:20px}
+.readerPage .moreText[hidden]{display:none}
+@media(max-height:700px){
+ .readingDeck{--paper-height:max(253px,calc(100svh - 363px - env(safe-area-inset-bottom) - env(safe-area-inset-top)))}
+ .readingDeck[data-kind=zikr]{--paper-height:max(295px,calc(100svh - 352px - env(safe-area-inset-bottom) - env(safe-area-inset-top)))}
+ .countRing{--size:84px}
+ .readerPage .paperFoot .readButton{min-height:44px}
+}
+/* Native-sized controls and grouped settings */
+html body main.shell>#page-settings{max-width:680px;margin-top:12px}
+#page-settings>#settingsBack{display:none}
+#page-settings>h2{display:flex;align-items:center;justify-content:space-between;margin:0 0 15px;font-size:27px}
+#page-settings #openShareInvite,#page-settings.inSection>#settingsBack{
+ display:grid;place-items:center;border:0;border-radius:50%;background:var(--pale)!important;color:var(--green)!important;
+ width:42px;height:42px;padding:0;box-shadow:none!important}
+#openShareInvite svg,#settingsBack svg{width:21px;height:21px}
+#page-settings .settingsGrid{display:block!important}
+#page-settings .preferenceLabel{margin:21px 0 7px 13px;color:var(--sub);font-size:13px;font-weight:750;letter-spacing:.015em}
+#page-settings .settingsGrid>details.mzpSettingsItem:not([open]){
+ margin:0!important;border:0!important;background:var(--panel)!important;box-shadow:none!important;border-radius:0!important;overflow:hidden}
+#page-settings .settingsGrid>details.groupFirst:not([open]){border-radius:21px 21px 0 0!important}
+#page-settings .settingsGrid>details.groupLast:not([open]){border-radius:0 0 21px 21px!important}
+#page-settings .settingsGrid>details.mzpSettingsItem:not([open])>summary{
+ position:relative;display:flex;min-height:60px!important;height:auto!important;gap:12px!important;padding:10px 15px!important;
+ border:0!important;background:transparent!important;border-radius:0!important;cursor:pointer}
+#page-settings .settingsGrid>details.mzpSettingsItem:not(.groupFirst,.mzpPersonalCabinet)>summary:before{content:'';position:absolute;left:64px;right:0;top:0;height:1px;background:var(--line)}
+#page-settings .settingsGrid>details.mzpSettingsItem>summary .mzpSettingCopy strong{font-family:Manrope,Arial,sans-serif!important;font-weight:750!important;font-size:15px!important}
+#page-settings .settingsGrid>details.mzpSettingsItem>summary .mzpSettingCopy small{font-family:Manrope,Arial,sans-serif!important;font-size:12px!important;line-height:1.32!important}
+#page-settings .settingsGrid>details.mzpSettingsItem>summary .mzpSettingIcon{
+ width:38px!important;height:38px!important;flex-basis:38px!important;border-radius:13px!important;
+ color:var(--tone,var(--green))!important;background:color-mix(in srgb,var(--tone,var(--green)) 13%,var(--panel))!important}
+#appearanceSettings,#installInstructionsSettings{--tone:#8c68d5}
+#daySettings,#supportCard{--tone:#cc7b1d}
+#automaticRemindersSettings{--tone:#d65d75}
+#azkarLanguageSettings,#appDataSettings{--tone:#4086cd}
+#page-settings .settingsGrid .mzpSettingsItem>summary .mzpChevron{color:var(--sub)!important;font-size:22px!important;font-weight:500}
+#page-settings .settingsGrid>details#personalCabinetSettings:not([open]){
+ border-radius:23px!important;background:linear-gradient(90deg,#003c39fa 5%,#00433edc 47%,#002e2e33),var(--sunset) 83% center/cover!important}
+#page-settings .settingsGrid>details#personalCabinetSettings:not([open])>summary{min-height:101px!important;padding:15px 18px!important;gap:13px!important}
+#page-settings .settingsGrid>details#personalCabinetSettings>summary .mzpSettingIcon{background:#ffffff24!important;color:white!important;border:1px solid #ffffff44;border-radius:50%!important;width:52px!important;height:52px!important;flex-basis:52px!important}
+#page-settings #personalCabinetSettings>summary .mzpSettingIcon svg{width:27px!important;height:27px!important}
+#page-settings .settingsGrid>#personalCabinetSettings:not([open])>summary .mzpSettingCopy strong{color:white!important;font-size:19px!important;overflow-wrap:anywhere;letter-spacing:-.03em}
+#page-settings .settingsGrid>#personalCabinetSettings>summary .mzpSettingCopy small{color:#e2fff9!important;font-size:13px!important;max-width:205px}
+#page-settings #personalCabinetSettings>summary .mzpChevron{color:white!important}
+#page-settings>#adminPanelCard:not(.adminFullscreen){margin:18px 0 0!important;border:0!important;border-radius:20px!important;background:var(--pale)!important;box-shadow:none!important}
+#page-settings>#adminPanelCard:not(.adminFullscreen)>summary{background:none!important;padding:10px 15px!important;gap:12px!important;cursor:pointer}
+#page-settings>#adminPanelCard:not(.adminFullscreen)>summary .mzpSettingIcon{background:#087968!important;color:white!important}
+#page-settings>#adminPanelCard:not(.adminFullscreen)>summary .mzpSettingCopy strong{font:750 16px Manrope,sans-serif!important}
+#page-settings>#adminPanelCard:not(.adminFullscreen)>summary .mzpSettingCopy small{font:550 12px Manrope,sans-serif!important}
+#page-settings.inSection>h2,#page-settings.inSection #adminPanelCard,#page-settings.inSection .settingsGrid>:not([open]){display:none!important}
+#page-settings.inSection>#settingsBack{display:grid;position:relative;z-index:2;margin:0 0 -43px}
+#page-settings.inSection .settingsGrid>details.mzpSettingsItem[open]{
+ animation:slideSection .23s ease-out;border:0!important;box-shadow:none!important;background:transparent!important;overflow:visible!important;margin:0!important}
+#page-settings.inSection .settingsGrid>.mzpSettingsItem[open]>summary{
+ min-height:44px!important;height:auto!important;padding:5px 0 5px 55px!important;border:0!important;background:none!important;cursor:pointer}
+#page-settings.inSection .settingsGrid>.mzpSettingsItem[open]>summary :is(.mzpSettingIcon,.mzpChevron,small){display:none!important}
+#page-settings.inSection .settingsGrid>details.mzpSettingsItem[open]>summary .mzpSettingCopy strong{font-size:21px!important;color:var(--ink)!important}
+#page-settings.inSection .settingsGrid>.mzpSettingsItem[open]>.mzpSettingsBody{background:var(--panel)!important;margin:18px 0 0!important;padding:15px!important;border:0!important;border-radius:22px!important}
+#page-settings.inSection .mzpSettingsBody :is(.mzpCabinetGroup,.mzpDataPanel,.mzpCategory){border-color:var(--line)!important;border-radius:16px!important}
+#page-settings.inSection .mzpSettingsBody .mzpCategory:has(input:checked){background:var(--pale)!important;border-color:var(--green)!important;color:var(--green)!important}
+#page-settings.inSection .mzpSettingsBody .mzpCategoryContent svg{color:var(--green)!important}
+#page-settings.inSection .mzpSettingsBody :is(.mzpCategoryContent strong,.mzpCabinetSectionTitle,.mzpDataLabel){font-size:14px!important}
+#page-settings.inSection .mzpSettingsBody :is(.small,.mzpDataNote,.mzpCategoryContent small){font-size:13px!important;line-height:1.5!important}
+#page-settings.inSection :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea){font-size:16px!important;border-radius:14px!important}
+#page-settings.inSection .mzpSettingsBody .btn{min-height:45px;border-radius:14px;font-size:14px}
+#page-settings.inSection .mzpSettingsBody .btn.primary{background:#087968!important;color:white!important}
+/* Admin tools */
+#page-settings #adminPanelCard.adminFullscreen .adminFullscreenTop{border:0!important;margin:0 0 8px!important;padding:4px 0!important}
+#page-settings #adminPanelCard.adminFullscreen .adminFullscreenTop>div{flex:1;min-width:0}
+#page-settings #adminPanelCard.adminFullscreen .adminFullscreenTop #adminScreenTitle{font-size:21px!important;font-weight:800!important}
+#page-settings #adminPanelCard.adminFullscreen .adminFullscreenTop #adminScreenSubtitle{display:none}
+#page-settings #adminPanelCard.adminFullscreen .adminFullscreenTop :is(#adminRefreshButton,#adminFullscreenBack){
+ display:grid!important;place-items:center!important;flex:none!important;width:44px!important;height:44px!important;min-height:0!important;
+ background:var(--panel)!important;color:var(--ink)!important;box-shadow:none!important;margin:0!important;padding:0!important;border:none!important;border-radius:50%!important}
+#page-settings #adminPanelCard.adminFullscreen .adminFullscreenTop #adminRefreshButton svg{width:21px!important;height:21px!important}
+#page-settings #adminPanelCard.adminFullscreen #adminDashboardStatus{margin:12px 0 16px 3px!important;font-size:12px!important}
+#adminPulse{display:block;width:100%;margin-bottom:20px;padding:18px;border:0;border-radius:23px;
+ background:radial-gradient(circle at 90% 90%,#509d7c66,transparent 58%),linear-gradient(125deg,#004441,#077267);color:#fff;text-align:left;overflow:hidden;position:relative}
+#adminPulse:before{content:'';position:absolute;inset:-70px -50px auto auto;width:190px;height:190px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 8px,#ffffff15 9px 10px);pointer-events:none}
+#adminPulse[hidden],#inboxCount[hidden]{display:none}
+.pulseTitle{display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:760}
+.pulseTitle svg{width:22px;height:22px}
+.pulseRow{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px}
+.pulseRow span{color:#ddf6f2;font-size:12px;line-height:1.3}
+.pulseRow span+span{border-left:1px solid #ffffff40;padding-left:13px}
+.pulseRow b{display:block;font-size:25px;line-height:1.4;color:white;font-variant-numeric:tabular-nums}
+#page-settings #adminPanelCard.adminFullscreen #adminModuleNav.adminModuleGrid:not([hidden]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+#page-settings #adminPanelCard.adminFullscreen #adminModuleNav.adminModuleGrid .adminModuleTile:not([hidden]){
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;
+ min-height:110px!important;height:auto!important;padding:13px!important;gap:10px!important;text-align:left!important;border:0!important;border-radius:20px!important}
+#page-settings #adminPanelCard.adminFullscreen #adminModuleNav .adminModuleTile .adminModuleIcon{
+ height:38px!important;width:38px!important;min-height:38px!important;flex:0 0 38px!important;border-radius:13px!important;
+ color:var(--tone,var(--green))!important;background:color-mix(in srgb,var(--tone,var(--green)) 13%,var(--panel))!important;margin:0!important}
+#page-settings #adminPanelCard.adminFullscreen #adminModuleNav .adminModuleTile .adminModuleIcon svg{width:21px!important;height:21px!important}
+#page-settings #adminPanelCard.adminFullscreen #adminModuleNav .adminModuleTile span:has(strong){align-items:flex-start!important;width:100%;text-align:left!important;gap:3px!important}
+#page-settings #adminPanelCard.adminFullscreen #adminModuleNav .adminModuleTile span strong{font-size:15px!important;line-height:1.23!important;text-align:left!important;letter-spacing:-.025em}
+#page-settings #adminPanelCard.adminFullscreen #adminModuleNav .adminModuleTile span small{font-size:12px!important;text-align:left!important;display:block!important}
+#adminModuleNav :is([data-admin-view=statistics],[data-admin-view=ads],[data-admin-view=access]){--tone:#9068cf}
+#adminModuleNav :is([data-admin-view=users],[data-admin-view=app-settings]){--tone:#4086cd}
+#adminModuleNav :is([data-admin-view=content],[data-admin-view=audit]){--tone:#ce8122}
+#adminModuleNav [data-admin-view=notifications]{--tone:#d65d75}
+#adminModuleNav #inboxCount{position:absolute;right:12px;top:12px;background:#b9374a;color:white;border-radius:15px;min-width:22px;text-align:center;padding:2px 6px;font-size:12px}
+#page-settings #adminPanelCard.adminFullscreen #adminDashboardContent .adminViewPanel.active{padding:16px;border:0!important;border-radius:22px;animation:slideSection .2s ease-out}
+#page-settings #adminPanelCard.adminFullscreen #adminDashboardContent .adminViewPanel :is(input:not([type=checkbox]),textarea,select){border-radius:13px!important;font-size:16px!important}
+#page-settings #adminPanelCard.adminFullscreen #adminDashboardContent .btn{border-radius:13px!important;min-height:42px}
+@keyframes slideSection{from{transform:translateX(12px);opacity:.5}}
+@media(min-width:730px){#page-settings #adminPanelCard.adminFullscreen #adminModuleNav.adminModuleGrid:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:760px){
+ #azHeader .bottomTabs{inset:auto 10px calc(7px + env(safe-area-inset-bottom))!important;margin:auto!important;max-width:560px!important;border-radius:25px!important;background:color-mix(in srgb,var(--panel) 95%,transparent)!important;
+ backdrop-filter:blur(19px);border:1px solid var(--line)!important;box-shadow:0 5px 20px #103d3821!important;padding:5px!important}
+ #azHeader .bottomTabs button{border-radius:19px!important;gap:3px!important;min-width:0!important;min-height:52px!important}
+ #azHeader .bottomTabs button.active{background:var(--pale)!important;color:var(--green)!important}
+ #azHeader .bottomTabs button.active svg{stroke-width:2.1}
+ #azHeader .bottomTabs button:not(.active):hover{background:none!important;color:var(--sub)!important}
+}
+@media(prefers-reduced-motion:reduce){.page.active,#page-settings *{animation:none!important;transition:none!important}}
+
+#page-settings.inSection .settingsGrid>details.mzpSettingsItem[open]>summary:before{display:none}
+#page-settings.inSection .settingsGrid>details.mzpSettingsItem[open]>summary .mzpSettingCopy{padding:0!important;margin:0!important}
+#page-settings #adminPanelCard.adminFullscreen #adminDashboardContent .adminViewPanel{overflow-wrap:anywhere}
+@media(max-width:365px){
+ #page-settings #adminPanelCard.adminFullscreen #adminModuleNav.adminModuleGrid .adminModuleTile:not([hidden]){padding:11px 9px!important}
+ #page-settings #adminPanelCard.adminFullscreen #adminModuleNav .adminModuleTile span strong{font-size:14px!important}
+ #page-settings #adminPanelCard.adminFullscreen .adminFullscreenTop #adminScreenTitle{font-size:18px!important}
 }
 </style>
 </body></html>
