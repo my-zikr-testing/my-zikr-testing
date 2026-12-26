@@ -40,10 +40,8 @@ const settingsScreens=(()=>{
   const heading=document.createElement('h3');
   heading.textContent=name;heading.className='preferenceLabel';
   grid.append(heading);
-  ids.forEach((id,index)=>{
+  ids.forEach(id=>{
    const item=$(id);
-   if(!index)item.classList.add('groupFirst');
-   if(index===ids.length-1)item.classList.add('groupLast');
    grid.append(item);
   });
  }

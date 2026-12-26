@@ -21,12 +21,15 @@
   window.addEventListener('unhandledrejection',function(){
     report('не удалось завершить действие. Попробуй ещё раз.');
   });
-  setTimeout(function(){
+  function checkStartup(){setTimeout(function(){
     var loader=document.getElementById('startupLoader');
     if(loader&&!loader.classList.contains('is-hidden')){
+      document.documentElement.removeAttribute('data-startup');
       loader.classList.add('is-hidden');
       setTimeout(function(){if(loader.parentNode)loader.remove()},500);
       report('основной интерфейс не завершил запуск за 5 секунд. Пришли этот экран.');
     }
-  },5000);
+  },5000)}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',checkStartup,{once:true});
+  else checkStartup();
 })();

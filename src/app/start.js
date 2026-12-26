@@ -3,19 +3,23 @@ saveSettingsBackup();
 if(PUSH_PROJECT_URL)initPersonalCloudSync();else startStand();
 // Проверяем существующую Push-подписку без повторного запроса разрешений и геолокации.
 restoreAutomaticPushState();
-// The local view has rendered; release the overlay at the next paint without
-// waiting for a minimum duration, the network, or a suspended tab's frame.
+// The single HTML document streams its final design styles after this script.
+ // Never disclose the partially styled app while those bytes are still arriving.
 const startupLoader=$('startupLoader');
 if(startupLoader){
- let fallback;
- function revealStartup(){
+ const revealStartup=()=>{
   if(startupLoader.classList.contains('is-hidden'))return;
-  clearTimeout(fallback);
+  document.documentElement.removeAttribute('data-startup');
   startupLoader.classList.add('is-hidden');
-  setTimeout(()=>startupLoader.remove(),450);
- }
- fallback=setTimeout(revealStartup,120);
- requestAnimationFrame(revealStartup);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)startupLoader.remove();
+  else setTimeout(()=>startupLoader.remove(),200);
+ };
+ const afterParse=()=>{
+  let fallback=setTimeout(revealStartup,120);
+  requestAnimationFrame(()=>{clearTimeout(fallback);revealStartup()});
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',afterParse,{once:true});
+ else afterParse();
 }
 const requestedAzkar=new URLSearchParams(location.search).get('azkar');
 if(requestedAzkar==='morning'||requestedAzkar==='evening'){navigate('adhkar');setAdhkarTab(requestedAzkar)}

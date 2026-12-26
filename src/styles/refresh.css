@@ -29,7 +29,7 @@ html[data-accent][data-theme=dark]{--green:color-mix(in srgb,var(--primary) 42%,
 .weekBars button[aria-pressed=true]{color:var(--green)}
 .weekBars button[aria-pressed=true] i{background:var(--green)}
 @layer interface{
- #page-settings .settingsGrid>details[open]{margin:8px 0!important;overflow:hidden!important;background:var(--panel)!important;border:none!important;border-radius:20px!important;box-shadow:var(--shadow)!important}
+ #page-settings .settingsGrid>details[open]{margin:0!important;overflow:hidden!important;background:var(--panel)!important;border:none!important;border-radius:20px!important;box-shadow:var(--shadow)!important}
  #page-settings .settingsGrid>details[open]>summary{color:var(--green)!important;background:var(--pale)!important}
  #page-settings .settingsGrid>details[open]>summary .mzpChevron{transform:rotate(90deg)!important}
  #page-settings .settingsGrid>details[open]>.mzpSettingsBody{background:var(--panel)!important;padding:14px!important;border:none!important}
