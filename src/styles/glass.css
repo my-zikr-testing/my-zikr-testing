@@ -12,14 +12,13 @@
 #page-namaz .prayerScheduleCard{position:relative;isolation:isolate;overflow:hidden}
 .prayerScheduleCard:before{
  content:"";position:absolute;inset:0 0 auto;z-index:-1;height:clamp(135px,28vw,210px);
- background:linear-gradient(90deg,#0a1a39db,transparent 90%),url(assets/prayer-skies.webp) 80% var(--sky)/max(100%,405px) 400% no-repeat;
+ background:var(--photo-shade),url(assets/prayer-skies.webp) 68% var(--sky)/max(100%,405px) 400% no-repeat;
 }
 #page-namaz .prayerScheduleCard>.sectionHead{display:block;height:clamp(120px,calc(28vw - 15px),195px);margin:0;padding:4px 0}
 #page-namaz .prayerScheduleCard .sectionHead>div{max-width:65%}
 #page-dashboard #communityWeek .weekBars button{padding:4px;gap:6px;justify-content:end;color:var(--sub);font-size:12px}
 #page-dashboard #communityWeek .weekBars button[aria-pressed=true]{color:var(--green)}
 #azCommunity{scroll-margin:18px}
-#page-dashboard #statsExpandButton[aria-expanded=true]{background:var(--primary);color:white}
 @layer interface{
  #azHeader .azBar .bottomTabs{
   border-radius:28px!important;padding:5px!important;
@@ -47,4 +46,65 @@
 @media(max-width:370px){
  .prayerScheduleCard:before{height:160px;background-size:auto,480px 400%}
  #page-namaz .prayerScheduleCard>.sectionHead{height:145px}
+}
+
+/* Keep the subject clear on the right, with a solid accent behind text. */
+html[data-accent]{
+ --photo-ink:color-mix(in srgb,var(--deep) 72%,#061329);
+ --photo-shade:linear-gradient(90deg,var(--photo-ink) 4%,var(--deep) 30%,color-mix(in srgb,var(--deep) 78%,transparent) 46%,transparent 73%);
+}
+#page-dashboard #azCommunity{
+ position:relative;display:grid;grid-template-columns:1fr;gap:18px;text-align:left;
+ --community:url(assets/community.webp);
+ background:var(--photo-shade),var(--community) center 55%/cover;color:white;
+ padding:22px 26px;isolation:isolate;
+}
+#page-dashboard #azCommunity h3{
+ color:white;max-width:48%;font-size:17px;line-height:1.35;margin:0;text-wrap:balance
+}
+#page-dashboard #azCommunity h3 small{color:#e2ecff;margin-top:6px;line-height:1.4}
+#page-dashboard #azCommunity #statsExpandButton{
+ position:absolute;right:14px;top:14px;background:#0a1e45a8;color:white;border:1px solid #fff6;
+ backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)
+}
+#page-dashboard #azCommunity #statsExpandButton[aria-expanded=true]{background:var(--primary)}
+#azCommunity .azFigures{width:min(52%,560px);gap:0;align-items:stretch;border:1px solid #ffffff40;border-radius:16px;
+ background:#081939a6;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:11px 0}
+#azCommunity .azFigures>div+div{border-color:#ffffff42}
+#azCommunity .azFigures b{overflow-wrap:anywhere}
+@layer interface{
+ #azCommunity .azFigures span{color:#edf4ff!important}
+ #page-settings #personalCabinetSettings>summary{
+  min-height:94px!important;background:var(--photo-shade),url(assets/journal.webp) center 57%/cover!important;
+  color:white!important;gap:11px!important;
+ }
+ #page-settings #personalCabinetSettings>summary .mzpSettingCopy{max-width:43%;text-shadow:0 1px 5px #06183290}
+ #page-settings #personalCabinetSettings>summary .mzpSettingCopy strong{color:white!important;font-size:16px!important}
+ #page-settings #personalCabinetSettings>summary .mzpSettingCopy small{color:#ebf3ff!important}
+ #page-settings #personalCabinetSettings>summary .mzpChevron{
+  background:#06163299!important;color:white!important;border:1px solid #ffffff70!important;border-radius:50%!important;
+  width:29px!important;height:29px!important;text-align:center!important;line-height:24px!important
+ }
+}
+@media(max-width:900px){
+ #page-dashboard #azCommunity{padding:18px 12px 12px;gap:20px;background-position:center,54% center}
+ #page-dashboard #azCommunity h3{margin-left:6px;max-width:54%;font-size:16px}
+ #azCommunity .azFigures{width:100%}
+}
+@media(max-width:520px){
+ html[data-accent]{--photo-shade:linear-gradient(90deg,var(--photo-ink),var(--deep) 32%,color-mix(in srgb,var(--deep) 85%,transparent) 48%,transparent 76%)}
+ #page-dashboard #azCommunity{
+  background:linear-gradient(transparent 46%,var(--photo-ink) 76%),var(--photo-shade),
+   var(--community) 53% 0/max(100%,450px) auto no-repeat,var(--photo-ink);
+ }
+ #page-dashboard #azCommunity h3{max-width:55%}
+ #page-dashboard #azCommunity #statsExpandButton{right:10px;top:10px}
+ #page-settings #personalCabinetSettings{--photo-shade:linear-gradient(90deg,var(--deep) 12%,color-mix(in srgb,var(--deep) 92%,transparent) 46%,transparent 77%)}
+}
+@media(max-width:370px){
+ #page-dashboard #azCommunity{background-size:auto,auto,540px auto,auto}
+ @layer interface{
+ #page-settings #personalCabinetSettings>summary .mzpSettingIcon{display:none!important}
+  #page-settings #personalCabinetSettings>summary .mzpSettingCopy{max-width:60%}
+ }
 }

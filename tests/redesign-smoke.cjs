@@ -155,6 +155,8 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  assert.equal(await value('#azRead'),'1');
  assert.equal(await value('#azPeople'),'1');
  assert.equal(await find('[data-collection="morning"] progress').evaluate(e=>e.value),1);
+ const hasPhoto=selector=>find(selector).evaluate(el=>getComputedStyle(el).backgroundImage.includes('data:image/webp'));
+ assert(await hasPhoto('#azCommunity'));
  await click('#statsExpandButton');await visible('#statsExpandPanel.open');
  await visible('#page-dashboard.active #communityWeek');
  await click('.weekBars button');
@@ -221,7 +223,10 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  }
  await back();await nav('dashboard');await visible('#publicAdsHome .publicAdCard');
  assert.equal(await find('[data-collection="morning"] progress').evaluate(e=>e.max),17);
- await click('#azSettings');await click('#personalCabinetSettings>summary');
+ await click('#azSettings');
+ assert(await hasPhoto('#personalCabinetSettings>summary'));
+ await click('#personalCabinetSettings>summary');
+ assert(await hasPhoto('#personalCabinetSettings>summary'));
  for(const n of [7,30,90,365]){
   await click('#mzpCabinetPeriods [data-days="'+n+'"]');
   assert.equal(await value('#mzpCabinetPeriodZikr'),'1');

@@ -6,7 +6,6 @@ html[data-accent][data-theme=dark]{--green:color-mix(in srgb,var(--primary) 42%,
 #page-dashboard #statsExpandButton{background:var(--pale);color:var(--green);height:40px;width:40px;border-radius:14px}
 #page-dashboard .zikr{--paper:var(--pale);--accent:var(--green)}
 #page-dashboard #schedule .azLandscape{background-image:linear-gradient(90deg,var(--deep),transparent 80%),var(--sunset)}
-@media(max-width:980px){#azCommunity{position:relative}#page-dashboard #statsExpandButton{position:absolute;right:9px;top:10px}#azCommunity h3{margin-inline:38px}}
 #palette{border:none;margin:18px 0 0;padding:0;display:flex;justify-content:space-between}
 #palette legend{padding:0 0 12px;font-size:15px;font-weight:750}
 #palette button{cursor:pointer;border:none;color:white;width:clamp(34px,10vw,44px);aspect-ratio:1;border-radius:50%;font-size:20px}
