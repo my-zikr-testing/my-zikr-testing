@@ -126,7 +126,7 @@ $('weekLink').onclick=()=>$('azStats').click();
 $('azStats').onclick=()=>{
  navigate('adhkar');
  if(currentPage!=='adhkar')return;
- readingDeck.showStats();
+ if($('statsExpandButton').getAttribute('aria-expanded')!=='true')$('statsExpandButton').click();
  schedulePageScroll('adhkar',0);
 };
 for(const tile of tiles)tile.onclick=()=>{
@@ -137,13 +137,15 @@ for(const tile of tiles)tile.onclick=()=>{
   if(!db.items.length){openAdd();return}
   if($('filter').value!=='all')document.querySelector('[data-filter="all"]').click();
   schedulePageScroll('home',0);
-  readingDeck.resume($('zikrList'));
+  const card=document.querySelector('#zikrList .is-current');
+  if(card?.previousElementSibling)scrollReadingItemIntoView(card);
  }else{
   navigate('adhkar');
   if(currentPage!=='adhkar')return;
   setAdhkarTab(group);
   schedulePageScroll('adhkar',0);
-  readingDeck.resume($('adhkarItems'));
+  const card=document.querySelector('#adhkarItems .is-current');
+  if(card?.previousElementSibling)scrollReadingItemIntoView(card);
  }
 };
 function refresh(){refreshDate();progress()}

@@ -34,59 +34,71 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  // Each day starts on the first unread card. Browsing alone must never add an event.
  await page.goto(origin+'?azkar=morning');
  assert.equal(await value('#azRead'),'0');
- const front='#adhkarItems .paper:not(.departing)';
- const pos=async deck=>(await value(deck+' .pageNumber span')).split(' / ')[0];
- const touch=await context.newCDPSession(page);
- async function swipe(selector,sign){
-  const box=await find(selector+' .paper:not(.departing) .paperText').boundingBox();
-  const y=box.y+box.height/2;
-  for(let n=0;n<=8;n++){
-   const x=box.x+box.width*(.5+sign*(n-4)*.078);
-   await touch.send('Input.dispatchTouchEvent',{type:n?'touchMove':'touchStart',touchPoints:[{x,y}]});
-  }
-  await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-  await page.waitForFunction(sel=>!document.querySelector(sel+' .departing'),selector);
- }
- assert.equal(await page.locator('.azkarInstallBanner,footer,#dashboard .verse').count(),0);
+ const front='#adhkarItems .adhkarItem.is-current';
+ assert.equal(await page.locator('.azkarInstallBanner,footer,#dashboard .verse,.readingDeck,.textPager').count(),0);
  assert.equal(await page.locator('[name=azkarLanguage]').count(),2);
- await visible(front+' .moreText');
- await click(front+' .moreText');
- await page.waitForFunction(()=>document.querySelector('#adhkarItems .paperText').scrollLeft>0);
- await click(front+' .previousText');
- assert.equal(await find(front+' .paperText').evaluate(e=>e.scrollLeft),0);
- await swipe('#adhkarItems',-1);
- assert.equal(await pos('#adhkarItems'),'2');
- await visible('#page-adhkar.active');
- await swipe('#adhkarItems',1);
- assert.equal(await pos('#adhkarItems'),'1');
+ const verifyList=async(selector,n)=>{
+  const items=page.locator(selector);
+  assert.equal(await items.count(),n);
+  assert(await items.evaluateAll(nodes=>nodes.every((node,i)=>{
+   const bounds=node.getBoundingClientRect();
+   const prev=nodes[i-1]?.getBoundingClientRect();
+   if(!bounds.height||prev&&bounds.top<prev.bottom&&bounds.left<prev.right)return false;
+   return [...node.querySelectorAll('.arabic,.adhkarTranslation,.adhkarTranslit,.desc')].every(el=>{
+    const range=document.createRange();
+    range.selectNodeContents(el);
+    const text=range.getBoundingClientRect();
+    return text.top>=bounds.top&&text.bottom<=bounds.bottom&&
+     (getComputedStyle(el).overflowY==='visible'||el.scrollHeight<=el.clientHeight+1);
+   });
+  })));
+  await noOverflow();
+ };
+ for(const width of [320,390,1440,390]){
+  await page.setViewportSize({width,height:844});
+  await verifyList('#adhkarItems .adhkarItem',16);
+ }
+ await page.locator('#adhkarItems article').last().scrollIntoViewIfNeeded();
  assert.equal(await value('#azRead'),'0');
+ await page.emulateMedia({reducedMotion:'reduce'});
  await click(front+' [data-adhkar]');
- await visible('#adhkarItems .departing');
- assert.equal(await pos('#adhkarItems'),'2');
+ await visible('#adhkarItems article:first-child.done button:disabled');
+ assert.equal(await value('#adhkarProgress'),'1 / 16 прочитано');
+ await page.waitForFunction(()=>{
+  const rect=document.querySelector('#adhkarItems article:nth-child(2).is-current')?.getBoundingClientRect();
+  return rect&&rect.top>=0&&rect.top<innerHeight/2;
+ });
  await click(front+' [data-adhkar]');
- assert.equal(await pos('#adhkarItems'),'2');
- assert.equal(await value(front+' .count'),'1');
- await click('#adhkarItems .pageNumber');
- await click('.cardPicker button.picked');
+ assert.equal(await value(front+' .count'),'1 / 10');
  await page.reload();
- assert.equal(await pos('#adhkarItems'),'2');
- assert.equal(await value(front+' .count'),'1');
- await click('#eveningTab');assert.equal(await pos('#adhkarItems'),'1');
+ assert.equal(await value(front+' .count'),'1 / 10');
+ await click('#eveningTab');await visible('#eveningTab.active');
+ assert.equal(await page.locator('#adhkarItems article.done').count(),0);
+ await click('#morningTab');
+ assert.equal(await value(front+' .count'),'1 / 10');
  await nav('home');
- const z='#zikrList .paper:not(.departing)';
- await swipe('#zikrList',-1);assert.equal(await pos('#zikrList'),'2');
- await click(z+' .resumeDeck');assert.equal(await pos('#zikrList'),'1');
+ const z='#zikrList .zikrCard.is-current';
+ for(const width of [320,390,1440,390]){
+  await page.setViewportSize({width,height:844});
+  await verifyList('#zikrList .zikrCard',6);
+ }
+ assert.equal(await page.locator('#zikrList .is-waiting .zikrPlus:disabled').count(),5);
  await click(z+' [data-edit]');await find('#editZikrTarget').fill('2');
  await click('#saveEditZikr');
- await click(z+' [data-repeat]');assert.equal(await pos('#zikrList'),'1');
- await click(z+' [data-repeat]');assert.equal(await pos('#zikrList'),'2');
+ await click(z+' [data-repeat]');assert.equal(await value(z+' .count'),'1');
+ await click(z+' [data-repeat]');
+ await visible('#zikrList article:nth-child(2).is-current');
+ assert(await find('#zikrList article:first-child .zikrPlus').isDisabled());
  await nav('dashboard');assert.equal(await value('#azZikr'),'2');await nav('home');
- await page.emulateMedia({reducedMotion:'reduce'});
- await click('#zikrList [data-turn="-1"]');
- assert(!await find('#zikrList .departing').isVisible());
- assert(await find(z+' .readButton').isDisabled());
  await click('#filterTrigger');await click('[data-filter=active]');await visible(z+' [data-repeat]');
- await click('#filterTrigger');await click('[data-filter=done]');assert(await find(z+' .readButton').isDisabled());
+ await verifyList('#zikrList .zikrCard',5);
+ await click('#filterTrigger');await click('[data-filter=done]');
+ await verifyList('#zikrList .zikrCard.is-done',1);
+ assert(await find('#zikrList .zikrPlus').isDisabled());
+ await click('#addBtn');await find('#fName').fill('Личный азкар');
+ await find('#fGroup').selectOption('morning');await find('#fTarget').fill('1');
+ await click('#saveZikr');await nav('adhkar');await click('#adhkarItems [data-custom]');
+ assert(await find('#adhkarItems article:last-child button').isDisabled());
  await nav('settings');
  for(const id of ['appearanceSettings','daySettings','feedbackSettings','automaticRemindersSettings','appDataSettings','installInstructionsSettings']){
   await click('#'+id+'>summary');
@@ -102,7 +114,7 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
   assert(!await find('#'+id).evaluate(e=>e.open));
  }
  await noOverflow();
- console.log('Touch swipes, auto advance, partial counts, round order, filters, motion and settings screens OK');
+ console.log('Classic lists, auto advance, partial counts, round order, filters, custom items and settings OK');
  await page.emulateMedia({reducedMotion:'no-preference'});
  await page.evaluate(()=>localStorage.clear());
  await page.goto(origin);
@@ -142,7 +154,7 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  assert.equal(await find('#statsExpandButton').getAttribute('aria-expanded'),'false');
  await nav('dashboard');await click('[data-collection="zikr"]');
  const repeat=find('#zikrList [data-repeat]');
- assert.equal(await repeat.innerText(),'Нажать');
+ assert.equal(await repeat.innerText(),'Нажми');
  assert.equal(await repeat.locator('svg').count(),0);
  const id=await repeat.getAttribute('data-repeat');
  const count=()=>find('#zikrList [data-repeat="'+id+'"]').locator('xpath=ancestor::article').locator('.count').innerText();

@@ -2198,30 +2198,28 @@ body.adminFullscreenOpen .bottom{display:none!important}
  <p class="small">Выбери город в своём часовом поясе. Сверяй время молитв с расписанием местной мечети.</p>
  <button class="btn" id="azMethods">Настройки расписания</button>
 </dialog>
-<section id="page-home" class="page readerPage">
-<div class="readHead"><h2>Мои зикры</h2><button class="readAction" id="addBtn"><i data-icon="plus"></i>Добавить</button></div>
-<section class="dailyAyah" aria-label="Аят дня"><span class="dailyAyahLabel">АЯТ</span><p class="dailyAyahText">«Поминайте Меня, и Я буду помнить о вас. Благодарите Меня и не будьте неблагодарны Мне».</p><span class="dailyAyahSource">Коран · сура «Аль-Бакара», аят 152</span></section>
+<section id="page-home" class="page">
+<div class="sectionHead"><h2>Мои зикры</h2><button class="btn primary" id="addBtn">＋ Добавить</button></div>
+<div id="publicAdsZikr" class="publicAdSlot" aria-label="Рекламные предложения"></div>
+<section class="dailyAyah" aria-label="Аят дня"><div class="dailyAyahLabel">АЯТ</div><p class="dailyAyahText">«Поминайте Меня, и Я буду помнить о вас. Благодарите Меня и не будьте неблагодарны Мне».</p><span class="dailyAyahSource">Коран · сура «Аль-Бакара», аят 152</span></section>
+
 <div class="card hidden" id="addForm"><h3>Новый зикр</h3>
 <label for="fName">Название</label><input id="fName" placeholder="Например, Субханаллах">
 <label for="fArabic">Арабский текст</label><input id="fArabic" dir="auto" placeholder="سبحان الله">
 <label for="fTrans">Транскрипция или перевод</label><input id="fTrans" placeholder="Пречист Аллах">
 <div class="grid2"><div><label for="fTarget">Цель повторений</label><input id="fTarget" type="number" min="1" value="99"></div><div><label for="fGroup">Список</label><select id="fGroup"><option value="custom">Мои зикры</option><option value="morning">Утренний азкар</option><option value="evening">Вечерний азкар</option></select></div></div>
 <div class="actions"><button class="btn primary grow" id="saveZikr">Сохранить зикр</button><button class="btn" id="cancelZikr">Отмена</button></div></div>
-<div class="filters"><div class="filterControl" id="filterControl"><button class="filterTrigger" id="filterTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="filterMenu"><span id="filterCurrent">Все</span></button><div class="filterMenu" id="filterMenu" role="listbox" aria-label="Фильтр зикров"><button class="filterOption" type="button" role="option" data-filter="all" aria-selected="true">Все</button><button class="filterOption" type="button" role="option" data-filter="active" aria-selected="false">В процессе</button><button class="filterOption" type="button" role="option" data-filter="done" aria-selected="false">Цель достигнута</button></div></div><span id="zikrRound"></span><select id="filter" class="filterNative" tabindex="-1" aria-hidden="true"><option value="all">Все</option><option value="active">В процессе</option><option value="done">Цель достигнута</option></select></div>
-<div class="readingDeck" id="zikrList"></div>
-<div class="readExtras"><div id="publicAdsZikr" class="publicAdSlot" aria-label="Рекламные предложения"></div>
-
-
-</div>
+<div class="filters"><div class="filterControl" id="filterControl"><button class="filterTrigger" id="filterTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="filterMenu"><span id="filterCurrent">Все</span></button><div class="filterMenu" id="filterMenu" role="listbox" aria-label="Фильтр зикров"><button class="filterOption" type="button" role="option" data-filter="all" aria-selected="true">Все</button><button class="filterOption" type="button" role="option" data-filter="active" aria-selected="false">В процессе</button><button class="filterOption" type="button" role="option" data-filter="done" aria-selected="false">Цель достигнута</button></div></div><span class="small filterLabel">Без ограничений по количеству</span><select id="filter" class="filterNative" tabindex="-1" aria-hidden="true"><option value="all">Все</option><option value="active">В процессе</option><option value="done">Цель достигнута</option></select></div>
+<div class="list" id="zikrList"></div>
 
 </section>
-<section id="page-adhkar" class="page readerPage">
-<div class="readHead"><h2>Азкары</h2><button class="readAction" id="readStats"><i data-icon="stats"></i>Статистика</button></div>
-<section class="dailyAyah zikrWisdom" aria-label="Слова Ибн аль-Кайима"><span class="dailyAyahLabel">НАСТАВЛЕНИЕ</span><p class="dailyAyahText">«Потребность человека в азкарах, оберегающих его от бед, больше, чем потребность в еде, в питье и одежде».</p><span class="dailyAyahSource">Ибн аль-Кайим</span></section>
-<div class="readTotals"><div class="metrics"><div class="metric"><b id="totalMetric">—</b><span>Зикров сегодня</span></div><div class="metric"><b id="zikrMetric">—</b><span>Азкары сегодня</span></div><div class="metric"><b id="streakMetric">—</b><span>Участников</span></div><button id="statsExpandButton" class="metric statsExpandButton" type="button" aria-expanded="false" aria-controls="statsExpandPanel" aria-label="Раскрыть статистику за всё время"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg><strong>Свернуть статистику</strong></button></div>
+<section id="page-adhkar" class="page">
+<div class="metrics"><div class="metric"><b id="totalMetric">—</b><span>Зикров сегодня</span></div><div class="metric"><b id="zikrMetric">—</b><span>Азкары сегодня</span></div><div class="metric"><b id="streakMetric">—</b><span>Участников</span></div><button id="statsExpandButton" class="metric statsExpandButton" type="button" aria-expanded="false" aria-controls="statsExpandPanel" aria-label="Раскрыть статистику за всё время"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-8M10 20V5M16 20v-9M22 20V8"/></svg><strong>Статистика</strong><small>За всё время</small></button></div>
 <div class="communityTodayLabel">Общая статистика пользователей сегодня · Тестовые профили в этом браузере</div>
+<div id="publicAdsAzkar" class="publicAdSlot" aria-label="Рекламные предложения"></div>
+<div class="statsExpandPanel" id="statsExpandPanel" aria-hidden="true"><div class="statsExpandClip">
 <section id="communityWeek"><strong>Активность за неделю</strong><output aria-live="polite"></output><div class="weekBars"></div></section>
-<div class="statsExpandPanel" id="statsExpandPanel" aria-hidden="true"><div class="statsExpandClip"><section class="statsExpandCard" aria-label="Статистика за всё время"><h3>Статистика за всё время</h3>
+<section class="statsExpandCard" aria-label="Статистика за всё время"><h3>Статистика за всё время</h3>
 <div class="statsVisualGroup statsCommunityGroup"><div class="statsExpandSection">Общая статистика <span>Все пользователи</span></div>
 <div class="statsExpandRow"><div class="statsExpandNumbers"><span>Повторений зикров</span><strong id="globalZikrTotal">—</strong></div><div class="statsExpandGauge"><i id="globalZikrGauge"></i></div><small id="globalZikrToday">Сегодня: —</small></div>
 <div class="statsExpandRow"><div class="statsExpandNumbers"><span>Повторений азкаров</span><strong id="globalAzkarTotal">—</strong></div><div class="statsExpandGauge"><i id="globalAzkarGauge"></i></div><small id="globalAzkarToday">Сегодня: —</small></div>
@@ -2231,16 +2229,10 @@ body.adminFullscreenOpen .bottom{display:none!important}
 <div class="statsExpandRow"><div class="statsExpandNumbers"><span>Повторений зикров</span><strong id="myZikrTotal">0</strong></div><div class="statsExpandGauge"><i id="myZikrGauge"></i></div><small id="myZikrToday">Сегодня: 0</small></div>
 <div class="statsExpandRow"><div class="statsExpandNumbers"><span>Повторений азкаров</span><strong id="myAzkarTotal">0</strong></div><div class="statsExpandGauge"><i id="myAzkarGauge"></i></div><small id="myAzkarToday">Сегодня: 0</small></div>
 <div class="statsExpandNumbers statsExpandDays"><span>Дней с активностью</span><strong id="myDaysTotal">0</strong></div></div></section></div></div>
-</div>
-<div class="adhkarTabs"><button id="morningTab" class="active"><i data-icon="dawn"></i>Утро</button><button id="eveningTab"><i data-icon="stars"></i>Вечер</button></div>
-<div class="deckMeta"><b id="adhkarHeading"></b><span id="adhkarProgress"></span></div>
-<div id="adhkarItems" class="readingDeck"></div>
-<div class="readExtras">
-<div id="publicAdsAzkar" class="publicAdSlot" aria-label="Рекламные предложения"></div>
-
-
-
-</div>
+<section class="dailyAyah zikrWisdom" aria-label="Слова Ибн аль-Кайима"><div class="dailyAyahLabel">НАСТАВЛЕНИЕ</div><p class="dailyAyahText">«Потребность человека в азкарах, оберегающих его от бед, больше, чем потребность в еде, в питье и одежде».</p><span class="dailyAyahSource">Ибн аль-Кайим</span></section>
+<div class="adhkarTabs"><button id="morningTab" class="active">Утро</button><button id="eveningTab">Вечер</button></div>
+<div class="card"><div class="row"><b id="adhkarHeading">Утренние азкары</b><span class="pill" id="adhkarProgress">0 / 0</span></div><div class="bar"><i id="adhkarBar" style="width:0%"></i></div><div class="small" id="adhkarHint">Отметь прочитанные азкары по мере выполнения.</div></div>
+<div id="adhkarItems"></div>
 </section>
 <section id="page-namaz" class="page">
 <div class="sectionHead"><h2>Время намаза</h2><button class="btn soft" id="refreshPrayer">Обновить</button></div>
@@ -2602,7 +2594,7 @@ body.adminFullscreenOpen .bottom{display:none!important}
 </script>
 <script>
 'use strict';
-const APP_VERSION='1.2.133';
+const APP_VERSION='1.2.134';
 const $=id=>document.getElementById(id);
 document.querySelector('script[src]')?.addEventListener('load',()=>window.dispatchEvent(new Event('mzp-supabase-ready')),{once:true});
 $('morningTab').addEventListener('click',()=>setAdhkarTab('morning'));
@@ -2984,14 +2976,12 @@ async function requestAllTime(){
  }
 }
 $('statsExpandButton').addEventListener('click',()=>{
- if(!PUSH_PROJECT_URL)showCommunityWeek();
  const button=$('statsExpandButton'),opened=button.getAttribute('aria-expanded')!=='true';
  button.setAttribute('aria-expanded',String(opened));
- $('page-adhkar').classList.toggle('showTotals',opened);
  button.setAttribute('aria-label',opened?'Свернуть статистику':'Раскрыть статистику за всё время');
  $('statsExpandPanel').classList.toggle('open',opened);
  $('statsExpandPanel').setAttribute('aria-hidden',String(!opened));
- if(opened){renderAllTime();requestAllTime();loadRecoveredPersonalStats()}
+ if(opened){if(!PUSH_PROJECT_URL)showCommunityWeek();renderAllTime();requestAllTime();loadRecoveredPersonalStats()}
 });
 
 const COMMUNITY_DAILY_CACHE_KEY='mzp_community_daily_stats_v1';
@@ -4253,6 +4243,24 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cloudClie
 window.addEventListener('focus',()=>{if(cloudClient&&navigator.onLine){syncPersonalCloud();loadPublicAdCampaigns()}});
 
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1900)}
+function scrollReadingItemIntoView(element){
+ if(!element)return;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(!element.isConnected||!element.getClientRects().length)return;
+  const rect=element.getBoundingClientRect();
+  const viewportHeight=window.visualViewport?.height||window.innerHeight||document.documentElement.clientHeight;
+  const safeTop=18,safeBottom=96;
+  const available=Math.max(160,viewportHeight-safeTop-safeBottom);
+  const targetTop=rect.height>available
+   ? (window.scrollY||document.documentElement.scrollTop)+rect.top-safeTop
+   : (window.scrollY||document.documentElement.scrollTop)+rect.top-(available-rect.height)/2-safeTop;
+  window.scrollTo({top:Math.max(0,targetTop),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ }));
+}
+function scrollToNextZikr(){
+ const next=document.querySelector('.zikrCard.is-current');
+ if(next)scrollReadingItemIntoView(next);
+}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 // Compare the values used to draw each row, never translated DOM text or mutable profiles.
 // Detached cards can be collected even after a catalog or account change.
@@ -4270,219 +4278,6 @@ function renderCards(list,rows){
   paintedCards.set(list.children[i],row);
  });
 }
-// Browse independently of repetitions. Only the original counter handlers write progress.
-const readingDeck=(()=>{
- const states=new Map();
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const icon=name=>dailyView.icon(name);
- const keyOf=row=>(row.custom?'personal:':'')+row.id;
- const done=row=>row.count>=row.target;
- const firstOpen=rows=>Math.max(0,rows.findIndex(x=>!done(x)));
- const picker=document.createElement('dialog');
- picker.className='cardPicker';
- picker.setAttribute('aria-labelledby','cardPickerTitle');
- document.body.append(picker);
- function pick(state){
-  picker.innerHTML='<header><b id="cardPickerTitle">'+(state.kind==='zikr'?'Мои зикры':esc($('adhkarHeading').textContent))+'</b><button aria-label="Закрыть">'+icon('close')+'</button></header><div class="pickGrid"></div>';
-  picker.querySelector('header button').onclick=()=>picker.close();
-  const grid=picker.lastElementChild;
-  for(const [i,row] of state.rows.entries()){
-   const button=document.createElement('button');
-   button.textContent=state.kind==='zikr'?row.name:i+1;
-   button.setAttribute('aria-label',(row.name||row.title)+(done(row)?' ✓':''));
-   button.classList.toggle('picked',i===state.i);
-   if(done(row))button.insertAdjacentHTML('beforeend',icon('check'));
-   button.onclick=()=>{picker.close();go(state,i)};
-   grid.append(button);
-  }
-  grid.classList.toggle('byName',state.kind==='zikr');
-  picker.showModal();
- }
- function markup(x,kind){
-  const zikr=kind==='zikr',complete=done(x);
-  const sacred=zikr||x.custom?null:azkarThreeSuraText(x);
-  const arabic=sacred??x.arabic;
-  const showTranslation=x.translation&&(!zikr||normalizeZikrLabel(x.name)!==normalizeZikrLabel(x.translation));
-  const pct=Math.min(100,x.count*100/x.target);
-  const action=zikr?'data-repeat':x.custom?'data-custom':'data-adhkar';
-  const edit=zikr?'<button class="editInDeck" data-edit="'+esc(x.id)+'" aria-label="Настроить зикр">'+icon('pen')+'</button>':'';
-  const label=complete?'Прочитано':zikr?'Нажать':x.target>1?'Прочитано +1':'Прочитано';
-  const button=zikr&&!complete&&!x.current
-   ? '<button class="readButton resumeDeck">К текущему зикру</button>'
-   : '<button class="readButton" '+(complete?'disabled':action+'="'+esc(x.id)+'"')+'>'+(zikr&&!complete?'':icon('check'))+'<span>'+label+'</span></button>';
-  return `<article class="paper ${zikr?'zikrCard':'adhkarItem'} ${complete?'done':!zikr||x.current?'is-current':''}">
-   <div class="paperTop"><span class="paperEmblem">${icon(zikr?'beads':kind==='morning'?'sun':'stars')}</span>
-    <b class="name">${esc(x.title||x.name)}</b>${edit}</div>
-   <div class="paperText" tabindex="0">
-    ${arabic?'<div dir="rtl" lang="ar" class="arabic'+(sacred!==null?' quran-three-suras':'')+'">'+esc(arabic)+'</div>':''}
-    ${showTranslation?'<div class="adhkarTranslation">'+esc(x.translation)+'</div>':''}
-    ${x.translit?'<div class="adhkarTranslit">'+esc(x.translit)+'</div>':''}
-    ${x.source?'<div class="adhkarSource">Источник: '+esc(x.source)+'</div>':''}
-   </div>
-   ${zikr?`<div class="countRing" role="progressbar" aria-label="${esc(x.name)}" aria-valuemin="0" aria-valuenow="${x.count}" aria-valuemax="${x.target}" style="--filled:${pct}%"><strong class="count">${x.count}</strong><small>из ${x.target}</small></div>
-    <div class="roundTotal">За день: ${x.total}</div>`:''}
-   <div class="textPager" hidden><button class="previousText" aria-label="Назад по тексту">${icon('left')}</button><span aria-live="polite"></span><button class="moreText" aria-label="Читать дальше">${icon('right')}</button></div>
-   <div class="paperFoot">${zikr?'<span class="compactCount">'+x.count+' / '+x.target+'</span>':''}${!zikr&&x.target>1?`<div class="stepCount"><b class="count">${x.count}</b> / ${x.target}</div>`:''}${button}</div>
-  </article>`;
- }
- function paint(s,direction=0){
-  const {root,rows,i,kind}=s;
-  const old=root.querySelector('article');
-  if(!rows.length){
-   s.observer?.disconnect();
-   root.innerHTML='<div class="empty small">'+(db.items.length?'Нет зикров с таким фильтром':'Здесь пока пусто. Добавь свой первый зикр.')+'</div>';
-   return;
-  }
-  const row=rows[i],backCount=Math.min(2,rows.length-1);
-  const scroll=old?.querySelector('.paperText').scrollTop||0;
-  const focus=old?.querySelector('.readButton:focus');
-  const card=markup(row,kind);
-  if(!direction&&s.html===card&&s.size===rows.length&&s.position===i&&root.dataset.kind===kind&&old)return;
-  s.html=card;s.size=rows.length;s.position=i;
-  root.dataset.kind=kind;
-  root.innerHTML=`<div class="fan" data-backs="${backCount}">${card}</div>
-   <span class="deckTrack" aria-hidden="true">${rows.map((r,j)=>'<i class="'+(j===i?'here':'')+'" style="--pct:'+Math.min(100,r.count*100/r.target)+'%"></i>').join('')}</span>
-   <div class="turns">
-    <button aria-label="Предыдущая карточка" data-turn="-1">${icon('left')}</button>
-    <button aria-label="Выбрать карточку" class="pageNumber">${icon('grid')}<span aria-live="polite">${i+1} / ${rows.length}</span></button>
-    <button aria-label="Следующая карточка" data-turn="1">${icon('right')}</button>
-   </div>`;
-  const current=root.querySelector('article');
-  const track=root.querySelector('.deckTrack');
-  root.querySelector('.pageNumber').append(track);
-
-  if(rows.length===1)root.querySelectorAll('[data-turn]').forEach(b=>b.disabled=true);
-  if(!direction&&old&&s.last===keyOf(row))current.querySelector('.paperText').scrollTop=scroll;
-  s.last=keyOf(row);
-  if(focus)(current.querySelector('.readButton:not(:disabled)')||current.querySelector('.paperText')).focus({preventScroll:true});
-  const body=current.querySelector('.paperText'),more=current.querySelector('.moreText');
-  const pager=current.querySelector('.textPager'),prev=pager.firstElementChild;
-  let page=0;
-  function paginate(){
-   if(!body.clientWidth)return;
-   pager.hidden=true;
-   body.classList.remove('paged');
-   if(body.scrollHeight<=body.clientHeight+1)return;
-   body.classList.add('paged');
-   pager.hidden=false;
-   const width=body.clientWidth;
-   const pages=Math.max(1,Math.round((body.scrollWidth+16)/(width+16)));
-   if(pages===1){pager.hidden=true;return}
-   page=Math.min(pages-1,Math.max(0,page));
-   body.scrollLeft=page*(width+16);
-   prev.disabled=!page;
-   more.disabled=page===pages-1;
-   pager.querySelector('span').textContent=(page+1)+' / '+pages;
-  }
-  more.onclick=()=>{page++;paginate()};
-  prev.onclick=()=>{page--;paginate()};
-  s.observer?.disconnect();
-  s.observer=new ResizeObserver(paginate);
-  s.observer.observe(current);
-  s.observer.observe(root.closest(".readerPage"));
-  paginate();
-  const ring=current.querySelector('.countRing');
-  if(ring&&old&&!direction&&!reduced.matches){
-   const before=old.querySelector('.countRing')?.style.getPropertyValue('--filled');
-   if(before&&before!==ring.style.getPropertyValue('--filled'))ring.animate([{'--filled':before},{'--filled':ring.style.getPropertyValue('--filled')}],{duration:280,easing:'ease-out'});
-  }
-  if(!direction||!old||reduced.matches||!root.offsetWidth||!old.animate)return;
-  // Keep the outgoing element's actual scroll position and drag offset.
-  old.classList.add('departing');old.inert=true;old.setAttribute('aria-hidden','true');
-  old.querySelectorAll('button').forEach(b=>b.disabled=true);
-  current.after(old);
-  old.querySelector('.paperText').scrollTop=scroll;
-  const side=direction>0?-1:1;
-  const flight=old.animate([
-   {transform:old.style.transform||'translate(0,0)',opacity:1},
-   {transform:`translate(${side*72}%,10%) rotate(${side*14}deg)`,opacity:.88,offset:.55},
-   {transform:`translate(${side*104}%,44%) rotate(${side*23}deg)`,opacity:0}
-  ],{duration:365,easing:'cubic-bezier(.22,.62,.34,1)',fill:'forwards'});
-  flight.onfinish=flight.oncancel=()=>old.remove();
-  current.animate([{transform:'translateY(17px) scale(.96) rotate(2deg)'},{transform:'none'}],{duration:310,easing:'ease-out'});
- }
- function go(s,index,direction){
-  if(!s.rows.length)return;
-  const next=(index+s.rows.length)%s.rows.length;
-  if(next===s.i)return;
-  const sign=direction||Math.sign(next-s.i);
-  const active=s.root.querySelector('.turns button:focus');
-  s.i=next;paint(s,sign);
-  if(active)s.root.querySelectorAll('.turns button')[Array.from(active.parentElement.children).indexOf(active)]?.focus({preventScroll:true});
- }
- function bind(root){
-  const s={root,rows:[],i:0};
-  states.set(root,s);
-  const turn=d=>go(s,s.i+d,d);
-  root.addEventListener('click',e=>{
-   const b=e.target.closest('button');
-   if(!b||b.disabled)return;
-   if(b.dataset.turn)turn(Number(b.dataset.turn));
-   if(b.matches('.pageNumber'))pick(s);
-   if(b.classList.contains('resumeDeck'))resume(root);
-  });
-  root.addEventListener('keydown',e=>{
-   if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();turn(e.key==='ArrowRight'?1:-1)}
-  });
-  let drag;
-  function cancel(){
-   if(drag)drag.card.style.transform='';
-   drag=null;
-  }
-  root.addEventListener('pointerdown',e=>{
-   if(!e.isPrimary||e.button!==0||e.target.closest('button'))return;
-   const card=e.target.closest('article');
-   if(card&&s.rows.length>1)drag={card,x:e.clientX,y:e.clientY,id:e.pointerId};
-  });
-  root.addEventListener('pointermove',e=>{
-   if(drag?.id!==e.pointerId)return;
-   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-   if(!drag.horizontal){
-    if(Math.max(Math.abs(dx),Math.abs(dy))<9)return;
-    if(Math.abs(dx)<Math.abs(dy)*1.3)return cancel();
-    drag.horizontal=true;root.setPointerCapture(e.pointerId);
-   }
-   if(!reduced.matches)drag.card.style.transform=`translate(${dx}px,${Math.abs(dx)*.08}px) rotate(${dx*.035}deg)`;
-  });
-  root.addEventListener('pointerup',e=>{
-   if(drag?.id!==e.pointerId)return;
-   const dx=e.clientX-drag.x;
-   if(!drag.horizontal||Math.abs(dx)<Math.min(68,root.clientWidth*.17))return cancel();
-   drag=null;turn(dx<0?1:-1);
-  });
-  root.addEventListener('pointercancel',cancel);
-  root.addEventListener('lostpointercapture',e=>{if(e.target===root&&e.pointerId===drag?.id)cancel()});
-  return s;
- }
- function render(root,rows,kind,key,round=1){
-  const s=states.get(root)||bind(root);
-  const prev=s.rows[s.i],same=s.kind===kind&&s.key===key;
-  const at=same&&prev?rows.findIndex(r=>keyOf(r)===keyOf(prev)):-1;
-  const completed=same&&prev&&!done(prev)&&(round!==s.round||at<0||done(rows[at]));
-  let i=at<0?firstOpen(rows):at;
-  if(completed){
-   i=firstOpen(rows);
-   if(kind!=='zikr'){
-    const next=rows.findIndex((r,n)=>n>at&&!done(r));
-    if(next>=0)i=next;
-    if(rows.every(done)){i=Math.max(0,at);toast('Все азкары прочитаны')}
-   }
-  }
-  Object.assign(s,{rows,kind,key,i,round});
-  paint(s,completed?(s.i%2?1:-1):0);
- }
- function resume(root){const s=states.get(root);if(s)go(s,firstOpen(s.rows))}
- function selectLast(root){const s=states.get(root);if(s)go(s,s.rows.length-1)}
- function showStats(){
-  $('page-adhkar').classList.add('showTotals');
-  if($('statsExpandButton').getAttribute('aria-expanded')!=='true')$('statsExpandButton').click();
- }
- $('readStats').onclick=()=>{
-  if($('page-adhkar').classList.contains('showTotals'))$('statsExpandButton').click();
-  else showStats();
- };
- return {render,resume,selectLast,showStats};
-})();
 function syncDailyHistory(k=periodKey(),added=0){
  db.history=db.history||{};
  const total=db.items.reduce((sum,item)=>sum+(Number(item.counts?.[k])||0),0);
@@ -4496,7 +4291,7 @@ function changeCount(id,n,fromCollection=false){let x=db.items.find(z=>String(z.
  round=1;
  limit=Number(x.target);
  if(getCount(x)>=limit)return;
-}else if(currentZikr(round)?.id!==x.id){toast("Сначала заверши предыдущий зикр");return}let k=periodKey();x.counts=x.counts||{};let old=Number(x.counts[k])||0,next=Math.max(0,Math.min(limit,old+amount)),actual=next-old;x.counts[k]=next;if(actual>0){addToHistory(actual,k);recordCommunityActivity('zikr_repeat',actual);let before=getRoundCount({...x,counts:{[k]:old}},round),after=getRoundCount(x,round);if(before<33&&after>=33){playAppSound('milestone33');playAppVibration('milestone33')}if(before<66&&after>=66){playAppSound('milestone66');playAppVibration('milestone66')}if(after>=Number(x.target)||old<Number(x.target)&&next>=Number(x.target)){playAppSound('zikrComplete');playAppVibration('zikrComplete')}}persist()}
+}else if(currentZikr(round)?.id!==x.id){toast("Сначала заверши предыдущий зикр");return}let k=periodKey();x.counts=x.counts||{};let old=Number(x.counts[k])||0,next=Math.max(0,Math.min(limit,old+amount)),actual=next-old;x.counts[k]=next;if(actual>0){addToHistory(actual,k);recordCommunityActivity('zikr_repeat',actual);let before=getRoundCount({...x,counts:{[k]:old}},round),after=getRoundCount(x,round);if(before<33&&after>=33){playAppSound('milestone33');playAppVibration('milestone33')}if(before<66&&after>=66){playAppSound('milestone66');playAppVibration('milestone66')}if(after>=Number(x.target)||old<Number(x.target)&&next>=Number(x.target)){playAppSound('zikrComplete');playAppVibration('zikrComplete')}}let completedCurrent=next>=limit;persist();if(completedCurrent&&!fromCollection)scrollToNextZikr()}
 function deleteZikr(id){if(!confirm('Удалить этот зикр и его счётчики?'))return;db.items=db.items.filter(x=>x.id!==id);persist()}
 function normalizeZikrLabel(value){return String(value||'').toLocaleLowerCase('ru').replace(/[ъьʻʼ'’`]/g,'').replace(/[\s\u200b\u200c\u200d\uFEFF\-‐‑‒–—.,:;!?()\[\]{}]/g,'')}
 $('zikrList').addEventListener('click',event=>{
@@ -4514,6 +4309,7 @@ $('adhkarItems').addEventListener('click',event=>{
  const button=event.target.closest('button[data-adhkar]');
  if(button&&!button.disabled)changeAdhkar(button.dataset.adhkar,1);
 });
+function emptyZikrList(){return '<div class="empty small">Здесь пока пусто. Добавь свой первый зикр.</div>'}
 function renderZikrList(key){
  const round=currentZikrRound(key),active=currentZikr(round,key),filter=$('filter').value;
  const rows=[];
@@ -4521,10 +4317,14 @@ function renderZikrList(key){
   const {id,name,target,arabic,translation}=item;
   const total=getCount(item,key),count=getRoundCount(item,round,total);
   if(filter==='active'&&count>=target||filter==='done'&&count<target)continue;
-  rows.push({id,name,target,arabic,translation,round,total,count,current:active?.id===id});
+  rows.push({draw:zikrCard,id,name,target,arabic,translation,round,total,count,current:active?.id===id});
  }
- $('zikrRound').textContent='◉ Круг '+round;
- readingDeck.render($('zikrList'),rows,'zikr',key+'/'+filter,round);
+ renderCards($('zikrList'),rows.length?rows:[{draw:emptyZikrList}]);
+}
+function zikrCard(x){
+ const {round,current}=x,percent=pct(x,round,x.count),done=x.count>=x.target;
+ const state=done?'is-done':current?'is-current':'is-waiting',sameLabel=x.translation&&normalizeZikrLabel(x.name)===normalizeZikrLabel(x.translation);
+ return `<article class="zikrCard ${state}"><div class="row"><b class="name">${esc(x.name)}</b><span class="pill">${percent}%</span></div>${x.arabic?`<div class="arabic" dir="rtl" lang="ar">${esc(x.arabic)}</div>`:''}${x.translation&&!sameLabel?`<div class="desc">${esc(x.translation)}</div>`:''}<div class="row" style="margin-top:8px"><b class="count">${x.count}</b><span class="small">цель: ${esc(x.target)}</span></div><div class="row" style="margin:2px 0 7px"><span class="pill zikrRoundPill" title="Текущий круг за сегодня">◉ Круг ${round}</span><span class="tiny">За день: ${x.total}</span></div><div class="bar"><i style="width:${percent}%"></i></div><div class="zikrControls"><button class="btn zikrPlus" ${current?`data-repeat="${esc(x.id)}"`:'disabled title="Сначала заверши предыдущий зикр"'} aria-label="Добавить одно повторение"><span>Нажми</span></button><button class="btn outline zikrSettings" aria-label="Настроить зикр" data-edit="${esc(x.id)}">⋯</button></div></article>`;
 }
 
 // Встроенные тексты утренних и вечерних азкаров по страницам Azkar.ru.
@@ -4580,29 +4380,54 @@ let activeAdhkarTab='morning';
 db.adhkarCounts=db.adhkarCounts||{};
 function getAdhkarCount(item,key=communityDateKey()){return Number(db.adhkarCounts[key]?.[item.id]||0)}
 function setAdhkarCount(id,value){let k=communityDateKey(),items=BUILTIN_ADHKAR[activeAdhkarTab],wasComplete=items.every(x=>getAdhkarCount(x,k)>=x.target);db.adhkarCounts[k]=db.adhkarCounts[k]||{};let item=items.find(x=>x.id===id);if(!item)return;let old=Number(db.adhkarCounts[k][id]||0),next=Math.max(0,Number(value)||0),added=Math.max(0,next-old);db.adhkarCounts[k][id]=next;if(added>0)recordCommunityActivity('azkar_repeat',added);if(old<item.target&&next>=item.target)recordCommunityActivity('azkar_complete',1);let isComplete=items.every(x=>getAdhkarCount(x,k)>=x.target);if(!wasComplete&&isComplete){playAppSound('azkarComplete');playAppVibration('azkarComplete')};persist()}
-function changeAdhkar(id,delta){
- const item=BUILTIN_ADHKAR[activeAdhkarTab]?.find(x=>x.id===id);
- if(!item||Number(delta)<=0)return;
- setAdhkarCount(id,Math.min(item.target,getAdhkarCount(item)+Number(delta)));
+function changeAdhkar(id,delta){let items=BUILTIN_ADHKAR[activeAdhkarTab]||[],item=items.find(x=>x.id===id);if(!item||Number(delta)<=0)return;let wasComplete=getAdhkarCount(item)>=item.target;setAdhkarCount(id,Math.min(item.target,getAdhkarCount(item)+Number(delta)));if(!wasComplete&&getAdhkarCount(item)>=item.target){let next=items.find(x=>getAdhkarCount(x)<x.target);if(next)scrollReadingItemIntoView(document.getElementById('adhkar-'+next.id))}}
+function markAdhkar(id,checked){let items=BUILTIN_ADHKAR[activeAdhkarTab]||[],item=items.find(x=>x.id===id);if(!item)return;setAdhkarCount(id,checked?item.target:0);if(checked){let next=items.find(x=>x.id!==id&&getAdhkarCount(x)<x.target);if(next)scrollReadingItemIntoView(document.getElementById('adhkar-'+next.id))}}
+function setAdhkarTab(tab){activeAdhkarTab=tab;renderAdhkar()}
+function customAdhkarHeading(){return '<h3 style="margin:18px 0 8px">Добавленные тобой азкары</h3>'}
+function adhkarCard(x){
+ const {custom,target,count,current}=x,complete=count>=target;
+ const quranText=custom?null:azkarThreeSuraText(x);
+ const pill=custom||target>1?count+' / '+target:'Не прочитано';
+ const action=complete?'disabled aria-disabled="true"':(custom?'data-custom':'data-adhkar')+'="'+esc(x.id)+'"';
+ const article=custom?'<article class="adhkarItem">':`<article id="adhkar-${esc(x.id)}" class="adhkarItem ${complete?'done':''} ${current?'is-current':''}">`;
+ return article+`<div class="row"><b class="name">${esc(x.title)}</b>${!custom&&complete?'':`<span class="pill">${pill}</span>`}</div>`+
+  (custom&&!x.arabic?'':`<div class="arabic${quranText!==null?' quran-three-suras':''}" dir="rtl" lang="ar">${esc(quranText??x.arabic)}</div>`)+
+  (custom&&!x.translation?'':`<div class="adhkarTranslation">${esc(x.translation)}</div>`)+
+  (custom?'':`<div class="adhkarTranslit">${esc(x.translit)}</div><div class="adhkarSource">Источник: ${esc(x.source)}</div>`)+
+  `<div class="adhkarControls">${(custom||target>1)&&!complete?`<b class="count grow" style="font-size:24px">${count} / ${target}</b>`:''}<button class="btn ${complete?'adhkarDone':'adhkarRepeat'}" ${action} aria-label="${complete?'Прочитано':'Отметить прочтение'}">Прочитано</button></div></article>`;
 }
-function setAdhkarTab(tab){
- activeAdhkarTab=tab;
- renderAdhkar();
-}
+let renderingAdhkar=false;
 function renderAdhkar(key=communityDateKey()){
- const rows=BUILTIN_ADHKAR[activeAdhkarTab].map(item=>({...item,count:getAdhkarCount(item,key)}));
- for(const item of db.items.filter(x=>x.group===activeAdhkarTab)){
-  rows.push({...item,title:item.name,count:getCount(item,key),custom:true});
+ if(renderingAdhkar)return;
+ renderingAdhkar=true;
+ try{
+  const items=BUILTIN_ADHKAR[activeAdhkarTab]||[];
+  let done=0,hasCurrent=false;
+  const rows=items.map(item=>{
+   const {id,title,arabic,translation,translit,source,target}=item;
+   const count=getAdhkarCount(item,key),current=!hasCurrent&&count<target;
+   if(count>=target)done++;
+   if(current)hasCurrent=true;
+   return {draw:adhkarCard,id,title,arabic,translation,translit,source,target,count,current,custom:false};
+  });
+  $('morningTab').classList.toggle('active',activeAdhkarTab==='morning');$('eveningTab').classList.toggle('active',activeAdhkarTab==='evening');
+  for(const tab of ['morning','evening'])$(tab+'Tab').setAttribute('aria-pressed',String(tab===activeAdhkarTab));
+  $('adhkarHeading').textContent=activeAdhkarTab==='morning'?'Утренние азкары':'Вечерние азкары';
+  $('adhkarProgress').textContent=`${done} / ${items.length} прочитано`;$('adhkarBar').style.width=(items.length?done/items.length*100:0)+'%';
+  const custom=Array.isArray(db.items)?db.items.filter(x=>x&&x.group===activeAdhkarTab):[];
+  if(custom.length)rows.push({draw:customAdhkarHeading});
+  for(const item of custom){
+   const {id,name,arabic,translation,target}=item;
+   rows.push({draw:adhkarCard,id,title:name,arabic,translation,target:Number(target)||99,count:getCount(item,key),custom:true});
+  }
+  renderCards($('adhkarItems'),rows);
+ }catch(error){
+  console.error('Azkar rendering failed:',error);
+  const target=$('adhkarItems');
+  if(target)target.textContent='Не удалось отобразить азкары. Перезапусти приложение.';
+ }finally{
+  renderingAdhkar=false;
  }
- const done=rows.filter(x=>x.count>=x.target).length;
- for(const tab of ['morning','evening']){
-  const active=tab===activeAdhkarTab;
-  $(tab+'Tab').classList.toggle('active',active);
-  $(tab+'Tab').setAttribute('aria-pressed',String(active));
- }
- $('adhkarHeading').textContent=activeAdhkarTab==='morning'?'Утренние азкары':'Вечерние азкары';
- $('adhkarProgress').textContent=done+' / '+rows.length+' прочитано';
- readingDeck.render($('adhkarItems'),rows,activeAdhkarTab,key);
 }
 function render(){
  const key=periodKey();
@@ -4859,7 +4684,6 @@ function navigate(page){
  const previous=navEntries.get(currentPage);
  document.documentElement.dataset.navDirection=previous&&next.index<previous.index?'back':'forward';
  if(page!=='adhkar'){
-  $('page-adhkar').classList.remove('showTotals');
   const statsButton=$('statsExpandButton'),statsPanel=$('statsExpandPanel');
   if(statsButton&&statsPanel){
    statsButton.setAttribute('aria-expanded','false');
@@ -4877,7 +4701,7 @@ function navigate(page){
  next.tab.classList.add('active');
  next.tab.setAttribute('aria-current','page');
  next.panel.classList.add('active');
- schedulePageScroll(page,['home','adhkar','settings'].includes(page)?0:pageScrollPositions.get(page)||0);
+ schedulePageScroll(page,page==='settings'?0:pageScrollPositions.get(page)||0);
  if(page==='dashboard')dailyView.refresh();
  if(page==='settings'){settingsScreens.refresh();if(!PUSH_PROJECT_URL)refreshAdminPanelAccess()}
  if(appServices()&&navigator.onLine&&['adhkar','home','dashboard'].includes(page))loadPublicAdCampaigns();
@@ -4890,7 +4714,7 @@ navTabs.forEach(tab=>tab.addEventListener('click',()=>navigate(tab.dataset.page)
 (function initSwipeNavigation(){
  let startX=0,startY=0,startTarget=null,startAt=0,multi=false;
  const threshold=64,ratio=1.35;
- const ignored='input,textarea,select,button,a,[role="button"],[contenteditable="true"],.tapCircle,.readingDeck,.bottom,.drawer,.appModal';
+ const ignored='input,textarea,select,button,a,[role="button"],[contenteditable="true"],.tapCircle,.bottom,.drawer,.appModal';
  function adminSwipe(direction){
   const card=$('adminPanelCard');
   if(!card?.classList.contains('adminFullscreen'))return false;
@@ -5054,7 +4878,7 @@ $('weekLink').onclick=()=>$('azStats').click();
 $('azStats').onclick=()=>{
  navigate('adhkar');
  if(currentPage!=='adhkar')return;
- readingDeck.showStats();
+ if($('statsExpandButton').getAttribute('aria-expanded')!=='true')$('statsExpandButton').click();
  schedulePageScroll('adhkar',0);
 };
 for(const tile of tiles)tile.onclick=()=>{
@@ -5065,13 +4889,15 @@ for(const tile of tiles)tile.onclick=()=>{
   if(!db.items.length){openAdd();return}
   if($('filter').value!=='all')document.querySelector('[data-filter="all"]').click();
   schedulePageScroll('home',0);
-  readingDeck.resume($('zikrList'));
+  const card=document.querySelector('#zikrList .is-current');
+  if(card?.previousElementSibling)scrollReadingItemIntoView(card);
  }else{
   navigate('adhkar');
   if(currentPage!=='adhkar')return;
   setAdhkarTab(group);
   schedulePageScroll('adhkar',0);
-  readingDeck.resume($('adhkarItems'));
+  const card=document.querySelector('#adhkarItems .is-current');
+  if(card?.previousElementSibling)scrollReadingItemIntoView(card);
  }
 };
 function refresh(){refreshDate();progress()}
@@ -5080,7 +4906,7 @@ return {icon,refresh,refreshDate,progress,sections,schedule,prayerSettings};
 function openAdd(){navigate('home');$('addForm').classList.remove('hidden');$('fName').focus()}
 $('addBtn').onclick=()=>openAdd();$('cancelZikr').onclick=()=>$('addForm').classList.add('hidden');
 $('saveZikr').onclick=()=>{let name=$('fName').value.trim(),target=Number($('fTarget').value);if(!name||!Number.isSafeInteger(target)||target<1){toast('Укажи название и цель больше нуля');return}db.items.push({id:db.nextId++,name,arabic:$('fArabic').value.trim(),translation:$('fTrans').value.trim(),target,group:$('fGroup').value,counts:{}});['fName','fArabic','fTrans'].forEach(id=>$(id).value='');$('fTarget').value=99;$('addForm').classList.add('hidden');if($('filter').value!=='all')document.querySelector('[data-filter="all"]').click();
-persist();readingDeck.selectLast($('zikrList'));schedulePageScroll('home',0);toast('Зикр добавлен')};
+persist();scrollReadingItemIntoView($('zikrList').lastElementChild);toast('Зикр добавлен')};
 function closeZikrFilter(){
  const control=$('filterControl');control.classList.remove('open');$('filterTrigger').setAttribute('aria-expanded','false');
 }
@@ -6824,14 +6650,8 @@ body.adminFullscreenOpen{position:fixed!important;inset:0!important;width:100%!i
   'Свернуть статистику':['Hide statistics'],'Цвет интерфейса':['Accent color'],'Синий':['Blue'],'Фиолетовый':['Violet'],'Бирюзовый':['Teal'],'Розовый':['Rose'],'Янтарный':['Amber'],'Индиго':['Indigo'],
   'Войти':['Sign in'],'Регистрация':['Register'],'Создать профиль':['Create profile'],'Имя профиля':['Profile name'],'Текущий профиль':['Current profile'],
   'Локальные профили без пароля. Доступны каждому в этом браузере.':['Local profiles have no password. Anyone using this browser can access them.'],
-  'Активность за неделю':['Weekly activity'],'Назад по тексту':['Previous text page'],'Зикры и азкары':['Dhikr and adhkar'],'Показать статистику':['Show statistics'],
+  'Активность за неделю':['Weekly activity'],'Зикры и азкары':['Dhikr and adhkar'],'Показать статистику':['Show statistics'],
 
-  'Предыдущая карточка':['Previous card','Oldingi karta'],'Следующая карточка':['Next card','Keyingi karta'],
-  'Читать дальше':['Read more','Davomini oʻqish'],
-  'Выбрать карточку':['Choose a card','Kartani tanlash'],'Прочитано +1':['Read +1','Oʻqildi +1'],
-  'К текущему зикру':['Current dhikr','Joriy zikrga'],'Нажать':['Tap','Bosish'],
-  'Все азкары прочитаны':['All adhkar read','Barcha azkorlar oʻqildi'],
-  'Нет зикров с таким фильтром':['No matching dhikr','Bunday zikrlar yoʻq'],
   'Параметры':['Preferences','Parametrlar'],'Приложение':['Application','Ilova'],
   'Панель управления':['Admin panel','Boshqaruv paneli'],'Активность':['Activity','Faollik'],
   'Активны сегодня':['Active today','Bugun faol'],'Зикры · 7 дней':['Dhikr · 7 days','Zikr · 7 kun'],
@@ -7487,100 +7307,6 @@ html body main #page-settings #adminPanelCard.adminFullscreen .adminFullscreenTo
  #ramadanCountdown{padding-left:7px}
  #ramadanCountdown small,#ramadanCountdown strong{font-size:11.5px}
 }
-html body main.shell>.readerPage{position:relative;max-width:620px;margin:18px auto 0}
-html:has(.readerPage.active),body:has(.readerPage.active){overflow-x:clip}
-.readHead,.deckMeta,.turns,.paperTop,.paperFoot,.readAction,.readButton,.cardPicker header,.readerPage .filters,.readerPage button,.cardPicker button{
- display:flex;align-items:center;gap:10px;justify-content:space-between}
-.readerPage button,.cardPicker button{background:none;border:none;color:var(--ink);font-weight:750;justify-content:center;cursor:pointer}
-.readerPage svg,.cardPicker svg{width:21px;height:21px;flex-shrink:0}
-html body main .page .readHead h2{margin:0;font-size:26px;letter-spacing:-.04em}
-.readerPage .readAction{background:var(--pale);color:var(--green);font-size:14px;min-height:40px;padding:0 14px;border-radius:20px;gap:6px}
-.readerPage .readAction svg{width:18px}
-.readerPage .readTotals{display:none}
-.readerPage.showTotals .readTotals{display:block}
-.readerPage.showTotals #readStats{background:var(--green);color:var(--panel)}
-html body main .readerPage .adhkarTabs{display:flex;position:static;margin:14px 0 0;background:var(--line)!important;border:0;border-radius:17px;padding:4px;box-shadow:none}
-html body main .readerPage .adhkarTabs button{flex:1;min-height:38px;gap:8px;font-size:15px;padding:6px;color:var(--sub);border-radius:13px;border:0}
-html body main .readerPage .adhkarTabs button.active:not(:disabled){background:var(--panel)!important;color:var(--green)!important;box-shadow:0 2px 6px #18342a12!important}
-.readerPage .deckMeta,.readerPage .filters{font-size:13px;color:var(--sub);margin:14px 4px 12px}
-.readerPage .filters{margin:16px 3px 20px;position:relative;z-index:5}
-.readerPage .filterControl{max-width:215px}
-.readerPage .filterTrigger{font-size:14px;justify-content:space-between}
-.readerPage .filters #zikrRound{font-weight:700;white-space:nowrap;color:var(--green)}
-.readerPage .deckMeta b{color:var(--ink);font-size:15px}
-.readerPage .readExtras{margin-top:42px}
-.readingDeck{--wash:#d4e5ff;--accent:var(--green);--paper-height:clamp(355px,calc(100svh - 408px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),585px)}
-.readingDeck[data-kind=morning]{--wash:#ffdfa9;--accent:#b86719}
-.readingDeck[data-kind=evening]{--wash:#e3dafc;--accent:#7957c9}
-[data-theme=dark] .readingDeck[data-kind=morning]{--accent:#ffc57c}
-[data-theme=dark] .readingDeck[data-kind=evening]{--accent:#c6a9ff}
-.readingDeck[data-kind=zikr]{--paper-height:clamp(374px,calc(100svh - 365px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),600px)}
-.readingDeck .fan{position:relative;margin:0 7px 34px;isolation:isolate}
-.fan:before,.fan:after{
- content:'';position:absolute;inset:0 0 -12px;border-radius:25px;border:1px solid color-mix(in srgb,var(--accent) 23%,var(--line));box-shadow:0 7px 15px #082a2412;
- background:color-mix(in srgb,var(--wash) 53%,var(--panel));transform:rotate(3.6deg) scale(.958);transform-origin:center 75%;z-index:-1}
-.fan:before{transform:rotate(-4.6deg) scale(.91);bottom:-30px;background:color-mix(in srgb,var(--accent) 31%,var(--panel));z-index:-2}
-.fan[data-backs="0"]:after,.fan:not([data-backs="2"]):before{display:none}
-html body main .page.readerPage .readingDeck .fan .paper{
- position:relative;display:flex;flex-direction:column;gap:13px;padding:19px;margin:0!important;height:var(--paper-height);width:100%;isolation:isolate;
- background:linear-gradient(154deg,color-mix(in srgb,var(--wash) 19%,var(--panel)),var(--panel) 32%)!important;
- border-radius:25px!important;border:1px solid color-mix(in srgb,var(--accent) 20%,var(--line))!important;
- opacity:1!important;box-shadow:0 8px 26px #102f3010,0 1px 5px #1138320a!important;touch-action:pan-y pinch-zoom;overflow:hidden;animation:none}
-html body main .page.readerPage .readingDeck .fan .paper.departing{position:absolute!important;inset:0;pointer-events:none;z-index:2}
-.paperTop{gap:10px;flex-shrink:0}
-.paperTop .paperEmblem,.paperTop .editInDeck{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:13px;background:color-mix(in srgb,var(--wash) 38%,var(--panel));color:var(--accent)}
-.paperTop .editInDeck{border-radius:50%;background:var(--quiet);color:var(--sub)}
-.paperTop .editInDeck svg{width:18px}
-.readerPage .paperTop .name{flex:1;min-width:0;font-size:17px;color:var(--ink);line-height:1.35;max-height:2.7em;overflow:auto;overflow-wrap:anywhere}
-.paperText{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior-y:contain;touch-action:pan-y pinch-zoom;overflow-wrap:anywhere}
-html body main .readerPage .paperText .arabic{font-family:"Geeza Pro","Traditional Arabic","Times New Roman",serif;font-size:clamp(25px,4.2vw,30px)!important;line-height:1.85!important;margin:0 0 12px;white-space:pre-line;text-align:right;color:var(--ink)}
-html body main .readerPage .paperText .adhkarTranslation{margin:0 0 14px;font-size:16px;line-height:1.58;color:var(--ink)}
-html body main .readerPage .paperText .adhkarTranslit{margin:0 0 14px;font-size:15px;line-height:1.55}
-.paperText .adhkarSource{margin-bottom:10px;font-size:13px}
-.paperFoot{flex:none;padding-top:1px}
-.readerPage .paperFoot .readButton{background:var(--primary);color:white;font-size:17px;font-weight:750;border-radius:16px;min-height:52px;flex:1;padding:8px;touch-action:manipulation;box-shadow:0 5px 13px #064d391c}
-.readerPage .paperFoot .readButton:active{transform:scale(.97)}
-.readerPage .paperFoot .readButton:disabled{background:var(--pale);color:var(--green);box-shadow:none;opacity:1}
-.stepCount{min-width:84px;font-variant-numeric:tabular-nums;color:var(--sub)}
-.stepCount .count{font-size:24px}
-.turns{justify-content:center;gap:18px}
-.turns button,.cardPicker header button{border:1px solid var(--line);border-radius:50%;width:44px;height:44px;background:var(--panel);box-shadow:var(--shadow)}
-.turns button:disabled{opacity:.35}
-.turns .pageNumber{border-radius:24px;width:auto;min-width:108px;padding:0 15px;font-size:14px;font-variant-numeric:tabular-nums}
-.turns .pageNumber svg{color:var(--green);width:17px}
-#zikrList .paperText{text-align:center;display:flex;flex-direction:column}
-#zikrList .paperText .arabic{flex:none;text-align:center;margin:auto 0 3px;font-size:32px!important}
-#zikrList .paperText .desc,#zikrList .paperText .adhkarTranslation{margin:0 0 auto;color:var(--sub)}
-#zikrList .paperText .adhkarTranslation:first-child{margin-top:auto}
-.countRing{
- --size:clamp(104px,17svh,148px);flex:none;align-self:center;display:grid;align-content:center;justify-items:center;position:relative;
- width:var(--size);height:var(--size);border-radius:50%;background:conic-gradient(var(--green) var(--filled),var(--pale) 0)}
-.countRing:before{content:'';position:absolute;inset:7px;background:var(--panel);border-radius:50%}
-.countRing strong,.countRing small{position:relative;line-height:1.2}
-.countRing strong.count{font-size:clamp(28px,5svh,42px)}
-.countRing small,.roundTotal{font-size:14px;color:var(--sub);text-align:center}
-.cardPicker{color:var(--ink);background:var(--panel);border:0;border-radius:26px;padding:18px;width:min(410px,94%);max-height:80svh}
-.cardPicker::backdrop{background:#06201d77;backdrop-filter:blur(6px)}
-.pickGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
-.pickGrid.byName{grid-template-columns:1fr}
-.pickGrid button{min-height:49px;overflow-wrap:anywhere;background:var(--quiet);border-radius:14px}
-.pickGrid button.picked{background:var(--primary);color:white}
-.pickGrid button svg{width:16px}
-@media(min-width:761px){.readingDeck{--paper-height:clamp(380px,calc(100svh - 345px),638px)}.readingDeck[data-kind=zikr]{--paper-height:clamp(398px,calc(100svh - 307px),600px)}}
-@media(max-width:760px){html body main.shell>.readerPage{margin-top:9px}}
-@media(max-width:370px),(max-height:740px){
- .readerPage .deckMeta{margin:8px 1px}.readerPage .deckMeta b{font-size:13px}
- .readerPage .adhkarTabs{margin-top:7px!important}
- html body main .page.readerPage .readingDeck .fan .paper{gap:9px;padding:14px}
- .countRing{--size:105px}
-}
-
-@media(max-height:700px){
- .readingDeck{--paper-height:max(253px,calc(100svh - 363px - env(safe-area-inset-bottom) - env(safe-area-inset-top)))}
- .readingDeck[data-kind=zikr]{--paper-height:max(295px,calc(100svh - 352px - env(safe-area-inset-bottom) - env(safe-area-inset-top)))}
- .countRing{--size:84px}
- .readerPage .paperFoot .readButton{min-height:44px}
-}
 /* Settings and management share row geometry and the profile artwork. */
 html body main.shell>#page-settings{max-width:680px;margin-top:18px}
 #page-settings>#settingsBack{display:none}
@@ -7692,18 +7418,18 @@ html body main.shell>#page-settings{max-width:680px;margin-top:18px}
 @layer interface {
  :is(.page,.appModal,dialog,.adminFullscreen) :is(button,input,textarea,select,summary,strong,small,.small,.metric,.pill,.mzpSettingsBody,.statsExpandCard){
   font-family:Manrope,Arial,sans-serif!important}
- .page>h2,.page .readHead h2,.page>.sectionHead>h2,#page-dashboard .heading h2,
+ .page>h2,.page>.sectionHead>h2,#page-dashboard .heading h2,
  #adminScreenTitle{
   color:var(--ink)!important;font-size:var(--title)!important;letter-spacing:-.035em!important;line-height:1.26!important;font-weight:800!important}
- .page :is(.sectionHead b,.mzpCabinetSectionTitle,.mzpCabinetAchievementsTab summary>span:first-child,.adminChartCard>strong,.adminAnalyticsHeader>strong,.paperTop .name),dialog h2{
+ .page :is(.sectionHead b,.mzpCabinetSectionTitle,.mzpCabinetAchievementsTab summary>span:first-child,.adminChartCard>strong,.adminAnalyticsHeader>strong),dialog h2{
   font-size:var(--heading)!important;line-height:1.35!important;font-weight:780!important;letter-spacing:-.025em!important;color:var(--ink)!important}
- .page :is(.small,.mzpDataNote,.mzpSettingCopy small,.mzpCategoryContent small,.adminModuleTile small,.adminChartTitle small,.metric span,.statsExpandSection span,.statsExpandNumbers span,.statsExpandNote,.communityTodayLabel,.mzpCabinetLabel,.mzpCabinetIdentity small,.mzpCabinetAchievementsCount,.prayerCardLabel,.statsVisualGroup small),.appModal .small{
+ .page :is(.small,.mzpDataNote,.mzpSettingCopy small,.mzpCategoryContent small,.adminModuleTile small,.adminChartTitle small,.adminFullscreen .metric span,.statsExpandSection span,.statsExpandNumbers span,.statsExpandNote,.communityTodayLabel,.mzpCabinetLabel,.mzpCabinetIdentity small,.mzpCabinetAchievementsCount,.prayerCardLabel,.statsVisualGroup small),.appModal .small{
   font-size:var(--caption)!important;line-height:1.42!important;font-weight:550!important;letter-spacing:normal!important}
  .page :is(.mzpCategoryContent strong,.mzpDataLabel,.adminModuleTile strong,.mzpSettingCopy strong,.adminChartTitle strong){
   font-size:var(--body)!important;font-weight:750!important;letter-spacing:-.015em!important;line-height:1.35!important}
- .page :is(.btn,.readAction,.filterTrigger),.appModal .btn,dialog .btn{
+ .page :is(.btn,.filterTrigger),.appModal .btn,dialog .btn{
   font-weight:750!important;font-size:14px!important;line-height:1.35!important;min-height:44px!important;border-radius:14px!important;letter-spacing:normal!important}
- .page :is(.btn.primary,.readButton),.appModal .btn.primary{
+ .page :is(.btn.primary),.appModal .btn.primary{
   color:white!important;background:var(--primary)!important;border-color:transparent!important;box-shadow:0 4px 12px #163b951c!important}
  :is(.page,.appModal,dialog) :is(input:not([type=hidden],[type=checkbox],[type=radio],[type=range],[type=file],[type=color]),select,textarea){
   color:var(--ink)!important;background-color:var(--quiet)!important;border:1px solid var(--line)!important;border-radius:14px!important;
@@ -7713,7 +7439,7 @@ html body main.shell>#page-settings{max-width:680px;margin-top:18px}
  .page :is(.metric b,.prayerCardTime,.mzpCabinetMetrics strong,.mzpCabinetReport strong,.azFigures b){font-size:21px!important;line-height:1.35!important;font-weight:800!important;letter-spacing:-.03em!important}
  .page :is(.azFigures span,.mzpCabinetMetrics span,.mzpCabinetReport span){font-size:var(--caption)!important;line-height:1.32!important;color:var(--sub)!important}
  .page .statsExpandSection{font-size:var(--heading)!important;flex-wrap:wrap!important}
- .page :is(.statsVisualGroup,.metric,.prayer){border:none!important;box-shadow:none!important;border-radius:16px!important}
+ .page :is(.statsVisualGroup,.adminFullscreen .metric,.prayer){border:none!important;box-shadow:none!important;border-radius:16px!important}
  .page .prayerGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
  .prayerGrid>.small{grid-column:1/-1!important}
  .prayerGrid .prayer{display:grid!important;place-items:center!important;gap:5px!important;padding:13px 4px!important;min-height:0!important;height:auto!important}
@@ -7726,7 +7452,6 @@ html body main.shell>#page-settings{max-width:680px;margin-top:18px}
   .page :is(.prayerCardTime,.mzpCabinetMetrics strong,.mzpCabinetReport strong,.azFigures b){font-size:18px!important}
  }
 }
-@property --filled{syntax:"<percentage>";inherits:false;initial-value:0%}
 html[data-accent]{
  --green:var(--primary);--pale:color-mix(in srgb,var(--primary) 10%,var(--panel));
  --deep:color-mix(in srgb,var(--primary) 52%,#081832);
@@ -7747,30 +7472,14 @@ html[data-accent][data-theme=dark]{--green:color-mix(in srgb,var(--primary) 42%,
 .profileList button{justify-content:space-between;width:100%;padding:14px 8px;background:transparent;color:var(--ink);text-align:left}
 .profileList button small{color:var(--green);text-align:right}
 .standProfiles form label{display:grid;gap:7px;margin:6px 0 12px;font-size:14px}
-.readingDeck .fan{margin-bottom:20px}
-.readerPage .pageNumber{display:grid;grid-template-columns:20px auto;column-gap:5px;row-gap:2px;align-content:center;width:min(48%,230px);padding:0 10px}
-.readerPage .deckTrack{display:flex;grid-column:1/-1;width:100%;gap:3px;padding:3px 0}
-.readerPage .pageNumber svg{justify-self:end}
-.readerPage .pageNumber span[aria-live]{justify-self:start}
-.readerPage .turns{gap:12px}
-.readerPage .readingDeck .fan{margin-bottom:26px}
-.deckTrack i{flex:1;min-width:0;height:5px;border-radius:6px;background:linear-gradient(to right,var(--green) var(--pct),color-mix(in srgb,var(--sub) 18%,transparent) 0)}
-.deckTrack .here{flex:1.55;outline:1.5px solid var(--green);outline-offset:1px}
-.readerPage .textPager:not([hidden]){display:flex;align-items:center;justify-content:center;gap:14px;color:var(--green);font-size:13px;font-weight:750;font-variant-numeric:tabular-nums}
-.readerPage .textPager button{background:var(--pale);color:var(--green);width:46px;height:35px;border-radius:14px}
-.textPager button:disabled{opacity:.35}
-.readerPage .paperText.paged,#zikrList .paperText.paged{display:block;overflow:hidden;column-count:1;column-fill:auto;column-gap:16px;direction:ltr}
-.paged>*{orphans:1;widows:1}
-.readerPage .readingDeck{--paper-height:clamp(275px,calc(100svh - 490px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),560px)}
-.readerPage .readingDeck[data-kind=zikr]{--wash:var(--pale);--paper-height:clamp(300px,calc(100svh - 447px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),580px)}
-.countRing{--size:clamp(78px,13svh,124px)}
-#zikrList .paper:has(.paged) .countRing{--size:74px}
-#zikrList .paper:has(.paged) .count{font-size:23px}
-@media(min-width:761px){.readerPage .readingDeck{--paper-height:clamp(380px,100svh - 388px,600px)}.readerPage .readingDeck[data-kind=zikr]{--paper-height:clamp(390px,100svh - 350px,610px)}}
+#page-home .filters .filterControl{flex:1 1 0}
+#page-home .filters .filterLabel{align-items:center}
+#page-home .filters .filterMenu{left:0;right:auto}
+#page-adhkar .statsExpandPanel:not(.open) .weekBars{visibility:hidden}
 #communityWeek{margin:12px 0;padding:18px;background:var(--panel);border-radius:20px;box-shadow:var(--shadow)}
 #communityWeek output{display:block;font-size:13px;color:var(--sub);margin:6px 0 12px}
 .weekBars{display:flex;gap:6px}
-.weekBars button{flex:1;min-width:0;flex-direction:column;justify-content:end;gap:6px;font-size:12px;color:var(--sub);padding:4px}
+.weekBars button{display:flex;cursor:pointer;background:none;border:0;flex:1;min-width:0;flex-direction:column;justify-content:end;gap:6px;font-size:12px;color:var(--sub);padding:4px}
 .weekBars i{width:100%;max-width:36px;border-radius:8px;background:color-mix(in srgb,var(--green) 28%,var(--panel))}
 .weekBars button[aria-pressed=true]{color:var(--green)}
 .weekBars button[aria-pressed=true] i{background:var(--green)}
@@ -7796,65 +7505,8 @@ html[data-accent][data-theme=dark]{--green:color-mix(in srgb,var(--primary) 42%,
  #page-namaz #prayerGrid .prayerCardCopy{display:flex!important;flex-direction:row!important;flex:1!important;justify-content:space-between!important;align-items:center!important}
  #page-namaz #prayerGrid .prayerCardLabel{font-size:15px!important;font-weight:700!important}
  #page-namaz #prayerGrid .prayerCardTime{font-size:18px!important}
- .readerPage .dailyAyah{background:var(--pale)!important;border:none!important;border-radius:15px!important;padding:10px 14px!important;margin:10px 0!important;text-align:left!important;box-shadow:none!important;display:block!important}
- .readerPage .dailyAyah :is(.dailyAyahLabel,.dailyAyahSource,.dailyAyahText){display:inline!important;font:550 13px/1.45 Manrope,sans-serif!important;color:var(--ink)!important;margin:0 5px 0 0!important;letter-spacing:normal!important;text-transform:none!important}
- .readerPage .dailyAyah :is(.dailyAyahSource,.dailyAyahLabel){font-size:11px!important;color:var(--green)!important;font-weight:800!important}
- .readerPage .dailyAyah{line-height:1.25!important}
- .readerPage .dailyAyah:before,.readerPage .dailyAyah:after,.readerPage .dailyAyahLabel:before{display:none!important}
- .readerPage .filters,.readerPage .deckMeta{margin:8px 3px 12px!important}
- .readerPage .paper{gap:8px!important;padding:14px!important}
- .readerPage .paperText .arabic{font-size:24px!important;line-height:1.65!important}
- .readerPage .readTotals .metrics{grid-template-columns:repeat(3,minmax(0,1fr))!important}
- .readerPage #statsExpandButton.metric{display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;grid-column:1/-1!important;width:100%!important;min-height:40px!important;height:auto!important;gap:7px!important;background:transparent!important;padding:5px!important}
- #statsExpandButton strong{font-size:14px!important}
- .readerPage .readTotals .metric{background:var(--pale)!important;padding:12px 5px!important;text-align:center!important}
- .readerPage .statsVisualGroup{padding:16px!important;background:var(--quiet)!important}
- .readerPage .statsExpandGauge i{background:var(--green)!important}
 }
 .profileList span{overflow-wrap:anywhere;min-width:0}
 .profileList button small{flex:none}
-@media(max-height:760px) and (max-width:760px){
- @layer interface{
-  .readerPage .dailyAyah{padding:7px 10px!important;margin:6px 0!important;line-height:1.12!important}
-  .readerPage .dailyAyah .dailyAyahText{font-size:12px!important;line-height:1.32!important}
-  .readerPage .paper{gap:5px!important;padding:11px!important}
-  .readerPage .paperText .arabic{font-size:22px!important;line-height:1.55!important}
-  .readerPage .filters,.readerPage .deckMeta{margin:5px 0!important}
- }
- .readerPage .readingDeck{--paper-height:max(248px,calc(100svh - 424px - env(safe-area-inset-bottom) - env(safe-area-inset-top)))}
- .readerPage .readingDeck[data-kind=zikr]{--paper-height:max(277px,calc(100svh - 388px - env(safe-area-inset-bottom) - env(safe-area-inset-top)))}
-}
-.readerPage .pageNumber{grid-template-columns:1fr 1fr}
-.readerPage .deckTrack{grid-column:1/-1;width:90%;justify-self:center}
-.readerPage .pageNumber span[aria-live]{white-space:nowrap}
-#zikrList .paper:has(.paged) .countRing{display:none}
-#zikrList .paper:has(.paged) .roundTotal{display:none}
-.readerPage .paperText.paged{min-height:74px}
-@media(max-height:760px) and (max-width:760px){
- html body main.shell>.readerPage{margin-top:4px}
- .readerPage .readingDeck .fan{margin-bottom:20px}
- .readerPage .turns button{height:38px}
- .readerPage .countRing{--size:72px}
- .readerPage .countRing .count{font-size:23px}
- .readerPage .readingDeck{--paper-height:max(237px,calc(100svh - 435px - env(safe-area-inset-bottom) - env(safe-area-inset-top)))}
- .readerPage .readingDeck[data-kind=zikr]{--paper-height:max(260px,calc(100svh - 407px - env(safe-area-inset-bottom) - env(safe-area-inset-top)))}
- @layer interface{
-  .readerPage .paper .paperTop{height:30px}
-  .readerPage .dailyAyah{line-height:1!important;margin:4px 0!important;padding:5px 8px!important}
-  .readerPage .dailyAyah :is(.dailyAyahText,.dailyAyahSource,.dailyAyahLabel){line-height:1.26!important}
-  #zikrList .paperText .arabic{font-size:21px!important;line-height:1.45!important}
-  #zikrList .paperText .adhkarTranslation{font-size:14px!important;line-height:1.3!important}
- }
-}
-.compactCount{display:none}
-#zikrList .paper:has(.paged) .compactCount{display:block;color:var(--green);font-weight:750}
-@media(max-height:760px) and (max-width:760px){
- #zikrList .paper:not(:has(.paged)) .countRing{--size:60px}
- #zikrList .paper:not(:has(.paged)) .countRing:before{inset:4px}
- #zikrList .paper:not(:has(.paged)) .count{font-size:20px}
- #zikrList .roundTotal{font-size:12px}
- #zikrList .paperText .arabic,#zikrList .paperText .adhkarTranslation{margin:0!important}
- #zikrList .paperText{justify-content:center}
-}
 </style>
 </body></html>

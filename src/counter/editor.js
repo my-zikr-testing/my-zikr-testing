@@ -1,7 +1,7 @@
 function openAdd(){navigate('home');$('addForm').classList.remove('hidden');$('fName').focus()}
 $('addBtn').onclick=()=>openAdd();$('cancelZikr').onclick=()=>$('addForm').classList.add('hidden');
 $('saveZikr').onclick=()=>{let name=$('fName').value.trim(),target=Number($('fTarget').value);if(!name||!Number.isSafeInteger(target)||target<1){toast('Укажи название и цель больше нуля');return}db.items.push({id:db.nextId++,name,arabic:$('fArabic').value.trim(),translation:$('fTrans').value.trim(),target,group:$('fGroup').value,counts:{}});['fName','fArabic','fTrans'].forEach(id=>$(id).value='');$('fTarget').value=99;$('addForm').classList.add('hidden');if($('filter').value!=='all')document.querySelector('[data-filter="all"]').click();
-persist();readingDeck.selectLast($('zikrList'));schedulePageScroll('home',0);toast('Зикр добавлен')};
+persist();scrollReadingItemIntoView($('zikrList').lastElementChild);toast('Зикр добавлен')};
 function closeZikrFilter(){
  const control=$('filterControl');control.classList.remove('open');$('filterTrigger').setAttribute('aria-expanded','false');
 }
