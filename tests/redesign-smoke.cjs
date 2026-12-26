@@ -275,6 +275,7 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  assert.equal(await value('#globalZikrTotal'),'2');assert.equal(await value('#myZikrTotal'),'1');
  assert.equal(await value('#globalUsersTotal'),'2');
  await click('#azSettings');await click('#personalCabinetSettings>summary');
+ await visible('#mzpCabinetGreeting:text-is("Новый профиль")');
  assert.equal(await value('#mzpCabinetGreeting'),'Новый профиль');
  await page.evaluate(()=>localStorage.removeItem('azkar_stand_active_v1'));
  await page.reload();
