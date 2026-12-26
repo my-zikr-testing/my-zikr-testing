@@ -1,0 +1,30 @@
+/* Keep the same rhythm between cards and within reading passages. */
+@layer interface{
+ #page-settings .settingsGrid>details{scroll-margin-top:12px}
+ #page-settings .preferenceLabel{margin:16px 0 8px 4px!important}
+ #page-settings .standProfiles input{width:100%;min-height:44px;font-size:16px!important}
+ #page-settings .standProfiles [data-delete]{color:var(--danger,#b52e42)!important}
+ #page-settings .demoLetter{display:grid;gap:12px;text-align:center;overflow-wrap:anywhere}
+ #page-settings .mzpCabinetIdentity{min-width:0;overflow-wrap:anywhere}
+ #page-dashboard .verse{margin-top:16px}
+ #page-home>.sectionHead,#page-adhkar>.sectionHead,#page-settings>h2,#page-namaz>.sectionHead{margin:0 0 12px!important}
+ #page-namaz>.card,#page-adhkar>:is(.dailyAyah,.adhkarTabs,.card),#page-home>.dailyAyah{margin-block:0 12px!important}
+ #adhkarItems .adhkarItem,#zikrList .zikrCard{margin-block:0 12px!important;padding:16px!important}
+ .adhkarItem>:is(.row,.arabic,.adhkarTranslit,.adhkarTranslation,.adhkarSource,.adhkarControls){margin-block:0!important}
+ #adhkarItems .adhkarItem>:not(:first-child){margin-top:8px!important}
+ #adhkarItems .adhkarItem>.adhkarControls{margin-top:12px!important}
+ .adhkarItem>.adhkarTranslit:empty,.adhkarItem>.adhkarTranslation:empty{display:none!important}
+}
+@keyframes photoDrift{to{transform:scale(1.05) translateX(-.8%)}}
+@media (prefers-reduced-motion:no-preference){
+ #page-dashboard :is(.azLandscape,#azCommunity),#personalCabinetSettings>summary{
+  isolation:isolate;position:relative;overflow:hidden
+ }
+ #page-dashboard :is(.azLandscape,#azCommunity)::before,#personalCabinetSettings>summary::before{
+  content:"";position:absolute;inset:0;z-index:-1;background:inherit;pointer-events:none
+ }
+ #page-dashboard :is(.azLandscape,#azCommunity,.tile)::before,#personalCabinetSettings>summary::before,
+ .prayerScheduleCard::before{animation:photoDrift 14s ease-in-out infinite alternate}
+ .prayerScheduleCard::before{transform-origin:50% 100%}
+ #page-dashboard .tile::before{transform-origin:left center;animation-duration:18s}
+}
