@@ -7,8 +7,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#063e3c",
-  "theme_color": "#063e3c",
+  "background_color": "#153b82",
+  "theme_color": "#153b82",
   "icons": [
     {
       "src": "./icons/azkar-v1-192.png",
