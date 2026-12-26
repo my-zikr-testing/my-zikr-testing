@@ -156,7 +156,9 @@ function showCommunityWeek(){
   const b=document.createElement('button'),total=d.zikr_repeats+d.azkar_repeats;
   b.type='button';b.setAttribute('aria-label',d.day+' · '+total);
   b.innerHTML='<i></i><span>'+d.day.slice(-2)+'</span>';
-  b.firstChild.style.height=Math.round(58*total/peak)+4+'px';
+  b.firstChild.style.height=Math.round(86*total/peak)+4+'px';
+  b.firstChild.style.setProperty('--zikr-share',total?100*d.zikr_repeats/total+'%':'0%');
+  b.dataset.empty=String(!total);
   b.onclick=()=>{
    for(const node of bars.children)node.setAttribute('aria-pressed',String(node===b));
    output.textContent=d.day.slice(5).split('-').reverse().join('.')+' · '+d.zikr_repeats+' '+azkarTranslate('Зикров')+' · '+d.azkar_repeats+' '+azkarTranslate('Азкаров')+' · '+d.participants+' '+azkarTranslate('Участников');

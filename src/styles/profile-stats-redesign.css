@@ -1,0 +1,91 @@
+/* AZKAR: shared settings and statistics surfaces. Native details retain scroll/focus. */
+@layer interface {
+ #page-settings .settingsGrid{gap:10px!important}
+ #page-settings .settingsGrid>.mzpSettingsItem:not(.mzpPersonalCabinet){
+  background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:19px!important;
+  box-shadow:0 3px 14px color-mix(in srgb,var(--deep) 6%,transparent)!important;overflow:hidden!important
+ }
+ #page-settings .settingsGrid>.mzpSettingsItem:not(.mzpPersonalCabinet)>summary::before{content:none}
+ #page-settings .settingsGrid>.mzpSettingsItem:not(.mzpPersonalCabinet)>summary{min-height:72px!important;padding:12px 14px!important}
+ #page-settings .settingsGrid>details[open]:not(.mzpPersonalCabinet)>summary{background:var(--pale)!important;border-bottom:1px solid var(--line)!important}
+ #page-settings .settingsGrid>details[open]:not(.mzpPersonalCabinet)>summary .mzpSettingIcon{background:var(--panel)!important}
+ #page-settings .settingsGrid>.mzpSettingsItem>.mzpSettingsBody{
+  box-sizing:border-box;min-width:0;margin:0!important;padding:14px!important;border:0!important;
+  border-radius:0!important;background:var(--panel)!important;gap:12px!important;
+ }
+ #page-settings .settingsGrid>.mzpPersonalCabinet>.mzpSettingsBody{padding:0!important;background:transparent!important}
+ #page-settings .settingsGrid>.mzpSettingsItem .mzpSettingsBody :is(.mzpCategory,.mzpPrayerAccordion,.mzpPushPanel,.mzpSoundVolumeCard,.mzpDataPanel){
+  border-radius:16px!important;border:1px solid var(--line)!important;background:var(--quiet)!important
+ }
+ #page-settings .settingsGrid>.mzpSettingsItem .mzpSettingsBody .mzpCategory:has(input:checked){background:var(--pale)!important;border-color:var(--green)!important}
+ #page-settings .mzpSettingsBody .mzpCategoryContent{background:transparent!important;border:0!important;padding:3px 0!important;min-height:36px!important}
+ #page-settings .mzpSettingsBody .mzpCategoryContent>span{min-width:0;overflow-wrap:anywhere}
+ #page-settings .mzpSettingsBody :is(.mzpPrayerAccordion>summary,.mzpCabinetNestedSettings>summary){min-height:56px!important}
+ #page-settings .mzpSettingsBody :is(.mzpPushPanel,.mzpSoundVolumeCard,.mzpDataPanel){padding:14px!important}
+ #page-settings .mzpCabinetGroup{border:1px solid var(--line)!important;border-radius:22px!important;box-shadow:var(--shadow)!important}
+ #page-settings .mzpCabinetProfile{
+  background:linear-gradient(125deg,var(--pale),var(--panel) 83%)!important;
+  padding:20px 18px!important;border-bottom:1px solid var(--line)!important
+ }
+ #page-settings .mzpCabinetProfile #mzpCabinetAvatar{width:58px!important;height:58px!important;flex-basis:58px!important}
+ #page-settings .mzpCabinetIdentity #mzpCabinetGreeting{font-size:20px!important}
+ #page-settings .standProfiles .profileModes{padding:5px;border:1px solid var(--line)}
+ #page-settings .standProfiles .profileModes button{min-height:44px}
+ #page-settings .standProfiles [data-delete]{background:color-mix(in srgb,#b52e42 8%,var(--panel))!important;border:1px solid color-mix(in srgb,#b52e42 24%,var(--line))!important}
+ #page-settings .mzpCabinetGroup :is(.mzpCabinetMetrics,.mzpCabinetReport){gap:6px!important;text-align:left!important}
+ #page-settings .mzpCabinetGroup :is(.mzpCabinetMetrics,.mzpCabinetReport)>div{
+  min-width:0;background:var(--quiet)!important;border:1px solid var(--line)!important;border-radius:14px!important;
+  padding:12px 8px!important;gap:5px!important;overflow-wrap:anywhere
+ }
+ #page-settings .mzpCabinetGroup :is(.mzpCabinetMetrics,.mzpCabinetReport)>div:nth-child(1){border-top:3px solid var(--primary)!important}
+ #page-settings .mzpCabinetGroup :is(.mzpCabinetMetrics,.mzpCabinetReport)>div:nth-child(2){border-top:3px solid var(--chart-secondary)!important}
+ #page-settings .mzpCabinetGroup :is(.mzpCabinetMetrics,.mzpCabinetReport)>div:nth-child(3){border-top:3px solid var(--sub)!important}
+ #page-settings .mzpCabinetAchievementsTab .mzpCabinetAchievement:not(.is-locked){background:var(--pale)!important;border-color:var(--line)!important}
+ #page-settings .mzpCabinetAchievementsTab summary{min-height:44px!important}
+ #page-settings .mzpCabinetNestedSettings{border-radius:16px!important}
+ #page-dashboard .statsExpandCard{border:1px solid var(--line)!important;border-radius:22px!important}
+ #page-dashboard .statsVisualGroup{padding:16px!important;border-radius:18px!important;background:var(--quiet)!important}
+ #page-dashboard .statsPersonalGroup{background:var(--pale)!important}
+ #page-dashboard .statsExpandRow{padding:12px 0!important}
+ #page-dashboard .statsExpandRow+.statsExpandRow{border-top:1px solid var(--line)}
+ #page-dashboard .statsExpandNumbers strong{font-size:22px!important;font-weight:800!important;white-space:normal;overflow-wrap:anywhere;text-align:right}
+ #page-dashboard .statsExpandGauge{height:9px;background:color-mix(in srgb,var(--green) 11%,var(--panel))}
+ #page-dashboard .statsExpandGauge i{background:linear-gradient(90deg,var(--primary),color-mix(in srgb,var(--primary) 66%,#80c9fb))!important}
+}
+html{--chart-secondary:#8972ce}
+html[data-theme=dark]{--chart-secondary:#bcabf9}
+#page-settings .activityPlot:not([hidden]){
+ height:116px;padding:10px 7px 0;margin:15px 0 0;gap:5px;border-bottom:1px solid var(--line);
+ background:repeating-linear-gradient(to top,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%);
+}
+#page-settings .activityPlot i:not(.empty){background:linear-gradient(to top,var(--primary) var(--zikr-share,100%),var(--chart-secondary) var(--zikr-share,100%));border-radius:6px 6px 2px 2px}
+#page-settings .activityRange{margin:7px 0;color:var(--sub)}
+#page-dashboard #communityWeek{padding:16px;border-radius:22px;border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow)}
+#page-dashboard #communityWeek output{min-height:42px;padding:10px 12px;background:var(--quiet);border-radius:12px;text-align:left;font-size:13px;line-height:1.45}
+#page-dashboard #communityWeek .weekBars{height:132px;align-items:stretch;gap:4px;margin-top:12px;background:repeating-linear-gradient(to top,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%)}
+#page-dashboard #communityWeek .weekBars button{min-width:0;align-items:center;border-radius:12px;transition:background .18s}
+#page-dashboard #communityWeek .weekBars button i{background:linear-gradient(to top,var(--primary) var(--zikr-share,100%),var(--chart-secondary) var(--zikr-share,100%));opacity:.64}
+#page-dashboard #communityWeek .weekBars button[aria-pressed=true]{background:var(--pale);font-weight:800}
+#page-dashboard #communityWeek .weekBars button[aria-pressed=true] i{opacity:1}
+#page-dashboard #communityWeek .weekBars button[data-empty=true] i{background:var(--line)}
+.chartLegend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:12px;color:var(--sub);margin:10px 0 0}
+.chartLegend span{display:flex;align-items:center;gap:5px}
+.chartLegend span::before{content:'';display:block;width:9px;height:9px;border-radius:3px;background:var(--primary)}
+.chartLegend span+span::before{background:var(--chart-secondary)}
+#page-settings #activityPlot[hidden]~.chartLegend{display:none}
+@keyframes azkarReveal{from{opacity:.65;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ #page-settings details[open]>.mzpSettingsBody,#page-settings details[open]>.mzpPrayerAccordionBody{animation:azkarReveal .18s ease-out}
+ #page-settings .mzpSettingIcon,#page-settings .mzpChevron{transition:transform .18s}
+ #page-settings summary:active .mzpSettingIcon{transform:scale(.94)}
+}
+@media(prefers-reduced-motion:reduce){#page-dashboard .weekBars *{animation:none!important;transition:none!important}}
+@media(max-width:365px){
+ #page-settings .settingsGrid>.mzpSettingsItem>.mzpSettingsBody{padding:10px!important}
+ #page-settings .settingsGrid>.mzpPersonalCabinet>.mzpSettingsBody{padding:0!important}
+ #page-settings .mzpCabinetGroup :is(.mzpCabinetMetrics,.mzpCabinetReport)>div{padding:10px 5px!important}
+ #page-dashboard .statsVisualGroup{padding:12px!important}
+}
+/* All fifteen annual buckets fit inside the plot, including empty periods. */
+#page-settings .activityPlot i{flex:1 1 0;min-width:0;width:0;max-width:28px;padding:0;margin:0;box-sizing:border-box}
+#page-settings .activityPlot i.empty{height:3px;min-height:3px;border-radius:2px;background:var(--line)}

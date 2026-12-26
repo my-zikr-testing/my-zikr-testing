@@ -18,3 +18,7 @@ jobs:
       - run: node --check sw.js
       - run: python3 -m http.server 8080 > /tmp/azkar-server.log 2>&1 &
       - run: node tests/redesign-smoke.cjs
+      - run: node tests/adhkar-redesign.cjs
+        env:
+          AZKAR_TEST_ORIGIN: http://localhost:8080/
+      - run: node tests/profile-stats-redesign.cjs

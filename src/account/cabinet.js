@@ -42,6 +42,7 @@
   const selected=Number(root.querySelector('.mzpCabinetPeriods button.is-selected')?.dataset.days)||7;
   const end=Date.parse(today);
   const buckets=Array(Math.min(selected,15)).fill(0);
+  const zikrBuckets=buckets.map(()=>0);
   let zikr=0,azkar=0,days=0;
   // Both keys represent calendar days in the community time zone.
   for(const [date,total] of Object.entries(activity.total)){
@@ -50,7 +51,8 @@
    zikr+=activity.zikr[date]||0;
    azkar+=activity.azkar[date]||0;
    if(total>0)days++;
-   buckets[Math.floor((selected-1-offset)*buckets.length/selected)]+=total;
+   const bucket=Math.floor((selected-1-offset)*buckets.length/selected);
+   buckets[bucket]+=total;zikrBuckets[bucket]+=activity.zikr[date]||0;
   }
   byId('mzpCabinetPeriodZikr').textContent=statsFmt(zikr);
   byId('mzpCabinetPeriodAzkar').textContent=statsFmt(azkar);
@@ -62,7 +64,7 @@
    const dateLabel=ms=>new Date(ms).toISOString().slice(5,10).split('-').reverse().join('.');
    byId('activityStart').textContent=dateLabel(end-(selected-1)*86400000);
    byId('activityEnd').textContent=dateLabel(end);
-   plot.innerHTML=buckets.map(n=>n?'<i style="height:'+100*n/peak+'%"></i>':'<i class="empty"></i>').join('');
+   plot.innerHTML=buckets.map((n,i)=>n?'<i style="height:'+100*n/peak+'%;--zikr-share:'+100*zikrBuckets[i]/n+'%"></i>':'<i class="empty"></i>').join('');
   }
   root.querySelectorAll('.mzpCabinetPeriods button').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.days)===selected)));
 

@@ -4,7 +4,16 @@ function getAdhkarCount(item,key=communityDateKey()){return Number(db.adhkarCoun
 function setAdhkarCount(id,value){let k=communityDateKey(),items=BUILTIN_ADHKAR[activeAdhkarTab],wasComplete=items.every(x=>getAdhkarCount(x,k)>=x.target);db.adhkarCounts[k]=db.adhkarCounts[k]||{};let item=items.find(x=>x.id===id);if(!item)return;let old=Number(db.adhkarCounts[k][id]||0),next=Math.max(0,Number(value)||0),added=Math.max(0,next-old);db.adhkarCounts[k][id]=next;if(added>0)recordCommunityActivity('azkar_repeat',added);if(old<item.target&&next>=item.target)recordCommunityActivity('azkar_complete',1);let isComplete=items.every(x=>getAdhkarCount(x,k)>=x.target);if(!wasComplete&&isComplete){playAppSound('azkarComplete');playAppVibration('azkarComplete')};persist()}
 function changeAdhkar(id,delta){let items=BUILTIN_ADHKAR[activeAdhkarTab]||[],item=items.find(x=>x.id===id);if(!item||Number(delta)<=0)return;let wasComplete=getAdhkarCount(item)>=item.target;setAdhkarCount(id,Math.min(item.target,getAdhkarCount(item)+Number(delta)));if(!wasComplete&&getAdhkarCount(item)>=item.target){let next=items.find(x=>getAdhkarCount(x)<x.target);if(next)scrollReadingItemIntoView(document.getElementById('adhkar-'+next.id))}}
 function markAdhkar(id,checked){let items=BUILTIN_ADHKAR[activeAdhkarTab]||[],item=items.find(x=>x.id===id);if(!item)return;setAdhkarCount(id,checked?item.target:0);if(checked){let next=items.find(x=>x.id!==id&&getAdhkarCount(x)<x.target);if(next)scrollReadingItemIntoView(document.getElementById('adhkar-'+next.id))}}
-function setAdhkarTab(tab){activeAdhkarTab=tab;renderAdhkar()}
+function setAdhkarTab(tab){
+ if(tab!=='morning'&&tab!=='evening')return;
+ const changed=activeAdhkarTab!==tab;
+ activeAdhkarTab=tab;renderAdhkar();
+ if(changed&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const list=$('adhkarItems');
+  list.getAnimations?.().forEach(animation=>animation.cancel());
+  list.animate?.([{opacity:.55,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:180,easing:'ease-out'});
+ }
+}
 function customAdhkarHeading(){return '<h3 style="margin:18px 0 8px">Добавленные тобой азкары</h3>'}
 function adhkarCard(x){
  const {custom,target,count,current}=x,complete=count>=target;
@@ -33,7 +42,14 @@ function renderAdhkar(key=communityDateKey()){
    return {draw:adhkarCard,id,title,arabic,translation,translit,source,target,count,current,custom:false};
   });
   $('morningTab').classList.toggle('active',activeAdhkarTab==='morning');$('eveningTab').classList.toggle('active',activeAdhkarTab==='evening');
-  for(const tab of ['morning','evening'])$(tab+'Tab').setAttribute('aria-pressed',String(tab===activeAdhkarTab));
+  $('page-adhkar').dataset.period=activeAdhkarTab;
+  for(const tab of ['morning','evening']){
+   $(tab+'Tab').setAttribute('aria-pressed',String(tab===activeAdhkarTab));
+   const collection=BUILTIN_ADHKAR[tab]||[];
+   const progress=$(tab+'ReadingProgress');
+   progress.max=Math.max(1,collection.length);
+   progress.value=collection.filter(item=>getAdhkarCount(item,key)>=item.target).length;
+  }
   $('adhkarHeading').textContent=activeAdhkarTab==='morning'?'Утренние азкары':'Вечерние азкары';
   $('adhkarProgress').textContent=`${done} / ${items.length} прочитано`;$('adhkarBar').style.width=(items.length?done/items.length*100:0)+'%';
   const custom=Array.isArray(db.items)?db.items.filter(x=>x&&x.group===activeAdhkarTab):[];
