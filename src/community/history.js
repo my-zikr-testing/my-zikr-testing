@@ -95,6 +95,7 @@ async function requestAllTime(){
 $('statsExpandButton').addEventListener('click',()=>{
  const button=$('statsExpandButton'),opened=button.getAttribute('aria-expanded')!=='true';
  button.setAttribute('aria-expanded',String(opened));
+ $('page-adhkar').classList.toggle('showTotals',opened);
  button.setAttribute('aria-label',opened?'Свернуть статистику':'Раскрыть статистику за всё время');
  $('statsExpandPanel').classList.toggle('open',opened);
  $('statsExpandPanel').setAttribute('aria-hidden',String(!opened));

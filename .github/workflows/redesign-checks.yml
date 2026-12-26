@@ -1,7 +1,7 @@
 name: AZKAR redesign checks
 on:
   push:
-    branches: [redesign-v1]
+    branches: [redesign-v1, "feature/**"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -9,8 +9,8 @@ jobs:
   browser:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
       - run: npm install --no-save playwright
