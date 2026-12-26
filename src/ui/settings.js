@@ -18,7 +18,7 @@ const settingsScreens=(()=>{
  ];
  let opened;
  function refresh(){
-  profile.querySelector('strong').textContent=db.profileName||'Личный кабинет';
+  profile.querySelector('strong').textContent='Личный кабинет';
   const {days}=personalAllTime();
   const units={one:'активный день',few:'активных дня',many:'активных дней'};
   profile.querySelector('small').textContent=days?days+' '+units[new Intl.PluralRules('ru').select(days)]:'Профиль, статистика и достижения';
@@ -35,7 +35,6 @@ const settingsScreens=(()=>{
   if(opened!==item)close();
   opened=item;
   item.open=true;
-  requestAnimationFrame(()=>item.scrollIntoView({block:'start'}));
  }
  for(const [name,ids] of sections){
   const heading=document.createElement('h3');
@@ -50,7 +49,13 @@ const settingsScreens=(()=>{
  }
  for(const item of grid.querySelectorAll(':scope > details')){
   item.addEventListener('toggle',()=>{
-   if(item.open)opened=item;
+   if(item.open){
+    opened=item;
+    requestAnimationFrame(()=>{
+     if(item.open&&opened===item&&item.getClientRects().length)
+      item.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    });
+   }
    else if(opened===item)opened=null;
    refresh();
   });

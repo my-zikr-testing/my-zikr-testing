@@ -2,7 +2,6 @@
 (function(){
  const root=document.getElementById('personalCabinetSettings');if(!root)return;
  let cabinetReferralCount=0,cabinetReferralLoaded=false,cabinetReferralUid=null,cabinetReferralBusy=false;
- let nameEdited=false,nameUid=cloudUser?.id??null;
  async function refreshCabinetReferrals(){
   const uid=cloudUser?.id??null;
   if(uid!==cabinetReferralUid){cabinetReferralUid=uid;cabinetReferralCount=0;cabinetReferralLoaded=false;cabinetReferralBusy=false;}
@@ -17,7 +16,7 @@
   }catch(error){console.warn('Referral achievements unavailable',error)}
   finally{if(cabinetReferralUid===uid)cabinetReferralBusy=false;}
  }
- const byId=id=>document.getElementById(id),nameKey='mzp_profile_name_v1';
+ const byId=id=>document.getElementById(id);
  function activityMap(){
   const dayKey=date=>/^\d{4}-\d{2}-\d{2}$/.test(date),items=Array.isArray(db.items)?db.items:[],keys=[...new Set([...Object.keys(db.history||{}),...items.flatMap(item=>Object.keys(item.counts||{})),...Object.keys(db.adhkarCounts||{})])].filter(dayKey),zikr={},azkar={};
   for(const date of keys){const saved=statsNum(db.history?.[date]);zikr[date]=saved===null?items.reduce((sum,item)=>sum+Math.max(0,Number(item.counts?.[date])||0),0):saved}
@@ -33,9 +32,7 @@
   if(recoveredPersonalStats&&recoveredPersonalUser===cloudUser?.id){p.zikr=Math.max(p.zikr,statsNum(recoveredPersonalStats.zikr)||0);p.azkar=Math.max(p.azkar,statsNum(recoveredPersonalStats.azkar)||0);p.days=Math.max(p.days,statsNum(recoveredPersonalStats.days)||0)}
   const uid=cloudUser?.id??null;
   if(!PUSH_PROJECT_URL)cabinetReferralCount=stand.invites();
-  if(uid!==nameUid){nameUid=uid;nameEdited=false;}
   if(PUSH_PROJECT_URL&&uid!==cabinetReferralUid)cabinetReferralCount=0;
-  if(!nameEdited)byId('mzpCabinetName').value=name;
   byId('mzpCabinetGreeting').textContent=name||'Мой профиль';byId('mzpCabinetAvatar').textContent=(name||'А').charAt(0).toLocaleUpperCase('ru-RU');
   byId('mzpCabinetZikr').textContent=statsFmt(p.zikr);byId('mzpCabinetAzkar').textContent=statsFmt(p.azkar);byId('mzpCabinetDays').textContent=statsFmt(p.days);
   const today=communityDateKey();
@@ -71,7 +68,7 @@
 
  }
  window.addEventListener('mzp-personal-stats-ready',()=>{if(root.open){render();refreshCabinetReferrals()}});
- byId('mzpCabinetName').addEventListener('input',()=>{nameEdited=true});
+ root.addEventListener('profilechange',render);
  root.addEventListener('toggle',()=>{
   if(!root.open)return;render();loadRecoveredPersonalStats();
   refreshCabinetReferrals();
@@ -82,14 +79,5 @@
   }).catch(()=>{byId('mzpCabinetAccountType').textContent='Локальный профиль'});
  });
  byId('mzpCabinetPeriods').addEventListener('click',event=>{const button=event.target.closest('button[data-days]');if(!button)return;byId('mzpCabinetPeriods').querySelectorAll('button').forEach(item=>item.classList.toggle('is-selected',item===button));render()});
- byId('mzpCabinetNameSave').addEventListener('click',()=>{
-  const name=String(byId('mzpCabinetName').value||'').trim().replace(/\s+/g,' ');
-  if(name.length>40){byId('mzpCabinetProfileStatus').textContent='Имя должно быть не длиннее 40 символов.';return}
-  try{db.profileName=name;persist(false);nameEdited=false;
-   const active=root.querySelector('.profileList button:disabled span');
-   if(active)active.textContent=stand.displayName(testProfile);
-   settingsScreens.refresh();byId('mzpCabinetProfileStatus').textContent='Имя профиля сохранено на устройстве.';render();toast('Профиль обновлён')}
-  catch(error){byId('mzpCabinetProfileStatus').textContent='Не удалось сохранить имя на устройстве.'}
- });
 
 })();
