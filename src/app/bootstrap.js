@@ -2,11 +2,6 @@
 const APP_VERSION='@release.version@';
 const $=id=>document.getElementById(id);
 document.querySelector('script[src]')?.addEventListener('load',()=>window.dispatchEvent(new Event('mzp-supabase-ready')),{once:true});
-const installBanner=document.querySelector('.azkarInstallBanner');
-installBanner.addEventListener('click',()=>openInstallExperience());
-installBanner.addEventListener('keydown',event=>{
- if(event.key==='Enter'||event.key===' '){event.preventDefault();openInstallExperience()}
-});
 $('morningTab').addEventListener('click',()=>setAdhkarTab('morning'));
 $('eveningTab').addEventListener('click',()=>setAdhkarTab('evening'));
 document.querySelector('.prayerConfigButton').addEventListener('click',()=>dailyView.prayerSettings());

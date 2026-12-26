@@ -85,7 +85,10 @@
  byId('mzpCabinetNameSave').addEventListener('click',()=>{
   const name=String(byId('mzpCabinetName').value||'').trim().replace(/\s+/g,' ');
   if(name.length>40){byId('mzpCabinetProfileStatus').textContent='Имя должно быть не длиннее 40 символов.';return}
-  try{db.profileName=name;persist(false);nameEdited=false;byId('mzpCabinetProfileStatus').textContent='Имя профиля сохранено на устройстве.';render();toast('Профиль обновлён')}
+  try{db.profileName=name;persist(false);nameEdited=false;
+   const active=root.querySelector('.profileList button:disabled span');
+   if(active)active.textContent=stand.displayName(testProfile);
+   settingsScreens.refresh();byId('mzpCabinetProfileStatus').textContent='Имя профиля сохранено на устройстве.';render();toast('Профиль обновлён')}
   catch(error){byId('mzpCabinetProfileStatus').textContent='Не удалось сохранить имя на устройстве.'}
  });
 

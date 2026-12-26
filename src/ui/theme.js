@@ -2,3 +2,25 @@ function syncThemeChoices(){document.querySelectorAll('input[name="mzpThemeChoic
 function syncThemeToggle(){let dark=document.documentElement.dataset.theme==='dark';let input=$('themeQuickToggle');if(input){input.checked=dark;input.setAttribute('aria-label',dark?'Включить светлую тему':'Включить тёмную тему');input.title=dark?'Светлая тема':'Тёмная тема'}syncThemeChoices()}
 $('themeQuickToggle').addEventListener('click',()=>{let dark=document.documentElement.dataset.theme==='dark';db.theme=dark?'light':'dark';applyTheme();syncThemeToggle();persist(false)});
 syncThemeToggle();
+
+(()=>{
+ const colors=[
+  ['Синий','#205ed7'],['Фиолетовый','#7845c7'],['Бирюзовый','#00796d'],
+  ['Розовый','#b72862'],['Янтарный','#a65206'],['Индиго','#4646bd']
+ ];
+ const palette=$('palette'),root=document.documentElement;
+ const key='azkar_accent';
+ function apply(hex){
+  root.style.setProperty('--primary',hex);
+  root.dataset.accent=hex;
+  for(const b of palette.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.value===hex));
+ }
+ for(const [name,hex] of colors){
+  const b=document.createElement('button');
+  b.type='button';b.value=hex;b.style.backgroundColor=hex;b.setAttribute('aria-label',name);
+  b.onclick=()=>{apply(hex);profileStore.setItem(key,hex)};
+  palette.append(b);
+ }
+ const saved=profileStore.getItem(key);
+ apply(colors.some(c=>c[1]===saved)?saved:colors[0][1]);
+})();

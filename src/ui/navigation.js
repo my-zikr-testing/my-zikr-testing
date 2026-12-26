@@ -84,7 +84,6 @@ navTabs.forEach(tab=>tab.addEventListener('click',()=>navigate(tab.dataset.page)
   if(target.closest?.(ignored)||target.closest?.('.drawerBackdrop'))return;
   const direction=dx<0?-1:1;
   if(adminSwipe(direction))return;
-  if(currentPage==='settings'&&$('page-settings').classList.contains('inSection')){if(direction>0)settingsScreens.close();return}
   pageSwipe(direction);
  },{passive:true});
  document.addEventListener('touchcancel',()=>{startTarget=null;multi=false},{passive:true});

@@ -3,7 +3,7 @@
  :is(.page,.appModal,dialog,.adminFullscreen) :is(button,input,textarea,select,summary,strong,small,.small,.metric,.pill,.mzpSettingsBody,.statsExpandCard){
   font-family:Manrope,Arial,sans-serif!important}
  .page>h2,.page .readHead h2,.page>.sectionHead>h2,#page-dashboard .heading h2,
- #adminScreenTitle,.inSection .settingsGrid>details[open]>summary .mzpSettingCopy strong{
+ #adminScreenTitle{
   color:var(--ink)!important;font-size:var(--title)!important;letter-spacing:-.035em!important;line-height:1.26!important;font-weight:800!important}
  .page :is(.sectionHead b,.mzpCabinetSectionTitle,.mzpCabinetAchievementsTab summary>span:first-child,.adminChartCard>strong,.adminAnalyticsHeader>strong,.paperTop .name),dialog h2{
   font-size:var(--heading)!important;line-height:1.35!important;font-weight:780!important;letter-spacing:-.025em!important;color:var(--ink)!important}

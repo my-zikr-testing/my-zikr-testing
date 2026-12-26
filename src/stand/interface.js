@@ -1,17 +1,34 @@
 function standProfilePicker(parent){
  const group=document.createElement('div');
  group.className='standProfiles';
- const select=document.createElement('select');
- select.setAttribute('aria-label','Тестовый профиль');
- for(const p of stand.read().profiles){
-  select.add(new Option([stand.email(p.id),adminRoleNames[p.role]||'Участник'].join(' · '),p.id,false,p.id===testProfile));
+ group.innerHTML='<div class="profileModes"><button type="button" aria-pressed="true">Войти</button><button type="button" aria-pressed="false">Регистрация</button></div><div class="profileList"></div><form hidden><label>Имя профиля<input required maxlength="40" autocomplete="nickname"></label><button class="btn primary">Создать профиль</button></form>';
+ const [login,register]=group.querySelectorAll('button'),list=group.querySelector('.profileList'),form=group.querySelector('form');
+ function mode(create){
+  register.setAttribute('aria-pressed',String(create));
+  login.setAttribute('aria-pressed',String(!create));
+  form.hidden=!create;list.hidden=create;
+  if(create)form.querySelector('input').focus();
  }
- select.onchange=()=>stand.switchProfile(select.value);
- const create=document.createElement('button');
- create.textContent='Создать тестовый профиль';
- create.className='btn soft';
- create.onclick=()=>stand.switchProfile();
- group.append(select,create);
+ login.onclick=()=>mode(false);register.onclick=()=>mode(true);
+ for(const p of stand.read().profiles){
+  const button=document.createElement('button');
+  button.type='button';button.dataset.profile=p.id;
+  button.disabled=p.id===testProfile;
+  const name=document.createElement('span');
+  name.textContent=stand.displayName(p.id);
+  const action=document.createElement('small');
+  action.textContent=button.disabled?'Текущий профиль':'Войти';
+  button.append(name,action);
+  button.title=stand.email(p.id);
+  button.onclick=()=>stand.switchProfile(p.id);
+  list.append(button);
+ }
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const input=form.querySelector('input'),name=input.value.trim();
+  if(!name){input.value='';input.reportValidity();return}
+  stand.switchProfile(null,name);
+ };
  parent.append(group);
 }
 function startStand(){
@@ -22,7 +39,7 @@ function startStand(){
  $('accountSecuritySettings').hidden=true;
  $('accountSecuritySettings').inert=true;
  $('mzpCabinetAccountType').textContent=stand.email(testProfile);
- $('mzpCabinetProfileStatus').textContent='Профили хранятся в этом браузере. Вход в рабочий аккаунт отключён.';
+ $('mzpCabinetProfileStatus').textContent='Локальные профили без пароля. Доступны каждому в этом браузере.';
  standProfilePicker(document.querySelector('.mzpCabinetProfileGroup'));
  const access=$('adminMemberEmail');
  const list=document.createElement('datalist');
@@ -68,4 +85,23 @@ function checkStandReminders(){
  lastReminderDate=db.prayerDate+time;
  const message={Fajr:'Фаджр · Утренние азкары',Dhuhr:'Зухр',Asr:'Аср',Maghrib:'Магриб · Вечерние азкары',Isha:'Иша'}[slot];
  toast(time+' · '+message);
+}
+
+function showCommunityWeek(){
+ const chart=$('communityWeek'),week=stand.week();
+ const peak=Math.max(1,...week.map(d=>d.zikr_repeats+d.azkar_repeats));
+ const bars=chart.querySelector('.weekBars'),output=chart.querySelector('output');
+ bars.replaceChildren();
+ for(const d of week){
+  const b=document.createElement('button'),total=d.zikr_repeats+d.azkar_repeats;
+  b.type='button';b.setAttribute('aria-label',d.day+' · '+total);
+  b.innerHTML='<i></i><span>'+d.day.slice(-2)+'</span>';
+  b.firstChild.style.height=Math.round(58*total/peak)+4+'px';
+  b.onclick=()=>{
+   for(const node of bars.children)node.setAttribute('aria-pressed',String(node===b));
+   output.textContent=d.day.slice(5).split('-').reverse().join('.')+' · '+d.zikr_repeats+' '+azkarTranslate('Зикров')+' · '+d.azkar_repeats+' '+azkarTranslate('Азкаров')+' · '+d.participants+' '+azkarTranslate('Участников');
+  };
+  bars.append(b);
+ }
+ bars.lastChild.click();
 }

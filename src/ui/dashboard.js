@@ -30,7 +30,7 @@ function icon(name) {
 document.querySelectorAll('[data-icon]').forEach(i => i.outerHTML=icon(i.dataset.icon));
 const petals = Array.from({length:16},(_,i) =>
   '<g transform="rotate('+i*22.5+')"><path d="M0 0 12 29 0 95-12 29ZM0 95 18 46 0 15-18 46ZM0 95 30 55 0 32-30 55Z"/></g>').join('');
-document.querySelectorAll('.verse,#personalCabinetSettings>summary,#adminPulse').forEach(el=>el.insertAdjacentHTML('beforeend',
+document.querySelectorAll('#adminPulse,.prayerHero').forEach(el=>el.insertAdjacentHTML('beforeend',
   '<svg class="ornament" aria-hidden="true" viewBox="-100 -100 200 200" stroke="currentColor" fill="none" stroke-width=".58">'+petals+'</svg>'));
 const presets=[
  ['Грозный',43.318,45.698],['Москва',55.753,37.621],['Махачкала',42.984,47.505],
@@ -98,6 +98,7 @@ function sections(allowed){
  $('schedule').hidden=$('azCity').hidden=allowed.namaz===false;
  for(const tile of tiles)tile.hidden=allowed[tile.dataset.collection==='zikr'?'home':'adhkar']===false;
  $('azStats').hidden=allowed.adhkar===false;
+ $('weekLink').hidden=$('azStats').hidden;
  $('dashboard').querySelector('.heading').hidden=tiles.every(tile=>tile.hidden);
 }
 function prayerSettings(){
@@ -121,6 +122,7 @@ for(const [city,lat,lon] of presets){
 $('azOpenPrayer').onclick=()=>navigate('namaz');
 $('azBrand').onclick=()=>navigate('dashboard');
 $('azSettings').onclick=()=>navigate('settings');
+$('weekLink').onclick=()=>$('azStats').click();
 $('azStats').onclick=()=>{
  navigate('adhkar');
  if(currentPage!=='adhkar')return;
@@ -142,20 +144,6 @@ for(const tile of tiles)tile.onclick=()=>{
   setAdhkarTab(group);
   schedulePageScroll('adhkar',0);
   readingDeck.resume($('adhkarItems'));
- }
-};
-$('azCopy').onclick=async()=>{
- const verse=document.querySelector('#dashboard blockquote');
- const source=document.querySelector('#dashboard cite');
- try{
-  await navigator.clipboard.writeText(verse.textContent+'\n'+source.textContent);
-  toast('Аят скопирован');
- }catch{
-  const range=document.createRange();
-  range.setStartBefore(verse);range.setEndAfter(source);
-  const selection=window.getSelection();
-  selection.removeAllRanges();selection.addRange(range);
-  toast('Скопируйте выделенный текст');
  }
 };
 function refresh(){refreshDate();progress()}

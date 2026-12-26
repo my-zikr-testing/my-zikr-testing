@@ -47,9 +47,13 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
   await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
   await page.waitForFunction(sel=>!document.querySelector(sel+' .departing'),selector);
  }
+ assert.equal(await page.locator('.azkarInstallBanner,footer,#dashboard .verse').count(),0);
+ assert.equal(await page.locator('[name=azkarLanguage]').count(),2);
  await visible(front+' .moreText');
  await click(front+' .moreText');
- await page.waitForFunction(()=>document.querySelector('#adhkarItems .paperText').scrollTop>0);
+ await page.waitForFunction(()=>document.querySelector('#adhkarItems .paperText').scrollLeft>0);
+ await click(front+' .previousText');
+ assert.equal(await find(front+' .paperText').evaluate(e=>e.scrollLeft),0);
  await swipe('#adhkarItems',-1);
  assert.equal(await pos('#adhkarItems'),'2');
  await visible('#page-adhkar.active');
@@ -87,7 +91,15 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  for(const id of ['appearanceSettings','daySettings','feedbackSettings','automaticRemindersSettings','appDataSettings','installInstructionsSettings']){
   await click('#'+id+'>summary');
   if(id==='installInstructionsSettings')await click('#azkarInstallGuide');
-  await visible('#'+id+'[open]>.mzpSettingsBody');await noOverflow();await click('#settingsBack');
+  await visible('#'+id+'[open]>.mzpSettingsBody');await noOverflow();
+  await visible('#page-settings h2');
+  if(id==='appearanceSettings'){
+   assert.equal(await page.locator('#palette button').count(),6);
+   await click('#palette button:nth-of-type(3)');
+   assert.equal(await page.locator('html').getAttribute('data-accent'),'#00796d');
+  }
+  await click('#'+id+'>summary');
+  assert(!await find('#'+id).evaluate(e=>e.open));
  }
  await noOverflow();
  console.log('Touch swipes, auto advance, partial counts, round order, filters, motion and settings screens OK');
@@ -121,7 +133,9 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  assert.equal(await value('#azRead'),'1');
  assert.equal(await value('#azPeople'),'1');
  assert.equal(await find('[data-collection="morning"] progress').evaluate(e=>e.value),1);
- await click('#azStats');await visible('#statsExpandPanel.open');
+ await click('#weekLink');await visible('#statsExpandPanel.open');
+ await click('.weekBars button');
+ assert.equal(await find('.weekBars button').getAttribute('aria-pressed'),'true');
  assert.equal(await value('#myAzkarTotal'),'1');
  assert.equal(await value('#globalAzkarTotal'),'1');
  await click('#statsExpandButton');
@@ -159,7 +173,7 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
   assert(!await find('#adminModuleNav').isVisible());
  };
  const back=()=>click('#adminFullscreenBack');
- await click('#settingsBack');
+ await click('#supportCard>summary');
  await click('#adminPanelCard>summary');
  for(const name of ['overview','statistics','users','support','team','content','notifications','app-settings','ads','audit','access']){
   console.log('Admin:',name);
@@ -192,14 +206,18 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
   assert.equal(await page.locator('#activityPlot i').count(),Math.min(n,15));
  }
  await find('#mzpCabinetName').fill('Тест');await click('#mzpCabinetNameSave');
- await Promise.all([page.waitForNavigation(),click('.standProfiles button')]);
+ await click('.profileModes button:last-child');
+ await find('.standProfiles form input').fill('Новый профиль');
+ await Promise.all([page.waitForNavigation(),click('.standProfiles form button')]);
  await visible('#page-dashboard');await click('#azSettings');
  assert(!await find('#adminPanelCard').isVisible());
+ assert.equal(await value('#personalCabinetSettings>summary strong'),'Новый профиль');
+ assert.equal(await page.locator('html').getAttribute('data-accent'),'#205ed7');
  await nav('home');await click('#zikrList [data-repeat]');await nav('dashboard');await click('#azStats');
  assert.equal(await value('#globalZikrTotal'),'2');assert.equal(await value('#myZikrTotal'),'1');
  assert.equal(await value('#globalUsersTotal'),'2');
  await click('#azSettings');await click('#personalCabinetSettings>summary');
- await Promise.all([page.waitForNavigation(),find('.standProfiles select').selectOption('owner')]);
+ await Promise.all([page.waitForNavigation(),click('.profileList [data-profile=owner]')]);
  await click('#azSettings');await click('#adminPanelCard>summary');await admin('access');
  await find('#adminMemberEmail').fill('user1@azkar.test');await find('#adminMemberRole').selectOption('editor');
  await click('#adminAddMemberButton');await back();await admin('team');await visible('[data-admin-revoke="user1"]');
