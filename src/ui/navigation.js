@@ -21,7 +21,6 @@ function navigate(page){
  const previous=navEntries.get(currentPage);
  document.documentElement.dataset.navDirection=previous&&next.index<previous.index?'back':'forward';
  if(page!=='adhkar'){
-  $('page-adhkar').classList.remove('showTotals');
   const statsButton=$('statsExpandButton'),statsPanel=$('statsExpandPanel');
   if(statsButton&&statsPanel){
    statsButton.setAttribute('aria-expanded','false');
@@ -39,7 +38,7 @@ function navigate(page){
  next.tab.classList.add('active');
  next.tab.setAttribute('aria-current','page');
  next.panel.classList.add('active');
- schedulePageScroll(page,['home','adhkar','settings'].includes(page)?0:pageScrollPositions.get(page)||0);
+ schedulePageScroll(page,page==='settings'?0:pageScrollPositions.get(page)||0);
  if(page==='dashboard')dailyView.refresh();
  if(page==='settings'){settingsScreens.refresh();if(!PUSH_PROJECT_URL)refreshAdminPanelAccess()}
  if(appServices()&&navigator.onLine&&['adhkar','home','dashboard'].includes(page))loadPublicAdCampaigns();
@@ -52,7 +51,7 @@ navTabs.forEach(tab=>tab.addEventListener('click',()=>navigate(tab.dataset.page)
 (function initSwipeNavigation(){
  let startX=0,startY=0,startTarget=null,startAt=0,multi=false;
  const threshold=64,ratio=1.35;
- const ignored='input,textarea,select,button,a,[role="button"],[contenteditable="true"],.tapCircle,.readingDeck,.bottom,.drawer,.appModal';
+ const ignored='input,textarea,select,button,a,[role="button"],[contenteditable="true"],.tapCircle,.bottom,.drawer,.appModal';
  function adminSwipe(direction){
   const card=$('adminPanelCard');
   if(!card?.classList.contains('adminFullscreen'))return false;

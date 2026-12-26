@@ -2,27 +2,52 @@ let activeAdhkarTab='morning';
 db.adhkarCounts=db.adhkarCounts||{};
 function getAdhkarCount(item,key=communityDateKey()){return Number(db.adhkarCounts[key]?.[item.id]||0)}
 function setAdhkarCount(id,value){let k=communityDateKey(),items=BUILTIN_ADHKAR[activeAdhkarTab],wasComplete=items.every(x=>getAdhkarCount(x,k)>=x.target);db.adhkarCounts[k]=db.adhkarCounts[k]||{};let item=items.find(x=>x.id===id);if(!item)return;let old=Number(db.adhkarCounts[k][id]||0),next=Math.max(0,Number(value)||0),added=Math.max(0,next-old);db.adhkarCounts[k][id]=next;if(added>0)recordCommunityActivity('azkar_repeat',added);if(old<item.target&&next>=item.target)recordCommunityActivity('azkar_complete',1);let isComplete=items.every(x=>getAdhkarCount(x,k)>=x.target);if(!wasComplete&&isComplete){playAppSound('azkarComplete');playAppVibration('azkarComplete')};persist()}
-function changeAdhkar(id,delta){
- const item=BUILTIN_ADHKAR[activeAdhkarTab]?.find(x=>x.id===id);
- if(!item||Number(delta)<=0)return;
- setAdhkarCount(id,Math.min(item.target,getAdhkarCount(item)+Number(delta)));
+function changeAdhkar(id,delta){let items=BUILTIN_ADHKAR[activeAdhkarTab]||[],item=items.find(x=>x.id===id);if(!item||Number(delta)<=0)return;let wasComplete=getAdhkarCount(item)>=item.target;setAdhkarCount(id,Math.min(item.target,getAdhkarCount(item)+Number(delta)));if(!wasComplete&&getAdhkarCount(item)>=item.target){let next=items.find(x=>getAdhkarCount(x)<x.target);if(next)scrollReadingItemIntoView(document.getElementById('adhkar-'+next.id))}}
+function markAdhkar(id,checked){let items=BUILTIN_ADHKAR[activeAdhkarTab]||[],item=items.find(x=>x.id===id);if(!item)return;setAdhkarCount(id,checked?item.target:0);if(checked){let next=items.find(x=>x.id!==id&&getAdhkarCount(x)<x.target);if(next)scrollReadingItemIntoView(document.getElementById('adhkar-'+next.id))}}
+function setAdhkarTab(tab){activeAdhkarTab=tab;renderAdhkar()}
+function customAdhkarHeading(){return '<h3 style="margin:18px 0 8px">Добавленные тобой азкары</h3>'}
+function adhkarCard(x){
+ const {custom,target,count,current}=x,complete=count>=target;
+ const quranText=custom?null:azkarThreeSuraText(x);
+ const pill=custom||target>1?count+' / '+target:'Не прочитано';
+ const action=complete?'disabled aria-disabled="true"':(custom?'data-custom':'data-adhkar')+'="'+esc(x.id)+'"';
+ const article=custom?'<article class="adhkarItem">':`<article id="adhkar-${esc(x.id)}" class="adhkarItem ${complete?'done':''} ${current?'is-current':''}">`;
+ return article+`<div class="row"><b class="name">${esc(x.title)}</b>${!custom&&complete?'':`<span class="pill">${pill}</span>`}</div>`+
+  (custom&&!x.arabic?'':`<div class="arabic${quranText!==null?' quran-three-suras':''}" dir="rtl" lang="ar">${esc(quranText??x.arabic)}</div>`)+
+  (custom&&!x.translation?'':`<div class="adhkarTranslation">${esc(x.translation)}</div>`)+
+  (custom?'':`<div class="adhkarTranslit">${esc(x.translit)}</div><div class="adhkarSource">Источник: ${esc(x.source)}</div>`)+
+  `<div class="adhkarControls">${(custom||target>1)&&!complete?`<b class="count grow" style="font-size:24px">${count} / ${target}</b>`:''}<button class="btn ${complete?'adhkarDone':'adhkarRepeat'}" ${action} aria-label="${complete?'Прочитано':'Отметить прочтение'}">Прочитано</button></div></article>`;
 }
-function setAdhkarTab(tab){
- activeAdhkarTab=tab;
- renderAdhkar();
-}
+let renderingAdhkar=false;
 function renderAdhkar(key=communityDateKey()){
- const rows=BUILTIN_ADHKAR[activeAdhkarTab].map(item=>({...item,count:getAdhkarCount(item,key)}));
- for(const item of db.items.filter(x=>x.group===activeAdhkarTab)){
-  rows.push({...item,title:item.name,count:getCount(item,key),custom:true});
+ if(renderingAdhkar)return;
+ renderingAdhkar=true;
+ try{
+  const items=BUILTIN_ADHKAR[activeAdhkarTab]||[];
+  let done=0,hasCurrent=false;
+  const rows=items.map(item=>{
+   const {id,title,arabic,translation,translit,source,target}=item;
+   const count=getAdhkarCount(item,key),current=!hasCurrent&&count<target;
+   if(count>=target)done++;
+   if(current)hasCurrent=true;
+   return {draw:adhkarCard,id,title,arabic,translation,translit,source,target,count,current,custom:false};
+  });
+  $('morningTab').classList.toggle('active',activeAdhkarTab==='morning');$('eveningTab').classList.toggle('active',activeAdhkarTab==='evening');
+  for(const tab of ['morning','evening'])$(tab+'Tab').setAttribute('aria-pressed',String(tab===activeAdhkarTab));
+  $('adhkarHeading').textContent=activeAdhkarTab==='morning'?'Утренние азкары':'Вечерние азкары';
+  $('adhkarProgress').textContent=`${done} / ${items.length} прочитано`;$('adhkarBar').style.width=(items.length?done/items.length*100:0)+'%';
+  const custom=Array.isArray(db.items)?db.items.filter(x=>x&&x.group===activeAdhkarTab):[];
+  if(custom.length)rows.push({draw:customAdhkarHeading});
+  for(const item of custom){
+   const {id,name,arabic,translation,target}=item;
+   rows.push({draw:adhkarCard,id,title:name,arabic,translation,target:Number(target)||99,count:getCount(item,key),custom:true});
+  }
+  renderCards($('adhkarItems'),rows);
+ }catch(error){
+  console.error('Azkar rendering failed:',error);
+  const target=$('adhkarItems');
+  if(target)target.textContent='Не удалось отобразить азкары. Перезапусти приложение.';
+ }finally{
+  renderingAdhkar=false;
  }
- const done=rows.filter(x=>x.count>=x.target).length;
- for(const tab of ['morning','evening']){
-  const active=tab===activeAdhkarTab;
-  $(tab+'Tab').classList.toggle('active',active);
-  $(tab+'Tab').setAttribute('aria-pressed',String(active));
- }
- $('adhkarHeading').textContent=activeAdhkarTab==='morning'?'Утренние азкары':'Вечерние азкары';
- $('adhkarProgress').textContent=done+' / '+rows.length+' прочитано';
- readingDeck.render($('adhkarItems'),rows,activeAdhkarTab,key);
 }

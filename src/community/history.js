@@ -93,12 +93,10 @@ async function requestAllTime(){
  }
 }
 $('statsExpandButton').addEventListener('click',()=>{
- if(!PUSH_PROJECT_URL)showCommunityWeek();
  const button=$('statsExpandButton'),opened=button.getAttribute('aria-expanded')!=='true';
  button.setAttribute('aria-expanded',String(opened));
- $('page-adhkar').classList.toggle('showTotals',opened);
  button.setAttribute('aria-label',opened?'Свернуть статистику':'Раскрыть статистику за всё время');
  $('statsExpandPanel').classList.toggle('open',opened);
  $('statsExpandPanel').setAttribute('aria-hidden',String(!opened));
- if(opened){renderAllTime();requestAllTime();loadRecoveredPersonalStats()}
+ if(opened){if(!PUSH_PROJECT_URL)showCommunityWeek();renderAllTime();requestAllTime();loadRecoveredPersonalStats()}
 });

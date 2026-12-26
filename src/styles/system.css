@@ -2,18 +2,18 @@
 @layer interface {
  :is(.page,.appModal,dialog,.adminFullscreen) :is(button,input,textarea,select,summary,strong,small,.small,.metric,.pill,.mzpSettingsBody,.statsExpandCard){
   font-family:Manrope,Arial,sans-serif!important}
- .page>h2,.page .readHead h2,.page>.sectionHead>h2,#page-dashboard .heading h2,
+ .page>h2,.page>.sectionHead>h2,#page-dashboard .heading h2,
  #adminScreenTitle{
   color:var(--ink)!important;font-size:var(--title)!important;letter-spacing:-.035em!important;line-height:1.26!important;font-weight:800!important}
- .page :is(.sectionHead b,.mzpCabinetSectionTitle,.mzpCabinetAchievementsTab summary>span:first-child,.adminChartCard>strong,.adminAnalyticsHeader>strong,.paperTop .name),dialog h2{
+ .page :is(.sectionHead b,.mzpCabinetSectionTitle,.mzpCabinetAchievementsTab summary>span:first-child,.adminChartCard>strong,.adminAnalyticsHeader>strong),dialog h2{
   font-size:var(--heading)!important;line-height:1.35!important;font-weight:780!important;letter-spacing:-.025em!important;color:var(--ink)!important}
- .page :is(.small,.mzpDataNote,.mzpSettingCopy small,.mzpCategoryContent small,.adminModuleTile small,.adminChartTitle small,.metric span,.statsExpandSection span,.statsExpandNumbers span,.statsExpandNote,.communityTodayLabel,.mzpCabinetLabel,.mzpCabinetIdentity small,.mzpCabinetAchievementsCount,.prayerCardLabel,.statsVisualGroup small),.appModal .small{
+ .page :is(.small,.mzpDataNote,.mzpSettingCopy small,.mzpCategoryContent small,.adminModuleTile small,.adminChartTitle small,.adminFullscreen .metric span,.statsExpandSection span,.statsExpandNumbers span,.statsExpandNote,.communityTodayLabel,.mzpCabinetLabel,.mzpCabinetIdentity small,.mzpCabinetAchievementsCount,.prayerCardLabel,.statsVisualGroup small),.appModal .small{
   font-size:var(--caption)!important;line-height:1.42!important;font-weight:550!important;letter-spacing:normal!important}
  .page :is(.mzpCategoryContent strong,.mzpDataLabel,.adminModuleTile strong,.mzpSettingCopy strong,.adminChartTitle strong){
   font-size:var(--body)!important;font-weight:750!important;letter-spacing:-.015em!important;line-height:1.35!important}
- .page :is(.btn,.readAction,.filterTrigger),.appModal .btn,dialog .btn{
+ .page :is(.btn,.filterTrigger),.appModal .btn,dialog .btn{
   font-weight:750!important;font-size:14px!important;line-height:1.35!important;min-height:44px!important;border-radius:14px!important;letter-spacing:normal!important}
- .page :is(.btn.primary,.readButton),.appModal .btn.primary{
+ .page :is(.btn.primary),.appModal .btn.primary{
   color:white!important;background:var(--primary)!important;border-color:transparent!important;box-shadow:0 4px 12px #163b951c!important}
  :is(.page,.appModal,dialog) :is(input:not([type=hidden],[type=checkbox],[type=radio],[type=range],[type=file],[type=color]),select,textarea){
   color:var(--ink)!important;background-color:var(--quiet)!important;border:1px solid var(--line)!important;border-radius:14px!important;
@@ -23,7 +23,7 @@
  .page :is(.metric b,.prayerCardTime,.mzpCabinetMetrics strong,.mzpCabinetReport strong,.azFigures b){font-size:21px!important;line-height:1.35!important;font-weight:800!important;letter-spacing:-.03em!important}
  .page :is(.azFigures span,.mzpCabinetMetrics span,.mzpCabinetReport span){font-size:var(--caption)!important;line-height:1.32!important;color:var(--sub)!important}
  .page .statsExpandSection{font-size:var(--heading)!important;flex-wrap:wrap!important}
- .page :is(.statsVisualGroup,.metric,.prayer){border:none!important;box-shadow:none!important;border-radius:16px!important}
+ .page :is(.statsVisualGroup,.adminFullscreen .metric,.prayer){border:none!important;box-shadow:none!important;border-radius:16px!important}
  .page .prayerGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
  .prayerGrid>.small{grid-column:1/-1!important}
  .prayerGrid .prayer{display:grid!important;place-items:center!important;gap:5px!important;padding:13px 4px!important;min-height:0!important;height:auto!important}
