@@ -1,8 +1,18 @@
-<section id="page-adhkar" class="page">
+<section id="page-adhkar" class="page" data-period="morning">
 <div class="sectionHead"><h2>Азкары</h2></div>
 <div id="publicAdsAzkar" class="publicAdSlot" aria-label="Рекламные предложения"></div>
-<section class="dailyAyah zikrWisdom" aria-label="Слова Ибн аль-Кайима"><div class="dailyAyahLabel">НАСТАВЛЕНИЕ</div><p class="dailyAyahText">«Потребность человека в азкарах, оберегающих его от бед, больше, чем потребность в еде, в питье и одежде».</p><span class="dailyAyahSource">Ибн аль-Кайим</span></section>
-<div class="adhkarTabs"><button id="morningTab" class="active">Утро</button><button id="eveningTab">Вечер</button></div>
-<div class="card"><div class="row"><b id="adhkarHeading">Утренние азкары</b><span class="pill" id="adhkarProgress">0 / 0</span></div><div class="bar"><i id="adhkarBar" style="width:0%"></i></div><div class="small" id="adhkarHint">Отметь прочитанные азкары по мере выполнения.</div></div>
-<div id="adhkarItems"></div>
+<div class="adhkarTabs" role="group" aria-label="Азкары">
+ <button id="morningTab" class="periodTile active" type="button" aria-pressed="true" aria-controls="adhkarItems"><i data-icon="sun"></i><strong>Утро</strong><progress id="morningReadingProgress" max="1" value="0" aria-label="Утренние азкары"></progress></button>
+ <button id="eveningTab" class="periodTile" type="button" aria-pressed="false" aria-controls="adhkarItems"><i data-icon="stars"></i><strong>Вечер</strong><progress id="eveningReadingProgress" max="1" value="0" aria-label="Вечерние азкары"></progress></button>
+</div>
+<details class="adhkarWisdom" aria-label="Слова Ибн аль-Кайима">
+ <summary><i data-icon="book"></i><span>Наставление</span><i data-icon="down"></i></summary>
+ <p class="dailyAyahText">«Потребность человека в азкарах, оберегающих его от бед, больше, чем потребность в еде, в питье и одежде».</p><span class="dailyAyahSource">Ибн аль-Кайим</span>
+</details>
+<div class="adhkarSession">
+ <div class="row"><b id="adhkarHeading">Утренние азкары</b><span id="adhkarProgress" role="status">0 / 0</span></div>
+ <div class="bar" aria-hidden="true"><i id="adhkarBar" style="width:0%"></i></div>
+ <div class="small" id="adhkarHint">Отметь прочитанные азкары по мере выполнения.</div>
+</div>
+<div id="adhkarItems" aria-labelledby="adhkarHeading"></div>
 </section>
