@@ -95,10 +95,18 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  await page.evaluate(()=>localStorage.clear());
  await page.goto(origin);
  await visible('#page-dashboard');
- for(const w of [320,390,768,1440,390]){
+ assert.equal(await page.locator('#ramadanCountdown').count(),1);
+ await visible('#azHeader .azIdentity #ramadanCountdownValue');
+ assert.match(await value('#ramadanCountdownValue'),/^(?:[0-9]+ д [0-9]+ ч [0-9]+ мин|Рамадан Мубарак)$/);
+ for(const w of [320,360,375,390,430,768,900,981,1024,1181,1440,390]){
   await page.setViewportSize({width:w,height:844});
   await noOverflow();
   assert.equal(await page.locator('#dashboard .tile:visible').count(),3);
+  assert(await page.evaluate(()=>{
+   const rect=s=>document.querySelector(s).getBoundingClientRect();
+   const brand=rect('#azBrand'),time=rect('#ramadanCountdown'),actions=rect('.azActions');
+   return brand.right<time.left&&time.right<actions.left&&actions.right<=innerWidth-4;
+  }),'Header at '+w);
  }
  await click('#azChoose');await click('#azCities button');
  await visible('#times .selected');
@@ -120,6 +128,8 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  assert.equal(await find('#statsExpandButton').getAttribute('aria-expanded'),'false');
  await nav('dashboard');await click('[data-collection="zikr"]');
  const repeat=find('#zikrList [data-repeat]');
+ assert.equal(await repeat.innerText(),'Нажать');
+ assert.equal(await repeat.locator('svg').count(),0);
  const id=await repeat.getAttribute('data-repeat');
  const count=()=>find('#zikrList [data-repeat="'+id+'"]').locator('xpath=ancestor::article').locator('.count').innerText();
  const before=Number(await count());
@@ -137,6 +147,7 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  await click('#azSettings');await click('#azkarLanguageSettings>summary');
  await find('input[name="azkarLanguage"][value=en]').evaluate(e=>e.click());
  await nav('dashboard');assert.equal(await value('.heading h2'),'My day');
+ assert.match(await value('#ramadanCountdownLabel'),/^(Until Ramadan|Blessed month)$/);
  await noOverflow();await click('#azSettings');
  await find('input[name="azkarLanguage"][value=ru]').evaluate(e=>e.click());
  await click('#supportCard>summary');await click('#supportOpen');
@@ -174,6 +185,12 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  await back();await nav('dashboard');await visible('#publicAdsHome .publicAdCard');
  assert.equal(await find('[data-collection="morning"] progress').evaluate(e=>e.max),17);
  await click('#azSettings');await click('#personalCabinetSettings>summary');
+ for(const n of [7,30,90,365]){
+  await click('#mzpCabinetPeriods [data-days="'+n+'"]');
+  assert.equal(await value('#mzpCabinetPeriodZikr'),'1');
+  assert.equal(await value('#mzpCabinetPeriodDays'),'1');
+  assert.equal(await page.locator('#activityPlot i').count(),Math.min(n,15));
+ }
  await find('#mzpCabinetName').fill('Тест');await click('#mzpCabinetNameSave');
  await Promise.all([page.waitForNavigation(),click('.standProfiles button')]);
  await visible('#page-dashboard');await click('#azSettings');

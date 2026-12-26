@@ -1,23 +1,37 @@
-/* Compact premium Ramadan countdown integrated into the AZKAR header. */
-.hero .mzpHeroTop{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
-.mzpHeroTop>.brand{flex:0 0 auto;font-size:clamp(20px,5.8vw,25px);line-height:1;white-space:nowrap}
-.ramadanCountdown{position:relative;isolation:isolate;display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0;max-width:440px;height:32px;box-sizing:border-box;padding:0 7px;border:1px solid rgba(213,174,99,.78);border-radius:999px;overflow:hidden;background:radial-gradient(circle at 17% 50%,rgba(226,184,100,.22),transparent 35%),repeating-linear-gradient(135deg,transparent 0 9px,rgba(226,184,100,.035) 9px 10px),linear-gradient(110deg,#302719 0%,#1c1d1e 58%,#292319 100%);color:#f3d99e;box-shadow:0 0 0 1px rgba(213,174,99,.08),0 2px 9px rgba(192,148,65,.12),inset 0 1px 0 rgba(255,255,255,.07)}
-.ramadanCountdown:before{content:"";position:absolute;inset:2px;border:1px solid rgba(224,190,126,.13);border-radius:999px;pointer-events:none;z-index:-1}
-.ramadanCrescent{display:grid;place-items:center;flex:0 0 22px;width:22px;height:22px;color:#edc875;filter:drop-shadow(0 0 4px rgba(238,193,99,.45))}
-.ramadanCrescent svg{display:block;width:22px;height:22px}
-.ramadanCopy{display:grid;gap:1px;min-width:0;flex:1}
-.ramadanCopy small{display:block;overflow:hidden;color:#e5ca91;font-size:7px;font-weight:800;line-height:1;letter-spacing:.09em;text-overflow:ellipsis;white-space:nowrap}
-.ramadanCopy strong{display:block;overflow:hidden;color:#fff0c8;font-size:clamp(8px,2.5vw,10px);font-weight:750;line-height:1.15;letter-spacing:-.025em;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ramadanArrow{display:none}
-.mzpHeroTop .themeQuick{flex:0 0 42px;width:42px;height:42px}
-.hero .mzpHeroTop+.sub{margin-top:5px;font-size:12px}
-@media(max-width:380px){
- .hero .mzpHeroTop{gap:6px}
- .mzpHeroTop>.brand{font-size:20px;letter-spacing:-.8px}
- .ramadanCountdown{height:30px;gap:5px;padding:0 6px}
- .ramadanCrescent,.ramadanCrescent svg{width:20px;height:20px;flex-basis:20px}
- .ramadanCopy small{font-size:6.5px;letter-spacing:.07em}
- .ramadanCopy strong{font-size:8.5px}
- .mzpHeroTop .themeQuick{flex-basis:40px;width:40px;height:40px}
+.azIdentity,#ramadanCountdown{display:flex;align-items:center}
+.azIdentity{gap:18px}
+#ramadanCountdown{gap:8px;line-height:1.35;white-space:nowrap;padding-left:17px;border-left:1px solid var(--line)}
+#ramadanCountdown small,#ramadanCountdown strong{display:block;font-size:13px;font-weight:650;color:var(--sub)}
+#ramadanCountdown strong{font-variant-numeric:tabular-nums;font-weight:800;color:var(--ink);font-size:14px}
+#ramadanCountdown .ramadanCrescent{display:flex;color:#d9a13b}
+#ramadanCountdown svg{width:26px;height:26px}
+@media(min-width:761px) and (max-width:1180px){
+ #azHeader .azBar nav button{gap:5px!important;padding:9px!important}
+ #azHeader .azBar nav button span{font-size:14px!important}
 }
-@media(prefers-reduced-motion:no-preference){.ramadanCountdown{transition:box-shadow .25s ease,border-color .25s ease}.ramadanCountdown:active{box-shadow:0 0 0 1px rgba(213,174,99,.16),0 2px 8px rgba(192,148,65,.1)}}
+@media(max-width:1020px){
+ .azIdentity{gap:11px}
+ #ramadanCountdown{padding-left:11px;gap:6px}
+ #ramadanCountdown small{font-size:12px}
+ #ramadanCountdown strong{font-size:13px}
+ #ramadanCountdown svg{width:22px;height:22px}
+ #azHeader .azActions{gap:6px}
+}
+@media(min-width:761px) and (max-width:895px){
+ #azHeader nav button svg,#ramadanCountdown .ramadanCrescent{display:none}
+}
+@media(max-width:425px){
+ #azHeader .azBar{gap:4px}
+ #azHeader #azBrand{gap:5px;font-size:19px}
+ #azHeader #azBrand svg{width:29px;height:29px}
+ .azIdentity{gap:9px}
+ #ramadanCountdown{padding-left:9px;gap:4px}
+}
+@media(max-width:385px){
+ #ramadanCountdown .ramadanCrescent{display:none}
+ #azHeader #azBrand{font-size:17px;gap:3px;letter-spacing:.6px}
+ #azHeader .azActions{gap:4px}
+ .azIdentity{gap:7px}
+ #ramadanCountdown{padding-left:7px}
+ #ramadanCountdown small,#ramadanCountdown strong{font-size:11.5px}
+}

@@ -1,11 +1,17 @@
 <header id="azHeader">
  <div class="azBar">
-  <button type="button" id="azBrand" aria-label="AZKAR · Главная">
+  <div class="azIdentity">
+   <button type="button" id="azBrand" aria-label="AZKAR · Главная">
       <svg viewBox="0 0 42 42" aria-hidden="true" fill="currentColor">
         <path d="M21 3A18 18 0 1 0 39 24C24 34 8 15 21 3Z"/>
         <path d="M30 2Q31.4 11 39.7 12.1Q31 13.3 30 22.4Q28.7 13.3 20.2 12.1Q28.6 11 30 2"/>
       </svg>AZKAR
     </button>
+   <div id="ramadanCountdown" role="status" aria-live="off">
+    <span class="ramadanCrescent" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M25.8 4.7A15.4 15.4 0 1 0 35 31.5 16.8 16.8 0 0 1 25.8 4.7Z" fill="currentColor"/><path d="m31.5 7 .9 2.1 2.2.2-1.7 1.4.5 2.2-1.9-1.2-1.9 1.2.5-2.2-1.7-1.4 2.2-.2.9-2.1Z" fill="currentColor" opacity=".9"/></svg></span>
+    <span><small id="ramadanCountdownLabel">До Рамадана</small><strong id="ramadanCountdownValue">…</strong></span>
+   </div>
+  </div>
   <nav class="bottomTabs" aria-label="Основная навигация"><button type="button" data-page="dashboard" aria-current="page" class="active"><i data-icon="home"></i><span>Главная</span></button>
 <button type="button" data-page="adhkar"><i data-icon="book"></i><span>Азкары</span></button>
 <button type="button" data-page="home"><i data-icon="beads"></i><span>Зикры</span></button>

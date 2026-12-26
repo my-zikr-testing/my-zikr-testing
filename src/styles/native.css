@@ -1,117 +1,118 @@
-/* Native-sized controls and grouped settings */
-html body main.shell>#page-settings{max-width:680px;margin-top:12px}
+/* Settings and management share row geometry and the profile artwork. */
+html body main.shell>#page-settings{max-width:680px;margin-top:18px}
 #page-settings>#settingsBack{display:none}
-#page-settings>h2{display:flex;align-items:center;justify-content:space-between;margin:0 0 15px;font-size:27px}
-#page-settings #openShareInvite,#page-settings.inSection>#settingsBack{
- display:grid;place-items:center;border:0;border-radius:50%;background:var(--pale)!important;color:var(--green)!important;
- width:42px;height:42px;padding:0;box-shadow:none!important}
-#openShareInvite svg,#settingsBack svg{width:21px;height:21px}
-#page-settings .settingsGrid{display:block!important}
-#page-settings .preferenceLabel{margin:21px 0 7px 13px;color:var(--sub);font-size:13px;font-weight:750;letter-spacing:.015em}
-#page-settings .settingsGrid>details.mzpSettingsItem:not([open]){
- margin:0!important;border:0!important;background:var(--panel)!important;box-shadow:none!important;border-radius:0!important;overflow:hidden}
-#page-settings .settingsGrid>details.groupFirst:not([open]){border-radius:21px 21px 0 0!important}
-#page-settings .settingsGrid>details.groupLast:not([open]){border-radius:0 0 21px 21px!important}
-#page-settings .settingsGrid>details.mzpSettingsItem:not([open])>summary{
- position:relative;display:flex;min-height:60px!important;height:auto!important;gap:12px!important;padding:10px 15px!important;
- border:0!important;background:transparent!important;border-radius:0!important;cursor:pointer}
-#page-settings .settingsGrid>details.mzpSettingsItem:not(.groupFirst,.mzpPersonalCabinet)>summary:before{content:'';position:absolute;left:64px;right:0;top:0;height:1px;background:var(--line)}
-#page-settings .settingsGrid>details.mzpSettingsItem>summary .mzpSettingCopy strong{font-family:Manrope,Arial,sans-serif!important;font-weight:750!important;font-size:15px!important}
-#page-settings .settingsGrid>details.mzpSettingsItem>summary .mzpSettingCopy small{font-family:Manrope,Arial,sans-serif!important;font-size:12px!important;line-height:1.32!important}
-#page-settings .settingsGrid>details.mzpSettingsItem>summary .mzpSettingIcon{
- width:38px!important;height:38px!important;flex-basis:38px!important;border-radius:13px!important;
- color:var(--tone,var(--green))!important;background:color-mix(in srgb,var(--tone,var(--green)) 13%,var(--panel))!important}
-#appearanceSettings,#installInstructionsSettings{--tone:#8c68d5}
-#daySettings,#supportCard{--tone:#cc7b1d}
-#automaticRemindersSettings{--tone:#d65d75}
-#azkarLanguageSettings,#appDataSettings{--tone:#4086cd}
-#page-settings .settingsGrid .mzpSettingsItem>summary .mzpChevron{color:var(--sub)!important;font-size:22px!important;font-weight:500}
-#page-settings .settingsGrid>details#personalCabinetSettings:not([open]){
- border-radius:23px!important;background:linear-gradient(90deg,#003c39fa 5%,#00433edc 47%,#002e2e33),var(--sunset) 83% center/cover!important}
-#page-settings .settingsGrid>details#personalCabinetSettings:not([open])>summary{min-height:101px!important;padding:15px 18px!important;gap:13px!important}
-#page-settings .settingsGrid>details#personalCabinetSettings>summary .mzpSettingIcon{background:#ffffff24!important;color:white!important;border:1px solid #ffffff44;border-radius:50%!important;width:52px!important;height:52px!important;flex-basis:52px!important}
-#page-settings #personalCabinetSettings>summary .mzpSettingIcon svg{width:27px!important;height:27px!important}
-#page-settings .settingsGrid>#personalCabinetSettings:not([open])>summary .mzpSettingCopy strong{color:white!important;font-size:19px!important;overflow-wrap:anywhere;letter-spacing:-.03em}
-#page-settings .settingsGrid>#personalCabinetSettings>summary .mzpSettingCopy small{color:#e2fff9!important;font-size:13px!important;max-width:205px}
-#page-settings #personalCabinetSettings>summary .mzpChevron{color:white!important}
-#page-settings>#adminPanelCard:not(.adminFullscreen){margin:18px 0 0!important;border:0!important;border-radius:20px!important;background:var(--pale)!important;box-shadow:none!important}
-#page-settings>#adminPanelCard:not(.adminFullscreen)>summary{background:none!important;padding:10px 15px!important;gap:12px!important;cursor:pointer}
-#page-settings>#adminPanelCard:not(.adminFullscreen)>summary .mzpSettingIcon{background:#087968!important;color:white!important}
-#page-settings>#adminPanelCard:not(.adminFullscreen)>summary .mzpSettingCopy strong{font:750 16px Manrope,sans-serif!important}
-#page-settings>#adminPanelCard:not(.adminFullscreen)>summary .mzpSettingCopy small{font:550 12px Manrope,sans-serif!important}
+#page-settings>h2{display:flex;align-items:center;justify-content:space-between;margin:0 0 15px}
+#page-settings .settingsGrid{display:block!important;margin-top:0}
+#page-settings .preferenceLabel{margin:23px 0 10px 4px;color:var(--sub);font-size:14px;font-weight:750}
+#appearanceSettings,#installInstructionsSettings,#adminModuleNav :is([data-admin-view=statistics],[data-admin-view=ads],[data-admin-view=access]){--tone:#8c68d5}
+#daySettings,#supportCard,#adminModuleNav :is([data-admin-view=content],[data-admin-view=audit]){--tone:#ca771d}
+#automaticRemindersSettings,#adminModuleNav [data-admin-view=notifications]{--tone:#d65d75}
+#feedbackSettings,#adminModuleNav [data-admin-view=team]{--tone:#149784}
 #page-settings.inSection>h2,#page-settings.inSection #adminPanelCard,#page-settings.inSection .settingsGrid>:not([open]){display:none!important}
-#page-settings.inSection>#settingsBack{display:grid;position:relative;z-index:2;margin:0 0 -43px}
-#page-settings.inSection .settingsGrid>details.mzpSettingsItem[open]{
- animation:slideSection .23s ease-out;border:0!important;box-shadow:none!important;background:transparent!important;overflow:visible!important;margin:0!important}
-#page-settings.inSection .settingsGrid>.mzpSettingsItem[open]>summary{
- min-height:44px!important;height:auto!important;padding:5px 0 5px 55px!important;border:0!important;background:none!important;cursor:pointer}
-#page-settings.inSection .settingsGrid>.mzpSettingsItem[open]>summary :is(.mzpSettingIcon,.mzpChevron,small){display:none!important}
-#page-settings.inSection .settingsGrid>details.mzpSettingsItem[open]>summary .mzpSettingCopy strong{font-size:21px!important;color:var(--ink)!important}
-#page-settings.inSection .settingsGrid>.mzpSettingsItem[open]>.mzpSettingsBody{background:var(--panel)!important;margin:18px 0 0!important;padding:15px!important;border:0!important;border-radius:22px!important}
-#page-settings.inSection .mzpSettingsBody :is(.mzpCabinetGroup,.mzpDataPanel,.mzpCategory){border-color:var(--line)!important;border-radius:16px!important}
-#page-settings.inSection .mzpSettingsBody .mzpCategory:has(input:checked){background:var(--pale)!important;border-color:var(--green)!important;color:var(--green)!important}
-#page-settings.inSection .mzpSettingsBody .mzpCategoryContent svg{color:var(--green)!important}
-#page-settings.inSection .mzpSettingsBody :is(.mzpCategoryContent strong,.mzpCabinetSectionTitle,.mzpDataLabel){font-size:14px!important}
-#page-settings.inSection .mzpSettingsBody :is(.small,.mzpDataNote,.mzpCategoryContent small){font-size:13px!important;line-height:1.5!important}
-#page-settings.inSection :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea){font-size:16px!important;border-radius:14px!important}
-#page-settings.inSection .mzpSettingsBody .btn{min-height:45px;border-radius:14px;font-size:14px}
-#page-settings.inSection .mzpSettingsBody .btn.primary{background:#087968!important;color:white!important}
-/* Admin tools */
-#page-settings #adminPanelCard.adminFullscreen .adminFullscreenTop{border:0!important;margin:0 0 8px!important;padding:4px 0!important}
-#page-settings #adminPanelCard.adminFullscreen .adminFullscreenTop>div{flex:1;min-width:0}
-#page-settings #adminPanelCard.adminFullscreen .adminFullscreenTop #adminScreenTitle{font-size:21px!important;font-weight:800!important}
-#page-settings #adminPanelCard.adminFullscreen .adminFullscreenTop #adminScreenSubtitle{display:none}
-#page-settings #adminPanelCard.adminFullscreen .adminFullscreenTop :is(#adminRefreshButton,#adminFullscreenBack){
- display:grid!important;place-items:center!important;flex:none!important;width:44px!important;height:44px!important;min-height:0!important;
- background:var(--panel)!important;color:var(--ink)!important;box-shadow:none!important;margin:0!important;padding:0!important;border:none!important;border-radius:50%!important}
-#page-settings #adminPanelCard.adminFullscreen .adminFullscreenTop #adminRefreshButton svg{width:21px!important;height:21px!important}
-#page-settings #adminPanelCard.adminFullscreen #adminDashboardStatus{margin:12px 0 16px 3px!important;font-size:12px!important}
-#adminPulse{display:block;width:100%;margin-bottom:20px;padding:18px;border:0;border-radius:23px;
- background:radial-gradient(circle at 90% 90%,#509d7c66,transparent 58%),linear-gradient(125deg,#004441,#077267);color:#fff;text-align:left;overflow:hidden;position:relative}
-#adminPulse:before{content:'';position:absolute;inset:-70px -50px auto auto;width:190px;height:190px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 8px,#ffffff15 9px 10px);pointer-events:none}
+#page-settings.inSection>#settingsBack{display:grid;position:relative;z-index:2;margin:0 0 -44px}
+#adminPulse{display:block;width:100%;margin-bottom:18px;padding:20px;text-align:left;cursor:pointer}
 #adminPulse[hidden],#inboxCount[hidden]{display:none}
-.pulseTitle{display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:760}
+.pulseTitle{display:flex;align-items:center;justify-content:space-between;font-size:var(--heading);font-weight:760}
 .pulseTitle svg{width:22px;height:22px}
 .pulseRow{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px}
-.pulseRow span{color:#ddf6f2;font-size:12px;line-height:1.3}
-.pulseRow span+span{border-left:1px solid #ffffff40;padding-left:13px}
+.pulseRow span{color:#ebf3ff;font-size:var(--caption);line-height:1.35}
+.pulseRow span+span{border-left:1px solid #ffffff40;padding-left:10px}
 .pulseRow b{display:block;font-size:25px;line-height:1.4;color:white;font-variant-numeric:tabular-nums}
-#page-settings #adminPanelCard.adminFullscreen #adminModuleNav.adminModuleGrid:not([hidden]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
-#page-settings #adminPanelCard.adminFullscreen #adminModuleNav.adminModuleGrid .adminModuleTile:not([hidden]){
- display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;
- min-height:110px!important;height:auto!important;padding:13px!important;gap:10px!important;text-align:left!important;border:0!important;border-radius:20px!important}
-#page-settings #adminPanelCard.adminFullscreen #adminModuleNav .adminModuleTile .adminModuleIcon{
- height:38px!important;width:38px!important;min-height:38px!important;flex:0 0 38px!important;border-radius:13px!important;
- color:var(--tone,var(--green))!important;background:color-mix(in srgb,var(--tone,var(--green)) 13%,var(--panel))!important;margin:0!important}
-#page-settings #adminPanelCard.adminFullscreen #adminModuleNav .adminModuleTile .adminModuleIcon svg{width:21px!important;height:21px!important}
-#page-settings #adminPanelCard.adminFullscreen #adminModuleNav .adminModuleTile span:has(strong){align-items:flex-start!important;width:100%;text-align:left!important;gap:3px!important}
-#page-settings #adminPanelCard.adminFullscreen #adminModuleNav .adminModuleTile span strong{font-size:15px!important;line-height:1.23!important;text-align:left!important;letter-spacing:-.025em}
-#page-settings #adminPanelCard.adminFullscreen #adminModuleNav .adminModuleTile span small{font-size:12px!important;text-align:left!important;display:block!important}
-#adminModuleNav :is([data-admin-view=statistics],[data-admin-view=ads],[data-admin-view=access]){--tone:#9068cf}
-#adminModuleNav :is([data-admin-view=users],[data-admin-view=app-settings]){--tone:#4086cd}
-#adminModuleNav :is([data-admin-view=content],[data-admin-view=audit]){--tone:#ce8122}
-#adminModuleNav [data-admin-view=notifications]{--tone:#d65d75}
-#adminModuleNav #inboxCount{position:absolute;right:12px;top:12px;background:#b9374a;color:white;border-radius:15px;min-width:22px;text-align:center;padding:2px 6px;font-size:12px}
-#page-settings #adminPanelCard.adminFullscreen #adminDashboardContent .adminViewPanel.active{padding:16px;border:0!important;border-radius:22px;animation:slideSection .2s ease-out}
-#page-settings #adminPanelCard.adminFullscreen #adminDashboardContent .adminViewPanel :is(input:not([type=checkbox]),textarea,select){border-radius:13px!important;font-size:16px!important}
-#page-settings #adminPanelCard.adminFullscreen #adminDashboardContent .btn{border-radius:13px!important;min-height:42px}
+#adminModuleNav #inboxCount{position:absolute;left:40px;top:8px;background:#b9374a;color:white;border-radius:15px;min-width:22px;text-align:center;padding:2px 6px;font-size:12px}
+.activityPlot:not([hidden]){display:flex;align-items:end;justify-content:space-around;gap:7px;height:56px;margin:17px 5px 0}
+.activityPlot[hidden],.activityPlot[hidden]+.activityRange{display:none}
+.activityRange{display:flex;justify-content:space-between;margin:5px 5px 0;font-size:12px;color:var(--sub)}
+.activityPlot i{flex:1;max-width:28px;min-height:3px;background:linear-gradient(#70adff,var(--primary));border-radius:8px 8px 3px 3px}
+.activityPlot i.empty{background:var(--line)}
 @keyframes slideSection{from{transform:translateX(12px);opacity:.5}}
-@media(min-width:730px){#page-settings #adminPanelCard.adminFullscreen #adminModuleNav.adminModuleGrid:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))!important}}
-@media(max-width:760px){
- #azHeader .bottomTabs{inset:auto 10px calc(7px + env(safe-area-inset-bottom))!important;margin:auto!important;max-width:560px!important;border-radius:25px!important;background:color-mix(in srgb,var(--panel) 95%,transparent)!important;
- backdrop-filter:blur(19px);border:1px solid var(--line)!important;box-shadow:0 5px 20px #103d3821!important;padding:5px!important}
- #azHeader .bottomTabs button{border-radius:19px!important;gap:3px!important;min-width:0!important;min-height:52px!important}
- #azHeader .bottomTabs button.active{background:var(--pale)!important;color:var(--green)!important}
- #azHeader .bottomTabs button.active svg{stroke-width:2.1}
- #azHeader .bottomTabs button:not(.active):hover{background:none!important;color:var(--sub)!important}
+@layer interface {
+ #page-settings :is(#openShareInvite,#settingsBack,#adminFullscreenBack,#adminRefreshButton){
+  place-items:center!important;flex:none!important;width:44px!important;height:44px!important;min-height:0!important;
+  background:var(--panel)!important;color:var(--green)!important;box-shadow:var(--shadow)!important;padding:0!important;border:none!important;border-radius:50%!important}
+ #page-settings :is(#openShareInvite,#adminFullscreenBack,#adminRefreshButton){display:grid!important;margin:0!important}
+ #page-settings :is(#openShareInvite,#settingsBack,#adminRefreshButton) svg{width:22px!important;height:22px!important}
+ #page-settings :where(.settingsGrid>details:not([open]),#adminPanelCard:not(.adminFullscreen),.adminModuleTile,.mzpCabinetGroup){
+  background:var(--panel)!important;margin:0!important;border:0!important;box-shadow:var(--shadow)!important;border-radius:var(--edge)!important;overflow:hidden!important}
+ #page-settings .settingsGrid>details:not([open],.mzpPersonalCabinet){border-radius:0!important;box-shadow:none!important}
+ #page-settings .settingsGrid>details.groupFirst:not([open]){border-radius:var(--edge) var(--edge) 0 0!important}
+ #page-settings .settingsGrid>details.groupLast:not([open]){border-radius:0 0 var(--edge) var(--edge)!important}
+ #page-settings>#adminPanelCard:not(.adminFullscreen){margin:18px 0 0!important}
+ #page-settings :is(.mzpSettingsItem:not([open])>summary,.adminModuleTile:not([hidden])){
+  position:relative!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+  min-height:68px!important;height:auto!important;gap:13px!important;padding:12px 16px!important;text-align:left!important;border:none!important;cursor:pointer!important}
+ #page-settings .mzpSettingsItem:not([open])>summary{background:none!important;border-radius:0!important}
+ #page-settings .settingsGrid>details:not(.groupFirst,.mzpPersonalCabinet,[open])>summary:before{content:'';position:absolute;left:71px;right:16px;top:0;height:1px;background:var(--line)}
+ #page-settings :is(.mzpSettingIcon,.adminModuleIcon){
+  height:42px!important;width:42px!important;min-height:42px!important;flex:0 0 42px!important;border-radius:15px!important;
+  color:var(--tone,var(--green))!important;background:color-mix(in srgb,var(--tone,var(--green)) 11%,var(--panel))!important;margin:0!important}
+ #page-settings :is(.adminModuleIcon,.mzpSettingIcon) svg{height:22px!important;width:22px!important}
+ #page-settings :is(.mzpSettingCopy,.adminModuleTile span:has(strong)){display:grid!important;flex:1!important;min-width:0!important;text-align:left!important;gap:3px!important;padding:0!important;margin:0!important}
+ #page-settings :is(.mzpSettingCopy,.adminModuleTile) :is(strong,small){text-align:left!important;overflow-wrap:anywhere!important;white-space:normal!important}
+ #page-settings :is(details:not([open])>summary .mzpChevron,.adminModuleArrow){display:block!important;margin-left:auto!important;width:12px!important;font:500 22px/1 Manrope,sans-serif!important;background:transparent!important;color:var(--sub)!important}
+ #page-settings :is(#personalCabinetSettings:not([open]),#adminPulse){
+  position:relative!important;isolation:isolate;border:0!important;overflow:hidden!important;border-radius:24px!important;color:white!important;
+  background:radial-gradient(ellipse at 86% 130%,#57b1ff88,transparent 58%),linear-gradient(116deg,#102f6c,#215ed0)!important;box-shadow:0 8px 18px #204a9a1a!important}
+ #page-settings .ornament{position:absolute!important;z-index:-1;right:-58px;top:50%;transform:translateY(-50%);width:218px!important;height:218px!important;opacity:.25;color:white!important;pointer-events:none}
+ #page-settings #personalCabinetSettings:not([open])>summary{min-height:106px!important;padding:18px!important}
+ #personalCabinetSettings:not([open])>summary .mzpSettingIcon{background:#ffffff22!important;border:1px solid #ffffff40!important;color:white!important;border-radius:50%!important;width:54px!important;height:54px!important;flex-basis:54px!important}
+ #personalCabinetSettings:not([open])>summary .mzpSettingIcon svg{width:28px!important;height:28px!important}
+ #personalCabinetSettings:not([open])>summary .mzpSettingCopy strong{color:white!important;font-size:19px!important;letter-spacing:-.025em!important}
+ #personalCabinetSettings:not([open])>summary :is(.mzpSettingCopy small,.mzpChevron){color:#eaf3ff!important}
+ .inSection .settingsGrid>details[open]{animation:slideSection .23s ease-out;border:0!important;box-shadow:none!important;background:transparent!important;overflow:visible!important;margin:0!important}
+ .inSection .settingsGrid>details[open]>summary{min-height:44px!important;height:auto!important;padding:5px 0 5px 57px!important;border:0!important;background:none!important;cursor:pointer}
+ .inSection .settingsGrid>details[open]>summary :is(.mzpSettingIcon,.mzpChevron,small,.ornament){display:none!important}
+ .inSection .settingsGrid>details[open]>.mzpSettingsBody{background:var(--panel)!important;margin:18px 0 0!important;padding:16px!important;border:0!important;border-radius:var(--edge)!important;box-shadow:var(--shadow)!important}
+ .inSection .mzpSettingsBody .mzpCategory{padding:13px!important;min-height:52px!important;background:var(--quiet)!important}
+ .inSection .mzpSettingsBody :is(.mzpDataPanel,.mzpCategory){border:1px solid transparent!important;border-radius:16px!important;box-shadow:none!important}
+ .inSection .mzpSettingsBody .mzpCategory:has(input:checked){background:var(--pale)!important;border-color:var(--green)!important;color:var(--green)!important}
+ .inSection .mzpSettingsBody .mzpCategoryContent svg{color:var(--green)!important}
+ #personalCabinetSettings[open]>.mzpSettingsBody{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important;padding:0!important;box-shadow:none!important;background:transparent!important}
+ .mzpCabinetGroup{padding:18px!important}
+ .mzpCabinetAchievementsTab summary{padding:0!important;flex-wrap:wrap!important;gap:6px!important}
+ .mzpCabinetProfile{padding:18px!important;margin:-18px -18px 16px!important;background:linear-gradient(112deg,var(--pale),var(--panel))!important}
+ #page-settings #mzpCabinetAvatar{background:var(--primary)!important;color:white!important}
+ .mzpCabinetIdentity small,.mzpCabinetLabel{color:var(--sub)!important}
+ #page-settings #mzpCabinetGreeting{color:var(--ink)!important}
+ .mzpCabinetIdentity{min-width:0!important;overflow-wrap:anywhere!important}
+ .adminAnalyticsHeader{flex-wrap:wrap!important;gap:12px!important}
+ .adminPeriodSwitch button{min-width:68px!important;white-space:nowrap!important}
+ .mzpCabinetIdentity #mzpCabinetGreeting{font-size:var(--heading)!important;line-height:1.35!important;overflow-wrap:anywhere}
+ #mzpCabinetAvatar{border-radius:50%!important;width:52px!important;height:52px!important}
+ .mzpCabinetEditRow{gap:8px!important;margin:6px 0!important}
+ #mzpCabinetProfileStatus{color:var(--sub)!important}
+ #page-settings .standProfiles{padding-top:14px!important;border-top:1px solid var(--line)}
+ .mzpCabinetSecurityDataGroup:has(#accountSecuritySettings[hidden]){display:none!important}
+ .mzpCabinetGroup :is(.mzpCabinetMetrics,.mzpCabinetReport){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;text-align:center!important;margin:14px 0 2px!important}
+ .mzpCabinetGroup :is(.mzpCabinetMetrics,.mzpCabinetReport)>div{padding:0 4px!important;border:0!important;background:transparent!important;display:grid!important;gap:3px!important;align-content:start!important;border-radius:0!important}
+ .mzpCabinetGroup :is(.mzpCabinetMetrics,.mzpCabinetReport)>div+div{border-left:1px solid var(--line)!important}
+ .mzpCabinetMetrics+.mzpCabinetSectionTitle{margin:18px 0 12px!important;padding-top:16px;border-top:1px solid var(--line)}
+ #mzpCabinetPeriods,.adminPeriodSwitch{background:var(--quiet)!important;padding:4px!important;gap:3px!important;border:0!important;border-radius:15px!important}
+ :is(#mzpCabinetPeriods,.adminPeriodSwitch) button{font-size:var(--caption)!important;line-height:1.3!important;font-weight:750!important;padding:6px 2px!important;border:none!important;min-height:38px!important;background:none!important;border-radius:11px!important;color:var(--sub)!important}
+ :is(#mzpCabinetPeriods,.adminPeriodSwitch) button:is(.active,.is-selected){background:var(--panel)!important;color:var(--green)!important;box-shadow:0 2px 6px #142c591c!important}
+ #adminPanelCard.adminFullscreen .adminFullscreenTop{border:0!important;margin:0 0 8px!important;padding:4px 0!important}
+ .adminFullscreenTop>div{flex:1;min-width:0}
+ #adminScreenSubtitle{display:none}
+ #adminDashboardStatus{margin:12px 0 16px 3px!important}
+ #adminModuleNav:not([hidden]){display:grid!important;grid-template-columns:1fr!important;gap:9px!important}
+ #adminModuleNav .adminModuleTile span small{display:block!important}
+ #adminDashboardContent .adminViewPanel{padding:16px!important;border:0!important;border-radius:var(--edge)!important;overflow-wrap:anywhere}
+ #adminDashboardContent .adminViewPanel.active{animation:slideSection .2s ease-out}
+ #adminStatsGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important;border-radius:17px!important;background:var(--quiet)!important;padding:0 12px!important}
+ #adminStatsGrid .metric{padding:12px 8px!important;background:transparent!important;border-radius:0!important}
+ #adminStatsGrid .metric:nth-child(n+3){border-top:1px solid var(--line)!important}
+ @media(min-width:730px){#adminModuleNav:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+ @media(max-width:365px){
+  .mzpCabinetGroup,#adminDashboardContent .adminViewPanel{padding:13px!important}
+  .mzpCabinetProfile{margin:-13px -13px 15px!important}
+  #adminPulse{padding:14px}
+ }
+ @media(max-width:760px){
+  #azHeader .bottomTabs{inset:auto 10px calc(7px + env(safe-area-inset-bottom))!important;margin:auto!important;max-width:560px!important;border-radius:25px!important;background:color-mix(in srgb,var(--panel) 95%,transparent)!important;
+   backdrop-filter:blur(19px);border:1px solid var(--line)!important;box-shadow:0 5px 20px #10346d1c!important;padding:5px!important}
+  #azHeader .bottomTabs button{border-radius:19px!important;gap:3px!important;min-width:0!important;min-height:52px!important}
+  #azHeader .bottomTabs button.active{background:var(--pale)!important;color:var(--green)!important}
+  #azHeader .bottomTabs button.active svg{stroke-width:2.1}
+  #azHeader .bottomTabs button:not(.active):hover{background:none!important;color:var(--sub)!important}
+ }
 }
 @media(prefers-reduced-motion:reduce){.page.active,#page-settings *{animation:none!important;transition:none!important}}
-
-#page-settings.inSection .settingsGrid>details.mzpSettingsItem[open]>summary:before{display:none}
-#page-settings.inSection .settingsGrid>details.mzpSettingsItem[open]>summary .mzpSettingCopy{padding:0!important;margin:0!important}
-#page-settings #adminPanelCard.adminFullscreen #adminDashboardContent .adminViewPanel{overflow-wrap:anywhere}
-@media(max-width:365px){
- #page-settings #adminPanelCard.adminFullscreen #adminModuleNav.adminModuleGrid .adminModuleTile:not([hidden]){padding:11px 9px!important}
- #page-settings #adminPanelCard.adminFullscreen #adminModuleNav .adminModuleTile span strong{font-size:14px!important}
- #page-settings #adminPanelCard.adminFullscreen .adminFullscreenTop #adminScreenTitle{font-size:18px!important}
-}

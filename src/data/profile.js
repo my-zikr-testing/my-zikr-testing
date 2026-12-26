@@ -105,7 +105,7 @@ window.addEventListener('appinstalled',function(){
     var dark = theme === 'dark' || (theme === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', dark ? '#101916' : '#f3f6f4');
+    if (meta) meta.setAttribute('content', dark ? '#18263c' : '#ffffff');
   } catch (e) {
     document.documentElement.dataset.theme = 'light';
   }
