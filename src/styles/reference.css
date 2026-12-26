@@ -2,14 +2,15 @@
 @font-face{font-family:Manrope;src:url(assets/manrope-cyrillic-wght-normal.woff2);font-weight:200 800;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 :root{
   --day:url(assets/day.webp);--sunset:url(assets/sunset.webp);
-  --bg:#f5f8f8;--panel:white;--ink:#172e32;--sub:#607475;--line:#e4ebea;
-  --green:#087968;--pale:#e3f5ef;--quiet:#f4f7f7;--edge:22px;
-  --shadow:0 4px 16px #11383206,0 1px 3px #11383205;
+  --bg:#f4f7fc;--panel:#fff;--ink:#152744;--sub:#566984;--line:#e4eaf3;
+  --primary:#205ed7;--green:var(--primary);--pale:#eaf1ff;--quiet:#f3f6fc;--edge:22px;
+  --shadow:0 6px 24px #20488208,0 1px 3px #20488208;
+  --title:clamp(23px,5vw,26px);--heading:17px;--body:15px;--caption:13px;
   color-scheme:light
 }
 html[data-theme="dark"]{
-  --bg:#101c20;--panel:#192a2f;--ink:#f4fbfb;--sub:#b1c5c6;--line:#2c4144;
-  --green:#6fe1c8;--pale:#203f3c;--quiet:#23363b;color-scheme:dark
+  --bg:#0d1626;--panel:#18263c;--ink:#f4f8ff;--sub:#b1c2dd;--line:#2c3c56;
+  --green:#94bcff;--pale:#233f66;--quiet:#202f49;color-scheme:dark
 }
 html body{background:var(--bg);color:var(--ink);font:500 16px/1.5 Manrope,Arial,sans-serif}
 #page-dashboard button{color:inherit;font:inherit;cursor:pointer;background:none;border:0;text-decoration:none;padding:0;-webkit-tap-highlight-color:transparent}
@@ -29,7 +30,7 @@ html body{background:var(--bg);color:var(--ink);font:500 16px/1.5 Manrope,Arial,
 #page-dashboard .date small:before{content:'';background:var(--line);height:18px;width:2px;margin-left:4px}
 #page-dashboard .surface{border-radius:var(--edge);background:var(--panel);overflow:hidden;box-shadow:var(--shadow),0 0 0 1px var(--line)}
 #page-dashboard .azLandscape{
-  height:clamp(230px,22vw,270px);background:#023532 var(--sunset) center 19%/cover;
+  height:clamp(230px,22vw,270px);background:linear-gradient(90deg,#112f67bf,transparent 71%),var(--sunset) center 19%/cover;
   color:white;padding:0 4%;display:flex;flex-direction:column;justify-content:center;align-items:start
 }
 #page-dashboard .caption{font-size:18px;font-weight:600;letter-spacing:.1px;color:#e3f3ef}
@@ -53,7 +54,7 @@ html body{background:var(--bg);color:var(--ink);font:500 16px/1.5 Manrope,Arial,
 #page-dashboard .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 #page-dashboard .morning{--paper:#fff1df;--accent:#ee9234;--pct:0.25%}
 #page-dashboard .evening{--paper:#eeeafd;--accent:#7660bd;--pct:50%}
-#page-dashboard .zikr{--paper:#e2f6ec;--accent:#0d9173;--pct:99.75%}
+#page-dashboard .zikr{--paper:#e4efff;--accent:var(--primary);--pct:99.75%}
 #page-dashboard .tile{
   background:var(--paper);position:relative;overflow:hidden;
   border-radius:20px;box-shadow:var(--shadow);padding:23px 24px;
@@ -85,7 +86,7 @@ html body{background:var(--bg);color:var(--ink);font:500 16px/1.5 Manrope,Arial,
 }
 [data-theme=dark] #page-dashboard .morning{--paper:#483126;--accent:#ffc165}
 [data-theme=dark] #page-dashboard .evening{--paper:#2c2a52;--accent:#bbb0ff}
-[data-theme=dark] #page-dashboard .zikr{--paper:#113e38;--accent:#6eebc8}
+[data-theme=dark] #page-dashboard .zikr{--paper:#17365a;--accent:#9dc6ff}
 [data-theme=dark] #page-dashboard .tile{color:white}
 [data-theme=dark] #page-dashboard .tile span{color:#f5f4fc}
 [data-theme=dark] #page-dashboard progress{background:#ffffff36}
@@ -119,7 +120,7 @@ html body{background:var(--bg);color:var(--ink);font:500 16px/1.5 Manrope,Arial,
 #page-dashboard .date small{font-size:12px}
 #page-dashboard .meta button{gap:4px}
 #page-dashboard .meta button svg{width:17px}
-#page-dashboard .azLandscape{height:clamp(170px,42vw,208px);padding:0 6%;background-position:76% center;background-image:linear-gradient(90deg,#003c39cc,transparent 70%),var(--sunset)}
+#page-dashboard .azLandscape{height:clamp(170px,42vw,208px);padding:0 6%;background-position:76% center;background-image:linear-gradient(90deg,#102f63dc,transparent 70%),var(--sunset)}
 #page-dashboard .caption{font-size:15px}
 #page-dashboard h1{font-size:36px;margin:6px 0 13px;gap:.32em}
 #page-dashboard #azTime{gap:.32em}
@@ -149,7 +150,7 @@ html body{background:var(--bg);color:var(--ink);font:500 16px/1.5 Manrope,Arial,
 #page-dashboard .verse .ornament{opacity:.07}
 }
 @media(max-width:500px){
-#page-dashboard .azLandscape{background-position:84% center;background-image:linear-gradient(90deg,#003b39ed,#003b3980 38%,transparent 70%),var(--sunset)}
+#page-dashboard .azLandscape{background-position:84% center;background-image:linear-gradient(90deg,#102f63ef,#102f6388 38%,transparent 70%),var(--sunset)}
 #page-dashboard .caption{font-size:13px}
 #page-dashboard h1{flex-direction:column;align-items:start;gap:0;font-size:28px;line-height:1.16;margin:4px 0 12px}
 #page-dashboard #azTime{font-size:36px}

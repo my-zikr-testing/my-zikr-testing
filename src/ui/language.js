@@ -5,7 +5,7 @@
   'Предыдущая карточка':['Previous card','Oldingi karta'],'Следующая карточка':['Next card','Keyingi karta'],
   'Читать дальше':['Read more','Davomini oʻqish'],
   'Выбрать карточку':['Choose a card','Kartani tanlash'],'Прочитано +1':['Read +1','Oʻqildi +1'],
-  'К текущему зикру':['Current dhikr','Joriy zikrga'],'Повторить':['Repeat','Takrorlash'],
+  'К текущему зикру':['Current dhikr','Joriy zikrga'],'Нажать':['Tap','Bosish'],
   'Все азкары прочитаны':['All adhkar read','Barcha azkorlar oʻqildi'],
   'Нет зикров с таким фильтром':['No matching dhikr','Bunday zikrlar yoʻq'],
   'Параметры':['Preferences','Parametrlar'],'Приложение':['Application','Ilova'],
@@ -41,7 +41,7 @@
  let lang='ru';try{const saved=localStorage.getItem(key);if(['ru','en','uz','uzc'].includes(saved))lang=saved}catch(_){}
  let originalText=new WeakMap(),originalAttrs=new WeakMap();
  const attrs=['aria-label','placeholder','title'];
- const exclude='script,style,textarea,.arabic,[lang="ar"],[dir="rtl"],[contenteditable="true"]';
+ const exclude='#ramadanCountdown,script,style,textarea,.arabic,[lang="ar"],[dir="rtl"],[contenteditable="true"]';
  function toUzbekCyrillic(value){
   const pairs=[['oʻ','ў'],['oʼ','ў'],['gʻ','ғ'],['gʼ','ғ'],['sh','ш'],['ch','ч'],['yo','ё'],['yu','ю'],['ya','я']];
   let out=String(value);
@@ -146,6 +146,7 @@
   observer.disconnect();
   document.documentElement.lang=lang;
   dailyView.refreshDate();
+  refreshRamadanCountdown(true);
   const hint=document.getElementById('azkarLanguageCurrent');if(hint)hint.textContent=({ru:'Русский',en:'English',uz:'Oʻzbekcha',uzc:'Ўзбекча (кириллица)'})[lang];
   document.querySelectorAll('input[name="azkarLanguage"]').forEach(el=>{el.checked=el.value===lang});
   if(lang!=='ru'||translated)walk(document.body);

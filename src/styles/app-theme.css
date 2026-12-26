@@ -1,4 +1,4 @@
-html:root{--surface:var(--panel);--surface2:var(--quiet);--greenSoft:var(--pale);--muted:var(--sub);--green2:#087968}
+html:root{--surface:var(--panel);--surface2:var(--quiet);--greenSoft:var(--pale);--muted:var(--sub);--green2:var(--primary)}
 html body{background:var(--bg)!important;padding:0 0 calc(32px + env(safe-area-inset-bottom))!important}
 html body :is(button,input,textarea,select){font-family:Manrope,Arial,sans-serif}
 html body main.shell,.azBar{width:min(1120px,91%)!important;max-width:none!important;margin:auto;padding:0!important}
@@ -30,8 +30,6 @@ html:not([data-theme=dark]) #azHeader label svg:nth-of-type(2),[data-theme=dark]
 #page-dashboard .timer{color:white}
 #page-dashboard .verse,#page-dashboard .azLandscape{text-align:left}
 #page-dashboard .verse .ornament{height:300px!important;width:300px!important}
-#page-dashboard .ramadanCountdown{width:100%;max-width:450px;margin:26px auto;height:50px}
-#page-dashboard .ramadanCountdown svg{height:29px;width:29px}
 #azCommunity{padding:18px 26px;margin:22px auto}
 #azCommunity h3{font-size:16px;max-width:225px}
 .azFigures{flex:1;justify-content:space-around;text-align:center}
@@ -47,7 +45,7 @@ html:not([data-theme=dark]) #azHeader label svg:nth-of-type(2),[data-theme=dark]
 #azCities{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
 #azPlaces button{justify-content:center;color:var(--green);font-weight:700;padding:10px;border:none;border-radius:12px;background:var(--pale);min-height:44px;font-size:14px}
 #azPlaces .btn{width:100%}
-#azPlaces #azGPS{color:white;background:#087968}
+#azPlaces #azGPS{color:white;background:var(--primary)}
 #azPlaces .small{margin:16px auto}
 #azHeader #azSettings{display:flex}
 @media(min-width:761px){#azHeader nav button[data-page=settings]{display:none!important}}
@@ -57,7 +55,7 @@ html body main .page :is(.card,.zikrCard,.adhkarItem,.statsExpandCard,.dailyAyah
 html body main .page :is(.card,.zikrCard,.adhkarItem,.statsExpandCard):not(.adminFullscreen,.mzpSettingsItem){padding:20px}
 html body main .page :is(.is-current,.mzpSettingsItem[open]):not(.adminFullscreen){border-color:var(--green)!important}
 html body main .page :is(.btn.primary,.btn.adhkarRepeat,.btn.zikrPlus,.adhkarTabs button.active,.prayer.next,.freeTasbihCounter .tapCircle):not(:disabled),
-html body #azPlaces .primary{background:#087968!important;color:#fff!important;border-color:#087968!important;box-shadow:0 4px 12px #076b5817!important}
+html body #azPlaces .primary{background:var(--primary)!important;color:#fff!important;border-color:var(--primary)!important;box-shadow:0 4px 12px #076b5817!important}
 html body main .page :is(.pill,.prayerCardIcon,.mzpSettingIcon,.adminModuleIcon,.qiblaEntryIcon,.prayerConfigIcon,.btn.soft,.zikrSettings,.adhkarDone,.shareInviteIcon,.adminFullscreenBack,.statsExpandButton,.filterTrigger){
  color:var(--green)!important;background:var(--pale)!important;border-color:transparent!important}
 html body main .page :is(.dailyAyahLabel,.dailyAyahSource,.statsExpandSection,.count,.shareInviteTitle,.adminChartTitle,.mzpCabinetSectionTitle,.prayerCardTime,.qiblaBearing,.adhkarSource,.mzpChevron,.adminModuleArrow){
@@ -67,7 +65,7 @@ html body main .page :is(.bar i,.statsExpandGauge i,.adminChartBar){background:v
 html body main .page :is(.mzpSettingIcon,.adminModuleIcon) svg{color:inherit!important;stroke:currentColor}
 html body main .page :is(.metric,.adhkarTabs,.mzpSettingsBody,.statsVisualGroup,.adminModuleButton,.adminViewPanel,.mzpCabinetGroup,.shareInviteCard,.prayer:not(.next)){
  background:var(--quiet)!important;color:var(--ink)!important;border-color:var(--line)!important}
-html body main .page .prayerHero{background:linear-gradient(90deg,#003d3cd9,#023e3c88),var(--sunset) center/cover!important;color:white!important;border-radius:20px}
+html body main .page .prayerHero{background:linear-gradient(90deg,#112d60e6,#142f6155),var(--sunset) center/cover!important;color:white!important;border-radius:20px}
 html body main #page-namaz .prayerHero>*{color:white!important}
 html body main .page h2{font-size:23px;letter-spacing:-.03em}
 html body main .page .adhkarTranslation{font-size:16px;line-height:1.65}
@@ -123,8 +121,8 @@ html body main #page-settings #adminPanelCard.adminFullscreen :is(.adminModuleTi
  background:var(--pale)!important;color:var(--green)!important}
 html body main #page-settings #adminPanelCard.adminFullscreen :is(.adminModuleTile strong,.adminFullscreenTop strong){color:var(--ink)!important}
 html body main #page-settings #adminPanelCard.adminFullscreen :is(.adminModuleTile small,.adminFullscreenTop small){color:var(--sub)!important}
-html body main #page-settings #adminPanelCard.adminFullscreen :is(.btn.primary,.adminBarFill,.adminAdChartBar){background:#087968!important;color:white!important}
-html body main #page-settings :is(.mzpCabinetPeriods button.is-selected,.adminPeriodButton.active){background:#087968!important;color:white!important}
+html body main #page-settings #adminPanelCard.adminFullscreen :is(.btn.primary,.adminBarFill,.adminAdChartBar){background:var(--primary)!important;color:white!important}
+html body main #page-settings :is(.mzpCabinetPeriods button.is-selected,.adminPeriodButton.active){background:var(--primary)!important;color:white!important}
 html body main #page-settings .mzpCabinetAvatar{background:var(--pale)!important;color:var(--green)!important}
 #page-settings .adminSupportTicketDetails img{max-width:100%;max-height:300px;display:block;margin:8px auto}
 #azHeader nav button[hidden]{display:none!important}
@@ -137,20 +135,15 @@ html body main #page-settings .mzpCabinetAvatar{background:var(--pale)!important
 #page-settings #adminPanelCard.adminFullscreen #adminModuleNav [hidden],
 #page-settings #adminPanelCard.adminFullscreen #adminDashboardContent[hidden],
 #page-settings #adminPanelCard.adminFullscreen #adminDashboardContent [hidden]{display:none!important}
-#page-settings #adminPanelCard.adminFullscreen #adminRefreshButton{background:#087968!important;border:none!important;box-shadow:none!important}
+#page-settings #adminPanelCard.adminFullscreen #adminRefreshButton{background:var(--primary)!important;border:none!important;box-shadow:none!important}
 html body main #page-settings #adminPanelCard.adminFullscreen .adminFullscreenTop{background:transparent!important}
 #page-settings #adminPanelCard.adminFullscreen .adminBarTrack i{background:var(--green)!important}
 #page-settings #adminPanelCard.adminFullscreen .adminModuleGrid .adminModuleTile{box-shadow:var(--shadow)!important}
 #page-settings #adminPanelCard.adminFullscreen .adminModuleGrid .adminModuleTile:hover{border-color:var(--green)!important}
 #page-settings #adminPanelCard.adminFullscreen>.mzpSettingsBody{padding-inline:max(16px,calc((100% - 900px) / 2))!important}
-#page-settings #adminPanelCard.adminFullscreen #adminModuleNav .adminModuleTile small{font-size:11px!important;line-height:1.35!important}
-#page-settings #adminPanelCard.adminFullscreen #adminModuleNav .adminModuleTile strong{font-size:13px!important}
 #page-settings #adminPanelCard.adminFullscreen #adminDashboardContent .adminViewPanel{border-radius:16px;padding:14px}
 #page-settings #adminPanelCard.adminFullscreen #adminDashboardContent :is(.metric,.adminChartCard,.adminContentGroup,.adminUserRow,.adminAdCard,.adminSupportTicket,.adminAuditEntry){border-color:var(--line)!important;background:var(--quiet)!important;color:var(--ink)!important}
-#page-settings #adminPanelCard.adminFullscreen #adminDashboardContent .adminContentTabs button.active{background:#087968!important;color:#fff!important}
+#page-settings #adminPanelCard.adminFullscreen #adminDashboardContent .adminContentTabs button.active{background:var(--primary)!important;color:#fff!important}
 @media(max-width:500px){
- #page-settings #adminPanelCard.adminFullscreen #adminModuleNav.adminModuleGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- #page-settings #adminPanelCard.adminFullscreen #adminModuleNav .adminModuleTile{min-height:110px!important;padding:12px 8px!important}
  #page-settings #adminPanelCard.adminFullscreen #adminDashboardContent .adminViewPanel{padding:10px}
- #page-settings #adminPanelCard.adminFullscreen #adminModuleNav .adminModuleTile strong{font-size:14px!important}
 }

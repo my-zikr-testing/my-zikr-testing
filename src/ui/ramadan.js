@@ -26,11 +26,17 @@ const refreshRamadanCountdown=(()=>{
   return fallback;
  }
  let dayStart,target,lastMinute;
- function render(){
+ function render(force=false){
   if(document.hidden)return;
   const now=new Date();
   const minute=Math.floor(now.getTime()/60000);
-  if(minute===lastMinute)return;
+  if(!force&&minute===lastMinute)return;
+  const lang=document.documentElement.lang;
+  const copy=({
+   en:['Until Ramadan','d','h','m','Blessed month','Ramadan Mubarak','Approximate date, subject to moon sighting'],
+   uz:['Ramazongacha','k','s','daq','Muborak oy','Ramazon muborak','Taxminiy sana oy koʻrinishiga bogʻliq'],
+   uzc:['Рамазонгача','к','с','дақ','Муборак ой','Рамазон муборак','Тахминий сана ой кўринишига боғлиқ']
+  })[lang]||['До Рамадана','д','ч','мин','Священный месяц','Рамадан Мубарак','Дата ориентировочная и зависит от наблюдения луны'];
   lastMinute=minute;
   const today=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
   if(today!==dayStart){
@@ -38,19 +44,20 @@ const refreshRamadanCountdown=(()=>{
    target=hijriParts(now)?.month===9?null:nextRamadanStart(now);
   }
   if(!target){
-   label.textContent='БЛАГОСЛОВЕННЫЙ МЕСЯЦ';
-   value.textContent='Рамадан Мубарак';
-   root.setAttribute('aria-label','Рамадан наступил. Рамадан Мубарак.');
+   label.textContent=copy[4];
+   value.textContent=copy[5];
+   root.removeAttribute('title');
+   root.removeAttribute('aria-label');
    return;
   }
   const remaining=Math.max(0,target.getTime()-now.getTime());
   const days=Math.floor(remaining/86400000);
   const hours=Math.floor((remaining%86400000)/3600000);
   const minutes=Math.floor((remaining%3600000)/60000);
-  label.textContent='ДО РАМАДАНА';
-  value.textContent=days+' дн · '+hours+' ч · '+minutes+' мин';
-  root.setAttribute('aria-label','До ожидаемого начала Рамадана осталось '+days+' дней, '+hours+' часов и '+minutes+' минут. Дата ориентировочная и зависит от наблюдения луны.');
-  root.title='Ожидаемое начало Рамадана: '+target.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})+'. Окончательная дата зависит от наблюдения луны.';
+  label.textContent=copy[0];
+  value.textContent=days+' '+copy[1]+' '+hours+' '+copy[2]+' '+minutes+' '+copy[3];
+  root.title=target.toLocaleDateString(lang==='uzc'?'uz-Cyrl':lang,{day:'numeric',month:'long',year:'numeric'})+'. '+copy[6]+'.';
+  root.setAttribute('aria-label',label.textContent+' '+value.textContent+'. '+root.title);
  }
  return render;
 })();

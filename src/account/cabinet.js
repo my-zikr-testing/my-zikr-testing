@@ -42,7 +42,32 @@
   const milestones=[['🌱','1 зикр',p.zikr>=1],['🌿','100 зикров',p.zikr>=100],['🌳','500 зикров',p.zikr>=500],['🏅','1 000 зикров',p.zikr>=1000],['🏆','5 000 зикров',p.zikr>=5000],['💎','10 000 зикров',p.zikr>=10000],['👑','50 000 зикров',p.zikr>=50000],['✨','100 000 зикров',p.zikr>=100000],['📿','1 азкар',p.azkar>=1],['🌙','10 азкаров',p.azkar>=10],['⭐','50 азкаров',p.azkar>=50],['🕌','100 азкаров',p.azkar>=100],['🌟','500 азкаров',p.azkar>=500],['💫','1 000 азкаров',p.azkar>=1000],['📅','1 активный день',p.days>=1],['🗓️','7 активных дней',p.days>=7],['🔥','30 активных дней',p.days>=30],['🏵️','100 активных дней',p.days>=100],['🥇','365 активных дней',p.days>=365],['🤝','1 приглашённый друг',cabinetReferralCount>=1],['👥','10 приглашённых друзей',cabinetReferralCount>=10],['💚','50 приглашённых друзей',cabinetReferralCount>=50],['🌍','100 приглашённых друзей',cabinetReferralCount>=100]];
   const earned=milestones.filter(item=>item[2]).length;byId('mzpCabinetAchievementsCount').textContent=earned+' из '+milestones.length+' получено';
   byId('mzpCabinetAchievements').innerHTML=milestones.map(([icon,label,done])=>'<div class="mzpCabinetAchievement'+(done?'':' is-locked')+'"><i>'+icon+'</i><span>'+label+'<small>'+(done?'Получено':'Ещё впереди')+'</small></span></div>').join('');
-  const selected=Number(root.querySelector('.mzpCabinetPeriods button.is-selected')?.dataset.days)||7;const reportStart=new Date(today+'T12:00:00');reportStart.setDate(reportStart.getDate()-selected+1);const startKey=new Intl.DateTimeFormat('en-CA',{timeZone:COMMUNITY_TIME_ZONE,year:'numeric',month:'2-digit',day:'2-digit'}).format(reportStart);const periodDates=[...new Set([...Object.keys(activity.zikr),...Object.keys(activity.azkar)])].filter(date=>date>=startKey&&date<=today);const periodZikr=periodDates.reduce((sum,date)=>sum+(activity.zikr[date]||0),0),periodAzkar=periodDates.reduce((sum,date)=>sum+(activity.azkar[date]||0),0),periodActive=periodDates.filter(date=>(activity.zikr[date]||0)+(activity.azkar[date]||0)>0).length;byId('mzpCabinetPeriodZikr').textContent=statsFmt(periodZikr);byId('mzpCabinetPeriodAzkar').textContent=statsFmt(periodAzkar);byId('mzpCabinetPeriodDays').textContent=statsFmt(periodActive);
+  const selected=Number(root.querySelector('.mzpCabinetPeriods button.is-selected')?.dataset.days)||7;
+  const end=Date.parse(today);
+  const buckets=Array(Math.min(selected,15)).fill(0);
+  let zikr=0,azkar=0,days=0;
+  // Both keys represent calendar days in the community time zone.
+  for(const [date,total] of Object.entries(activity.total)){
+   const offset=(end-Date.parse(date))/86400000;
+   if(!(offset>=0&&offset<selected))continue;
+   zikr+=activity.zikr[date]||0;
+   azkar+=activity.azkar[date]||0;
+   if(total>0)days++;
+   buckets[Math.floor((selected-1-offset)*buckets.length/selected)]+=total;
+  }
+  byId('mzpCabinetPeriodZikr').textContent=statsFmt(zikr);
+  byId('mzpCabinetPeriodAzkar').textContent=statsFmt(azkar);
+  byId('mzpCabinetPeriodDays').textContent=statsFmt(days);
+  const peak=Math.max(1,...buckets);
+  const plot=byId('activityPlot');
+  plot.hidden=!days;
+  if(days){
+   const dateLabel=ms=>new Date(ms).toISOString().slice(5,10).split('-').reverse().join('.');
+   byId('activityStart').textContent=dateLabel(end-(selected-1)*86400000);
+   byId('activityEnd').textContent=dateLabel(end);
+   plot.innerHTML=buckets.map(n=>n?'<i style="height:'+100*n/peak+'%"></i>':'<i class="empty"></i>').join('');
+  }
+  root.querySelectorAll('.mzpCabinetPeriods button').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.days)===selected)));
 
  }
  window.addEventListener('mzp-personal-stats-ready',()=>{if(root.open){render();refreshCabinetReferrals()}});

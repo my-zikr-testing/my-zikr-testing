@@ -30,8 +30,8 @@ function icon(name) {
 document.querySelectorAll('[data-icon]').forEach(i => i.outerHTML=icon(i.dataset.icon));
 const petals = Array.from({length:16},(_,i) =>
   '<g transform="rotate('+i*22.5+')"><path d="M0 0 12 29 0 95-12 29ZM0 95 18 46 0 15-18 46ZM0 95 30 55 0 32-30 55Z"/></g>').join('');
-document.querySelector('.verse').insertAdjacentHTML('beforeend',
-  '<svg class="ornament" aria-hidden="true" viewBox="-100 -100 200 200" stroke="currentColor" fill="none" stroke-width=".58">'+petals+'</svg>');
+document.querySelectorAll('.verse,#personalCabinetSettings>summary,#adminPulse').forEach(el=>el.insertAdjacentHTML('beforeend',
+  '<svg class="ornament" aria-hidden="true" viewBox="-100 -100 200 200" stroke="currentColor" fill="none" stroke-width=".58">'+petals+'</svg>'));
 const presets=[
  ['Грозный',43.318,45.698],['Москва',55.753,37.621],['Махачкала',42.984,47.505],
  ['Казань',55.788,49.122],['Санкт-Петербург',59.934,30.335],['Назрань',43.225,44.764]

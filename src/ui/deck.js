@@ -34,10 +34,10 @@ const readingDeck=(()=>{
   const pct=Math.min(100,x.count*100/x.target);
   const action=zikr?'data-repeat':x.custom?'data-custom':'data-adhkar';
   const edit=zikr?'<button class="editInDeck" data-edit="'+esc(x.id)+'" aria-label="Настроить зикр">'+icon('pen')+'</button>':'';
-  const label=complete?'Прочитано':zikr?'Повторить':x.target>1?'Прочитано +1':'Прочитано';
+  const label=complete?'Прочитано':zikr?'Нажать':x.target>1?'Прочитано +1':'Прочитано';
   const button=zikr&&!complete&&!x.current
    ? '<button class="readButton resumeDeck">К текущему зикру</button>'
-   : '<button class="readButton" '+(complete?'disabled':action+'="'+esc(x.id)+'"')+'>'+icon(zikr&&!complete?'plus':'check')+'<span>'+label+'</span></button>';
+   : '<button class="readButton" '+(complete?'disabled':action+'="'+esc(x.id)+'"')+'>'+(zikr&&!complete?'':icon('check'))+'<span>'+label+'</span></button>';
   return `<article class="paper ${zikr?'zikrCard':'adhkarItem'} ${complete?'done':!zikr||x.current?'is-current':''}">
    <div class="paperTop"><span class="paperEmblem">${icon(zikr?'beads':kind==='morning'?'sun':'stars')}</span>
     <b class="name">${esc(x.title||x.name)}</b>${edit}</div>
