@@ -47,10 +47,10 @@ const readingDeck=(()=>{
     ${x.translit?'<div class="adhkarTranslit">'+esc(x.translit)+'</div>':''}
     ${x.source?'<div class="adhkarSource">Источник: '+esc(x.source)+'</div>':''}
    </div>
-   ${zikr?`<div class="countRing" style="--filled:${pct}%"><strong class="count">${x.count}</strong><small>из ${x.target}</small></div>
+   ${zikr?`<div class="countRing" role="progressbar" aria-label="${esc(x.name)}" aria-valuemin="0" aria-valuenow="${x.count}" aria-valuemax="${x.target}" style="--filled:${pct}%"><strong class="count">${x.count}</strong><small>из ${x.target}</small></div>
     <div class="roundTotal">За день: ${x.total}</div>`:''}
-   <button class="moreText" hidden aria-label="Читать дальше">${icon('down')}</button>
-   <div class="paperFoot">${!zikr&&x.target>1?`<div class="stepCount"><b class="count">${x.count}</b> / ${x.target}</div>`:''}${button}</div>
+   <div class="textPager" hidden><button class="previousText" aria-label="Назад по тексту">${icon('left')}</button><span aria-live="polite"></span><button class="moreText" aria-label="Читать дальше">${icon('right')}</button></div>
+   <div class="paperFoot">${zikr?'<span class="compactCount">'+x.count+' / '+x.target+'</span>':''}${!zikr&&x.target>1?`<div class="stepCount"><b class="count">${x.count}</b> / ${x.target}</div>`:''}${button}</div>
   </article>`;
  }
  function paint(s,direction=0){
@@ -69,27 +69,51 @@ const readingDeck=(()=>{
   s.html=card;s.size=rows.length;s.position=i;
   root.dataset.kind=kind;
   root.innerHTML=`<div class="fan" data-backs="${backCount}">${card}</div>
+   <span class="deckTrack" aria-hidden="true">${rows.map((r,j)=>'<i class="'+(j===i?'here':'')+'" style="--pct:'+Math.min(100,r.count*100/r.target)+'%"></i>').join('')}</span>
    <div class="turns">
     <button aria-label="Предыдущая карточка" data-turn="-1">${icon('left')}</button>
     <button aria-label="Выбрать карточку" class="pageNumber">${icon('grid')}<span aria-live="polite">${i+1} / ${rows.length}</span></button>
     <button aria-label="Следующая карточка" data-turn="1">${icon('right')}</button>
    </div>`;
   const current=root.querySelector('article');
+  const track=root.querySelector('.deckTrack');
+  root.querySelector('.pageNumber').append(track);
+
   if(rows.length===1)root.querySelectorAll('[data-turn]').forEach(b=>b.disabled=true);
   if(!direction&&old&&s.last===keyOf(row))current.querySelector('.paperText').scrollTop=scroll;
   s.last=keyOf(row);
   if(focus)(current.querySelector('.readButton:not(:disabled)')||current.querySelector('.paperText')).focus({preventScroll:true});
   const body=current.querySelector('.paperText'),more=current.querySelector('.moreText');
-  const hint=()=>{
-   more.hidden=body.scrollTop+body.clientHeight>=body.scrollHeight-4;
-   if(!more.hidden)more.style.top=(body.offsetTop+body.clientHeight-34)+'px';
-   body.classList.toggle('hasMore',!more.hidden);
-  };
+  const pager=current.querySelector('.textPager'),prev=pager.firstElementChild;
+  let page=0;
+  function paginate(){
+   if(!body.clientWidth)return;
+   pager.hidden=true;
+   body.classList.remove('paged');
+   if(body.scrollHeight<=body.clientHeight+1)return;
+   body.classList.add('paged');
+   pager.hidden=false;
+   const width=body.clientWidth;
+   const pages=Math.max(1,Math.round((body.scrollWidth+16)/(width+16)));
+   if(pages===1){pager.hidden=true;return}
+   page=Math.min(pages-1,Math.max(0,page));
+   body.scrollLeft=page*(width+16);
+   prev.disabled=!page;
+   more.disabled=page===pages-1;
+   pager.querySelector('span').textContent=(page+1)+' / '+pages;
+  }
+  more.onclick=()=>{page++;paginate()};
+  prev.onclick=()=>{page--;paginate()};
   s.observer?.disconnect();
-  s.observer=new ResizeObserver(hint);
-  s.observer.observe(body);
-  body.onscroll=hint;
-  more.onclick=()=>body.scrollBy({top:body.clientHeight*.8,behavior:reduced.matches?'instant':'smooth'});
+  s.observer=new ResizeObserver(paginate);
+  s.observer.observe(current);
+  s.observer.observe(root.closest(".readerPage"));
+  paginate();
+  const ring=current.querySelector('.countRing');
+  if(ring&&old&&!direction&&!reduced.matches){
+   const before=old.querySelector('.countRing')?.style.getPropertyValue('--filled');
+   if(before&&before!==ring.style.getPropertyValue('--filled'))ring.animate([{'--filled':before},{'--filled':ring.style.getPropertyValue('--filled')}],{duration:280,easing:'ease-out'});
+  }
   if(!direction||!old||reduced.matches||!root.offsetWidth||!old.animate)return;
   // Keep the outgoing element's actual scroll position and drag offset.
   old.classList.add('departing');old.inert=true;old.setAttribute('aria-hidden','true');
@@ -122,7 +146,7 @@ const readingDeck=(()=>{
    const b=e.target.closest('button');
    if(!b||b.disabled)return;
    if(b.dataset.turn)turn(Number(b.dataset.turn));
-   if(b.classList.contains('pageNumber'))pick(s);
+   if(b.matches('.pageNumber'))pick(s);
    if(b.classList.contains('resumeDeck'))resume(root);
   });
   root.addEventListener('keydown',e=>{

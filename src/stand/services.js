@@ -29,16 +29,21 @@ const stand=(()=>{
  function init(){
   const s=read(),user=profile(s);
   if(!user){localStorage.removeItem(standProfileKey);reloadProfile();return}
+  if(user.initialName){
+   if(!db.profileName){db.profileName=user.initialName;persist(false)}
+   delete user.initialName;
+  }
   user.last_sign_in_at=now();
   write(s);
  }
- function switchProfile(id){
+ function switchProfile(id,name){
   const s=read();
   if(!id){
    const user=makeProfile('user'+s.profiles.length);
    let ref;
    try{ref=JSON.parse(profileStore.getItem(REFERRAL_PENDING_KEY)||'null')?.code}catch{}
    user.invitedBy=s.profiles.find(p=>p.invite===ref)?.id;
+   user.initialName=name;
    s.profiles.push(user);write(s);
    profileStore.removeItem(REFERRAL_PENDING_KEY);
    id=user.id;
@@ -73,9 +78,8 @@ const stand=(()=>{
   allTimeCommunity=t.all;
   applyCommunityDaily(t.daily);
  }
- function dashboard(s){
-  const {people,daily}=totals(s),dates=days(30),week=dates.slice(-7);
-  const daily_activity=dates.map(day=>{
+ function activity(people,dates){
+  return dates.map(day=>{
    let participants=0,zikr_repeats=0,azkar_repeats=0;
    for(const p of people){
     const z=p.zikrs[day]||0,a=p.azkars[day]||0;
@@ -84,6 +88,10 @@ const stand=(()=>{
    }
    return {day,participants,zikr_repeats,azkar_repeats};
   });
+ }
+ function dashboard(s){
+  const {people,daily}=totals(s),dates=days(30),week=dates.slice(-7);
+  const daily_activity=activity(people,dates);
   const daily_signups=dates.map(day=>({day,count:s.profiles.filter(p=>communityCalendar.format(new Date(p.created_at))===day).length}));
   const active_users_7d=people.filter(p=>week.some(day=>p.zikrs[day]||p.azkars[day])).length;
   const sum=k=>daily_activity.slice(-7).reduce((n,x)=>n+x[k],0);
@@ -189,6 +197,6 @@ const stand=(()=>{
   $('adminPushStatus').textContent=title+' — '+body;
   toast(title+' · '+body);
  }
- return {init,profile,read,invites,email,switchProfile,catalog,refreshStats,saveTicket,preview,rpc,
+ return {init,displayName:id=>data(id).profileName||email(id),week:()=>activity(totals(read()).people,days(7)),profile,read,invites,email,switchProfile,catalog,refreshStats,saveTicket,preview,rpc,
   auth:{getUser:async()=>({data:{user:{id:testProfile}}})}};
 })();

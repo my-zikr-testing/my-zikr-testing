@@ -86,9 +86,6 @@ html body main .readerPage .paperText .adhkarTranslit{margin:0 0 14px;font-size:
  .countRing{--size:105px}
 }
 
-.paperText.hasMore{mask-image:linear-gradient(black calc(100% - 34px),transparent)}
-.readerPage .moreText:not([hidden]){position:absolute;left:50%;transform:translateX(-50%);z-index:1;background:var(--panel);color:var(--green);box-shadow:0 2px 9px #08312a24;width:46px;height:33px;border-radius:20px}
-.readerPage .moreText[hidden]{display:none}
 @media(max-height:700px){
  .readingDeck{--paper-height:max(253px,calc(100svh - 363px - env(safe-area-inset-bottom) - env(safe-area-inset-top)))}
  .readingDeck[data-kind=zikr]{--paper-height:max(295px,calc(100svh - 352px - env(safe-area-inset-bottom) - env(safe-area-inset-top)))}

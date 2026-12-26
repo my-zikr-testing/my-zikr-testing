@@ -11,15 +11,12 @@ const settingsScreens=(()=>{
  title.textContent='Настройки';
  title.append(share);
  page.querySelector('.shareInviteCard').remove();
- const back=document.createElement('button');
- back.id='settingsBack';back.setAttribute('aria-label','Назад');back.innerHTML=dailyView.icon('left');
- title.before(back);
  page.insertBefore(grid,$('adminPanelCard'));
  const sections=[
   ['Параметры',['azkarLanguageSettings','appearanceSettings','daySettings','automaticRemindersSettings','feedbackSettings']],
   ['Приложение',['appDataSettings','supportCard','installInstructionsSettings']]
  ];
- let opened,position=0;
+ let opened;
  function refresh(){
   profile.querySelector('strong').textContent=db.profileName||'Личный кабинет';
   const {days}=personalAllTime();
@@ -30,21 +27,15 @@ const settingsScreens=(()=>{
   $('appDataSettings').querySelector('summary small').textContent='AZKAR '+APP_VERSION;
  }
  function close(){
-  if(!opened)return;
-  const prev=opened;
-  opened=null;prev.open=false;
-  page.classList.remove('inSection');
+  for(const item of grid.querySelectorAll(':scope>details[open]'))item.open=false;
+  opened=null;
   refresh();
-  prev.querySelector('summary').focus({preventScroll:true});
-  schedulePageScroll('settings',position);
  }
  function open(item){
-  if(opened===item)return;
-  position=window.scrollY;
-  opened=item;item.open=true;
-  page.classList.add('inSection');
-  schedulePageScroll('settings',0);
-  back.focus({preventScroll:true});
+  if(opened!==item)close();
+  opened=item;
+  item.open=true;
+  requestAnimationFrame(()=>item.scrollIntoView({block:'start'}));
  }
  for(const [name,ids] of sections){
   const heading=document.createElement('h3');
@@ -58,13 +49,12 @@ const settingsScreens=(()=>{
   });
  }
  for(const item of grid.querySelectorAll(':scope > details')){
-  item.querySelector('summary').addEventListener('click',e=>{
-   if(e.defaultPrevented)return;
-   e.preventDefault();
-   if(opened===item)close();else open(item);
+  item.addEventListener('toggle',()=>{
+   if(item.open)opened=item;
+   else if(opened===item)opened=null;
+   refresh();
   });
  }
- back.onclick=close;
  document.addEventListener('keydown',e=>{
   if(e.key!=='Escape'||document.querySelector('.appModal.visible, dialog[open]'))return;
   if($('adminPanelCard').classList.contains('adminFullscreen'))$('adminFullscreenBack').click();
