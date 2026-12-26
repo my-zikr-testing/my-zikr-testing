@@ -96,10 +96,9 @@ html body main.shell>#page-settings{max-width:680px;margin-top:18px}
   #adminPulse{padding:14px}
  }
  @media(max-width:760px){
-  #azHeader .bottomTabs{inset:auto 10px calc(7px + env(safe-area-inset-bottom))!important;margin:auto!important;max-width:560px!important;border-radius:25px!important;background:color-mix(in srgb,var(--panel) 95%,transparent)!important;
-   backdrop-filter:blur(19px);border:1px solid var(--line)!important;box-shadow:0 5px 20px #10346d1c!important;padding:5px!important}
+  #azHeader .bottomTabs{inset:auto 10px calc(7px + env(safe-area-inset-bottom))!important;margin:auto!important;max-width:560px!important;border-radius:25px!important;
+   padding:5px!important}
   #azHeader .bottomTabs button{border-radius:19px!important;gap:3px!important;min-width:0!important;min-height:52px!important}
-  #azHeader .bottomTabs button.active{background:var(--pale)!important;color:var(--green)!important}
   #azHeader .bottomTabs button.active svg{stroke-width:2.1}
   #azHeader .bottomTabs button:not(.active):hover{background:none!important;color:var(--sub)!important}
  }

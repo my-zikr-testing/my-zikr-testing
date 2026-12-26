@@ -30,7 +30,7 @@
     </div>
  </div>
  <div id="azCommunity" class="surface">
-  <button id="weekLink" aria-label="Показать статистику"><i data-icon="stats"></i></button>
+  <button id="statsExpandButton" aria-controls="statsExpandPanel" aria-expanded="false" aria-label="Показать статистику"><i data-icon="stats"></i></button>
   <h3>Общая статистика пользователей сегодня<small>Тестовые профили в этом браузере</small></h3>
   <div class="azFigures">
    <div><b id="azZikr">—</b><span>Зикров сегодня</span></div>
@@ -38,6 +38,18 @@
    <div><b id="azPeople">—</b><span>Участников</span></div>
   </div>
  </div>
+<div class="statsExpandPanel" id="statsExpandPanel" aria-hidden="true"><div class="statsExpandClip">
+<section id="communityWeek"><strong>Активность за неделю</strong><output aria-live="polite"></output><div class="weekBars"></div></section>
+<section class="statsExpandCard" aria-label="Статистика за всё время"><h3>Статистика за всё время</h3>
+<div class="statsVisualGroup statsCommunityGroup"><div class="statsExpandSection">Общая статистика <span>Все пользователи</span></div>
+<div class="statsExpandRow"><div class="statsExpandNumbers"><span>Повторений зикров</span><strong id="globalZikrTotal">—</strong></div><div class="statsExpandGauge"><i id="globalZikrGauge"></i></div><small id="globalZikrToday">Сегодня: —</small></div>
+<div class="statsExpandRow"><div class="statsExpandNumbers"><span>Повторений азкаров</span><strong id="globalAzkarTotal">—</strong></div><div class="statsExpandGauge"><i id="globalAzkarGauge"></i></div><small id="globalAzkarToday">Сегодня: —</small></div>
+<div class="statsExpandRow"><div class="statsExpandNumbers"><span>Участников</span><strong id="globalUsersTotal">—</strong></div><div class="statsExpandGauge"><i id="globalUsersGauge"></i></div><small id="globalUsersToday">Сегодня: —</small></div>
+<p class="statsExpandNote" id="globalTotalsStatus" role="status">Загружаем суммарные данные сообщества…</p></div>
+<div class="statsVisualGroup statsPersonalGroup"><div class="statsExpandSection">Мой вклад <span>Личная статистика</span></div>
+<div class="statsExpandRow"><div class="statsExpandNumbers"><span>Повторений зикров</span><strong id="myZikrTotal">0</strong></div><div class="statsExpandGauge"><i id="myZikrGauge"></i></div><small id="myZikrToday">Сегодня: 0</small></div>
+<div class="statsExpandRow"><div class="statsExpandNumbers"><span>Повторений азкаров</span><strong id="myAzkarTotal">0</strong></div><div class="statsExpandGauge"><i id="myAzkarGauge"></i></div><small id="myAzkarToday">Сегодня: 0</small></div>
+<div class="statsExpandNumbers statsExpandDays"><span>Дней с активностью</span><strong id="myDaysTotal">0</strong></div></div></section></div></div>
  <div id="publicAdsHome" class="publicAdSlot" aria-label="Рекламные предложения"></div>
 </section>
 <dialog id="azPlaces" aria-labelledby="azTitle">

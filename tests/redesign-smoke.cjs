@@ -34,6 +34,10 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  // Each day starts on the first unread card. Browsing alone must never add an event.
  await page.goto(origin+'?azkar=morning');
  assert.equal(await value('#azRead'),'0');
+ assert.equal(await value('#page-adhkar h2'),'Азкары');
+ assert.equal(await page.locator('#page-adhkar .metrics,#page-adhkar #statsExpandPanel,#page-adhkar .sectionHead button').count(),0);
+ assert.equal(await value('#daySettings>summary strong'),'Текущее местоположение');
+ assert.equal(await page.locator('#azHeader nav svg .gold').count(),4);
  const front='#adhkarItems .adhkarItem.is-current';
  assert.equal(await page.locator('.azkarInstallBanner,footer,#dashboard .verse,.readingDeck,.textPager').count(),0);
  assert.equal(await page.locator('[name=azkarLanguage]').count(),2);
@@ -136,6 +140,12 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  await visible('#times .selected');
  assert.deepEqual(await page.locator('#times b').allTextContents(),Object.values(timings));
  await click('#azOpenPrayer');await visible('#page-namaz');
+ const skies=await page.evaluate(()=>{
+  const real=Date;
+  return ['05:31','05:32','07:52','12:14','15:35','18:27','19:56','23:59'].map(time=>prayerSky(db.prayerTimes,new real('2026-12-26T'+time)));
+ });
+ assert.deepEqual(skies,['night','dawn','day','day','day','evening','night','night']);
+ assert(await find('.prayerScheduleCard').evaluate(el=>getComputedStyle(el,'::before').backgroundImage.includes('data:image/webp')));
  await click('#qiblaOpenButton');await visible('#qiblaCompass');
  for(const id of ['adhkar','home','namaz','settings','dashboard'])await nav(id);
  await click('[data-collection="evening"]');await visible('#eveningTab.active');
@@ -145,7 +155,8 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  assert.equal(await value('#azRead'),'1');
  assert.equal(await value('#azPeople'),'1');
  assert.equal(await find('[data-collection="morning"] progress').evaluate(e=>e.value),1);
- await click('#weekLink');await visible('#statsExpandPanel.open');
+ await click('#statsExpandButton');await visible('#statsExpandPanel.open');
+ await visible('#page-dashboard.active #communityWeek');
  await click('.weekBars button');
  assert.equal(await find('.weekBars button').getAttribute('aria-pressed'),'true');
  assert.equal(await value('#myAzkarTotal'),'1');

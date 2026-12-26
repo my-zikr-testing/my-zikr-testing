@@ -97,8 +97,6 @@ function schedule(names,next){
 function sections(allowed){
  $('schedule').hidden=$('azCity').hidden=allowed.namaz===false;
  for(const tile of tiles)tile.hidden=allowed[tile.dataset.collection==='zikr'?'home':'adhkar']===false;
- $('azStats').hidden=allowed.adhkar===false;
- $('weekLink').hidden=$('azStats').hidden;
  $('dashboard').querySelector('.heading').hidden=tiles.every(tile=>tile.hidden);
 }
 function prayerSettings(){
@@ -122,13 +120,7 @@ for(const [city,lat,lon] of presets){
 $('azOpenPrayer').onclick=()=>navigate('namaz');
 $('azBrand').onclick=()=>navigate('dashboard');
 $('azSettings').onclick=()=>navigate('settings');
-$('weekLink').onclick=()=>$('azStats').click();
-$('azStats').onclick=()=>{
- navigate('adhkar');
- if(currentPage!=='adhkar')return;
- if($('statsExpandButton').getAttribute('aria-expanded')!=='true')$('statsExpandButton').click();
- schedulePageScroll('adhkar',0);
-};
+$('azStats').onclick=()=>$('statsExpandButton').click();
 for(const tile of tiles)tile.onclick=()=>{
  const group=tile.dataset.collection;
  if(group==='zikr'){

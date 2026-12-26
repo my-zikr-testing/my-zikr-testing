@@ -1,0 +1,50 @@
+#azHeader .bottomTabs svg{transition:transform .23s ease}
+#azHeader .bottomTabs .wash{fill:color-mix(in srgb,currentColor 23%,var(--panel))}
+#azHeader .bottomTabs .gold{stroke:none;fill:#efa932}
+#azHeader .bottomTabs button.active .wash{fill:color-mix(in srgb,currentColor 40%,var(--panel))}
+#azHeader .bottomTabs button.active svg{transform:translateY(-1px) scale(1.09);filter:drop-shadow(0 2px 3px color-mix(in srgb,var(--green) 26%,transparent))}
+#azHeader .bottomTabs button:active svg{transform:scale(.88)}
+#page-namaz{--sky:50%}
+#page-namaz[data-sky=dawn]{--sky:0%}
+#page-namaz[data-sky=day]{--sky:33.333%}
+#page-namaz[data-sky=evening]{--sky:66.667%}
+#page-namaz[data-sky=night]{--sky:100%}
+#page-namaz .prayerScheduleCard{position:relative;isolation:isolate;overflow:hidden}
+.prayerScheduleCard:before{
+ content:"";position:absolute;inset:0 0 auto;z-index:-1;height:clamp(135px,28vw,210px);
+ background:linear-gradient(90deg,#0a1a39db,transparent 90%),url(assets/prayer-skies.webp) 80% var(--sky)/max(100%,405px) 400% no-repeat;
+}
+#page-namaz .prayerScheduleCard>.sectionHead{display:block;height:clamp(120px,calc(28vw - 15px),195px);margin:0;padding:4px 0}
+#page-namaz .prayerScheduleCard .sectionHead>div{max-width:65%}
+#page-dashboard #communityWeek .weekBars button{padding:4px;gap:6px;justify-content:end;color:var(--sub);font-size:12px}
+#page-dashboard #communityWeek .weekBars button[aria-pressed=true]{color:var(--green)}
+#azCommunity{scroll-margin:18px}
+#page-dashboard #statsExpandButton[aria-expanded=true]{background:var(--primary);color:white}
+@layer interface{
+ #azHeader .azBar .bottomTabs{
+  border-radius:28px!important;padding:5px!important;
+  background:linear-gradient(145deg,#ffffff22,transparent 68%),color-mix(in srgb,var(--panel) 66%,transparent)!important;
+  border:1px solid color-mix(in srgb,var(--panel) 72%,var(--sub))!important;
+  box-shadow:inset 0 1px 1px #ffffff90,inset 0 -1px 3px #8ba9cd30,0 6px 26px #102f6021!important;
+  -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+ }
+ #azHeader .bottomTabs button{border-radius:22px!important}
+ #azHeader .bottomTabs button.active{
+  background:linear-gradient(160deg,#ffffff30,transparent 60%),color-mix(in srgb,var(--green) 17%,var(--panel))!important;
+  box-shadow:0 2px 6px #14316b12,inset 0 1px 1px #fff9!important;color:var(--green)!important}
+ #page-settings #personalCabinetSettings>summary .mzpSettingIcon,#page-settings #mzpCabinetAvatar{
+  background:transparent url(assets/profile-glass.webp) center/contain no-repeat!important;
+  color:transparent!important;box-shadow:none!important;border:none!important}
+ #personalCabinetSettings>summary .mzpSettingIcon svg{display:none!important}
+ #page-namaz .prayerScheduleCard .sectionHead :is(b,.small){color:white!important;text-shadow:0 1px 4px #0e1e37a8}
+ #page-namaz #prayerDateLabel{display:inline-flex!important;margin-top:8px!important;color:white!important;background:#10244175!important;border:1px solid #fff5!important}
+ #page-namaz #prayerGrid{padding-top:10px!important}
+ @media(max-width:760px){#azHeader .bottomTabs button svg{width:25px;height:25px}}
+}
+@media(prefers-reduced-motion:reduce){#azHeader .bottomTabs svg{transition:none}}
+#page-dashboard .statsExpandPanel.open{transition-property:opacity}
+#page-dashboard .statsExpandPanel:not(.open){visibility:hidden}
+@media(max-width:370px){
+ .prayerScheduleCard:before{height:160px;background-size:auto,480px 400%}
+ #page-namaz .prayerScheduleCard>.sectionHead{height:145px}
+}
