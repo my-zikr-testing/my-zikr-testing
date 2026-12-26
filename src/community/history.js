@@ -98,5 +98,9 @@ $('statsExpandButton').addEventListener('click',()=>{
  button.setAttribute('aria-label',opened?'Свернуть статистику':'Раскрыть статистику за всё время');
  $('statsExpandPanel').classList.toggle('open',opened);
  $('statsExpandPanel').setAttribute('aria-hidden',String(!opened));
- if(opened){if(!PUSH_PROJECT_URL)showCommunityWeek();renderAllTime();requestAllTime();loadRecoveredPersonalStats()}
+ if(opened){
+  $('azCommunity').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  if(!PUSH_PROJECT_URL)showCommunityWeek();
+  renderAllTime();requestAllTime();loadRecoveredPersonalStats();
+ }
 });

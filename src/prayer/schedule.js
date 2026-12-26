@@ -2,9 +2,27 @@ function noPrayerSchedule(){return '<div class="small">Включи геолок
 function prayerCard({key,label,time,next}){
  return '<div class="prayer '+(next?'next':'')+'"><span class="prayerCardIcon" aria-hidden="true">'+prayerCardIcon(key)+'</span><div class="prayerCardCopy"><span class="prayerCardLabel">'+label+'</span><b class="prayerCardTime">'+esc(time)+'</b></div></div>';
 }
+function prayerSky(times,now){
+ const minute=now.getHours()*60+now.getMinutes();
+ const at=key=>{
+  const [h,m]=times[key].split(':').map(Number);
+  return h*60+m;
+ };
+ if(minute<at('Fajr')||minute>=at('Isha'))return 'night';
+ if(minute<at('Sunrise'))return 'dawn';
+ if(minute<at('Maghrib'))return 'day';
+ return 'evening';
+}
+function syncPrayerSky(){
+ const panel=$('page-namaz'),now=new Date();
+ const sky=validPrayerTimes(db.prayerTimes)?prayerSky(db.prayerTimes,now):
+  ['night','dawn','day','evening','night'][[5,8,18,21].filter(hour=>now.getHours()>=hour).length];
+ if(panel.dataset.sky!==sky)panel.dataset.sky=sky;
+}
 function renderPrayer(){
  let p=db.prayerTimes;
  if(!validPrayerTimes(p)){
+  syncPrayerSky();
   delete $('prayerCountdown').dataset.target;
   dailyView.schedule();
   const grid=$('prayerGrid');
@@ -24,4 +42,4 @@ function renderPrayer(){
  renderCards($('prayerGrid'),names.map(([key,label])=>({draw:prayerCard,key,label,time:p[key],next:key===nextEntry[0]})));
  $('prayerCaption').textContent='Следующий намаз · '+p[nextEntry[0]];$('prayerDateLabel').textContent=db.prayerDate||'Сегодня';updatePrayerCountdown();
 }
-function updatePrayerCountdown(){const target=Number($('prayerCountdown').dataset.target);if(!Number.isFinite(target))return;const remainingMs=target-Date.now(),sec=Math.max(0,Math.ceil(remainingMs/1000)),hh=Math.floor(sec/3600),mm=Math.floor(sec%3600/60),ss=sec%60;$('prayerCountdown').textContent=[hh,mm,ss].map(v=>String(v).padStart(2,'0')).join(':');$('azRemaining').textContent=$('prayerCountdown').textContent;if(remainingMs<=0&&!window.__mzpPrayerRefreshPending){window.__mzpPrayerRefreshPending=true;setTimeout(()=>{try{renderPrayer()}finally{window.__mzpPrayerRefreshPending=false}},1000)}}
+function updatePrayerCountdown(){syncPrayerSky();const target=Number($('prayerCountdown').dataset.target);if(!Number.isFinite(target))return;const remainingMs=target-Date.now(),sec=Math.max(0,Math.ceil(remainingMs/1000)),hh=Math.floor(sec/3600),mm=Math.floor(sec%3600/60),ss=sec%60;$('prayerCountdown').textContent=[hh,mm,ss].map(v=>String(v).padStart(2,'0')).join(':');$('azRemaining').textContent=$('prayerCountdown').textContent;if(remainingMs<=0&&!window.__mzpPrayerRefreshPending){window.__mzpPrayerRefreshPending=true;setTimeout(()=>{try{renderPrayer()}finally{window.__mzpPrayerRefreshPending=false}},1000)}}

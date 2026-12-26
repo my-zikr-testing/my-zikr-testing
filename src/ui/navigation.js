@@ -20,7 +20,7 @@ function navigate(page){
  if(page===currentPage){schedulePageScroll(page,0);return;}
  const previous=navEntries.get(currentPage);
  document.documentElement.dataset.navDirection=previous&&next.index<previous.index?'back':'forward';
- if(page!=='adhkar'){
+ if(page!=='dashboard'){
   const statsButton=$('statsExpandButton'),statsPanel=$('statsExpandPanel');
   if(statsButton&&statsPanel){
    statsButton.setAttribute('aria-expanded','false');

@@ -72,7 +72,7 @@ async function loadRecoveredPersonalStats(){
  }catch(error){console.warn('Recovered personal stats unavailable',error)}
 }
 function renderAllTime(){
- const today=['totalMetric','zikrMetric','streakMetric'].map(id=>statsNum($(id).textContent.replace(/\s/g,''))),all=allTimeCommunity||{};
+ const today=['azZikr','azRead','azPeople'].map(id=>statsNum($(id).textContent.replace(/\s/g,''))),all=allTimeCommunity||{};
  for(const [index,name,total] of [[0,'Zikr',all.zikr],[1,'Azkar',all.azkar],[2,'Users',all.users]]){
   $('global'+name+'Total').textContent=statsNum(total)===null?'—':statsFmt(total);
   $('global'+name+'Today').textContent='Сегодня: '+(today[index]===null?'—':statsFmt(today[index]));

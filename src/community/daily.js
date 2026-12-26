@@ -3,7 +3,7 @@ let communityLastShownDay='',communityLastAttempt=0;
 function applyCommunityDaily(data){
  const nums=[statsNum(data?.zikr_repeats),statsNum(data?.azkar_repeats??data?.azkar_completed),statsNum(data?.active_users)];
  if(nums.some(x=>x===null))return false;
- ['totalMetric','zikrMetric','streakMetric','azZikr','azRead','azPeople'].forEach((id,i)=>$(id).textContent=statsFmt(nums[i%3]));
+ ['azZikr','azRead','azPeople'].forEach((id,i)=>$(id).textContent=statsFmt(nums[i]));
  if($('statsExpandButton').getAttribute('aria-expanded')==='true')renderAllTime();
  return true;
 }
@@ -24,7 +24,7 @@ async function loadCommunityStats(){
  }catch(error){console.warn('Community statistics cache unreadable:',error)}
  if(!cachedForToday&&communityLastShownDay!==date){
   communityLastShownDay=date;
-  ['totalMetric','zikrMetric','streakMetric','azZikr','azRead','azPeople'].forEach(id=>$(id).textContent='—');
+  ['azZikr','azRead','azPeople'].forEach(id=>$(id).textContent='—');
  }
  if(communityStatsLoading||!navigator.onLine||Date.now()-communityLastAttempt<15000)return;
  communityStatsLoading=true;communityLastAttempt=Date.now();
