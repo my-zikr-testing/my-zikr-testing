@@ -30,7 +30,7 @@ async function initPersonalCloudSync(){
     return fetch(input,options);
    }},
    auth:{storage:sessionStorageAdapter,storageKey:authStorageKey,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-  cloudClient.auth.onAuthStateChange((_event,session)=>{if(!profileMatches(session?.user))return;if(session?.user){cloudUser=session.user;refreshPasswordAuthPanel(session.user);setTimeout(()=>{refreshAdminPanelAccess();if($('statsExpandButton').getAttribute('aria-expanded')==='true'||$('personalCabinetSettings')?.open)loadRecoveredPersonalStats()},0)}else{cloudUser=null;recoveredPersonalRequest++;recoveredPersonalStats=null;recoveredPersonalUser=null;setTimeout(()=>{refreshAdminPanelAccess();renderAllTime()},0)}});
+  cloudClient.auth.onAuthStateChange((_event,session)=>{if(!profileMatches(session?.user))return;if(session?.user){cloudUser=session.user;refreshPasswordAuthPanel(session.user);setTimeout(()=>{refreshAdminPanelAccess();if($('personalCabinetSettings')?.open)loadRecoveredPersonalStats()},0)}else{cloudUser=null;recoveredPersonalRequest++;recoveredPersonalStats=null;recoveredPersonalUser=null;setTimeout(()=>{refreshAdminPanelAccess();renderAllTime()},0)}});
   await syncPersonalCloud();
   if(!leavingAccount)await Promise.all([loadPublishedAdhkar(),applyRuntimeAppSettings(),loadPublicAdCampaigns()]);
  }catch(error){console.warn('Personal cloud initialization failed:',error);setPersonalCloudStatus('Облако недоступно — данные сохранены на устройстве')}
@@ -38,7 +38,7 @@ async function initPersonalCloudSync(){
 // Cloud SDK loads asynchronously so an unavailable CDN cannot block local app startup.
 // The regular startup call below handles the fast-CDN case; this event handles late loading.
 window.addEventListener('mzp-supabase-ready',()=>{if(!cloudClient)initPersonalCloudSync()});
-window.addEventListener('online',()=>{if(cloudClient){loadPublicAdCampaigns();syncPersonalCloud();if($('statsExpandButton').getAttribute('aria-expanded')==='true'||$('personalCabinetSettings')?.open)loadRecoveredPersonalStats()}});
+window.addEventListener('online',()=>{if(cloudClient){loadPublicAdCampaigns();syncPersonalCloud();if($('personalCabinetSettings')?.open)loadRecoveredPersonalStats()}});
 window.addEventListener('pageshow',()=>{if(cloudClient&&navigator.onLine)loadPublicAdCampaigns()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cloudClient&&navigator.onLine)loadPublicAdCampaigns()});
 window.addEventListener('focus',()=>{if(cloudClient&&navigator.onLine){syncPersonalCloud();loadPublicAdCampaigns()}});

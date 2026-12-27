@@ -122,7 +122,11 @@ for(const [city,lat,lon] of presets){
 $('azOpenPrayer').onclick=()=>navigate('namaz');
 $('azBrand').onclick=()=>navigate('dashboard');
 $('azSettings').onclick=()=>navigate('settings');
-$('azStats').onclick=()=>$('statsExpandButton').click();
+$('azStats').onclick=()=>{
+ const summary=$('azCommunity');
+ summary.focus({preventScroll:true});
+ summary.scrollIntoView({block:'center',behavior:preferredScroll()});
+};
 for(const tile of tiles)tile.onclick=()=>{
  const group=tile.dataset.collection;
  if(group==='zikr'){

@@ -74,9 +74,8 @@ const stand=(()=>{
    daily:{zikr_repeats:sum('todayZikr'),azkar_repeats:sum('todayAzkar'),active_users:people.filter(x=>x.todayZikr+x.todayAzkar).length}};
  }
  function refreshStats(){
-  const t=totals(read());
-  allTimeCommunity=t.all;
-  applyCommunityDaily(t.daily);
+  allTimeCommunity=totals(read()).all;
+  renderAllTime();
  }
  function activity(people,dates){
   return dates.map(day=>{
@@ -197,6 +196,6 @@ const stand=(()=>{
   $('adminPushStatus').textContent=title+' — '+body;
   toast(title+' · '+body);
  }
- return {init,displayName:id=>data(id).profileName||email(id),week:()=>activity(totals(read()).people,days(7)),profile,read,invites,email,switchProfile,catalog,refreshStats,saveTicket,preview,rpc,
+ return {init,displayName:id=>data(id).profileName||email(id),profile,read,invites,email,switchProfile,catalog,refreshStats,saveTicket,preview,rpc,
   auth:{getUser:async()=>({data:{user:{id:testProfile}}})}};
 })();

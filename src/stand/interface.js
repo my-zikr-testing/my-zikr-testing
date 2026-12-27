@@ -147,35 +147,3 @@ function checkStandReminders(){
  const message={Fajr:'Фаджр · Утренние азкары',Dhuhr:'Зухр',Asr:'Аср',Maghrib:'Магриб · Вечерние азкары',Isha:'Иша'}[slot];
  toast(time+' · '+message);
 }
-
-function showCommunityWeek(){
- const chart=$('communityWeek'),week=stand.week();
- const bars=chart.querySelector('.weekBars'),output=chart.querySelector('output');
- const filters=chart.querySelectorAll('[data-metric]');
- let selected=week.length-1;
- function draw(filter){
-  const key=filter.dataset.metric;
-  const peak=Math.max(1,...week.map(day=>day[key]));
-  for(const option of filters)option.setAttribute('aria-pressed',String(option===filter));
-  function select(index){
-   selected=index;
-   for(const button of bars.children)button.setAttribute('aria-pressed',String(button===bars.children[index]));
-   const day=week[index],number=document.createElement('b');
-   number.textContent=statsFmt(day[key]);
-   output.replaceChildren(day.day.slice(5).split('-').reverse().join('.')+' · ',number);
-  }
-  bars.replaceChildren();
-  week.forEach((day,index)=>{
-   const button=document.createElement('button');
-   button.type='button';
-   button.setAttribute('aria-label',day.day+' · '+filter.textContent+' '+statsFmt(day[key]));
-   button.innerHTML='<i></i><span>'+day.day.slice(-2)+'</span>';
-   button.firstChild.style.height=(day[key]?Math.max(5,Math.round(52*day[key]/peak)):2)+'px';
-   button.onclick=()=>select(index);
-   bars.append(button);
-  });
-  select(selected);
- }
- for(const filter of filters)filter.onclick=()=>draw(filter);
- draw(chart.querySelector('[data-metric][aria-pressed=true]'));
-}

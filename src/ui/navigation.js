@@ -20,15 +20,6 @@ function navigate(page){
  if(page===currentPage){schedulePageScroll(page,0);return;}
  const previous=navEntries.get(currentPage);
  document.documentElement.dataset.navDirection=previous&&next.index<previous.index?'back':'forward';
- if(page!=='dashboard'){
-  const statsButton=$('statsExpandButton'),statsPanel=$('statsExpandPanel');
-  if(statsButton&&statsPanel){
-   statsButton.setAttribute('aria-expanded','false');
-   statsButton.setAttribute('aria-label','Раскрыть статистику за всё время');
-   statsPanel.classList.remove('open');
-   statsPanel.setAttribute('aria-hidden','true');
-  }
- }
  if(!navScrollFrame)pageScrollPositions.set(currentPage,window.scrollY||document.documentElement.scrollTop||0);
  currentPage=page;
  document.documentElement.dataset.currentPage=page;

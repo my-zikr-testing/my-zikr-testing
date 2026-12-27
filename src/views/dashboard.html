@@ -29,37 +29,15 @@
       <button class="tile zikr" data-collection="zikr"><i data-icon="beads"></i><strong>Мои зикры</strong><span></span><progress></progress></button>
     </div>
  </div>
- <div id="azCommunity" class="surface">
-  <button id="statsExpandButton" aria-controls="statsExpandPanel" aria-expanded="false" aria-label="Показать статистику"><i data-icon="down"></i></button>
-  <h3>Общая статистика<small>Тестовые профили в этом браузере</small></h3>
-  <div class="azFigures">
-   <div><b id="azZikr">—</b><span>Зикров сегодня</span></div>
-   <div><b id="azRead">—</b><span>Азкары сегодня</span></div>
-   <div><b id="azPeople">—</b><span>Участников</span></div>
-  </div>
- </div>
-<div class="statsExpandPanel" id="statsExpandPanel" aria-hidden="true"><div class="statsExpandClip">
-<section id="communityWeek"><div class="weekHeading"><strong>Активность за неделю</strong><output aria-live="polite"></output></div>
- <div class="weekFilters" role="group" aria-label="Показатель">
-  <button data-metric="zikr_repeats" aria-pressed="true">Зикров</button>
-  <button data-metric="azkar_repeats" aria-pressed="false">Азкаров</button>
-  <button data-metric="participants" aria-pressed="false">Участников</button>
- </div>
- <div class="weekBars"></div></section>
-<section class="statsExpandCard" aria-labelledby="totalHeading">
- <h3 id="totalHeading">За всё время</h3>
- <section class="statsVisualGroup"><h4 class="statsExpandSection"><i data-icon="people"></i>Все пользователи</h4>
-  <div class="statsExpandNumbers"><span>Зикров</span><strong id="globalZikrTotal">—</strong><div class="statsExpandGauge" aria-hidden="true"><i id="globalZikrGauge"></i></div><small id="globalZikrToday">Сегодня: —</small></div>
-  <div class="statsExpandNumbers"><span>Азкаров</span><strong id="globalAzkarTotal">—</strong><div class="statsExpandGauge" aria-hidden="true"><i id="globalAzkarGauge"></i></div><small id="globalAzkarToday">Сегодня: —</small></div>
-  <div class="statsExpandNumbers"><span>Участников</span><strong id="globalUsersTotal">—</strong><div class="statsExpandGauge" aria-hidden="true"><i id="globalUsersGauge"></i></div><small id="globalUsersToday">Сегодня: —</small></div>
+ <section id="azCommunity" class="surface" tabindex="-1" aria-labelledby="communityTitle">
+  <h3 id="communityTitle">Общая статистика<small>За всё время</small></h3>
+  <dl>
+   <div><dt><i data-icon="beads"></i>Зикров</dt><dd id="globalZikrTotal">—</dd></div>
+   <div><dt><i data-icon="book"></i>Азкаров</dt><dd id="globalAzkarTotal">—</dd></div>
+   <div><dt><i data-icon="people"></i>Участников</dt><dd id="globalUsersTotal">—</dd></div>
+  </dl>
+  <p id="globalTotalsStatus" role="status"></p>
  </section>
- <section class="statsVisualGroup"><h4 class="statsExpandSection"><i data-icon="person"></i>Мой вклад</h4>
-  <div class="statsExpandNumbers"><span>Зикров</span><strong id="myZikrTotal">0</strong><div class="statsExpandGauge" aria-hidden="true"><i id="myZikrGauge"></i></div><small id="myZikrToday">Сегодня: 0</small></div>
-  <div class="statsExpandNumbers"><span>Азкаров</span><strong id="myAzkarTotal">0</strong><div class="statsExpandGauge" aria-hidden="true"><i id="myAzkarGauge"></i></div><small id="myAzkarToday">Сегодня: 0</small></div>
-  <div class="statsExpandNumbers"><span>Активных дней</span><strong id="myDaysTotal">0</strong></div>
- </section>
- <p class="statsExpandNote" id="globalTotalsStatus" role="status">Загружаем суммарные данные сообщества…</p>
-</section></div></div>
  <div id="publicAdsHome" class="publicAdSlot" aria-label="Рекламные предложения"></div>
 </section>
 <dialog id="azPlaces" aria-labelledby="azTitle">

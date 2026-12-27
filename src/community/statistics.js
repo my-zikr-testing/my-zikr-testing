@@ -17,7 +17,6 @@ function recordCommunityActivity(eventType,amount=1){
   }catch(error){console.warn('Community completion event unavailable:',error)}
  }
 }
-let communityStatsLoading=false;
 const statsNum=n=>n!==null&&n!==undefined&&n!==''&&Number.isFinite(Number(n))&&Number(n)>=0?Number(n):null;
 const statsFmt=n=>Number(n).toLocaleString('ru-RU');
 const COMMUNITY_LIFETIME_CACHE_KEY='mzp_community_lifetime_stats_v1';
@@ -34,10 +33,6 @@ function showStatValue(id,value){
  el.classList.toggle('longStat',n>=100000);
  // Allow long numbers to wrap only between groups of thousands.
  el.textContent=n===null?'—':statsFmt(n).replace(/\s/g,' ');
-}
-function statsGauge(id,day,total){
- const a=statsNum(day),b=statsNum(total);
- $(id).style.width=a!==null&&b!==null&&b>0?Math.min(100,Math.max(0,100*a/b))+'%':'0%';
 }
 function parseCommunityTotals(result){
  const root=Array.isArray(result)?result[0]:result;
@@ -78,16 +73,8 @@ async function loadRecoveredPersonalStats(){
  }catch(error){console.warn('Recovered personal stats unavailable',error)}
 }
 function renderAllTime(){
- const today=['azZikr','azRead','azPeople'].map(id=>statsNum($(id).textContent.replace(/\s/g,''))),all=allTimeCommunity||{};
- for(const [index,name,total] of [[0,'Zikr',all.zikr],[1,'Azkar',all.azkar],[2,'Users',all.users]]){
-  showStatValue('global'+name+'Total',total);
-  $('global'+name+'Today').textContent='Сегодня: '+(today[index]===null?'—':statsFmt(today[index]));
-  statsGauge('global'+name+'Gauge',today[index],total);
- }
- const p=personalAllTime();
- if(recoveredPersonalStats&&recoveredPersonalUser===cloudUser?.id){for(const key of ['zikr','azkar','days'])p[key]=Math.max(p[key],statsNum(recoveredPersonalStats[key])||0)}
- for(const [id,n] of [['myZikrTotal',p.zikr],['myAzkarTotal',p.azkar],['myDaysTotal',p.days]])showStatValue(id,n);
- $('myZikrToday').textContent='Сегодня: '+statsFmt(p.todayZikr);
- $('myAzkarToday').textContent='Сегодня: '+statsFmt(p.todayAzkar);
- statsGauge('myZikrGauge',p.todayZikr,p.zikr);statsGauge('myAzkarGauge',p.todayAzkar,p.azkar);
+ const all=allTimeCommunity||{};
+ showStatValue('globalZikrTotal',all.zikr);
+ showStatValue('globalAzkarTotal',all.azkar);
+ showStatValue('globalUsersTotal',all.users);
 }

@@ -53,17 +53,15 @@ async function syncCommunityPersonalHistory(){
 window.addEventListener('online',()=>{
  if(profileStore.getItem(COMMUNITY_SNAPSHOT_DIRTY_KEY)==='1')scheduleCommunitySnapshotSync();
 });
-async function requestAllTime(){
+async function loadCommunityStats(){
  if(!PUSH_PROJECT_URL){
   stand.refreshStats();
-  $('globalTotalsStatus').textContent='';
-  renderAllTime();
   return;
  }
  const date=communityDateKey();
  if(allTimeLoading)return;
  if(allTimeFetchedAt>0&&Date.now()-allTimeFetchedAt<60*1000){
-  $('globalTotalsStatus').textContent='Шкалы показывают долю сегодняшних результатов в общих показателях.';
+  $('globalTotalsStatus').textContent='';
   renderAllTime();
   return;
  }
@@ -83,7 +81,7 @@ async function requestAllTime(){
   allTimeCommunity=totals;
   allTimeFetchedAt=Date.now();
   try{profileStore.setItem(COMMUNITY_LIFETIME_CACHE_KEY,JSON.stringify({data:totals,fetchedAt:allTimeFetchedAt}))}catch(_){}
-  $('globalTotalsStatus').textContent='Шкалы показывают долю сегодняшних результатов в общих показателях.';
+  $('globalTotalsStatus').textContent='';
   try{profileStore.setItem(COMMUNITY_LIFETIME_CHECK_KEY,date)}catch(_){}
  }catch(error){
   if(!allTimeCommunity)$('globalTotalsStatus').textContent='Не удалось загрузить общую статистику. Проверь интернет и открой этот раздел ещё раз.';
@@ -92,15 +90,3 @@ async function requestAllTime(){
   allTimeLoading=false;renderAllTime();
  }
 }
-$('statsExpandButton').addEventListener('click',()=>{
- const button=$('statsExpandButton'),opened=button.getAttribute('aria-expanded')!=='true';
- button.setAttribute('aria-expanded',String(opened));
- button.setAttribute('aria-label',opened?'Свернуть статистику':'Раскрыть статистику за всё время');
- $('statsExpandPanel').classList.toggle('open',opened);
- $('statsExpandPanel').setAttribute('aria-hidden',String(!opened));
- if(opened){
-  if(!PUSH_PROJECT_URL)showCommunityWeek();
-  renderAllTime();requestAllTime();loadRecoveredPersonalStats();
-  $('azCommunity').scrollIntoView({block:'start',behavior:preferredScroll()});
- }
-});

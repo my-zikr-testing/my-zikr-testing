@@ -64,7 +64,7 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  await page.unroute(origin);
  // Each day starts on the first unread card. Browsing alone must never add an event.
  await page.goto(origin+'?azkar=morning');
- assert.equal(await value('#azRead'),'0');
+ assert.equal(await value('#globalAzkarTotal'),'0');
  assert.equal(await value('#page-adhkar h2'),'Азкары');
  assert.equal(await page.locator('#page-adhkar .metrics,#page-adhkar #statsExpandPanel,#page-adhkar .sectionHead button').count(),0);
  assert.equal(await value('#daySettings>summary strong'),'Местоположение');
@@ -99,7 +99,7 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
    getComputedStyle(row.nextElementSibling).fontWeight==='400')));
  await checkReadingOrder();
  await page.locator('#adhkarItems article').last().scrollIntoViewIfNeeded();
- assert.equal(await value('#azRead'),'0');
+ assert.equal(await value('#globalAzkarTotal'),'0');
  await page.emulateMedia({reducedMotion:'reduce'});
  await click(front+' [data-adhkar]');
  await visible('#adhkarItems article:first-child.done button:disabled');
@@ -129,7 +129,7 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  await click(z+' [data-repeat]');
  await visible('#zikrList article:nth-child(2).is-current');
  assert(await find('#zikrList article:first-child .zikrPlus').isDisabled());
- await nav('dashboard');assert.equal(await value('#azZikr'),'2');await nav('home');
+ await nav('dashboard');assert.equal(await value('#globalZikrTotal'),'2');await nav('home');
  await click('#filterTrigger');await click('[data-filter=active]');await visible(z+' [data-repeat]');
  await verifyList('#zikrList .zikrCard',5);
  await click('#filterTrigger');await click('[data-filter=done]');
@@ -257,11 +257,11 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
   await page.setViewportSize({width:w,height:844});
   await noOverflow();
   assert.equal(await page.locator('#dashboard .tile:visible').count(),3);
-  assert(await find('#azCommunity h3').evaluate(el=>{
-   const range=document.createRange();
-   range.selectNodeContents(el.firstChild);
-   return range.getClientRects().length===1&&el.closest('#azCommunity').offsetHeight<=120;
-  }),'Compact community summary at '+w);
+  assert(await find('#azCommunity').evaluate(el=>{
+   const rows=[...el.querySelectorAll('dl>div')];
+   return rows.length===3&&rows.every((row,i)=>row.scrollWidth<=row.clientWidth&&
+    (!i||row.getBoundingClientRect().top>=rows[i-1].getBoundingClientRect().bottom));
+  }),'Stacked lifetime totals at '+w);
   assert(await page.evaluate(()=>{
    const rect=s=>document.querySelector(s).getBoundingClientRect();
    const brand=rect('#azBrand'),time=rect('#ramadanCountdown'),actions=rect('.azActions');
@@ -285,33 +285,16 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  await click('#morningTab');await visible('#morningTab.active');
  await click('#adhkarItems [data-adhkar]');
  await nav('dashboard');
- assert.equal(await value('#azRead'),'1');
- assert.equal(await value('#azPeople'),'1');
+ assert.equal(await value('#globalAzkarTotal'),'1');
+ assert.equal(await value('#globalUsersTotal'),'1');
  assert.equal(await find('[data-collection="morning"] progress').evaluate(e=>e.value),1);
  const hasPhoto=selector=>find(selector).evaluate(el=>getComputedStyle(el).backgroundImage.includes('data:image/webp'));
- assert(await hasPhoto('#azCommunity'));
- await flat('#azCommunity .azFigures');
- await click('#statsExpandButton');await visible('#statsExpandPanel.open');
- await visible('#page-dashboard.active #communityWeek');
- await flat('.statsExpandCard .statsVisualGroup');
- assert.equal(await page.locator('.statsExpandNumbers').count(),6);
- assert(await find('#statsExpandPanel').evaluate(el=>{
-  const groups=el.querySelectorAll('.statsVisualGroup');
-  return groups.length===2&&[...groups].every(group=>new Set([...group.querySelectorAll('.statsExpandNumbers')].map(cell=>cell.offsetTop)).size===1)
-    &&el.offsetHeight+document.querySelector('#azCommunity').offsetHeight<innerHeight-document.querySelector('.bottomTabs').offsetHeight;
- }));
- assert.equal(await value('#myAzkarToday'),'Сегодня: 1');
- await click('[data-metric="azkar_repeats"]');
- assert.equal(await value('#communityWeek output b'),'1');
- await click('.weekBars button');
- await click('[data-metric="participants"]');
- assert.equal(await value('#communityWeek output b'),'0');
- assert.equal(await page.locator('.weekFilters [aria-pressed=true]').count(),1);
- assert.equal(await find('.weekBars button').getAttribute('aria-pressed'),'true');
- assert.equal(await value('#myAzkarTotal'),'1');
- assert.equal(await value('#globalAzkarTotal'),'1');
- await click('#statsExpandButton');
- assert.equal(await find('#statsExpandButton').getAttribute('aria-expanded'),'false');
+ assert(await hasPhoto('#communityTitle'));
+ await click('#azStats');
+ await visible('#azCommunity');
+ assert.equal(await page.locator('#azCommunity button,#azCommunity progress,#communityWeek,#statsExpandPanel').count(),0);
+ assert.deepEqual(await page.locator('#azCommunity dt').allTextContents(),['Зикров','Азкаров','Участников']);
+ assert.equal(await value('#communityTitle small'),'За всё время');
  await nav('dashboard');await click('[data-collection="zikr"]');
  const repeat=find('#zikrList [data-repeat]');
  assert.equal(await repeat.innerText(),'Нажми');
@@ -323,7 +306,7 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  await click('#addBtn');await find('#fName').fill('Личный зикр');await find('#fTarget').fill('12');
  await click('#saveZikr');await visible('#zikrList article:has-text("Личный зикр")');
  await page.reload();await visible('#times .selected');
- assert.equal(await value('#azZikr'),'1');
+ assert.equal(await value('#globalZikrTotal'),'1');
  await nav('home');assert.equal(Number(await count()),before+1);
  const theme=()=>page.locator('html').getAttribute('data-theme');
  const previous=await theme();await click('#themeQuickToggle');
@@ -432,7 +415,7 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  assert.equal(await accountTitle(),'Личный кабинет');
  assert.equal(await page.locator('html').getAttribute('data-accent'),'#205ed7');
  await nav('home');await click('#zikrList [data-repeat]');await nav('dashboard');await click('#azStats');
- assert.equal(await value('#globalZikrTotal'),'2');assert.equal(await value('#myZikrTotal'),'1');
+ assert.equal(await value('#globalZikrTotal'),'2');
  assert.equal(await value('#globalUsersTotal'),'2');
  await click('#azSettings');await click('#personalCabinetSettings>summary');
  await visible('#mzpCabinetGreeting:text-is("Новый профиль")');

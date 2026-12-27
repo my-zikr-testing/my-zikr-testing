@@ -17,13 +17,13 @@
 }
 @keyframes photoDrift{to{transform:scale(1.05) translateX(-.8%)}}
 @media (prefers-reduced-motion:no-preference){
- #page-dashboard :is(.azLandscape,#azCommunity),#personalCabinetSettings>summary{
+ #page-dashboard :is(.azLandscape),#personalCabinetSettings>summary{
   isolation:isolate;position:relative;overflow:hidden
  }
- #page-dashboard :is(.azLandscape,#azCommunity)::before,#personalCabinetSettings>summary::before{
+ #page-dashboard :is(.azLandscape)::before,#personalCabinetSettings>summary::before{
   content:"";position:absolute;inset:0;z-index:-1;background:inherit;pointer-events:none
  }
- #page-dashboard :is(.azLandscape,#azCommunity,.tile)::before,#personalCabinetSettings>summary::before,
+ #page-dashboard :is(.azLandscape,.tile)::before,#personalCabinetSettings>summary::before,
  .prayerScheduleCard::before{animation:photoDrift 14s ease-in-out infinite alternate}
  .prayerScheduleCard::before{transform-origin:50% 100%}
  #page-dashboard .tile::before{transform-origin:left center;animation-duration:18s}
