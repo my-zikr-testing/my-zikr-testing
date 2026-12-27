@@ -4,20 +4,20 @@
 {{views/admin.html}}
 <div class="card shareInviteCard"><div class="shareInviteCopy"><strong>Поделись «Azkar»</strong><small>Пригласи близких и помоги им чаще поминать Аллаха</small></div><button class="btn primary" id="openShareInvite" type="button">Поделиться</button></div><div class="settingsGrid">
 <details class="card mzpSettingsItem mzpPersonalCabinet" id="personalCabinetSettings"><summary><span class="mzpSettingIcon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="mzpSettingCopy"><strong>Личный кабинет</strong></span><span class="mzpChevron" aria-hidden="true">›</span></summary><div class="mzpSettingsBody">
-<section class="mzpCabinetGroup mzpCabinetProfileGroup" aria-label="Профиль">
- <div class="mzpCabinetProfile"><div class="mzpCabinetAvatar" id="mzpCabinetAvatar">А</div><div class="mzpCabinetIdentity"><strong id="mzpCabinetGreeting">Мой профиль</strong><small id="mzpCabinetAccountType">Проверяем аккаунт…</small></div></div>
+<details class="mzpCabinetGroup mzpCabinetProfileGroup" aria-label="Профиль">
+ <summary class="mzpCabinetProfile"><div class="mzpCabinetAvatar" id="mzpCabinetAvatar">А</div><div class="mzpCabinetIdentity"><strong id="mzpCabinetGreeting">Мой профиль</strong><small id="mzpCabinetAccountType">Проверяем аккаунт…</small></div><span id="profileAction"></span><span class="mzpChevron" aria-hidden="true">›</span></summary>
  <p class="small" id="mzpCabinetProfileStatus">Имя профиля синхронизируется вместе с данными аккаунта.</p>
-</section>
+</details>
 <section class="mzpCabinetGroup" aria-label="Статистика">
  <div class="mzpCabinetSectionTitle">Моя статистика</div>
  <div class="mzpCabinetMetrics"><div><strong id="mzpCabinetZikr">0</strong><span>Зикров</span></div><div><strong id="mzpCabinetAzkar">0</strong><span>Азкаров</span></div><div><strong id="mzpCabinetDays">0</strong><span>Активных дней</span></div></div>
- <div class="mzpCabinetSectionTitle">Отчёт за период</div>
+ <details class="periodDetails"><summary>Отчёт за период<span class="mzpChevron" aria-hidden="true">›</span></summary>
  <div class="mzpCabinetPeriods" id="mzpCabinetPeriods"><button type="button" data-days="7" class="is-selected">7 дней</button><button type="button" data-days="30">30 дней</button><button type="button" data-days="90">90 дней</button><button type="button" data-days="365">Год</button></div>
  <div class="activityPlot" id="activityPlot" aria-hidden="true" hidden></div>
  <div class="activityRange" aria-hidden="true"><span id="activityStart"></span><span id="activityEnd"></span></div>
  <div class="mzpCabinetReport" aria-live="polite"><div><strong id="mzpCabinetPeriodZikr">0</strong><span>Зикров</span></div><div><strong id="mzpCabinetPeriodAzkar">0</strong><span>Азкаров</span></div><div><strong id="mzpCabinetPeriodDays">0</strong><span>Активных дней</span></div></div>
-</section>
-<section class="mzpCabinetGroup" aria-label="Достижения"><details class="mzpCabinetAchievementsTab"><summary><span>Мои достижения</span><span class="mzpCabinetAchievementsCount" id="mzpCabinetAchievementsCount">Посмотреть</span><span class="mzpChevron" aria-hidden="true">›</span></summary><div class="mzpCabinetAchievements" id="mzpCabinetAchievements"></div></details></section>
+</details></section>
+<section class="mzpCabinetGroup awards" aria-label="Достижения"><details class="mzpCabinetAchievementsTab"><summary><span>Мои достижения</span><span class="mzpCabinetAchievementsCount" id="mzpCabinetAchievementsCount">Посмотреть</span><span class="mzpChevron" aria-hidden="true">›</span></summary><div class="mzpCabinetAchievements" id="mzpCabinetAchievements"></div></details></section>
 <section class="mzpCabinetGroup mzpCabinetSecurityDataGroup" aria-label="Безопасность и данные"><div class="mzpCabinetSectionTitle">Безопасность и данные</div><div id="mzpCabinetSecurityDataHost"></div></section>
 
 
@@ -141,25 +141,25 @@
 </form>
 </div></details><details class="card mzpSettingsItem" id="installInstructionsSettings"><summary><span class="mzpSettingIcon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4M11 19h2"/></svg></span><span class="mzpSettingCopy"><strong>Как установить AZKAR</strong><small id="azkarInstallSettingsHint">Android и iPhone</small></span><span class="mzpChevron" aria-hidden="true">›</span></summary><div class="mzpSettingsBody">
 
-<div class="installPlatformHead"><span class="installPlatformIcon"></span><div><b>iPhone и iPad</b><small>Установка через Safari</small></div></div>
-<p class="small">Добавь Azkar на экран «Домой» — тогда приложение будет открываться отдельно, как обычное приложение.</p>
-<div class="installSteps">
- <div class="installStep"><div class="installVisual"><div class="miniPhone"><div class="miniStatus">9:41　●●●</div><div class="miniAddress">my-zikr-testing.github.io</div><div class="miniPage"><b>Azkar</b><div class="miniLine"></div><div class="miniLine short"></div><div class="miniTile"></div><div class="miniTile"></div></div><div class="miniSafari"><span>‹</span><span class="shareGlyph">↑</span><span>▢</span><span>•••</span></div></div></div><div class="installCopy"><b>1. Открой Safari</b><p class="small">Запусти именно Safari и перейди по адресу:</p><a class="installUrl" href="https://my-zikr-testing.github.io/my-zikr-pro/" target="_blank" rel="noopener noreferrer">my-zikr-testing.github.io/my-zikr-pro/ ↗</a></div></div>
- <div class="installStep"><div class="installVisual"><div class="miniPhone"><div class="miniStatus">9:41　●●●</div><div class="miniSheet"><div class="miniHandle"></div><div class="miniShareRow"><span>Копировать</span><span class="shareGlyph">↑</span><span>В закладки</span></div><div class="miniShareRow"><span>AirDrop</span><span>Сообщения</span><span>Почта</span></div></div></div></div><div class="installCopy"><b>2. Нажми «Поделиться»</b><p class="small">Кнопка находится внизу Safari — квадрат со стрелкой вверх.</p></div></div>
- <div class="installStep"><div class="installVisual"><div class="miniPhone"><div class="miniStatus">9:41　●●●</div><div class="miniSheet"><div class="miniHandle"></div><div class="miniMenuItem">✉　Отправить копию</div><div class="miniMenuItem">☆　Добавить закладку</div><div class="miniMenuItem selected">⊞　На экран «Домой» <b>＋</b></div><div class="miniMenuItem">⌕　Найти на странице</div></div></div></div><div class="installCopy"><b>3. Выбери «На экран “Домой”»</b><p class="small">Если пункта не видно, прокрути меню вниз.</p></div></div>
- <div class="installStep"><div class="installVisual"><div class="miniPhone"><div class="miniStatus">9:41　●●●</div><div class="miniHomePreview"><div class="miniAppIcon">۞</div><b>Azkar</b><div class="miniAdd">Добавить</div></div></div></div><div class="installCopy"><b>4. Нажми «Добавить»</b><p class="small">Подтверди название кнопкой «Добавить» вверху. Иконка приложения появится на экране «Домой».</p></div></div>
+<div class="guideChoice" role="group" aria-label="Телефон">
+ <button type="button" id="guideIOS" aria-controls="iosSteps">iPhone</button>
+ <button type="button" id="guideAndroid" aria-controls="androidSteps">Android</button>
 </div>
-<p class="small installNote">Важно: на iPhone/iPad устанавливай приложение через Safari, а на Android — через Google Chrome. Для Web Push на iPhone/iPad требуется iOS/iPadOS 16.4 или новее и запуск с иконки на экране «Домой».</p>
-<div class="installAndroid">
- <div class="installPlatformHead"><span class="installPlatformIcon androidIcon">◈</span><div><b>Android</b><small>Установка через Google Chrome</small></div></div>
- <p class="small">На Android приложение можно добавить на главный экран. Для установки используй Google Chrome.</p>
- <div class="installSteps installAndroidSteps">
-  <div class="installStep"><div class="installVisual"><div class="miniPhone miniAndroidPhone"><div class="miniAndroidStatus">9:41　●●●</div><div class="miniChromeBar">⌕　my-zikr-testing.github.io</div><div class="miniAndroidPage"><b>Azkar</b><div class="miniAndroidLine"></div><div class="miniAndroidLine short"></div><div class="miniAndroidTile"></div><div class="miniAndroidTile"></div></div><div class="miniChromeNav">‹　　⌂　　▢　　⋮</div></div></div><div class="installCopy"><b>1. Открой Google Chrome</b><p class="small">Перейди на страницу приложения:</p><a class="installUrl" href="https://my-zikr-testing.github.io/my-zikr-pro/" target="_blank" rel="noopener noreferrer">my-zikr-testing.github.io/my-zikr-pro/ ↗</a></div></div>
-  <div class="installStep"><div class="installVisual"><div class="miniPhone miniAndroidPhone"><div class="miniAndroidStatus">9:41　●●●</div><div class="miniChromeBar">my-zikr-testing.github.io</div><div class="miniAndroidPage"><b>Azkar</b><div class="miniAndroidLine"></div></div><div class="miniChromeMenu"><div>Новая вкладка</div><div>История</div><div class="chosen">Установить приложение　↓</div><div>Настройки</div></div></div></div><div class="installCopy"><b>2. Открой меню Chrome</b><p class="small">Нажми на три точки ⋮ в правом верхнем углу браузера.</p></div></div>
-  <div class="installStep"><div class="installVisual"><div class="miniPhone miniAndroidPhone"><div class="miniAndroidStatus">9:41　●●●</div><div class="miniAndroidDim"><div class="miniInstallDialog"><div class="miniAndroidAppIcon">۞</div><b>Установить приложение?</b><p>Azkar</p><div class="miniDialogActions">Отмена　 <strong>Установить</strong></div></div></div></div></div><div class="installCopy"><b>3. Выбери «Установить приложение»</b><p class="small">Если такого пункта нет, выбери «Добавить на главный экран».</p></div></div>
-  <div class="installStep"><div class="installVisual"><div class="miniPhone miniAndroidPhone"><div class="miniAndroidStatus">9:41　●●●</div><div class="miniAndroidHome"><div class="miniAndroidAppIcon">۞</div><b>Azkar</b><div class="miniAndroidDock">●　●　●　●</div></div></div></div><div class="installCopy"><b>4. Готово</b><p class="small">Иконка «Azkar» появится на главном экране или в списке приложений.</p></div></div>
- </div>
- <p class="small installNote">Если Chrome предлагает только «Добавить на главный экран», используй этот пункт. Названия пунктов могут немного отличаться в зависимости от модели телефона и версии Android.</p>
-</div>
+<p id="installState" role="status" hidden></p>
+<button type="button" class="btn primary" id="azkarInstallAction" hidden>Установить AZKAR</button>
+<ol id="iosSteps" class="phoneSteps">
+ <li><strong>Откройте AZKAR в Safari</strong><span>Если вы в чате, скопируйте ссылку ниже и вставьте её в адресную строку Safari.</span></li>
+ <li><strong>Нажмите «Поделиться»</strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10H3v11h18V10h-2M12 15V2m-5 5 5-5 5 5"/></svg><span>Ищите квадрат со стрелкой на панели Safari или в меню «…».</span></li>
+ <li><strong>Выберите «На экран Домой»</strong><span>Прокрутите меню вниз. Если появится «Открывать как веб-приложение», включите этот параметр.</span></li>
+ <li><strong>Нажмите «Добавить»</strong><span>Теперь AZKAR можно открыть с экрана «Домой».</span></li>
+</ol>
+<ol id="androidSteps" class="phoneSteps" hidden>
+ <li><strong>Откройте AZKAR в Chrome</strong><span>Если вы в чате, скопируйте ссылку ниже и вставьте её в адресную строку Chrome.</span></li>
+ <li><strong>Откройте меню ⋮</strong><span>Нажмите на три точки справа от адресной строки.</span></li>
+ <li><strong>Выберите «Добавить на главный экран»</strong><span>В некоторых версиях Chrome этот пункт называется «Установить приложение».</span></li>
+ <li><strong>Подтвердите установку</strong><span>Нажмите «Установить». Если доступен только ярлык, выберите «Создать ярлык» и нажмите «Добавить».</span></li>
+</ol>
+<button type="button" class="btn" id="copyInstallLink">Скопировать ссылку</button>
+<input id="manualInstallLink" readonly hidden aria-label="Ссылка на приложение">
 </div></details></div>
 </section>

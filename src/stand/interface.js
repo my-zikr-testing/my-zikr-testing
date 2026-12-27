@@ -28,6 +28,7 @@ function mountStandAccount(){
  function show(create=false){
   const account=read(),active=account?.active;
   $('mzpCabinetAccountType').textContent=active?account.email:'Гостевой режим';
+  $('profileAction').textContent=active?'Аккаунт':'Войти';
   modes.hidden=!!account;
   register.setAttribute('aria-pressed',String(create));
   login.setAttribute('aria-pressed',String(!create));

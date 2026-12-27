@@ -67,7 +67,7 @@ html[data-density="2"]{--inset:12px;--space:8px;--row:44px}
  #page-settings .settingsGrid>details[open]:not(#adminPanelCard,#personalCabinetSettings)>.mzpSettingsBody{
   margin:0!important;padding:var(--inset)!important;gap:var(--space)!important;grid-template-columns:minmax(0,1fr)
  }
- #page-settings .settingsGrid .mzpSettingsBody :is(.installPlatformHead,.mzpPushPanel,.mzpSoundVolumeCard,.mzpDataPanel,.mzpPrayerAccordion,.mzpPrayerAccordionBody,.mzpCategory,.mzpCategoryContent,.mzpSoundSlider){
+ #page-settings .settingsGrid .mzpSettingsBody :is(.mzpPushPanel,.mzpSoundVolumeCard,.mzpDataPanel,.mzpPrayerAccordion,.mzpPrayerAccordionBody,.mzpCategory,.mzpCategoryContent,.mzpSoundSlider){
   padding:0!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important
  }
  #page-settings .settingsGrid .mzpSettingsBody :is(.mzpCategories,.mzpSoundChoices){gap:0!important;grid-template-columns:1fr!important}
@@ -158,3 +158,42 @@ html[data-density="2"]{--inset:12px;--space:8px;--row:44px}
  #fontList [aria-pressed=true]::after{content:'✓';margin-left:auto;font-weight:800}
 }
 @media(max-width:370px){#appearanceBody .themeSegments svg{display:none}}
+
+@layer interface{
+ #page-settings #personalCabinetSettings[open]>.mzpSettingsBody{gap:8px!important;margin:0!important;padding:8px 0!important}
+ #personalCabinetSettings .mzpCabinetGroup{padding:0 var(--inset)!important;margin:0!important;min-width:0}
+ #personalCabinetSettings .mzpCabinetGroup summary{
+  display:flex!important;align-items:center;gap:8px;list-style:none;cursor:pointer;
+  min-height:var(--row);font-size:var(--body);color:var(--ink);font-weight:650
+ }
+ #personalCabinetSettings .mzpCabinetGroup summary::-webkit-details-marker{display:none}
+ #personalCabinetSettings .mzpCabinetGroup summary .mzpChevron{position:static!important;flex:none;width:10px!important}
+ #personalCabinetSettings .mzpCabinetGroup details[open]>summary .mzpChevron,
+ #personalCabinetSettings .mzpCabinetGroup[open]>summary .mzpChevron{transform:rotate(90deg)!important}
+ #page-settings #personalCabinetSettings summary.mzpCabinetProfile{margin:0!important;padding:10px 0!important;gap:9px!important;flex-wrap:wrap}
+ #personalCabinetSettings #mzpCabinetAvatar{width:36px!important;height:36px!important;min-height:0!important;flex:0 0 36px!important}
+ #personalCabinetSettings .mzpCabinetIdentity{min-width:90px;flex:1;overflow-wrap:anywhere}
+ #personalCabinetSettings .mzpCabinetIdentity small{font-size:var(--caption)!important}
+ #personalCabinetSettings #profileAction{color:var(--primary);font-size:var(--caption);max-width:36%;text-align:right}
+ #personalCabinetSettings .standProfiles{padding-bottom:12px}
+ #personalCabinetSettings .mzpCabinetSectionTitle{margin:0!important;padding-top:12px;font-size:var(--body)!important}
+ #personalCabinetSettings .mzpCabinetGroup :is(.mzpCabinetMetrics,.mzpCabinetReport){margin:9px 0 12px!important}
+ #personalCabinetSettings :is(.mzpCabinetMetrics,.mzpCabinetReport) strong{font-size:18px!important;overflow-wrap:anywhere}
+ #personalCabinetSettings .periodDetails,#mzpCabinetAchievements details{border-top:1px solid var(--line)}
+ #personalCabinetSettings .periodDetails summary{justify-content:space-between;color:var(--primary);min-height:44px}
+ #personalCabinetSettings .activityPlot:not([hidden]){height:32px;margin:10px 3px 0;gap:4px}
+ #personalCabinetSettings .activityRange{font-size:11px;margin:3px 0}
+ #personalCabinetSettings .mzpCabinetAchievementsTab>summary>span:first-child{font-size:var(--body)!important}
+ #personalCabinetSettings #mzpCabinetAchievementsCount{font-size:var(--caption);color:var(--primary);font-weight:650}
+ #personalCabinetSettings #mzpCabinetAchievements{display:block!important;margin:0!important}
+ #mzpCabinetAchievements summary{min-height:44px!important;flex-wrap:nowrap!important}
+ #personalCabinetSettings #mzpCabinetAchievements summary span:first-child{font-size:var(--body)!important;font-weight:600!important;flex:1}
+ #personalCabinetSettings .mzpCabinetGroup summary .mzpChevron{margin-left:0!important}
+ #personalCabinetSettings .mzpCabinetGroup details:not([open])>summary .mzpChevron{transform:none!important}
+ #personalCabinetSettings .periodDetails summary{padding:0!important}
+ #personalCabinetSettings .periodDetails{padding:0!important}
+ #personalCabinetSettings #mzpCabinetGreeting{font-size:var(--body)!important}
+ #mzpCabinetAchievements small{margin-left:auto;color:var(--sub);font-size:var(--caption);font-weight:500}
+ #mzpCabinetAchievements .awardRow{display:flex;align-items:center;gap:8px;padding:7px 0;font-size:var(--caption)}
+ #mzpCabinetAchievements i{font-style:normal}
+}
