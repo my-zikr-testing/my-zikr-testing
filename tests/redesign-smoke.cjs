@@ -29,6 +29,16 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  const click=s=>find(s).click();
  const value=s=>find(s).textContent();
  const visible=s=>find(s).waitFor({state:'visible'});
+ // Wait for the app's automatic scroll before interacting with a moving target.
+ const settled=selector=>find(selector).evaluate(el=>new Promise(resolve=>{
+  let last,frames=0;
+  function check(){
+   const top=el.getBoundingClientRect().top;
+   frames=last===top?frames+1:0;last=top;
+   if(frames>=4)resolve();else requestAnimationFrame(check);
+  }
+  requestAnimationFrame(check);
+ }));
  const nav=async id=>{await click('.bottomTabs [data-page="'+id+'"]');await visible('#page-'+id)};
  const noOverflow=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  // Each day starts on the first unread card. Browsing alone must never add an event.
@@ -93,8 +103,8 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  }
  assert.equal(await page.locator('#zikrList .is-waiting .zikrPlus:disabled').count(),5);
  await click(z+' [data-edit]');await find('#editZikrTarget').fill('2');
- await click('#saveEditZikr');
- await click(z+' [data-repeat]');assert.equal(await value(z+' .count'),'1');
+ await click('#saveEditZikr');await settled(z);
+ await click(z+' [data-repeat]');assert.equal(await value(z+' .count'),'1');await settled(z);
  await click(z+' [data-repeat]');
  await visible('#zikrList article:nth-child(2).is-current');
  assert(await find('#zikrList article:first-child .zikrPlus').isDisabled());
@@ -172,6 +182,7 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  const normalSize=await rowSize();
  assert.equal(await value('#interfaceFont span'),'Inter');
  const sampleOffset=()=>find('.typeSample').evaluate(el=>el.getBoundingClientRect().top+scrollY);
+ await settled('#interfaceFont');
  const beforeMenu=await sampleOffset();
  await click('#interfaceFont');
  await visible('#fontList');
