@@ -260,11 +260,14 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
   await page.setViewportSize({width:w,height:844});
   await noOverflow();
   assert.equal(await page.locator('#dashboard .tile:visible').count(),3);
-  assert(await find('#azCommunity').evaluate(el=>{
-   const rows=[...el.querySelectorAll('.communityToday dl>div')];
-   return rows.length===3&&rows.every((row,i)=>row.scrollWidth<=row.clientWidth&&
-    (!i||row.getBoundingClientRect().left>=rows[i-1].getBoundingClientRect().right));
-  }),'Horizontal daily totals at '+w);
+  const cells=await page.locator('.communityToday dl>div').evaluateAll(nodes=>nodes.map(el=>{
+   const {left,right,top}=el.getBoundingClientRect();
+   return {left,right,top,overflow:el.scrollWidth-el.clientWidth};
+  }));
+  assert.equal(cells.length,3);
+  // Grid thirds are fractional at widths like 360px. Compare the rendered edges within one CSS pixel.
+  assert(cells.every((cell,i)=>cell.overflow<=1&&cell.top===cells[0].top&&
+   (!i||Math.abs(cell.left-cells[i-1].right)<1)), 'Horizontal daily totals at '+w+JSON.stringify(cells));
   assert(await page.evaluate(()=>{
    const rect=s=>document.querySelector(s).getBoundingClientRect();
    const brand=rect('#azBrand'),time=rect('#ramadanCountdown'),actions=rect('.azActions');
