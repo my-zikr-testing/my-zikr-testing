@@ -89,26 +89,30 @@
 <div class="small">Расчётное время необходимо сверять с расписанием местной мечети.</div><div class="small" data-prayer-status>Местоположение не задано.</div></div></details><details class="card mzpSettingsItem" id="accountSecuritySettings"><summary><span class="mzpSettingIcon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="mzpSettingCopy"><strong>Защита аккаунта</strong><small>Привязка email для сохранения доступа</small></span><span class="mzpChevron" aria-hidden="true">›</span></summary><div class="mzpSettingsBody"><p class="small" id="accountSecurityStatus">Проверяем статус аккаунта…</p><label for="accountSecurityEmail">Электронная почта</label><input id="accountSecurityEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" maxlength="254"><button class="btn primary" id="accountSecuritySend" type="button" style="width:100%">Отправить ссылку подтверждения</button><div class="small" id="accountSecurityFeedback" role="status" aria-live="polite" style="margin-top:8px">После подтверждения email текущий аккаунт и облачные данные сохранятся.</div><div class="mzpPasswordAuth" id="accountPasswordAuth">
  <div id="accountPasswordLoginPanel">
   <p class="small">Уже есть аккаунт AZKAR? Войди по электронной почте и паролю, чтобы восстановить доступ к облачным данным.</p>
-  <label for="accountLoginEmail">Email аккаунта</label>
+  <form id="passwordSignIn" class="passwordCard" method="post">
+  <label for="accountLoginEmail">Электронная почта</label>
   <input id="accountLoginEmail" type="email" inputmode="email" autocomplete="username" maxlength="254" placeholder="name@example.com">
   <label for="accountLoginPassword">Пароль</label>
-  <input id="accountLoginPassword" type="password" autocomplete="current-password" maxlength="128" placeholder="Пароль">
-  <button class="btn primary" id="accountLoginButton" type="button" style="width:100%;margin-top:10px">Войти по паролю</button>
+  <div class="passwordField"><input id="accountLoginPassword" type="password" autocomplete="current-password" maxlength="128" placeholder="Введите пароль"><button type="button" class="passwordEye" aria-label="Показать пароль" aria-pressed="false" aria-controls="accountLoginPassword"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4L20 20"/></svg></button></div>
+  <button class="btn primary" id="accountLoginButton" type="submit">Войти по паролю</button>
   <button class="btn outline" id="accountMagicLink" type="button" style="width:100%;margin-top:8px">Отправить ссылку для входа</button>
+  </form>
+  <details class="otherLogin"><summary>Вход через Safari</summary>
   <button class="btn outline" type="button" id="pairStart">Получить код для входа через Safari</button>
-  <p class="small">Введи email и получи код здесь. Скопируй его в «Защита аккаунта» в Safari на том же устройстве. После подтверждения вернись сюда в течение 2 минут. Никому не передавай код.</p>
+  <p class="small">Введи email и получи код здесь. Скопируй его в «Мой профиль» в Safari на том же устройстве. После подтверждения вернись сюда в течение 2 минут. Никому не передавай код.</p>
   <code id="pairCode" style="overflow-wrap:anywhere;user-select:all;-webkit-user-select:all"></code>
-  <button class="btn primary" type="button" id="pairFinish" hidden>Завершить вход</button>
+  <button class="btn primary" type="button" id="pairFinish" hidden>Завершить вход</button></details>
  </div>
- <div id="accountPasswordSetupPanel" hidden>
+ <div id="accountPasswordSetupPanel" class="passwordCard" hidden>
+  <p class="small" id="accountPasswordSetupHint">Email подтверждён. Установи пароль для последующего входа с любого устройства.</p>
+  <label for="accountNewPassword">Новый пароль</label>
+  <div class="passwordField"><input id="accountNewPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Не менее 8 символов"><button type="button" class="passwordEye" aria-label="Показать пароль" aria-pressed="false" aria-controls="accountNewPassword"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4L20 20"/></svg></button></div>
+  <button class="btn primary" id="accountSetPasswordButton" type="button" style="width:100%;margin-top:10px">Установить пароль</button>
+  <details class="otherLogin"><summary>Подтвердить вход на устройстве</summary>
   <label for="pairInput">Код из установленного приложения AZKAR</label>
   <input id="pairInput" type="text" autocomplete="off" autocapitalize="none" maxlength="43">
   <button class="btn outline" id="pairApprove" type="button">Подтвердить вход в приложение</button>
-
-  <p class="small" id="accountPasswordSetupHint">Email подтверждён. Установи пароль для последующего входа с любого устройства.</p>
-  <label for="accountNewPassword">Новый пароль</label>
-  <input id="accountNewPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Не менее 8 символов">
-  <button class="btn primary" id="accountSetPasswordButton" type="button" style="width:100%;margin-top:10px">Установить пароль</button>
+  </details>
  </div>
  <button class="btn outline" type="button" id="accountLogout" hidden style="width:100%;margin-top:10px">Выйти на этом устройстве</button>
  <div class="small" id="accountPasswordStatus" role="status" aria-live="polite" style="margin-top:9px"></div>

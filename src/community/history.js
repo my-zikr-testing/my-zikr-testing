@@ -58,6 +58,9 @@ async function loadCommunityStats(){
   stand.refreshStats();
   return;
  }
+ await Promise.all([loadDailyCommunityStats(),loadLifetimeCommunityStats()]);
+}
+async function loadLifetimeCommunityStats(){
  const date=communityDateKey();
  if(allTimeLoading)return;
  if(allTimeFetchedAt>0&&Date.now()-allTimeFetchedAt<60*1000){

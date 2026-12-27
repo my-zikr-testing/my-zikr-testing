@@ -45,7 +45,21 @@ async function redeemPair(request){
  return cloudClient.auth.setSession({access_token:tokens.access_token,refresh_token:tokens.refresh_token});
 }
 $('pairFinish').onclick=()=>{if(pairRequest&&!activeAccount)loginAccount(pairRequest)};
-$('accountLoginButton')?.addEventListener('click',()=>loginAccount());
+for(const button of document.querySelectorAll('.passwordEye')){
+ const input=$(button.getAttribute('aria-controls'));
+ const mask=()=>{input.type='password';button.setAttribute('aria-pressed','false')};
+ button.onclick=()=>{
+  if(input.type==='password'){input.type='text';button.setAttribute('aria-pressed','true')}
+  else mask();
+ };
+ input.form?.addEventListener('reset',mask);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)mask()});
+ document.addEventListener('toggle',event=>{if(event.target.contains(input)&&!event.target.open)mask()},true);
+}
+$('passwordSignIn').onsubmit=event=>{
+ event.preventDefault();
+ loginAccount();
+};
 async function loginAccount(pair=null){
  const email=String($('accountLoginEmail')?.value||'').trim().toLowerCase();
  const password=String($('accountLoginPassword')?.value||'');
@@ -68,7 +82,7 @@ async function loginAccount(pair=null){
   const {data,error}=pair?await redeemPair(pair):await cloudClient.auth.signInWithPassword({email,password});
   if(error)throw error;
   if(!profileMatches(data.user))return;
-  $('accountLoginPassword').value='';
+  $('passwordSignIn').reset();
   signedIn=true;cloudUser=data.user;status.textContent='Аккаунт найден. Объединяем личные данные…';
   refreshAccountSecurityPanel();refreshPasswordAuthPanel(data.user);refreshAdminPanelAccess();
   const saved=await mergeGuestDataAfterPasswordLogin(data.user.id);
@@ -93,7 +107,7 @@ async function loginAccount(pair=null){
   renderAllTime();
  }
 }
-$('accountMagicLink')?.addEventListener('click',async()=>{
+if(PUSH_PROJECT_URL)$('accountMagicLink')?.addEventListener('click',async()=>{
  const email=String($('accountLoginEmail')?.value||$('accountSecurityEmail')?.value||'').trim().toLowerCase();
  const status=$('accountPasswordStatus'),button=$('accountMagicLink');
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){status.textContent='Сначала введи email существующего аккаунта.';return}

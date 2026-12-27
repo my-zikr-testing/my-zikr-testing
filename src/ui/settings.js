@@ -3,6 +3,10 @@ const settingsScreens=(()=>{
  const security=$('accountSecuritySettings');
  security.classList.add('mzpCabinetNestedSettings');
  $('mzpCabinetSecurityDataHost').append(security);
+ if(PUSH_PROJECT_URL){
+  page.querySelector('.mzpCabinetProfileGroup').append($('accountPasswordAuth'));
+  $('profileAction').textContent=activeAccount?'Аккаунт':'Войти';
+ }
  const share=$('openShareInvite');
  share.innerHTML=dailyView.icon('share');
  share.setAttribute('aria-label','Поделиться');

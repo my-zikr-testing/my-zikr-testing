@@ -77,9 +77,7 @@ const stand=(()=>{
  function refreshStats(){
   const {all,daily}=totals(read());
   allTimeCommunity=all;
-  showStatValue('azZikr',daily.zikr_repeats);
-  showStatValue('azRead',daily.azkar_repeats);
-  showStatValue('azPeople',daily.active_users);
+  applyCommunityDaily(daily);
   renderAllTime();
  }
  function activity(people,dates){

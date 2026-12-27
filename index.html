@@ -2940,6 +2940,28 @@ html[data-accent][data-theme=dark]{--green:color-mix(in srgb,var(--primary) 42%,
 }
 .profileList span{overflow-wrap:anywhere;min-width:0}
 .profileList button small{flex:none}
+
+@layer interface {
+ #page-settings .passwordCard:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
+ #page-settings .passwordCard label{margin:4px 0 0!important;color:var(--ink)!important;font-size:calc(14px * var(--text-scale, 1))!important;font-weight:650!important}
+ #page-settings .passwordCard input{box-sizing:border-box;width:100%!important;min-width:0;min-height:50px;background:var(--quiet)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:14px!important;font-size:calc(16px * var(--text-scale, 1))!important;padding:12px 14px!important}
+ #page-settings .passwordCard input::placeholder{color:var(--sub)!important;opacity:1}
+ #page-settings .passwordCard .passwordField input{padding-right:52px!important}
+ .passwordField{position:relative}
+ #page-settings .passwordCard .passwordEye{position:absolute;inset:50% 3px auto auto;transform:translateY(-50%);display:grid;place-items:center;width:44px!important;height:44px;padding:0!important;background:transparent!important;color:var(--green)!important;border:0;border-radius:12px}
+ .passwordEye[aria-pressed=false] .slash{display:none}
+ #page-settings .passwordCard :focus-visible{outline:2px solid var(--green)!important;outline-offset:1px}
+ #page-settings .passwordCard .btn{width:100%;margin:0!important;min-height:48px;white-space:normal!important}
+ #page-settings .passwordCard .primary{margin-top:6px!important}
+ #page-settings .passwordCard .demoHint{margin:4px 0;padding:12px 14px;border-radius:14px;background:var(--pale);color:var(--ink)!important;font-size:calc(14px * var(--text-scale, 1))!important;line-height:1.55}
+ .passwordCard [role=alert]{margin:0;color:var(--ink);font-size:calc(14px * var(--text-scale, 1))}
+ .passwordCard [role=alert]:empty{display:none}
+}
+
+#accountPasswordAuth .otherLogin summary{cursor:pointer;color:var(--green);font-weight:650;padding:14px 0}
+#accountPasswordAuth .btn{width:100%;white-space:normal}
+#accountPasswordAuth [hidden]{display:none!important}
+#accountPasswordAuth{padding-bottom:14px;overflow-wrap:anywhere}
 #azHeader .bottomTabs svg{transition:transform .23s ease}
 #azHeader .bottomTabs .wash{fill:color-mix(in srgb,currentColor 23%,var(--panel))}
 #azHeader .bottomTabs .gold{stroke:none;fill:#efa932}
@@ -3686,26 +3708,30 @@ html[data-density="2"]{--inset:12px;--space:8px;--row:44px}
 <div class="small">Расчётное время необходимо сверять с расписанием местной мечети.</div><div class="small" data-prayer-status>Местоположение не задано.</div></div></details><details class="card mzpSettingsItem" id="accountSecuritySettings"><summary><span class="mzpSettingIcon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="mzpSettingCopy"><strong>Защита аккаунта</strong><small>Привязка email для сохранения доступа</small></span><span class="mzpChevron" aria-hidden="true">›</span></summary><div class="mzpSettingsBody"><p class="small" id="accountSecurityStatus">Проверяем статус аккаунта…</p><label for="accountSecurityEmail">Электронная почта</label><input id="accountSecurityEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" maxlength="254"><button class="btn primary" id="accountSecuritySend" type="button" style="width:100%">Отправить ссылку подтверждения</button><div class="small" id="accountSecurityFeedback" role="status" aria-live="polite" style="margin-top:8px">После подтверждения email текущий аккаунт и облачные данные сохранятся.</div><div class="mzpPasswordAuth" id="accountPasswordAuth">
  <div id="accountPasswordLoginPanel">
   <p class="small">Уже есть аккаунт AZKAR? Войди по электронной почте и паролю, чтобы восстановить доступ к облачным данным.</p>
-  <label for="accountLoginEmail">Email аккаунта</label>
+  <form id="passwordSignIn" class="passwordCard" method="post">
+  <label for="accountLoginEmail">Электронная почта</label>
   <input id="accountLoginEmail" type="email" inputmode="email" autocomplete="username" maxlength="254" placeholder="name@example.com">
   <label for="accountLoginPassword">Пароль</label>
-  <input id="accountLoginPassword" type="password" autocomplete="current-password" maxlength="128" placeholder="Пароль">
-  <button class="btn primary" id="accountLoginButton" type="button" style="width:100%;margin-top:10px">Войти по паролю</button>
+  <div class="passwordField"><input id="accountLoginPassword" type="password" autocomplete="current-password" maxlength="128" placeholder="Введите пароль"><button type="button" class="passwordEye" aria-label="Показать пароль" aria-pressed="false" aria-controls="accountLoginPassword"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4L20 20"/></svg></button></div>
+  <button class="btn primary" id="accountLoginButton" type="submit">Войти по паролю</button>
   <button class="btn outline" id="accountMagicLink" type="button" style="width:100%;margin-top:8px">Отправить ссылку для входа</button>
+  </form>
+  <details class="otherLogin"><summary>Вход через Safari</summary>
   <button class="btn outline" type="button" id="pairStart">Получить код для входа через Safari</button>
-  <p class="small">Введи email и получи код здесь. Скопируй его в «Защита аккаунта» в Safari на том же устройстве. После подтверждения вернись сюда в течение 2 минут. Никому не передавай код.</p>
+  <p class="small">Введи email и получи код здесь. Скопируй его в «Мой профиль» в Safari на том же устройстве. После подтверждения вернись сюда в течение 2 минут. Никому не передавай код.</p>
   <code id="pairCode" style="overflow-wrap:anywhere;user-select:all;-webkit-user-select:all"></code>
-  <button class="btn primary" type="button" id="pairFinish" hidden>Завершить вход</button>
+  <button class="btn primary" type="button" id="pairFinish" hidden>Завершить вход</button></details>
  </div>
- <div id="accountPasswordSetupPanel" hidden>
+ <div id="accountPasswordSetupPanel" class="passwordCard" hidden>
+  <p class="small" id="accountPasswordSetupHint">Email подтверждён. Установи пароль для последующего входа с любого устройства.</p>
+  <label for="accountNewPassword">Новый пароль</label>
+  <div class="passwordField"><input id="accountNewPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Не менее 8 символов"><button type="button" class="passwordEye" aria-label="Показать пароль" aria-pressed="false" aria-controls="accountNewPassword"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4L20 20"/></svg></button></div>
+  <button class="btn primary" id="accountSetPasswordButton" type="button" style="width:100%;margin-top:10px">Установить пароль</button>
+  <details class="otherLogin"><summary>Подтвердить вход на устройстве</summary>
   <label for="pairInput">Код из установленного приложения AZKAR</label>
   <input id="pairInput" type="text" autocomplete="off" autocapitalize="none" maxlength="43">
   <button class="btn outline" id="pairApprove" type="button">Подтвердить вход в приложение</button>
-
-  <p class="small" id="accountPasswordSetupHint">Email подтверждён. Установи пароль для последующего входа с любого устройства.</p>
-  <label for="accountNewPassword">Новый пароль</label>
-  <input id="accountNewPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Не менее 8 символов">
-  <button class="btn primary" id="accountSetPasswordButton" type="button" style="width:100%;margin-top:10px">Установить пароль</button>
+  </details>
  </div>
  <button class="btn outline" type="button" id="accountLogout" hidden style="width:100%;margin-top:10px">Выйти на этом устройстве</button>
  <div class="small" id="accountPasswordStatus" role="status" aria-live="polite" style="margin-top:9px"></div>
@@ -3805,7 +3831,7 @@ html[data-density="2"]{--inset:12px;--space:8px;--row:44px}
 </script>
 <script>
 'use strict';
-const APP_VERSION='1.2.157';
+const APP_VERSION='1.2.158';
 const $=id=>document.getElementById(id);
 document.querySelector('script[src]')?.addEventListener('load',()=>window.dispatchEvent(new Event('mzp-supabase-ready')),{once:true});
 $('morningTab').addEventListener('click',()=>setAdhkarTab('morning'));
@@ -4094,7 +4120,11 @@ function parseCommunityTotals(result){
  const obj=root.all_time||root.lifetime||root.totals||root;
  const pick=(...fields)=>{for(const key of fields){const n=statsNum(obj[key]);if(n!==null)return n}return null};
  const o={zikr:pick('zikr_repeats','total_zikr_repeats'),azkar:pick('azkar_repeats','total_azkar_repeats','azkar_completed','total_azkar_completed'),users:pick('unique_users','total_users','active_users')};
- return [o.zikr,o.azkar,o.users].every(n=>n===null)?null:o;
+ return [o.zikr,o.azkar,o.users].some(n=>n===null)?null:o;
+}
+function countedAdhkarIds(){
+ if(!PUSH_PROJECT_URL)return new Set(stand.catalog().filter(x=>x.content_type==='adhkar').map(x=>x.slug));
+ return new Set([...BUILTIN_ADHKAR.morning,...BUILTIN_ADHKAR.evening].map(x=>x.id));
 }
 function personalAllTime(dbSource=db,knownIds){
  const db=dbSource;
@@ -4104,7 +4134,7 @@ function personalAllTime(dbSource=db,knownIds){
  const zikrs={};
  for(const date of keys){const n=statsNum(db.history?.[date]);zikrs[date]=n===null?items.reduce((sum,x)=>sum+Math.max(0,Number(x.counts?.[date])||0),0):n}
  const azkars={};
- const goals=knownIds||new Set(stand.catalog().filter(x=>x.content_type==='adhkar').map(x=>x.slug));
+ const goals=knownIds||countedAdhkarIds();
  for(const [date,values] of Object.entries(db.adhkarCounts||{}))if(dayKey(date)&&values&&typeof values==='object')azkars[date]=Object.entries(values).filter(([id,n])=>goals.has(id)).reduce((sum,[id,n])=>sum+Math.max(0,Number(n)||0),0);
  for(const x of items.filter(x=>x.group==='morning'||x.group==='evening'))for(const [date,n] of Object.entries(x.counts||{}))if(dayKey(date))azkars[date]=(azkars[date]||0)+Math.max(0,Number(n)||0);
  const active=new Set([...Object.entries(zikrs).filter(([,n])=>n>0).map(([k])=>k),...Object.entries(azkars).filter(([,n])=>n>0).map(([k])=>k)]);
@@ -4192,6 +4222,9 @@ async function loadCommunityStats(){
   stand.refreshStats();
   return;
  }
+ await Promise.all([loadDailyCommunityStats(),loadLifetimeCommunityStats()]);
+}
+async function loadLifetimeCommunityStats(){
  const date=communityDateKey();
  if(allTimeLoading)return;
  if(allTimeFetchedAt>0&&Date.now()-allTimeFetchedAt<60*1000){
@@ -4228,6 +4261,44 @@ async function loadCommunityStats(){
 const COMMUNITY_TIME_ZONE='Europe/Moscow';
 const communityCalendar=new Intl.DateTimeFormat('en-CA',{timeZone:COMMUNITY_TIME_ZONE,year:'numeric',month:'2-digit',day:'2-digit'});
 function communityDateKey(){return communityCalendar.format(new Date())}
+const COMMUNITY_DAILY_CACHE_KEY='mzp_community_daily_stats_v1';
+let communityLastShownDay='',communityLastAttempt=0,communityStatsLoading=false;
+function applyCommunityDaily(data){
+ const nums=[statsNum(data?.zikr_repeats),statsNum(data?.azkar_repeats??data?.azkar_completed),statsNum(data?.active_users)];
+ if(nums.some(x=>x===null))return false;
+ ['azZikr','azRead','azPeople'].forEach((id,i)=>showStatValue(id,nums[i]));
+ return true;
+}
+async function loadDailyCommunityStats(){
+ const date=communityDateKey();
+ let cachedForToday=false;
+ try{
+  const snapshot=JSON.parse(profileStore.getItem(COMMUNITY_DAILY_CACHE_KEY)||'null');
+  if(snapshot?.date===date&&applyCommunityDaily(snapshot.data)){
+   communityLastShownDay=date;
+   cachedForToday=true;
+   // Кэш нужен для мгновенного отображения, но не должен замораживать дневные цифры до полуночи.
+   const age=Date.now()-Number(snapshot.fetchedAt);
+   const fresh=age>=0&&age<15000;
+   if(fresh)return;
+  }
+ }catch(error){console.warn('Community statistics cache unreadable:',error)}
+ if(!cachedForToday&&communityLastShownDay!==date){
+  communityLastShownDay=date;
+  ['azZikr','azRead','azPeople'].forEach(id=>showStatValue(id,null));
+ }
+ if(communityStatsLoading||!navigator.onLine||Date.now()-communityLastAttempt<15000)return;
+ communityStatsLoading=true;communityLastAttempt=Date.now();
+ try{
+  const response=await fetch(COMMUNITY_STATS_URL+'get_community_stats',{method:'POST',headers:{'Content-Type':'application/json','apikey':PUSH_ANON_KEY},body:'{}',cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  if(date!==communityDateKey())return;
+  if(!applyCommunityDaily(data))throw new Error('Invalid community statistics');
+  try{profileStore.setItem(COMMUNITY_DAILY_CACHE_KEY,JSON.stringify({date,data,fetchedAt:Date.now()}))}catch(error){console.warn('Community statistics cache unavailable:',error)}
+ }catch(error){console.warn('Daily community statistics unavailable:',error)}
+ finally{communityStatsLoading=false}
+}
 
 
 function saveSettingsBackup(){
@@ -5092,6 +5163,9 @@ function refreshPasswordAuthPanel(user){
  const current=user||cloudUser;
  if(current&&!current.is_anonymous&&current.email){
   login.hidden=true;setup.hidden=false;
+  $('profileAction').textContent='Аккаунт';
+  $('mzpCabinetAccountType').textContent=current.email;
+  $('accountLogout').hidden=false;
   const verified=!!(current.email_confirmed_at||current.confirmed_at);
   $('accountPasswordSetupHint').textContent=verified
    ?'Email подтверждён. Установи или измени пароль для входа с любого устройства.'
@@ -5162,7 +5236,21 @@ async function redeemPair(request){
  return cloudClient.auth.setSession({access_token:tokens.access_token,refresh_token:tokens.refresh_token});
 }
 $('pairFinish').onclick=()=>{if(pairRequest&&!activeAccount)loginAccount(pairRequest)};
-$('accountLoginButton')?.addEventListener('click',()=>loginAccount());
+for(const button of document.querySelectorAll('.passwordEye')){
+ const input=$(button.getAttribute('aria-controls'));
+ const mask=()=>{input.type='password';button.setAttribute('aria-pressed','false')};
+ button.onclick=()=>{
+  if(input.type==='password'){input.type='text';button.setAttribute('aria-pressed','true')}
+  else mask();
+ };
+ input.form?.addEventListener('reset',mask);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)mask()});
+ document.addEventListener('toggle',event=>{if(event.target.contains(input)&&!event.target.open)mask()},true);
+}
+$('passwordSignIn').onsubmit=event=>{
+ event.preventDefault();
+ loginAccount();
+};
 async function loginAccount(pair=null){
  const email=String($('accountLoginEmail')?.value||'').trim().toLowerCase();
  const password=String($('accountLoginPassword')?.value||'');
@@ -5185,7 +5273,7 @@ async function loginAccount(pair=null){
   const {data,error}=pair?await redeemPair(pair):await cloudClient.auth.signInWithPassword({email,password});
   if(error)throw error;
   if(!profileMatches(data.user))return;
-  $('accountLoginPassword').value='';
+  $('passwordSignIn').reset();
   signedIn=true;cloudUser=data.user;status.textContent='Аккаунт найден. Объединяем личные данные…';
   refreshAccountSecurityPanel();refreshPasswordAuthPanel(data.user);refreshAdminPanelAccess();
   const saved=await mergeGuestDataAfterPasswordLogin(data.user.id);
@@ -5210,7 +5298,7 @@ async function loginAccount(pair=null){
   renderAllTime();
  }
 }
-$('accountMagicLink')?.addEventListener('click',async()=>{
+if(PUSH_PROJECT_URL)$('accountMagicLink')?.addEventListener('click',async()=>{
  const email=String($('accountLoginEmail')?.value||$('accountSecurityEmail')?.value||'').trim().toLowerCase();
  const status=$('accountPasswordStatus'),button=$('accountMagicLink');
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){status.textContent='Сначала введи email существующего аккаунта.';return}
@@ -6779,9 +6867,7 @@ const stand=(()=>{
  function refreshStats(){
   const {all,daily}=totals(read());
   allTimeCommunity=all;
-  showStatValue('azZikr',daily.zikr_repeats);
-  showStatValue('azRead',daily.azkar_repeats);
-  showStatValue('azPeople',daily.active_users);
+  applyCommunityDaily(daily);
   renderAllTime();
  }
  function activity(people,dates){
@@ -6927,8 +7013,17 @@ function mountStandAccount(){
   <button class="btn" data-logout>Выйти</button>
   <button class="btn" data-delete>Удалить аккаунт</button>`;
  root.querySelector('.mzpCabinetProfileGroup').append(group);
+ const signIn=$('passwordSignIn'),password=$('accountLoginPassword'),loginEmail=$('accountLoginEmail');
+ const hint=document.createElement('p'),message=document.createElement('p');
+ hint.className='demoHint';
+ hint.textContent='Только для теста. После регистрации используйте пароль azkar-demo. Не вводите настоящий пароль.';
+ message.setAttribute('role','alert');
+ signIn.prepend(hint);
+ signIn.append(message);
+ password.autocomplete=loginEmail.autocomplete='off';
  const modes=group.querySelector('.profileModes'),[login,register]=modes.children;
  const form=group.querySelector('form'),{nickname,email}=form.elements,error=form.querySelector('p');
+ form.after(signIn);
  const letter=group.querySelector('section'),[,address,verify,back]=letter.children;
  const logout=group.querySelector('[data-logout]'),remove=group.querySelector('[data-delete]');
  const read=()=>JSON.parse(profileStore.getItem(key)||'null');
@@ -6942,7 +7037,10 @@ function mountStandAccount(){
   login.setAttribute('aria-pressed',String(!create));
   nickname.disabled=nickname.parentElement.hidden=!create;
   letter.hidden=true;
-  form.hidden=!!active;
+  form.hidden=!!active||!create;
+  signIn.hidden=!!active||create;
+  signIn.reset();
+  message.textContent='';
   logout.hidden=!active;
   remove.hidden=!account&&!db.profileName;
   error.textContent='';
@@ -6958,13 +7056,30 @@ function mountStandAccount(){
  }
  login.onclick=()=>show();
  register.onclick=()=>show(true);
+ signIn.onsubmit=e=>{
+  e.preventDefault();
+  const account=read();
+  if(!account){message.textContent='Сначала зарегистрируйтесь на этом устройстве.';return}
+  if(account.email!==loginEmail.value.trim().toLowerCase()||password.value!=='azkar-demo'){
+   message.textContent='Проверьте почту и тестовый пароль.';return
+  }
+  save({...account,active:true});
+ };
+ $('accountMagicLink').onclick=()=>{
+  if(!loginEmail.value.trim()){message.textContent='Укажите электронную почту.';loginEmail.focus();return}
+  if(!loginEmail.reportValidity())return;
+  email.value=loginEmail.value;
+  form.requestSubmit();
+ };
  form.onsubmit=e=>{
   e.preventDefault();
+  const feedback=nickname.disabled?message:error;
   const account=read(),mail=email.value.trim().toLowerCase();
-  if(!account&&nickname.disabled){error.textContent='Сначала зарегистрируйтесь на этом устройстве.';return}
-  if(account&&account.email!==mail){error.textContent='Введите почту текущего аккаунта.';return}
+  if(!account&&nickname.disabled){feedback.textContent='Сначала зарегистрируйтесь на этом устройстве.';return}
+  if(account&&account.email!==mail){feedback.textContent='Введите почту текущего аккаунта.';return}
   const pending=account||{name:nickname.value.trim().replace(/\s+/g,' '),email:mail};
-  modes.hidden=form.hidden=remove.hidden=true;
+  signIn.reset();
+  signIn.hidden=modes.hidden=form.hidden=remove.hidden=true;
   address.textContent=mail;
   letter.hidden=false;
   verify.onclick=()=>{
@@ -7458,6 +7573,10 @@ const settingsScreens=(()=>{
  const security=$('accountSecuritySettings');
  security.classList.add('mzpCabinetNestedSettings');
  $('mzpCabinetSecurityDataHost').append(security);
+ if(PUSH_PROJECT_URL){
+  page.querySelector('.mzpCabinetProfileGroup').append($('accountPasswordAuth'));
+  $('profileAction').textContent=activeAccount?'Аккаунт':'Войти';
+ }
  const share=$('openShareInvite');
  share.innerHTML=dailyView.icon('share');
  share.setAttribute('aria-label','Поделиться');
@@ -7625,7 +7744,7 @@ supportForm?.addEventListener('submit',async event=>{
  function activityMap(){
   const dayKey=date=>/^\d{4}-\d{2}-\d{2}$/.test(date),items=Array.isArray(db.items)?db.items:[],keys=[...new Set([...Object.keys(db.history||{}),...items.flatMap(item=>Object.keys(item.counts||{})),...Object.keys(db.adhkarCounts||{})])].filter(dayKey),zikr={},azkar={};
   for(const date of keys){const saved=statsNum(db.history?.[date]);zikr[date]=saved===null?items.reduce((sum,item)=>sum+Math.max(0,Number(item.counts?.[date])||0),0):saved}
-  const goals=new Set(stand.catalog().filter(x=>x.content_type==='adhkar').map(x=>x.slug));
+  const goals=countedAdhkarIds();
   for(const [date,values] of Object.entries(db.adhkarCounts||{}))if(dayKey(date)&&values&&typeof values==='object')azkar[date]=Object.entries(values).filter(([id])=>goals.has(id)).reduce((sum,[,n])=>sum+Math.max(0,Number(n)||0),0);
   for(const item of items.filter(item=>item.group==='morning'||item.group==='evening'))for(const [date,n] of Object.entries(item.counts||{}))if(dayKey(date))azkar[date]=(azkar[date]||0)+Math.max(0,Number(n)||0);
   if(recoveredPersonalUser===cloudUser?.id)for(const [date,row] of Object.entries(recoveredPersonalStats?.daily||{})){if(dayKey(date)){zikr[date]=Math.max(zikr[date]||0,statsNum(row.zikr)||0);azkar[date]=Math.max(azkar[date]||0,statsNum(row.azkar)||0)}}

@@ -34,3 +34,25 @@ html[data-accent][data-theme=dark]{--green:color-mix(in srgb,var(--primary) 42%,
 }
 .profileList span{overflow-wrap:anywhere;min-width:0}
 .profileList button small{flex:none}
+
+@layer interface {
+ #page-settings .passwordCard:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
+ #page-settings .passwordCard label{margin:4px 0 0!important;color:var(--ink)!important;font-size:14px!important;font-weight:650!important}
+ #page-settings .passwordCard input{box-sizing:border-box;width:100%!important;min-width:0;min-height:50px;background:var(--quiet)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:14px!important;font-size:16px!important;padding:12px 14px!important}
+ #page-settings .passwordCard input::placeholder{color:var(--sub)!important;opacity:1}
+ #page-settings .passwordCard .passwordField input{padding-right:52px!important}
+ .passwordField{position:relative}
+ #page-settings .passwordCard .passwordEye{position:absolute;inset:50% 3px auto auto;transform:translateY(-50%);display:grid;place-items:center;width:44px!important;height:44px;padding:0!important;background:transparent!important;color:var(--green)!important;border:0;border-radius:12px}
+ .passwordEye[aria-pressed=false] .slash{display:none}
+ #page-settings .passwordCard :focus-visible{outline:2px solid var(--green)!important;outline-offset:1px}
+ #page-settings .passwordCard .btn{width:100%;margin:0!important;min-height:48px;white-space:normal!important}
+ #page-settings .passwordCard .primary{margin-top:6px!important}
+ #page-settings .passwordCard .demoHint{margin:4px 0;padding:12px 14px;border-radius:14px;background:var(--pale);color:var(--ink)!important;font-size:14px!important;line-height:1.55}
+ .passwordCard [role=alert]{margin:0;color:var(--ink);font-size:14px}
+ .passwordCard [role=alert]:empty{display:none}
+}
+
+#accountPasswordAuth .otherLogin summary{cursor:pointer;color:var(--green);font-weight:650;padding:14px 0}
+#accountPasswordAuth .btn{width:100%;white-space:normal}
+#accountPasswordAuth [hidden]{display:none!important}
+#accountPasswordAuth{padding-bottom:14px;overflow-wrap:anywhere}

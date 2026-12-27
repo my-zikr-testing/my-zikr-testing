@@ -20,7 +20,7 @@
  function activityMap(){
   const dayKey=date=>/^\d{4}-\d{2}-\d{2}$/.test(date),items=Array.isArray(db.items)?db.items:[],keys=[...new Set([...Object.keys(db.history||{}),...items.flatMap(item=>Object.keys(item.counts||{})),...Object.keys(db.adhkarCounts||{})])].filter(dayKey),zikr={},azkar={};
   for(const date of keys){const saved=statsNum(db.history?.[date]);zikr[date]=saved===null?items.reduce((sum,item)=>sum+Math.max(0,Number(item.counts?.[date])||0),0):saved}
-  const goals=new Set(stand.catalog().filter(x=>x.content_type==='adhkar').map(x=>x.slug));
+  const goals=countedAdhkarIds();
   for(const [date,values] of Object.entries(db.adhkarCounts||{}))if(dayKey(date)&&values&&typeof values==='object')azkar[date]=Object.entries(values).filter(([id])=>goals.has(id)).reduce((sum,[,n])=>sum+Math.max(0,Number(n)||0),0);
   for(const item of items.filter(item=>item.group==='morning'||item.group==='evening'))for(const [date,n] of Object.entries(item.counts||{}))if(dayKey(date))azkar[date]=(azkar[date]||0)+Math.max(0,Number(n)||0);
   if(recoveredPersonalUser===cloudUser?.id)for(const [date,row] of Object.entries(recoveredPersonalStats?.daily||{})){if(dayKey(date)){zikr[date]=Math.max(zikr[date]||0,statsNum(row.zikr)||0);azkar[date]=Math.max(azkar[date]||0,statsNum(row.azkar)||0)}}

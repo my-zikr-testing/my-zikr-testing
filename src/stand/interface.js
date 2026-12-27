@@ -19,8 +19,17 @@ function mountStandAccount(){
   <button class="btn" data-logout>Выйти</button>
   <button class="btn" data-delete>Удалить аккаунт</button>`;
  root.querySelector('.mzpCabinetProfileGroup').append(group);
+ const signIn=$('passwordSignIn'),password=$('accountLoginPassword'),loginEmail=$('accountLoginEmail');
+ const hint=document.createElement('p'),message=document.createElement('p');
+ hint.className='demoHint';
+ hint.textContent='Только для теста. После регистрации используйте пароль azkar-demo. Не вводите настоящий пароль.';
+ message.setAttribute('role','alert');
+ signIn.prepend(hint);
+ signIn.append(message);
+ password.autocomplete=loginEmail.autocomplete='off';
  const modes=group.querySelector('.profileModes'),[login,register]=modes.children;
  const form=group.querySelector('form'),{nickname,email}=form.elements,error=form.querySelector('p');
+ form.after(signIn);
  const letter=group.querySelector('section'),[,address,verify,back]=letter.children;
  const logout=group.querySelector('[data-logout]'),remove=group.querySelector('[data-delete]');
  const read=()=>JSON.parse(profileStore.getItem(key)||'null');
@@ -34,7 +43,10 @@ function mountStandAccount(){
   login.setAttribute('aria-pressed',String(!create));
   nickname.disabled=nickname.parentElement.hidden=!create;
   letter.hidden=true;
-  form.hidden=!!active;
+  form.hidden=!!active||!create;
+  signIn.hidden=!!active||create;
+  signIn.reset();
+  message.textContent='';
   logout.hidden=!active;
   remove.hidden=!account&&!db.profileName;
   error.textContent='';
@@ -50,13 +62,30 @@ function mountStandAccount(){
  }
  login.onclick=()=>show();
  register.onclick=()=>show(true);
+ signIn.onsubmit=e=>{
+  e.preventDefault();
+  const account=read();
+  if(!account){message.textContent='Сначала зарегистрируйтесь на этом устройстве.';return}
+  if(account.email!==loginEmail.value.trim().toLowerCase()||password.value!=='azkar-demo'){
+   message.textContent='Проверьте почту и тестовый пароль.';return
+  }
+  save({...account,active:true});
+ };
+ $('accountMagicLink').onclick=()=>{
+  if(!loginEmail.value.trim()){message.textContent='Укажите электронную почту.';loginEmail.focus();return}
+  if(!loginEmail.reportValidity())return;
+  email.value=loginEmail.value;
+  form.requestSubmit();
+ };
  form.onsubmit=e=>{
   e.preventDefault();
+  const feedback=nickname.disabled?message:error;
   const account=read(),mail=email.value.trim().toLowerCase();
-  if(!account&&nickname.disabled){error.textContent='Сначала зарегистрируйтесь на этом устройстве.';return}
-  if(account&&account.email!==mail){error.textContent='Введите почту текущего аккаунта.';return}
+  if(!account&&nickname.disabled){feedback.textContent='Сначала зарегистрируйтесь на этом устройстве.';return}
+  if(account&&account.email!==mail){feedback.textContent='Введите почту текущего аккаунта.';return}
   const pending=account||{name:nickname.value.trim().replace(/\s+/g,' '),email:mail};
-  modes.hidden=form.hidden=remove.hidden=true;
+  signIn.reset();
+  signIn.hidden=modes.hidden=form.hidden=remove.hidden=true;
   address.textContent=mail;
   letter.hidden=false;
   verify.onclick=()=>{

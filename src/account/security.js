@@ -58,6 +58,9 @@ function refreshPasswordAuthPanel(user){
  const current=user||cloudUser;
  if(current&&!current.is_anonymous&&current.email){
   login.hidden=true;setup.hidden=false;
+  $('profileAction').textContent='Аккаунт';
+  $('mzpCabinetAccountType').textContent=current.email;
+  $('accountLogout').hidden=false;
   const verified=!!(current.email_confirmed_at||current.confirmed_at);
   $('accountPasswordSetupHint').textContent=verified
    ?'Email подтверждён. Установи или измени пароль для входа с любого устройства.'

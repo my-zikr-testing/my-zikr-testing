@@ -54,7 +54,11 @@ function parseCommunityTotals(result){
  const obj=root.all_time||root.lifetime||root.totals||root;
  const pick=(...fields)=>{for(const key of fields){const n=statsNum(obj[key]);if(n!==null)return n}return null};
  const o={zikr:pick('zikr_repeats','total_zikr_repeats'),azkar:pick('azkar_repeats','total_azkar_repeats','azkar_completed','total_azkar_completed'),users:pick('unique_users','total_users','active_users')};
- return [o.zikr,o.azkar,o.users].every(n=>n===null)?null:o;
+ return [o.zikr,o.azkar,o.users].some(n=>n===null)?null:o;
+}
+function countedAdhkarIds(){
+ if(!PUSH_PROJECT_URL)return new Set(stand.catalog().filter(x=>x.content_type==='adhkar').map(x=>x.slug));
+ return new Set([...BUILTIN_ADHKAR.morning,...BUILTIN_ADHKAR.evening].map(x=>x.id));
 }
 function personalAllTime(dbSource=db,knownIds){
  const db=dbSource;
@@ -64,7 +68,7 @@ function personalAllTime(dbSource=db,knownIds){
  const zikrs={};
  for(const date of keys){const n=statsNum(db.history?.[date]);zikrs[date]=n===null?items.reduce((sum,x)=>sum+Math.max(0,Number(x.counts?.[date])||0),0):n}
  const azkars={};
- const goals=knownIds||new Set(stand.catalog().filter(x=>x.content_type==='adhkar').map(x=>x.slug));
+ const goals=knownIds||countedAdhkarIds();
  for(const [date,values] of Object.entries(db.adhkarCounts||{}))if(dayKey(date)&&values&&typeof values==='object')azkars[date]=Object.entries(values).filter(([id,n])=>goals.has(id)).reduce((sum,[id,n])=>sum+Math.max(0,Number(n)||0),0);
  for(const x of items.filter(x=>x.group==='morning'||x.group==='evening'))for(const [date,n] of Object.entries(x.counts||{}))if(dayKey(date))azkars[date]=(azkars[date]||0)+Math.max(0,Number(n)||0);
  const active=new Set([...Object.entries(zikrs).filter(([,n])=>n>0).map(([k])=>k),...Object.entries(azkars).filter(([,n])=>n>0).map(([k])=>k)]);
