@@ -114,6 +114,28 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
   if(id==='installInstructionsSettings')await click('#azkarInstallGuide');
   await visible('#'+id+'[open]>.mzpSettingsBody');await noOverflow();
   await visible('#page-settings h2');
+  for(const panel of await page.locator('#'+id+' :is(.installPlatformHead,.lookCard,.mzpPushPanel,.mzpSoundVolumeCard,.mzpDataPanel,.mzpSoundChoice)').all()){
+   assert(await panel.evaluate(el=>{
+    const style=getComputedStyle(el);
+    return style.boxShadow==='none'&&style.borderLeftWidth==='0px'&&style.borderRadius==='0px';
+   }),id+' should have no nested cards');
+  }
+  if(id==='feedbackSettings'){
+   for(const selector of ['#soundEnabled','#vibrationEnabled']){
+    const control=find(selector);
+    assert.equal(await control.getAttribute('role'),'switch');
+    const initial=await control.isChecked();
+    await click(selector);assert.equal(await control.isChecked(),!initial);
+    await click(selector);assert.equal(await control.isChecked(),initial);
+   }
+   await find('#soundVolume').fill('54');
+   assert.equal(await find('#soundVolumeLabel').textContent(),'54%');
+  }
+  if(id==='automaticRemindersSettings'){
+   const button=find('#toggleReminders'),before=await button.getAttribute('aria-pressed');
+   await click('#toggleReminders');assert.notEqual(await button.getAttribute('aria-pressed'),before);
+   await click('#toggleReminders');assert.equal(await button.getAttribute('aria-pressed'),before);
+  }
   if(id==='appearanceSettings'){
    assert.equal(await page.locator('#palette button').count(),8);
    await click('#palette button:nth-of-type(2)');

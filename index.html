@@ -1314,9 +1314,6 @@ body{
 #page-settings .mzpSoundIntro{margin:0 0 2px;line-height:1.55}
 #page-settings .mzpSoundChoices{gap:9px}
 #page-settings .mzpSoundChoice{min-width:0}
-#page-settings .mzpSoundChoice .mzpCategoryContent{padding:13px 12px;min-height:54px;border-radius:14px}
-#page-settings .mzpSoundChoice .mzpRadioMark{border-radius:7px;flex-shrink:0}
-#page-settings .mzpSoundChoice .mzpCategoryContent>span:nth-child(2){font-weight:650;font-size:calc(14px * var(--text-scale, 1))}
 #page-settings .mzpSoundVolumeCard{padding:14px 13px 12px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
 #page-settings .mzpSoundVolumeHead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 13px}
 #page-settings .mzpSoundVolumeHead label{margin:0;font-size:calc(14px * var(--text-scale, 1));color:var(--ink);font-weight:650}
@@ -2467,8 +2464,8 @@ body.adminFullscreenOpen .bottom{display:none!important}
 </div></details><details class="card mzpSettingsItem" id="feedbackSettings"><summary><span class="mzpSettingIcon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg></span><span class="mzpSettingCopy"><strong>Звук и вибрация</strong></span><span class="mzpChevron" aria-hidden="true">›</span></summary><div class="mzpSettingsBody mzpSoundBody">
 <p class="small mzpSoundIntro">Мягкая обратная связь при нажатиях, этапах зикра и завершении азкаров.</p>
 <div class="mzpCategories mzpSoundChoices">
-<label class="mzpCategory mzpSoundChoice"><input id="soundEnabled" type="checkbox"><span class="mzpCategoryContent"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg><span>Звуковые эффекты</span><span class="mzpRadioMark"></span></span></label>
-<label class="mzpCategory mzpSoundChoice"><input id="vibrationEnabled" type="checkbox"><span class="mzpCategoryContent"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="5" width="10" height="14" rx="3"/><path d="M4 8v8M20 8v8M2 10v4M22 10v4"/></svg><span>Вибрация</span><span class="mzpRadioMark"></span></span></label>
+<label class="mzpSoundChoice"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg><span>Звуковые эффекты</span><input id="soundEnabled" type="checkbox" role="switch"></label>
+<label class="mzpSoundChoice"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="5" width="10" height="14" rx="3"/><path d="M4 8v8M20 8v8M2 10v4M22 10v4"/></svg><span>Вибрация</span><input id="vibrationEnabled" type="checkbox" role="switch"></label>
 </div>
 <div class="mzpSoundVolumeCard">
 <div class="mzpSoundVolumeHead"><label for="soundVolume">Громкость звука</label><span class="mzpSoundValue" id="soundVolumeLabel">35%</span></div>
@@ -2615,7 +2612,7 @@ body.adminFullscreenOpen .bottom{display:none!important}
 </script>
 <script>
 'use strict';
-const APP_VERSION='1.2.144';
+const APP_VERSION='1.2.145';
 const $=id=>document.getElementById(id);
 document.querySelector('script[src]')?.addEventListener('load',()=>window.dispatchEvent(new Event('mzp-supabase-ready')),{once:true});
 $('morningTab').addEventListener('click',()=>setAdhkarTab('morning'));
@@ -7546,10 +7543,6 @@ html body main.shell>#page-settings{max-width:680px;margin-top:18px}
   position:relative!important;isolation:isolate;border:0!important;overflow:hidden!important;border-radius:24px!important;color:white!important;
   background:radial-gradient(ellipse at 86% 130%,#57b1ff88,transparent 58%),linear-gradient(116deg,#102f6c,#215ed0)!important;box-shadow:0 8px 18px #204a9a1a!important}
  #page-settings .ornament{position:absolute!important;z-index:-1;right:-58px;top:50%;transform:translateY(-50%);width:218px!important;height:218px!important;opacity:.25;color:white!important;pointer-events:none}
- .settingsGrid .mzpSettingsBody .mzpCategory{padding:13px!important;min-height:52px!important;background:var(--quiet)!important}
- .settingsGrid .mzpSettingsBody :is(.mzpDataPanel,.mzpCategory){border:1px solid transparent!important;border-radius:16px!important;box-shadow:none!important}
- .settingsGrid .mzpSettingsBody .mzpCategory:has(input:checked){background:var(--pale)!important;border-color:var(--green)!important;color:var(--green)!important}
- .settingsGrid .mzpSettingsBody .mzpCategoryContent svg{color:var(--green)!important}
  #personalCabinetSettings[open]>.mzpSettingsBody{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important;padding:0!important;box-shadow:none!important;background:transparent!important}
  .mzpCabinetGroup{padding:18px!important}
  .mzpCabinetAchievementsTab summary{padding:0!important;flex-wrap:wrap!important;gap:6px!important}
@@ -7891,14 +7884,32 @@ html[data-density="2"]{--inset:12px;--space:8px;--row:44px}
   border-radius:calc(var(--corner) + 8px)!important
  }
  html[data-density] .page .btn{border-radius:var(--corner)!important}
- #page-settings #appearanceSettings[open]>.mzpSettingsBody{
-  display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;
-  background:var(--bg)!important;padding:10px 0!important;margin:0!important
+ /* Expanded preferences share a single surface. */
+ #page-settings .settingsGrid>details[open]:not(#adminPanelCard,#personalCabinetSettings)>.mzpSettingsBody{
+  margin:0!important;padding:var(--inset)!important;gap:var(--space)!important;grid-template-columns:minmax(0,1fr)
  }
- #appearanceBody .lookCard{
-  display:grid;gap:8px;min-width:0;padding:12px var(--inset);background:var(--panel);color:var(--ink);
-  border-radius:calc(var(--corner) + 8px);border:1px solid var(--line);box-shadow:var(--shadow)
+ #page-settings .settingsGrid .mzpSettingsBody :is(.installPlatformHead,.mzpPushPanel,.mzpSoundVolumeCard,.mzpDataPanel,.mzpPrayerAccordion,.mzpPrayerAccordionBody,.mzpCategory,.mzpCategoryContent,.mzpSoundSlider){
+  padding:0!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important
  }
+ #page-settings .settingsGrid .mzpSettingsBody :is(.mzpCategories,.mzpSoundChoices){gap:0!important;grid-template-columns:1fr!important}
+ #page-settings .settingsGrid .mzpSettingsBody :is(.mzpCategoryContent,.mzpSoundChoice){
+  display:flex!important;align-items:center;gap:10px;min-height:var(--row)!important;cursor:pointer;
+  margin:0!important;color:var(--ink)!important;font-size:var(--body)!important;font-weight:600!important
+ }
+ #page-settings .settingsGrid .mzpSettingsBody :is(.mzpCategory,.mzpSoundChoice)+label,
+ #appearanceBody .lookCard+.lookCard{border-top:1px solid var(--line)!important}
+ #page-settings .settingsGrid .mzpCategory:focus-within .mzpCategoryContent{outline:2px solid var(--primary);outline-offset:-2px}
+ #page-settings #azkarLanguageSettings .mzpCategoryContent b{font-size:var(--body)!important;font-weight:600}
+ #page-settings #azkarLanguageSettings input:checked+.mzpCategoryContent::after{content:"✓";margin-left:auto;color:var(--primary);font-size:calc(20px * var(--text-scale, 1))}
+ #page-settings #feedbackSettings .mzpSoundChoice svg{color:var(--primary);flex:none;width:19px}
+ #page-settings #feedbackSettings .mzpSoundChoice input[role=switch]{margin-left:auto!important}
+ #page-settings #feedbackSettings .mzpSoundVolumeHead{margin:0}
+ #page-settings #feedbackSettings .mzpSoundVolumeHead label{font-size:var(--body)!important;color:var(--ink)!important}
+ #page-settings #feedbackSettings .mzpSoundValue{background:none;padding:0;color:var(--primary);font-variant-numeric:tabular-nums}
+ #page-settings #feedbackSettings #soundVolume{height:44px!important}
+ #page-settings #appearanceSettings[open]>.mzpSettingsBody{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+ #appearanceBody .lookCard{display:grid;gap:8px;min-width:0;color:var(--ink)}
+ #appearanceBody .lookCard+.lookCard{padding-top:var(--space)}
  #appearanceBody .lookLine,#appearanceBody .sizeLine{
   display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important
  }
@@ -7943,14 +7954,14 @@ html[data-density="2"]{--inset:12px;--space:8px;--row:44px}
  .rangeTicks:has(:nth-child(4)) span:nth-child(3){left:66%}
  #appearanceBody label.lookLine{cursor:pointer;min-height:36px}
  #appearanceBody .rangeTicks+label.lookLine{border-top:1px solid var(--line);padding-top:10px}
- #appearanceBody input[role=switch]{
+ :is(#appearanceBody,#feedbackSettings) input[role=switch]{
   appearance:none!important;position:static!important;display:block!important;opacity:1!important;flex:0 0 46px;cursor:pointer;
   width:46px!important;height:27px!important;min-height:0!important;padding:3px!important;margin:0!important;
   border:none!important;border-radius:20px!important;background:color-mix(in srgb,var(--sub) 40%,var(--panel))!important
  }
- #appearanceBody input[role=switch]:checked{background:var(--primary)!important}
- #appearanceBody input[role=switch]::before{content:'';display:block;width:21px;height:21px;border-radius:50%;background:white;transition:transform .18s}
- #appearanceBody input[role=switch]:checked::before{transform:translateX(19px)}
+ :is(#appearanceBody,#feedbackSettings) input[role=switch]:checked{background:var(--primary)!important}
+ :is(#appearanceBody,#feedbackSettings) input[role=switch]::before{content:'';display:block;width:21px;height:21px;border-radius:50%;background:white;transition:transform .18s}
+ :is(#appearanceBody,#feedbackSettings) input[role=switch]:checked::before{transform:translateX(19px)}
  #appearanceBody #interfaceFont[aria-expanded=true]{border-color:var(--primary);background:var(--pale)}
  #interfaceFont[aria-expanded=true] svg{transform:rotate(180deg)}
  #fontList:not([hidden]){

@@ -75,9 +75,6 @@
 #page-settings .mzpSoundIntro{margin:0 0 2px;line-height:1.55}
 #page-settings .mzpSoundChoices{gap:9px}
 #page-settings .mzpSoundChoice{min-width:0}
-#page-settings .mzpSoundChoice .mzpCategoryContent{padding:13px 12px;min-height:54px;border-radius:14px}
-#page-settings .mzpSoundChoice .mzpRadioMark{border-radius:7px;flex-shrink:0}
-#page-settings .mzpSoundChoice .mzpCategoryContent>span:nth-child(2){font-weight:650;font-size:14px}
 #page-settings .mzpSoundVolumeCard{padding:14px 13px 12px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
 #page-settings .mzpSoundVolumeHead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 13px}
 #page-settings .mzpSoundVolumeHead label{margin:0;font-size:14px;color:var(--ink);font-weight:650}

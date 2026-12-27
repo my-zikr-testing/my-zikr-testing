@@ -51,10 +51,6 @@ html body main.shell>#page-settings{max-width:680px;margin-top:18px}
   position:relative!important;isolation:isolate;border:0!important;overflow:hidden!important;border-radius:24px!important;color:white!important;
   background:radial-gradient(ellipse at 86% 130%,#57b1ff88,transparent 58%),linear-gradient(116deg,#102f6c,#215ed0)!important;box-shadow:0 8px 18px #204a9a1a!important}
  #page-settings .ornament{position:absolute!important;z-index:-1;right:-58px;top:50%;transform:translateY(-50%);width:218px!important;height:218px!important;opacity:.25;color:white!important;pointer-events:none}
- .settingsGrid .mzpSettingsBody .mzpCategory{padding:13px!important;min-height:52px!important;background:var(--quiet)!important}
- .settingsGrid .mzpSettingsBody :is(.mzpDataPanel,.mzpCategory){border:1px solid transparent!important;border-radius:16px!important;box-shadow:none!important}
- .settingsGrid .mzpSettingsBody .mzpCategory:has(input:checked){background:var(--pale)!important;border-color:var(--green)!important;color:var(--green)!important}
- .settingsGrid .mzpSettingsBody .mzpCategoryContent svg{color:var(--green)!important}
  #personalCabinetSettings[open]>.mzpSettingsBody{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important;padding:0!important;box-shadow:none!important;background:transparent!important}
  .mzpCabinetGroup{padding:18px!important}
  .mzpCabinetAchievementsTab summary{padding:0!important;flex-wrap:wrap!important;gap:6px!important}
