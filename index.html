@@ -2664,7 +2664,8 @@ html body main .page :is(.metric,.adhkarTabs,.mzpSettingsBody,.adminModuleButton
  background:var(--quiet)!important;color:var(--ink)!important;border-color:var(--line)!important}
 html body main .page h2{font-size:calc(23px * var(--text-scale, 1));letter-spacing:-.03em}
 html body main .page .adhkarTranslation{font-size:calc(16px * var(--text-scale, 1));line-height:1.65;font-weight:400}
-html body main .page .adhkarTranslit{color:var(--ink);font-weight:500;font-size:calc(var(--body) * .94);line-height:1.7}
+html body main .page .adhkarTranslit{color:#000;font-weight:600;font-size:calc(var(--body) * .94);line-height:1.7}
+html[data-theme=dark] body main .page .adhkarTranslit{color:#fff}
 html body main .page .arabic{margin:18px 0;line-height:1.93}
 #page-settings .settingsGrid>.mzpSettingsItem>summary{background:var(--panel)!important}
 #page-settings .settingsGrid>.mzpSettingsItem>summary .mzpSettingIcon{background:var(--pale)!important;color:var(--green)!important}
@@ -3804,7 +3805,7 @@ html[data-density="2"]{--inset:12px;--space:8px;--row:44px}
 </script>
 <script>
 'use strict';
-const APP_VERSION='1.2.155';
+const APP_VERSION='1.2.156';
 const $=id=>document.getElementById(id);
 document.querySelector('script[src]')?.addEventListener('load',()=>window.dispatchEvent(new Event('mzp-supabase-ready')),{once:true});
 $('morningTab').addEventListener('click',()=>setAdhkarTab('morning'));
