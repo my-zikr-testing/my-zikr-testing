@@ -24,3 +24,23 @@ syncThemeToggle();
  const saved=profileStore.getItem(key);
  apply(colors.some(c=>c[1]===saved)?saved:colors[0][1]);
 })();
+
+(()=>{
+ const root=document.documentElement;
+ const font=$('interfaceFont'),size=$('interfaceSize'),contrast=$('interfaceContrast');
+ for(const select of [font,size]){
+  const saved=profileStore.getItem(select.id);
+  if([...select.options].some(option=>option.value===saved))select.value=saved;
+ }
+ contrast.checked=profileStore.getItem(contrast.id)==='true';
+ function apply(){
+  root.dataset.font=font.value;
+  root.style.setProperty('--text-scale',String(Number(size.value)/100));
+  root.toggleAttribute('data-high-contrast',contrast.checked);
+ }
+ $('textPreferences').addEventListener('change',({target})=>{
+  apply();
+  profileStore.setItem(target.id,target===contrast?String(contrast.checked):target.value);
+ });
+ apply();
+})();

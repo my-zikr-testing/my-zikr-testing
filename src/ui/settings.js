@@ -1,6 +1,5 @@
 const settingsScreens=(()=>{
- const page=$('page-settings'),grid=page.querySelector('.settingsGrid'),cabinet=$('personalCabinetSettings');
- const profile=cabinet.querySelector('summary .mzpSettingCopy');
+ const page=$('page-settings'),grid=page.querySelector('.settingsGrid');
  const security=$('accountSecuritySettings');
  security.classList.add('mzpCabinetNestedSettings');
  $('mzpCabinetSecurityDataHost').append(security);
@@ -16,15 +15,13 @@ const settingsScreens=(()=>{
   ['Параметры',['azkarLanguageSettings','appearanceSettings','daySettings','automaticRemindersSettings','feedbackSettings']],
   ['Приложение',['appDataSettings','supportCard','installInstructionsSettings']]
  ];
+ grid.addEventListener('change',refresh);
  let opened;
  function refresh(){
-  profile.querySelector('strong').textContent='Личный кабинет';
-  const {days}=personalAllTime();
-  const units={one:'активный день',few:'активных дня',many:'активных дней'};
-  profile.querySelector('small').textContent=days?days+' '+units[new Intl.PluralRules('ru').select(days)]:'Профиль, статистика и достижения';
-  $('appearanceSettings').querySelector('summary small').textContent={system:'Системная',dark:'Тёмная',light:'Светлая'}[db.theme||'system'];
-  $('automaticRemindersSettings').querySelector('summary small').textContent=db.standReminders?'Включены':'Выключены';
-  $('appDataSettings').querySelector('summary small').textContent='AZKAR '+APP_VERSION;
+  $('daySettings').querySelector('summary small').textContent=db.coords?$('azCityName').textContent:'Не задано';
+  $('appearanceSettings').querySelector('summary small').textContent={system:'Авто',dark:'Тёмная',light:'Светлая'}[db.theme||'system'];
+  $('automaticRemindersSettings').querySelector('summary small').textContent=db.standReminders?'Вкл.':'Выкл.';
+  $('appDataSettings').querySelector('summary small').textContent=APP_VERSION;
  }
  function close(){
   for(const item of grid.querySelectorAll(':scope>details[open]'))item.open=false;
