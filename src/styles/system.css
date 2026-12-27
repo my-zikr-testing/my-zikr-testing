@@ -7,7 +7,7 @@
   color:var(--ink)!important;font-size:var(--title)!important;letter-spacing:-.035em!important;line-height:1.26!important;font-weight:800!important}
  .page :is(.sectionHead b,.mzpCabinetSectionTitle,.mzpCabinetAchievementsTab>summary>span:first-child,.adminChartCard>strong,.adminAnalyticsHeader>strong),dialog h2{
   font-size:var(--heading)!important;line-height:1.35!important;font-weight:780!important;letter-spacing:-.025em!important;color:var(--ink)!important}
- .page :is(.small,.mzpDataNote,.mzpSettingCopy small,.mzpCategoryContent small,.adminModuleTile small,.adminChartTitle small,.adminFullscreen .metric span,.statsExpandSection span,.statsExpandNumbers span,.statsExpandNote,.communityTodayLabel,.mzpCabinetLabel,.mzpCabinetIdentity small,.mzpCabinetAchievementsCount,.prayerCardLabel,.statsVisualGroup small),.appModal .small{
+ .page :is(.small,.mzpDataNote,.mzpSettingCopy small,.mzpCategoryContent small,.adminModuleTile small,.adminChartTitle small,.adminFullscreen .metric span,.statsExpandNumbers span,.statsExpandNote,.communityTodayLabel,.mzpCabinetLabel,.mzpCabinetIdentity small,.mzpCabinetAchievementsCount,.prayerCardLabel,.statsVisualGroup small),.appModal .small{
   font-size:var(--caption)!important;line-height:1.42!important;font-weight:550!important;letter-spacing:normal!important}
  .page :is(.mzpCategoryContent strong,.mzpDataLabel,.adminModuleTile strong,.mzpSettingCopy strong,.adminChartTitle strong){
   font-size:var(--body)!important;font-weight:750!important;letter-spacing:-.015em!important;line-height:1.35!important}
@@ -22,7 +22,12 @@
  .page :is(.metric b,.prayerCardTime,.count,.mzpCabinetMetrics strong,.mzpCabinetReport strong,.azFigures b,.prayerCountdown){font-variant-numeric:tabular-nums!important}
  .page :is(.metric b,.prayerCardTime,.mzpCabinetMetrics strong,.mzpCabinetReport strong,.azFigures b){font-size:21px!important;line-height:1.35!important;font-weight:800!important;letter-spacing:-.03em!important}
  .page :is(.azFigures span,.mzpCabinetMetrics span,.mzpCabinetReport span){font-size:var(--caption)!important;line-height:1.32!important;color:var(--sub)!important}
- .page .statsExpandSection{font-size:var(--heading)!important;flex-wrap:wrap!important}
+ #page-dashboard .statsExpandSection{font-size:14px!important}
+ #page-dashboard .statsExpandNumbers :is(span,small),#page-dashboard .statsExpandNote{font-size:12px!important;line-height:1.3!important}
+ #page-dashboard .statsExpandNumbers strong{font-size:20px!important;color:var(--ink)!important}
+ @media(max-width:360px){
+  #page-dashboard .statsExpandNumbers :is(span,small){font-size:11px!important}
+ }
  .page :is(.adminFullscreen .metric,.prayer){border:none!important;box-shadow:none!important;border-radius:16px!important}
  .page .prayerGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
  .prayerGrid>.small{grid-column:1/-1!important}

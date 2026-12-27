@@ -244,6 +244,11 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
   await page.setViewportSize({width:w,height:844});
   await noOverflow();
   assert.equal(await page.locator('#dashboard .tile:visible').count(),3);
+  assert(await find('#azCommunity h3').evaluate(el=>{
+   const range=document.createRange();
+   range.selectNodeContents(el.firstChild);
+   return range.getClientRects().length===1&&el.closest('#azCommunity').offsetHeight<=120;
+  }),'Compact community summary at '+w);
   assert(await page.evaluate(()=>{
    const rect=s=>document.querySelector(s).getBoundingClientRect();
    const brand=rect('#azBrand'),time=rect('#ramadanCountdown'),actions=rect('.azActions');
@@ -276,6 +281,13 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  await click('#statsExpandButton');await visible('#statsExpandPanel.open');
  await visible('#page-dashboard.active #communityWeek');
  await flat('.statsExpandCard .statsVisualGroup');
+ assert.equal(await page.locator('.statsExpandNumbers').count(),6);
+ assert(await find('#statsExpandPanel').evaluate(el=>{
+  const groups=el.querySelectorAll('.statsVisualGroup');
+  return groups.length===2&&[...groups].every(group=>new Set([...group.querySelectorAll('.statsExpandNumbers')].map(cell=>cell.offsetTop)).size===1)
+    &&el.offsetHeight+document.querySelector('#azCommunity').offsetHeight<innerHeight-document.querySelector('.bottomTabs').offsetHeight;
+ }));
+ assert.equal(await value('#myAzkarToday'),'Сегодня: 1');
  await click('.weekBars button');
  assert.equal(await find('.weekBars button').getAttribute('aria-pressed'),'true');
  assert.equal(await value('#myAzkarTotal'),'1');
