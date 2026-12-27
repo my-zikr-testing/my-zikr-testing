@@ -3,44 +3,78 @@ function syncThemeToggle(){let dark=document.documentElement.dataset.theme==='da
 $('themeQuickToggle').addEventListener('click',()=>{let dark=document.documentElement.dataset.theme==='dark';db.theme=dark?'light':'dark';applyTheme();syncThemeToggle();persist(false)});
 syncThemeToggle();
 
-(()=>{
- const colors=[
-  ['Синий','#205ed7'],['Фиолетовый','#7845c7'],['Бирюзовый','#00796d'],
-  ['Розовый','#b72862'],['Янтарный','#a65206'],['Индиго','#4646bd']
- ];
- const palette=$('palette'),root=document.documentElement;
- const key='azkar_accent';
- function apply(hex){
-  root.style.setProperty('--primary',hex);
-  root.dataset.accent=hex;
-  for(const b of palette.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.value===hex));
- }
- for(const [name,hex] of colors){
-  const b=document.createElement('button');
-  b.type='button';b.value=hex;b.style.backgroundColor=hex;b.setAttribute('aria-label',name);
-  b.onclick=()=>{apply(hex);profileStore.setItem(key,hex)};
-  palette.append(b);
- }
- const saved=profileStore.getItem(key);
- apply(colors.some(c=>c[1]===saved)?saved:colors[0][1]);
-})();
-
+function preferredScroll(){
+ return document.documentElement.hasAttribute('data-static')||matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';
+}
 (()=>{
  const root=document.documentElement;
- const font=$('interfaceFont'),size=$('interfaceSize'),contrast=$('interfaceContrast');
- for(const select of [font,size]){
-  const saved=profileStore.getItem(select.id);
-  if([...select.options].some(option=>option.value===saved))select.value=saved;
+ const colors=[
+  ['Синий','#205ed7','#2874f4'],['Бирюзовый','#00796d','#08b99e'],['Голубой','#08769c','#35bad6'],
+  ['Жёлтый','#896100','#f5bd20'],['Оранжевый','#a65206','#fa892d'],['Розовый','#b72862','#f1437a'],
+  ['Фиолетовый','#7845c7','#9954eb'],['Коралловый','#bd443d','#ff8773']
+ ];
+ const saved=profileStore.getItem('azkar_accent');
+ if(saved==='#4646bd')colors.push(['Индиго',saved,saved]);
+ function accent([name,hex]){
+  root.style.setProperty('--primary',hex);
+  root.dataset.accent=hex;
+  $('accentName').textContent=name;
+  for(const b of $('palette').children)b.setAttribute('aria-pressed',String(b.value===hex));
  }
- contrast.checked=profileStore.getItem(contrast.id)==='true';
- function apply(){
-  root.dataset.font=font.value;
-  root.style.setProperty('--text-scale',String(Number(size.value)/100));
-  root.toggleAttribute('data-high-contrast',contrast.checked);
+ for(const color of colors){
+  const [name,hex,paint]=color,b=document.createElement('button');
+  b.type='button';b.value=hex;b.style.setProperty('--paint',paint);b.setAttribute('aria-label',name);
+  b.onclick=()=>{accent(color);profileStore.setItem('azkar_accent',hex)};
+  $('palette').append(b);
  }
- $('textPreferences').addEventListener('change',({target})=>{
-  apply();
-  profileStore.setItem(target.id,target===contrast?String(contrast.checked):target.value);
- });
- apply();
+ accent(colors.find(c=>c[1]===saved)||colors[0]);
+
+ const font=$('interfaceFont'),sheet=$('fontSheet'),list=$('fontList');
+ const fonts={manrope:'Manrope',inter:'Inter',nunito:'Nunito',lora:'Lora',rubik:'Rubik',system:'Системный',serif:'С засечками'};
+ function choose(id){
+  root.dataset.font=id;
+  font.firstElementChild.textContent=fonts[id];
+  for(const row of list.children)row.setAttribute('aria-pressed',String(row.value===id));
+ }
+ for(const [id,title] of Object.entries(fonts)){
+  const row=document.createElement('button');
+  row.type='button';row.value=id;row.dataset.font=id;
+  row.innerHTML='<i>Aa</i><span><b></b><small>Азкары на каждый день</small></span>';
+  row.querySelector('b').textContent=title;
+  row.onclick=()=>{choose(id);sheet.close();profileStore.setItem(font.id,id)};
+  list.append(row);
+ }
+ const stored=profileStore.getItem(font.id);
+ choose(Object.hasOwn(fonts,stored)?stored:'manrope');
+ font.onclick=()=>{sheet.showModal();list.querySelector('[aria-pressed=true]').focus()};
+ sheet.onclick=e=>{if(e.target===sheet)sheet.close()};
+
+ function update(input){
+  if(input.type==='range'){
+   const index=(input.value-input.min)/input.step;
+   input.style.setProperty('--fill',100*(input.value-input.min)/(input.max-input.min)+'%');
+   if(input.id==='interfaceSize'){
+    root.style.setProperty('--text-scale',String(input.value/100));
+    input.setAttribute('aria-valuetext',input.value+'%');
+   }else{
+    const ticks=input.nextElementSibling.children;
+    for(const tick of ticks)tick.classList.toggle('chosen',tick===ticks[index]);
+    if(input.id==='interfaceDensity'){
+     root.dataset.density=input.value;
+     input.setAttribute('aria-valuetext',ticks[index].textContent);
+    }else root.style.setProperty('--corner',input.value+'px');
+   }
+  }else if(input.id==='interfaceMotion')root.toggleAttribute('data-static',!input.checked);
+  else root.toggleAttribute('data-high-contrast',input.checked);
+ }
+ for(const input of $('appearanceBody').querySelectorAll('input[id]')){
+  const stored=profileStore.getItem(input.id);
+  if(stored!==null){
+   if(input.type==='checkbox')input.checked=stored==='true';
+   else input.value=stored;
+  }
+  update(input);
+  input.oninput=()=>update(input);
+  input.onchange=()=>profileStore.setItem(input.id,input.type==='checkbox'?String(input.checked):input.value);
+ }
 })();

@@ -43,7 +43,7 @@ function openAdminContentEditor(x){
  $('adminContentTranslit').value=item.transliteration||'';$('adminContentSource').value=item.source||'';
  $('adminContentTarget').value=String(item.target||1);$('adminContentOrder').value=String(item.sort_order??0);
  $('adminContentPublished').checked=item.is_published!==false;$('adminArchiveContentButton').hidden=!x||!x.is_published;
- $('adminContentEditor').hidden=false;$('adminContentEditor').scrollIntoView({behavior:'smooth',block:'nearest'});
+ $('adminContentEditor').hidden=false;$('adminContentEditor').scrollIntoView({behavior:preferredScroll(),block:'nearest'});
 }
 async function saveAdminContent(){
  const button=$('adminSaveContentButton');if(!appServices()||!adminDashboardData)return;

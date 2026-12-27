@@ -6,10 +6,6 @@ html[data-accent][data-theme=dark]{--green:color-mix(in srgb,var(--primary) 42%,
 #page-dashboard #statsExpandButton{background:var(--pale);color:var(--green);height:40px;width:40px;border-radius:14px}
 #page-dashboard .zikr{--paper:var(--pale);--accent:var(--green)}
 #page-dashboard #schedule .azLandscape{background-image:linear-gradient(90deg,var(--deep),transparent 80%),var(--sunset)}
-#palette{border:none;margin:18px 0 0;padding:0;display:flex;justify-content:space-between}
-#palette legend{padding:0 0 12px;font-size:15px;font-weight:750}
-#palette button{cursor:pointer;border:none;color:white;width:clamp(34px,10vw,44px);aspect-ratio:1;border-radius:50%;font-size:20px}
-#palette button[aria-pressed=true]:after{content:'✓'}
 .profileModes,.profileList button{display:flex;gap:6px;align-items:center;background:var(--quiet);border-radius:15px;padding:4px}
 .profileModes button,.profileList button{border:0;cursor:pointer;font:700 14px Manrope,sans-serif;color:var(--sub)}
 .profileModes button{flex:1;background:none;min-height:40px;border-radius:12px}

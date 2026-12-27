@@ -50,7 +50,7 @@ const settingsScreens=(()=>{
     opened=item;
     requestAnimationFrame(()=>{
      if(item.open&&opened===item&&item.getClientRects().length)
-      item.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      item.scrollIntoView({block:'start',behavior:preferredScroll()});
     });
    }
    else if(opened===item)opened=null;

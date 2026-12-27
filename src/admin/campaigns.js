@@ -67,7 +67,7 @@ function editAdminAdCampaign(id){
  $('adminAdPlacement').value=c.placement||'home';$('adminAdPriority').value=String(c.priority??0);
  $('adminAdStarts').value=adminAdDateInput(c.starts_at);$('adminAdEnds').value=adminAdDateInput(c.ends_at);
  $('adminAdActive').checked=!!c.is_active&&!c.archived_at;$('adminAdFormTitle').textContent=c.archived_at?'Восстановление кампании':'Редактирование кампании';
- $('adminAdSave').textContent=c.archived_at?'Восстановить кампанию':'Сохранить изменения';$('adminAdEditor').scrollIntoView({behavior:'smooth',block:'start'});
+ $('adminAdSave').textContent=c.archived_at?'Восстановить кампанию':'Сохранить изменения';$('adminAdEditor').scrollIntoView({behavior:preferredScroll(),block:'start'});
 }
 async function saveAdminAdCampaign(){
  const status=$('adminAdStatus');status.textContent='Сохраняем…';

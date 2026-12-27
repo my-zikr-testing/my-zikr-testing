@@ -99,7 +99,7 @@ $('statsExpandButton').addEventListener('click',()=>{
  $('statsExpandPanel').classList.toggle('open',opened);
  $('statsExpandPanel').setAttribute('aria-hidden',String(!opened));
  if(opened){
-  $('azCommunity').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  $('azCommunity').scrollIntoView({block:'start',behavior:preferredScroll()});
   if(!PUSH_PROJECT_URL)showCommunityWeek();
   renderAllTime();requestAllTime();loadRecoveredPersonalStats();
  }

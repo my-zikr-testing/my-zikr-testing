@@ -5,7 +5,7 @@ function scrollReadingItemIntoView(element){
   if(!element.isConnected||!element.getClientRects().length)return;
   const rect=element.getBoundingClientRect();
   const targetTop=window.scrollY+rect.top-12;
-  window.scrollTo({top:Math.max(0,targetTop),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  window.scrollTo({top:Math.max(0,targetTop),behavior:preferredScroll()});
  }));
 }
 function scrollToNextZikr(){
