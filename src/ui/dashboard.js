@@ -30,10 +30,6 @@ function icon(name) {
   return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'+beads+'<path d="'+paths[name]+'"/></svg>';
 }
 document.querySelectorAll('[data-icon]').forEach(i => i.outerHTML=icon(i.dataset.icon));
-const petals = Array.from({length:16},(_,i) =>
-  '<g transform="rotate('+i*22.5+')"><path d="M0 0 12 29 0 95-12 29ZM0 95 18 46 0 15-18 46ZM0 95 30 55 0 32-30 55Z"/></g>').join('');
-document.querySelectorAll('#adminPulse,.prayerHero').forEach(el=>el.insertAdjacentHTML('beforeend',
-  '<svg class="ornament" aria-hidden="true" viewBox="-100 -100 200 200" stroke="currentColor" fill="none" stroke-width=".58">'+petals+'</svg>'));
 const presets=[
  ['Грозный',43.318,45.698],['Москва',55.753,37.621],['Махачкала',42.984,47.505],
  ['Казань',55.788,49.122],['Санкт-Петербург',59.934,30.335],['Назрань',43.225,44.764]
@@ -122,18 +118,28 @@ for(const [city,lat,lon] of presets){
 $('azOpenPrayer').onclick=()=>navigate('namaz');
 $('azBrand').onclick=()=>navigate('dashboard');
 $('azSettings').onclick=()=>navigate('settings');
+function revealTotals(){
+ const card=$('azCommunity'),tabs=document.querySelector('.bottomTabs');
+ const edge=getComputedStyle(tabs).position==='fixed'?tabs.getBoundingClientRect().top:innerHeight;
+ const overlap=card.getBoundingClientRect().bottom+12-edge;
+ if(overlap>0)window.scrollBy({top:overlap,behavior:preferredScroll()});
+}
+$('statsExpandPanel').addEventListener('transitionend',event=>{
+ if(event.propertyName==='grid-template-rows'&&event.target.getAttribute('aria-hidden')==='false')revealTotals();
+});
 function showStatsTotals(open){
- $('statsExpandPanel').hidden=!open;
+ $('statsExpandPanel').setAttribute('aria-hidden',String(!open));
  $('statsExpandButton').setAttribute('aria-expanded',String(open));
  if(open){
   loadCommunityStats();
-  $('azCommunity').scrollIntoView({block:'center',behavior:preferredScroll()});
+  if(preferredScroll()==='instant')revealTotals();
  }
 }
-$('statsExpandButton').onclick=()=>showStatsTotals($('statsExpandPanel').hidden);
+$('statsExpandButton').onclick=()=>showStatsTotals($('statsExpandButton').getAttribute('aria-expanded')!=='true');
 $('azStats').onclick=()=>{
  $('statsExpandButton').focus({preventScroll:true});
  showStatsTotals(true);
+ $('azCommunity').scrollIntoView({block:'center',behavior:preferredScroll()});
 };
 for(const tile of tiles)tile.onclick=()=>{
  const group=tile.dataset.collection;

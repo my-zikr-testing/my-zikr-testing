@@ -64,8 +64,6 @@ html body main .page :is(.bar i,.statsExpandGauge i,.adminChartBar){background:v
 html body main .page :is(.mzpSettingIcon,.adminModuleIcon) svg{color:inherit!important;stroke:currentColor}
 html body main .page :is(.metric,.adhkarTabs,.mzpSettingsBody,.adminModuleButton,.adminViewPanel,.shareInviteCard,.prayer:not(.next)){
  background:var(--quiet)!important;color:var(--ink)!important;border-color:var(--line)!important}
-html body main .page .prayerHero{background:linear-gradient(90deg,#112d60e6,#142f6155),var(--sunset) center/cover!important;color:white!important;border-radius:20px}
-html body main #page-namaz .prayerHero>*{color:white!important}
 html body main .page h2{font-size:23px;letter-spacing:-.03em}
 html body main .page .adhkarTranslation{font-size:16px;line-height:1.65;font-weight:400}
 html body main .page .adhkarTranslit{color:var(--ink);font-weight:800;font-size:calc(var(--body) * .94);line-height:1.7}

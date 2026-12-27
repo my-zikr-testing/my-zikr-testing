@@ -200,3 +200,24 @@ html[data-density="2"]{--inset:12px;--space:8px;--row:44px}
  #mzpCabinetAchievements .awardRow{display:flex;align-items:center;gap:8px;padding:7px 0;font-size:var(--caption)}
  #mzpCabinetAchievements i{font-style:normal}
 }
+
+@layer interface{
+ #page-settings #adminModuleNav:not([hidden]){
+  border:1px solid var(--line)!important;border-radius:var(--edge)!important;overflow:hidden;background:var(--panel)!important
+ }
+ #page-settings #adminModuleNav .adminModuleTile:not([hidden]){
+  min-height:51px!important;gap:11px!important;padding:10px 14px!important;border-radius:0!important;
+  box-shadow:none!important;background:transparent!important
+ }
+ #adminModuleNav .adminModuleTile:not([hidden])~.adminModuleTile:before{
+  content:"";position:absolute;left:47px;right:0;top:0;height:1px;background:var(--line)
+ }
+ #page-settings #adminModuleNav .adminModuleIcon{
+  width:22px!important;height:22px!important;min-height:0!important;flex:0 0 22px!important;background:none!important
+ }
+ #page-settings #adminModuleNav span:has(>strong){display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+ #page-settings #adminModuleNav .adminModuleTile strong{font-size:var(--body)!important;font-weight:690!important}
+ #page-settings #adminModuleNav .adminModuleTile small{max-width:42%;text-align:right!important;font-size:var(--caption)!important;color:var(--sub)!important}
+ #page-settings #adminModuleNav .adminModuleArrow{width:10px!important}
+ #page-settings #adminModuleNav .adminModuleTile:focus-visible{outline:2px solid var(--green)!important;outline-offset:-3px}
+}

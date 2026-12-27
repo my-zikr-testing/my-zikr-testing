@@ -278,6 +278,9 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  await visible('#times .selected');
  assert.deepEqual(await page.locator('#times b').allTextContents(),Object.values(timings));
  await click('#azOpenPrayer');await visible('#page-namaz');
+ assert.equal(await page.locator('#page-namaz .prayerHero,#prayerCountdown').count(),0);
+ assert.match(await value('#azRemaining'),/^\d{2}:\d{2}:\d{2}$/);
+ assert.equal(await page.locator('#prayerGrid .next').count(),1);
  await flat('.prayerConfigStatus');
  const skies=await page.evaluate(()=>{
   const real=Date;
@@ -301,13 +304,18 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  assert.equal(await find('#statsExpandPanel').isVisible(),false);
  await click('#statsExpandButton');await visible('#statsExpandPanel');
  assert.equal(await value('#totalHeading'),'За всё время');
+ assert.equal(await find('#statsExpandButton').getAttribute('aria-expanded'),'true');
+ assert.equal(await value('#communityTitle small'),'Все пользователи · Сегодня');
+ await find('#statsExpandPanel').evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished)));
+ assert.equal(await find('#statsExpandPanel').getAttribute('aria-hidden'),'false');
  assert.equal(await page.locator('#azCommunity progress,#communityWeek').count(),0);
  for(const row of ['.communityToday','#statsExpandPanel']){
   assert.deepEqual(await page.locator(row+' dt').allTextContents(),['Зикров','Азкаров','Участников']);
   assert(await page.locator(row+' dl>div').evaluateAll(cells=>new Set(cells.map(el=>el.offsetTop)).size===1));
  }
  await click('#statsExpandButton');
- assert.equal(await find('#statsExpandPanel').isVisible(),false);
+ await find('#statsExpandPanel').waitFor({state:'hidden'});
+ assert.equal(await find('#statsExpandButton').getAttribute('aria-expanded'),'false');
  await click('#azStats');await visible('#statsExpandPanel');
  await nav('dashboard');await click('[data-collection="zikr"]');
  const repeat=find('#zikrList [data-repeat]');
@@ -345,6 +353,8 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  const back=()=>click('#adminFullscreenBack');
  await click('#supportCard>summary');
  await click('#adminPanelCard>summary');
+ assert.equal(await page.locator('#adminPulse').count(),0);
+ assert.equal(await find('#adminModuleNav').evaluate(el=>getComputedStyle(el).rowGap),'0px');
  for(const name of ['overview','statistics','users','support','team','content','notifications','app-settings','ads','audit','access']){
   console.log('Admin:',name);
   await admin(name);

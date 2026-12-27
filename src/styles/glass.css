@@ -75,23 +75,42 @@ html[data-accent]{
  }
 }
 
-#azCommunity{margin:16px auto;padding:0;overflow:hidden;text-align:left;background:var(--panel)}
-#azCommunity .communityToday{
- position:relative;color:white;padding:12px 8px;
- background:linear-gradient(transparent 20%,var(--photo-ink) 82%),var(--photo-shade),url(assets/community.webp) center 55%/cover
+#page-dashboard #azCommunity{
+ --totals-bg:#edf4ff;--totals-link:#174fb9;
+ margin:16px auto;padding:0;overflow:hidden;text-align:left;background:var(--totals-bg)
 }
-#azCommunity h3{margin:0 52px 10px 8px;font-size:15px;line-height:1.28;color:white;text-shadow:0 1px 5px #071934aa}
-#azCommunity h3 small{display:block;font-size:13px;font-weight:550;color:#edf4ff;margin-top:3px}
-#statsExpandButton{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:44px;height:44px;background:#071934ba;border:1px solid #fff8;border-radius:50%;color:white;cursor:pointer}
-#statsExpandButton[aria-expanded=true]{background:var(--primary)}
-#statsExpandButton svg{width:24px;height:24px}
-#statsExpandPanel{padding:12px 8px 14px}
-#statsExpandPanel h4{margin:0 8px 8px;font-size:15px}
+html[data-theme=dark] #page-dashboard #azCommunity{--totals-bg:#172b48;--totals-link:#a9cdff}
+#azCommunity .communityToday{
+ color:white;padding:16px 10px 14px;
+ background:linear-gradient(transparent 23%,#0d2c61 66%),linear-gradient(90deg,#0d2c61 9%,#133a78e8 32%,transparent 74%),url(assets/community.webp) center 52%/cover
+}
+#azCommunity h3{margin:0 7px 16px;font-size:18px;line-height:1.25;color:white;text-shadow:0 1px 5px #071934aa}
+#azCommunity h3 small{display:block;font-size:13px;font-weight:550;margin-top:4px;color:#f3f7ff}
+#azCommunity #statsExpandButton{
+ display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:46px;
+ background:transparent;color:var(--totals-link);border:0;font-size:15px;font-weight:750;cursor:pointer
+}
+#statsExpandButton:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+#statsExpandButton svg{width:19px;height:19px;stroke-width:2.4}
+#statsExpandButton[aria-expanded=true] svg{transform:rotate(180deg)}
+#statsExpandPanel{display:grid;grid-template-rows:0fr;opacity:0}
+#statsExpandPanel[aria-hidden=false]{grid-template-rows:1fr;opacity:1}
+#statsExpandPanel>div{min-height:0;overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-static]) #statsExpandPanel{transition:grid-template-rows 300ms ease,opacity 300ms ease}
+ html:not([data-static]) #statsExpandButton svg{transition:transform 300ms ease}
+}
 #azCommunity dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;text-align:center}
-#azCommunity dl>div{display:flex;flex-direction:column-reverse;justify-content:space-between;overflow-wrap:anywhere;gap:2px}
-#azCommunity dl>div+div{border-inline-start:1px solid color-mix(in srgb,currentColor 22%,transparent)}
-#azCommunity dt{font-size:12px;font-weight:550}
-#azCommunity dd{margin:0;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
-#azCommunity dd.longStat{font-size:15px;text-wrap:balance}
+#azCommunity #statsExpandPanel dl{margin:2px 10px 17px}
+#azCommunity dl>div{container-type:inline-size;display:flex;flex-direction:column-reverse;gap:3px;overflow-wrap:anywhere}
+#azCommunity dl>div+div{border-inline-start:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+#azCommunity dt{font-size:13px;font-weight:550}
+#azCommunity dd{
+ margin:auto 0;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2;
+ font-size:clamp(12px,calc(158cqi / var(--digits,1)),calc(22px * var(--text-scale,1)));text-wrap:balance
+}
+#azCommunity dd[data-frame]{position:relative;color:transparent}
+#azCommunity dd[data-frame]::before{content:attr(data-frame);position:absolute;inset:0;color:var(--ink)}
+#azCommunity .communityToday dd[data-frame]::before{color:white}
 #globalTotalsStatus:empty{display:none}
 #globalTotalsStatus{margin:0;padding:8px 16px;color:var(--sub)}

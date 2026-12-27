@@ -19,7 +19,7 @@
   color:var(--ink)!important;background-color:var(--quiet)!important;border:1px solid var(--line)!important;border-radius:14px!important;
   min-height:46px!important;font-size:16px!important;font-weight:550!important;box-shadow:none!important}
  :is(button,summary,select,input,textarea):focus-visible{outline:2px solid var(--green)!important;outline-offset:2px!important}
- .page :is(.metric b,.prayerCardTime,.count,.mzpCabinetMetrics strong,.mzpCabinetReport strong,.prayerCountdown){font-variant-numeric:tabular-nums!important}
+ .page :is(.metric b,.prayerCardTime,.count,.mzpCabinetMetrics strong,.mzpCabinetReport strong){font-variant-numeric:tabular-nums!important}
  .page :is(.metric b,.prayerCardTime,.mzpCabinetMetrics strong,.mzpCabinetReport strong){font-size:21px!important;line-height:1.35!important;font-weight:800!important;letter-spacing:-.03em!important}
  .page :is(.mzpCabinetMetrics span,.mzpCabinetReport span){font-size:var(--caption)!important;line-height:1.32!important;color:var(--sub)!important}
  .page :is(.adminFullscreen .metric,.prayer){border:none!important;box-shadow:none!important;border-radius:16px!important}

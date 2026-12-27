@@ -28,11 +28,25 @@ try{
  allTimeFetchedAt=Number(stored?.fetchedAt)||0;
 }catch(error){console.warn('Lifetime community cache unavailable:',error)}
 
+const statFrames=new WeakMap();
 function showStatValue(id,value){
- const el=$(id),n=statsNum(value);
- el.classList.toggle('longStat',n>=100000);
- // Allow long numbers to wrap only between groups of thousands.
- el.textContent=n===null?'—':statsFmt(n).replace(/\s/g,' ');
+ const el=$(id),n=statsNum(value),target=n===null?'—':statsFmt(n).replace(/\s/g,' ');
+ if(el.textContent===target)return;
+ cancelAnimationFrame(statFrames.get(el));
+ const from=statsNum(el.textContent.replace(/\s/g,''));
+ el.textContent=target;
+ el.style.setProperty('--digits',target.length);
+ el.removeAttribute('data-frame');
+ if(n===null||from===null||n<=from||!el.offsetWidth||el.closest('[aria-hidden=true]')||preferredScroll()==='instant')return;
+ // The accessible value stays final while the visual counter catches up.
+ const start=performance.now();
+ function tick(now){
+  const t=Math.min(1,Math.max(0,(now-start)/300));
+  if(t===1){el.removeAttribute('data-frame');return}
+  el.dataset.frame=statsFmt(Math.round(from+(n-from)*(1-(1-t)**3))).replace(/\s/g,' ');
+  statFrames.set(el,requestAnimationFrame(tick));
+ }
+ tick(start);
 }
 function parseCommunityTotals(result){
  const root=Array.isArray(result)?result[0]:result;

@@ -20,8 +20,6 @@ function renderAdminDashboard(){
  ];
  $('adminStatsGrid').innerHTML=statItems.map(([label,value])=>'<div class="metric"><b>'+adminFormatCount(value)+'</b><span>'+label+'</span></div>').join('');
  renderAdminAnalytics();
- const figures=[stats.active_users_today,stats.zikr_repeats_7d,stats.azkar_repeats_7d];
- $('adminPulse').querySelectorAll('b').forEach((el,i)=>el.textContent=adminFormatCount(figures[i]));
  $('inboxCount').textContent=adminFormatCount(stats.support_new);
  $('inboxCount').hidden=!stats.support_new;
  const canManage=['owner','co_owner'].includes(data.role);
@@ -43,7 +41,6 @@ function renderAdminDashboard(){
  }).join(''):'<p class="small">В команде пока никого нет.</p>';
 }
 const adminPanelCard=$('adminPanelCard');
-$('adminPulse').onclick=()=>openAdminView('statistics');
 $('adminScreenTitle').closest('.adminFullscreenTop').append($('adminRefreshButton'));
 $('adminPanelCard').querySelector('.adminPanelActions').remove();
 let adminCurrentView='home';
@@ -64,7 +61,6 @@ function openAdminView(view){
  const selected=home?null:nav?.querySelector('[data-admin-view="'+view+'"]');
  if(!home&&(!selected||selected.hidden))return;
  adminCurrentView=view;
- $('adminPulse').hidden=!home;
  nav.hidden=!home;
  $('adminDashboardContent').hidden=home;
  $('adminScreenTitle').textContent=home?'Управление':selected.querySelector('strong').textContent;

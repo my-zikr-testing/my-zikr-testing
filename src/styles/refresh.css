@@ -24,12 +24,6 @@ html[data-accent][data-theme=dark]{--green:color-mix(in srgb,var(--primary) 42%,
  #page-settings #personalCabinetSettings .mzpCabinetProfile{background:var(--panel)!important}
  #page-settings #personalCabinetSettings>summary .mzpSettingIcon{border-radius:50%!important;background:var(--primary)!important;color:white!important}
  #page-settings .standProfiles [hidden]{display:none!important}
- #page-settings #adminPulse,#page-namaz .prayerHero{background:linear-gradient(112deg,var(--deep),var(--primary))!important}
- #page-namaz .prayerHero{position:relative!important;isolation:isolate;overflow:hidden!important;border-radius:24px!important;padding:22px!important;text-align:left!important}
- #page-namaz .prayerHero .ornament{position:absolute!important;z-index:-1;top:50%;right:-65px;transform:translateY(-50%);width:265px;height:265px;opacity:.22}
- #page-namaz .prayerHero>div{text-align:left!important;margin:0!important}
- #page-namaz #prayerNext{font-size:24px!important;margin:7px 0!important}
- #page-namaz #prayerCountdown{font-size:clamp(34px,9vw,50px)!important;line-height:1.15!important;letter-spacing:-.02em!important;margin-bottom:8px!important}
  #page-namaz #prayerGrid{grid-template-columns:1fr!important;gap:4px!important}
  #page-namaz #prayerGrid .prayer{display:flex!important;align-items:center!important;gap:13px!important;padding:11px 15px!important}
  #page-namaz .prayer:not(.next){background:transparent!important}

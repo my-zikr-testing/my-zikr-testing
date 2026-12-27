@@ -31,15 +31,14 @@
  </div>
  <section id="azCommunity" class="surface" tabindex="-1" aria-labelledby="communityTitle">
   <div class="communityToday">
-   <h3 id="communityTitle">Общая статистика пользователей<small>Сегодня</small></h3>
-   <button id="statsExpandButton" aria-label="Статистика за всё время" aria-controls="statsExpandPanel" aria-expanded="false"><i data-icon="stats"></i></button>
+   <h3 id="communityTitle">Общая статистика<small>Все пользователи · Сегодня</small></h3>
    <dl><div><dt>Зикров</dt><dd id="azZikr">—</dd></div><div><dt>Азкаров</dt><dd id="azRead">—</dd></div><div><dt>Участников</dt><dd id="azPeople">—</dd></div></dl>
   </div>
-  <section id="statsExpandPanel" hidden aria-labelledby="totalHeading">
-   <h4 id="totalHeading">За всё время</h4>
+  <button id="statsExpandButton" aria-controls="statsExpandPanel" aria-expanded="false"><span id="totalHeading">За всё время</span><i data-icon="down"></i></button>
+  <section id="statsExpandPanel" aria-hidden="true" aria-labelledby="totalHeading"><div>
    <dl><div><dt>Зикров</dt><dd id="globalZikrTotal">—</dd></div><div><dt>Азкаров</dt><dd id="globalAzkarTotal">—</dd></div><div><dt>Участников</dt><dd id="globalUsersTotal">—</dd></div></dl>
    <p id="globalTotalsStatus" role="status"></p>
-  </section>
+  </div></section>
  </section>
  <div id="publicAdsHome" class="publicAdSlot" aria-label="Рекламные предложения"></div>
 </section>
