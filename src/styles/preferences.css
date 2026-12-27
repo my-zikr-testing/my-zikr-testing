@@ -59,7 +59,7 @@ html[data-density="2"]{--inset:12px;--space:8px;--row:44px}
  html[data-density] :is(#adhkarItems .adhkarItem,#zikrList .zikrCard,#page-namaz>.card){
   padding:var(--inset)!important;margin-bottom:var(--space)!important
  }
- html[data-density] :is(.page .card:not(.mzpSettingsItem),.adhkarItem,.zikrCard,#page-dashboard .surface,#page-dashboard .tile,.mzpCabinetGroup){
+ html[data-density] :is(.page .card:not(.mzpSettingsItem),.adhkarItem,.zikrCard,#page-dashboard .surface,#page-dashboard .tile){
   border-radius:calc(var(--corner) + 8px)!important
  }
  html[data-density] .page .btn{border-radius:var(--corner)!important}
@@ -160,8 +160,12 @@ html[data-density="2"]{--inset:12px;--space:8px;--row:44px}
 @media(max-width:370px){#appearanceBody .themeSegments svg{display:none}}
 
 @layer interface{
- #page-settings #personalCabinetSettings[open]>.mzpSettingsBody{gap:8px!important;margin:0!important;padding:8px 0!important}
- #personalCabinetSettings .mzpCabinetGroup{padding:0 var(--inset)!important;margin:0!important;min-width:0}
+ #page-settings #personalCabinetSettings[open]>.mzpSettingsBody{margin:0!important;border-radius:0!important}
+ #page-settings #personalCabinetSettings .mzpCabinetGroup{
+  padding:0!important;margin:0!important;min-width:0;background:none!important;
+  border:none!important;border-radius:0!important;box-shadow:none!important
+ }
+ #page-settings #personalCabinetSettings .mzpCabinetGroup+.mzpCabinetGroup{border-top:1px solid var(--line)!important}
  #personalCabinetSettings .mzpCabinetGroup summary{
   display:flex!important;align-items:center;gap:8px;list-style:none;cursor:pointer;
   min-height:var(--row);font-size:var(--body);color:var(--ink);font-weight:650
@@ -171,7 +175,6 @@ html[data-density="2"]{--inset:12px;--space:8px;--row:44px}
  #personalCabinetSettings .mzpCabinetGroup details[open]>summary .mzpChevron,
  #personalCabinetSettings .mzpCabinetGroup[open]>summary .mzpChevron{transform:rotate(90deg)!important}
  #page-settings #personalCabinetSettings summary.mzpCabinetProfile{margin:0!important;padding:10px 0!important;gap:9px!important;flex-wrap:wrap}
- #personalCabinetSettings #mzpCabinetAvatar{width:36px!important;height:36px!important;min-height:0!important;flex:0 0 36px!important}
  #personalCabinetSettings .mzpCabinetIdentity{min-width:90px;flex:1;overflow-wrap:anywhere}
  #personalCabinetSettings .mzpCabinetIdentity small{font-size:var(--caption)!important}
  #personalCabinetSettings #profileAction{color:var(--primary);font-size:var(--caption);max-width:36%;text-align:right}

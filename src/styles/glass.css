@@ -22,18 +22,22 @@
 @layer interface{
  #azHeader .azBar .bottomTabs{
   border-radius:28px!important;padding:5px!important;
-  background:linear-gradient(145deg,#ffffff22,transparent 68%),color-mix(in srgb,var(--panel) 66%,transparent)!important;
+  --glass-base:color-mix(in srgb,var(--panel) 52%,transparent);
+  background:linear-gradient(115deg,#ffffff3d,transparent 24% 65%,#ffffff1c 81%,transparent),
+   linear-gradient(180deg,#ffffff30,transparent 48%,#89a8dd10 51%,transparent),var(--glass-base)!important;
   border:1px solid color-mix(in srgb,var(--panel) 72%,var(--sub))!important;
-  box-shadow:inset 0 1px 1px #ffffff90,inset 0 -1px 3px #8ba9cd30,0 6px 26px #102f6021!important;
-  -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:inset 0 1.5px 1px #ffffffdf,inset 1px 0 3px #ffffff80,inset 0 -2px 4px #8ba9cd45,0 6px 26px #102f6021!important;
+  -webkit-backdrop-filter:blur(23px) saturate(185%);backdrop-filter:blur(23px) saturate(185%);
+ }
+ html[data-theme=dark] #azHeader .azBar .bottomTabs{--glass-base:color-mix(in srgb,var(--panel) 64%,transparent)}
+ html[data-high-contrast] #azHeader .azBar .bottomTabs{background:var(--panel)!important}
+ @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  #azHeader .azBar .bottomTabs{background:var(--panel)!important}
  }
  #azHeader .bottomTabs button{border-radius:22px!important}
  #azHeader .bottomTabs button.active{
   background:linear-gradient(160deg,#ffffff30,transparent 60%),color-mix(in srgb,var(--green) 17%,var(--panel))!important;
   box-shadow:0 2px 6px #14316b12,inset 0 1px 1px #fff9!important;color:var(--green)!important}
- #page-settings #mzpCabinetAvatar{
-  background:transparent url(assets/profile-glass.webp) center/contain no-repeat!important;
-  color:transparent!important;box-shadow:none!important;border:none!important}
  #page-namaz .prayerScheduleCard .sectionHead :is(b,.small){color:white!important;text-shadow:0 1px 4px #0e1e37a8}
  #page-namaz #prayerDateLabel{display:inline-flex!important;margin-top:8px!important;color:white!important;background:#10244175!important;border:1px solid #fff5!important}
  #page-namaz #prayerGrid{padding-top:10px!important}
@@ -53,22 +57,21 @@ html[data-accent]{
  --photo-shade:linear-gradient(90deg,var(--photo-ink) 4%,var(--deep) 30%,color-mix(in srgb,var(--deep) 78%,transparent) 46%,transparent 73%);
 }
 #page-dashboard #azCommunity{
- position:relative;display:grid;grid-template-columns:1fr;gap:18px;text-align:left;
+ position:relative;display:grid;grid-template-columns:1fr;gap:12px;text-align:left;
  --community:url(assets/community.webp);
  background:var(--photo-shade),var(--community) center 55%/cover;color:white;
- padding:22px 26px;isolation:isolate;
+ padding:16px 22px;isolation:isolate;
 }
 #page-dashboard #azCommunity h3{
  color:white;max-width:48%;font-size:17px;line-height:1.35;margin:0;text-wrap:balance
 }
-#page-dashboard #azCommunity h3 small{color:#e2ecff;margin-top:6px;line-height:1.4}
+#page-dashboard #azCommunity h3 small{color:#e2ecff;margin-top:3px;line-height:1.35}
 #page-dashboard #azCommunity #statsExpandButton{
  position:absolute;right:14px;top:14px;background:#0a1e45a8;color:white;border:1px solid #fff6;
  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)
 }
 #page-dashboard #azCommunity #statsExpandButton[aria-expanded=true]{background:var(--primary)}
-#azCommunity .azFigures{width:min(52%,560px);gap:0;align-items:stretch;border:1px solid #ffffff40;border-radius:16px;
- background:#081939a6;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:11px 0}
+#azCommunity .azFigures{width:min(52%,560px);gap:0;align-items:stretch}
 #azCommunity .azFigures>div+div{border-color:#ffffff42}
 #azCommunity .azFigures b{overflow-wrap:anywhere}
 @layer interface{
@@ -86,22 +89,24 @@ html[data-accent]{
  }
 }
 @media(max-width:900px){
- #page-dashboard #azCommunity{padding:18px 12px 12px;gap:20px;background-position:center,54% center}
+ #page-dashboard #azCommunity{padding:13px 10px 10px;gap:10px;background-position:center,54% center}
  #page-dashboard #azCommunity h3{margin-left:6px;max-width:54%;font-size:16px}
  #azCommunity .azFigures{width:100%}
+ #page-dashboard #azCommunity{background-image:linear-gradient(transparent 35%,var(--photo-ink) 72%),var(--photo-shade),var(--community)}
 }
 @media(max-width:520px){
  html[data-accent]{--photo-shade:linear-gradient(90deg,var(--photo-ink),var(--deep) 32%,color-mix(in srgb,var(--deep) 85%,transparent) 48%,transparent 76%)}
  #page-dashboard #azCommunity{
-  background:linear-gradient(transparent 46%,var(--photo-ink) 76%),var(--photo-shade),
+  background:linear-gradient(transparent 35%,var(--photo-ink) 72%),var(--photo-shade),
    var(--community) 53% 0/max(100%,450px) auto no-repeat,var(--photo-ink);
  }
- #page-dashboard #azCommunity h3{max-width:55%}
+ #page-dashboard #azCommunity h3{max-width:62%}
  #page-dashboard #azCommunity #statsExpandButton{right:10px;top:10px}
  #page-settings #personalCabinetSettings{--photo-shade:linear-gradient(90deg,var(--deep) 12%,color-mix(in srgb,var(--deep) 92%,transparent) 46%,transparent 77%)}
 }
 @media(max-width:370px){
  #page-dashboard #azCommunity{background-size:auto,auto,540px auto,auto}
+ #page-dashboard #azCommunity h3{max-width:70%;font-size:15px;text-shadow:0 1px 5px #06183290}
  @layer interface{
   #page-settings #personalCabinetSettings>summary .mzpSettingCopy{max-width:60%}
  }

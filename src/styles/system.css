@@ -23,7 +23,7 @@
  .page :is(.metric b,.prayerCardTime,.mzpCabinetMetrics strong,.mzpCabinetReport strong,.azFigures b){font-size:21px!important;line-height:1.35!important;font-weight:800!important;letter-spacing:-.03em!important}
  .page :is(.azFigures span,.mzpCabinetMetrics span,.mzpCabinetReport span){font-size:var(--caption)!important;line-height:1.32!important;color:var(--sub)!important}
  .page .statsExpandSection{font-size:var(--heading)!important;flex-wrap:wrap!important}
- .page :is(.statsVisualGroup,.adminFullscreen .metric,.prayer){border:none!important;box-shadow:none!important;border-radius:16px!important}
+ .page :is(.adminFullscreen .metric,.prayer){border:none!important;box-shadow:none!important;border-radius:16px!important}
  .page .prayerGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
  .prayerGrid>.small{grid-column:1/-1!important}
  .prayerGrid .prayer{display:grid!important;place-items:center!important;gap:5px!important;padding:13px 4px!important;min-height:0!important;height:auto!important}
