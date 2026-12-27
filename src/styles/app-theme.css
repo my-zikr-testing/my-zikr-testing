@@ -63,7 +63,7 @@ html body main .page :is(.dailyAyahLabel,.dailyAyahSource,.statsExpandSection,.c
 html body main .page .prayer.next :is(.prayerCardTime,.prayerCardLabel){color:white!important}
 html body main .page :is(.bar i,.statsExpandGauge i,.adminChartBar){background:var(--green)!important}
 html body main .page :is(.mzpSettingIcon,.adminModuleIcon) svg{color:inherit!important;stroke:currentColor}
-html body main .page :is(.metric,.adhkarTabs,.mzpSettingsBody,.statsVisualGroup,.adminModuleButton,.adminViewPanel,.mzpCabinetGroup,.shareInviteCard,.prayer:not(.next)){
+html body main .page :is(.metric,.adhkarTabs,.mzpSettingsBody,.adminModuleButton,.adminViewPanel,.shareInviteCard,.prayer:not(.next)){
  background:var(--quiet)!important;color:var(--ink)!important;border-color:var(--line)!important}
 html body main .page .prayerHero{background:linear-gradient(90deg,#112d60e6,#142f6155),var(--sunset) center/cover!important;color:white!important;border-radius:20px}
 html body main #page-namaz .prayerHero>*{color:white!important}
@@ -123,7 +123,6 @@ html body main #page-settings #adminPanelCard.adminFullscreen :is(.adminModuleTi
 html body main #page-settings #adminPanelCard.adminFullscreen :is(.adminModuleTile small,.adminFullscreenTop small){color:var(--sub)!important}
 html body main #page-settings #adminPanelCard.adminFullscreen :is(.btn.primary,.adminBarFill,.adminAdChartBar){background:var(--primary)!important;color:white!important}
 html body main #page-settings :is(.mzpCabinetPeriods button.is-selected,.adminPeriodButton.active){background:var(--primary)!important;color:white!important}
-html body main #page-settings .mzpCabinetAvatar{background:var(--pale)!important;color:var(--green)!important}
 #page-settings .adminSupportTicketDetails img{max-width:100%;max-height:300px;display:block;margin:8px auto}
 #azHeader nav button[hidden]{display:none!important}
 #azCommunity h3 small{display:block;color:var(--sub);font-size:12px;font-weight:500;margin-top:3px}

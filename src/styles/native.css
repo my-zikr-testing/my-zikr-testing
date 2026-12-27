@@ -29,7 +29,7 @@ html body main.shell>#page-settings{max-width:680px;margin-top:18px}
   background:var(--panel)!important;color:var(--green)!important;box-shadow:var(--shadow)!important;padding:0!important;border:none!important;border-radius:50%!important}
  #page-settings :is(#openShareInvite,#adminFullscreenBack,#adminRefreshButton){display:grid!important;margin:0!important}
  #page-settings :is(#openShareInvite,#settingsBack,#adminRefreshButton) svg{width:22px!important;height:22px!important}
- #page-settings :where(.settingsGrid>details:not([open]),#adminPanelCard:not(.adminFullscreen),.adminModuleTile,.mzpCabinetGroup){
+ #page-settings :where(.settingsGrid>details:not([open]),#adminPanelCard:not(.adminFullscreen),.adminModuleTile){
   background:var(--panel)!important;margin:0!important;border:0!important;box-shadow:var(--shadow)!important;border-radius:var(--edge)!important;overflow:hidden!important}
  #page-settings .settingsGrid>details:not([open],.mzpPersonalCabinet){border-radius:0!important;box-shadow:none!important}
  #page-settings .settingsGrid>details.groupFirst:not([open]){border-radius:var(--edge) var(--edge) 0 0!important}
@@ -55,14 +55,12 @@ html body main.shell>#page-settings{max-width:680px;margin-top:18px}
  .mzpCabinetGroup{padding:18px!important}
  .mzpCabinetAchievementsTab>summary{padding:0!important;flex-wrap:wrap!important;gap:6px!important}
  .mzpCabinetProfile{padding:18px!important;margin:-18px -18px 16px!important;background:linear-gradient(112deg,var(--pale),var(--panel))!important}
- #page-settings #mzpCabinetAvatar{background:var(--primary)!important;color:white!important}
  .mzpCabinetIdentity small,.mzpCabinetLabel{color:var(--sub)!important}
  #page-settings #mzpCabinetGreeting{color:var(--ink)!important}
  .mzpCabinetIdentity{min-width:0!important;overflow-wrap:anywhere!important}
  .adminAnalyticsHeader{flex-wrap:wrap!important;gap:12px!important}
  .adminPeriodSwitch button{min-width:68px!important;white-space:nowrap!important}
  .mzpCabinetIdentity #mzpCabinetGreeting{font-size:var(--heading)!important;line-height:1.35!important;overflow-wrap:anywhere}
- #mzpCabinetAvatar{border-radius:50%!important;width:52px!important;height:52px!important}
  .mzpCabinetEditRow{gap:8px!important;margin:6px 0!important}
  #mzpCabinetProfileStatus{color:var(--sub)!important}
  #page-settings .standProfiles{padding-top:14px!important;border-top:1px solid var(--line)}
@@ -81,6 +79,12 @@ html body main.shell>#page-settings{max-width:680px;margin-top:18px}
  #adminModuleNav:not([hidden]){display:grid!important;grid-template-columns:1fr!important;gap:9px!important}
  #adminModuleNav .adminModuleTile span small{display:block!important}
  #adminDashboardContent .adminViewPanel{padding:16px!important;border:0!important;border-radius:var(--edge)!important;overflow-wrap:anywhere}
+ #adminDashboardContent .adminViewPanel :is(.adminChartCard,.adminContentGroup,.adminUserRow,.adminAdCard,.adminSupportTicket,.adminAuditEntry){
+  background:none!important;border:none!important;border-radius:0!important;box-shadow:none!important;padding-inline:0!important
+ }
+ #adminDashboardContent .adminViewPanel :is(.adminChartCard,.adminContentGroup,.adminUserRow,.adminAdCard,.adminSupportTicket,.adminAuditEntry):not(:first-child){
+  border-top:1px solid var(--line)!important
+ }
  #adminDashboardContent .adminViewPanel.active{animation:slideSection .2s ease-out}
  #adminStatsGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important;border-radius:17px!important;background:var(--quiet)!important;padding:0 12px!important}
  #adminStatsGrid .metric{padding:12px 8px!important;background:transparent!important;border-radius:0!important}

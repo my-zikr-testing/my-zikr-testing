@@ -28,12 +28,11 @@
 @media(prefers-reduced-motion:reduce){.statsExpandPanel,.statsExpandGauge i{transition:none!important}}
 
 /* Visual separation of community and personal statistics; data and update logic unchanged. */
-.statsVisualGroup{padding:12px 13px 10px;border:1px solid var(--line);border-radius:15px;background:var(--surface2)}
-.statsVisualGroup+.statsVisualGroup{margin-top:12px}
+.statsVisualGroup{padding:0}
+.statsVisualGroup+.statsVisualGroup{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
 .statsVisualGroup .statsExpandSection{padding:2px 0 10px;border-bottom-color:color-mix(in srgb,var(--ink) 10%,transparent)}
 .statsVisualGroup .statsExpandRow{padding-top:10px}
 .statsVisualGroup .statsExpandNote{margin-bottom:2px}
-.statsPersonalGroup{background:color-mix(in srgb,var(--greenSoft) 52%,var(--surface))}
 
 /* v1.1.34 — prayer settings use the same branded selection cards as Appearance. */
 #page-settings .mzpSettingsGroupTitle{margin:15px 0 8px;color:var(--muted);font-size:12px;font-weight:750;line-height:1.4}

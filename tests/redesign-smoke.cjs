@@ -40,6 +40,14 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
   requestAnimationFrame(check);
  }));
  const nav=async id=>{await click('.bottomTabs [data-page="'+id+'"]');await visible('#page-'+id)};
+ const flat=async selector=>{
+  const rows=page.locator(selector);
+  assert(await rows.count()>0,selector);
+  assert(await rows.evaluateAll(items=>items.every(el=>{
+   const style=getComputedStyle(el);
+   return style.backgroundColor==='rgba(0, 0, 0, 0)'&&style.boxShadow==='none'&&style.borderLeftWidth==='0px';
+  })),selector+' should share the parent surface');
+ };
  const noOverflow=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  // Each day starts on the first unread card. Browsing alone must never add an event.
  await page.goto(origin+'?azkar=morning');
@@ -246,6 +254,7 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  await visible('#times .selected');
  assert.deepEqual(await page.locator('#times b').allTextContents(),Object.values(timings));
  await click('#azOpenPrayer');await visible('#page-namaz');
+ await flat('.prayerConfigStatus');
  const skies=await page.evaluate(()=>{
   const real=Date;
   return ['05:31','05:32','07:52','12:14','15:35','18:27','19:56','23:59'].map(time=>prayerSky(db.prayerTimes,new real('2026-12-26T'+time)));
@@ -263,8 +272,10 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  assert.equal(await find('[data-collection="morning"] progress').evaluate(e=>e.value),1);
  const hasPhoto=selector=>find(selector).evaluate(el=>getComputedStyle(el).backgroundImage.includes('data:image/webp'));
  assert(await hasPhoto('#azCommunity'));
+ await flat('#azCommunity .azFigures');
  await click('#statsExpandButton');await visible('#statsExpandPanel.open');
  await visible('#page-dashboard.active #communityWeek');
+ await flat('.statsExpandCard .statsVisualGroup');
  await click('.weekBars button');
  assert.equal(await find('.weekBars button').getAttribute('aria-pressed'),'true');
  assert.equal(await value('#myAzkarTotal'),'1');
@@ -333,6 +344,9 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  assert(await hasPhoto('#personalCabinetSettings>summary'));
  await click('#personalCabinetSettings>summary');
  assert(await hasPhoto('#personalCabinetSettings>summary'));
+ assert.equal(await page.locator('#mzpCabinetAvatar').count(),0);
+ assert.equal(await find('.periodDetails>summary').evaluate(e=>e.firstChild.textContent),'Вся статистика');
+ await flat('#personalCabinetSettings .mzpCabinetGroup');
  assert(!await find('#mzpCabinetPeriods').isVisible());
  assert(!await find('.standProfiles form').isVisible());
  assert(await find('#personalCabinetSettings').evaluate(e=>e.offsetHeight<500));

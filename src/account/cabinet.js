@@ -33,7 +33,7 @@
   const uid=cloudUser?.id??null;
   if(!PUSH_PROJECT_URL)cabinetReferralCount=stand.invites();
   if(PUSH_PROJECT_URL&&uid!==cabinetReferralUid)cabinetReferralCount=0;
-  byId('mzpCabinetGreeting').textContent=name||'Мой профиль';byId('mzpCabinetAvatar').textContent=(name||'А').charAt(0).toLocaleUpperCase('ru-RU');
+  byId('mzpCabinetGreeting').textContent=name||'Мой профиль';
   byId('mzpCabinetZikr').textContent=statsFmt(p.zikr);byId('mzpCabinetAzkar').textContent=statsFmt(p.azkar);byId('mzpCabinetDays').textContent=statsFmt(p.days);
   const today=communityDateKey();
   const groups=[['Зикры',[['🌱','1 зикр',p.zikr>=1],['🌿','100 зикров',p.zikr>=100],['🌳','500 зикров',p.zikr>=500],['🏅','1 000 зикров',p.zikr>=1000],['🏆','5 000 зикров',p.zikr>=5000],['💎','10 000 зикров',p.zikr>=10000],['👑','50 000 зикров',p.zikr>=50000],['✨','100 000 зикров',p.zikr>=100000]]],
