@@ -62,6 +62,10 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
   await page.setViewportSize({width,height:844});
   await verifyList('#adhkarItems .adhkarItem',16);
  }
+ const checkReadingOrder=async()=>assert(await page.locator('#adhkarItems .adhkarTranslit').evaluateAll(rows=>
+  rows.length>0&&rows.every(row=>row.previousElementSibling.matches('.arabic')&&
+   row.nextElementSibling.matches('.adhkarTranslation')&&Number(getComputedStyle(row).fontWeight)>=700)));
+ await checkReadingOrder();
  await page.locator('#adhkarItems article').last().scrollIntoViewIfNeeded();
  assert.equal(await value('#azRead'),'0');
  await page.emulateMedia({reducedMotion:'reduce'});
@@ -76,7 +80,7 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  assert.equal(await value(front+' .count'),'1 / 10');
  await page.reload();
  assert.equal(await value(front+' .count'),'1 / 10');
- await click('#eveningTab');await visible('#eveningTab.active');
+ await click('#eveningTab');await visible('#eveningTab.active');await checkReadingOrder();
  assert.equal(await page.locator('#adhkarItems article.done').count(),0);
  await click('#morningTab');
  assert.equal(await value(front+' .count'),'1 / 10');
@@ -117,17 +121,27 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
   await click('#'+id+'>summary');
   assert(!await find('#'+id).evaluate(e=>e.open));
  }
+ assert(await page.evaluate(()=>{
+  const height=s=>document.querySelector(s).getBoundingClientRect().height;
+  const delta=height('#personalCabinetSettings>summary')-height('#azkarLanguageSettings>summary');
+  return delta>0&&delta<=16&&height('#personalCabinetSettings>summary .mzpSettingIcon')<=38;
+ }));
  assert.equal(await value('#personalCabinetSettings>summary .mzpSettingCopy'),'Личный кабинет');
  await click('#appearanceSettings>summary');
  const rowSize=()=>find('#appearanceSettings>summary strong').evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
  const normalSize=await rowSize();
  await click('#interfaceFont');
- await visible('#fontSheet[open]');
+ await visible('#fontList');
+ assert(await find('#fontList').evaluate(el=>!el.closest('dialog')&&el.clientHeight<innerHeight/3&&el.scrollHeight>el.clientHeight));
+ await page.keyboard.press('Escape');
+ assert(!await find('#fontList').isVisible());
+ await click('#interfaceFont');
  for(const family of ['inter','nunito','lora','rubik']){
   assert(await page.evaluate(async family=>(await document.fonts.load('600 16px '+family,'Азкары AZKAR')).length>=2,family),family);
  }
  await click('#fontList [value=lora]');
- assert(!await find('#fontSheet').isVisible());
+ assert(!await find('#fontList').isVisible());
+ assert.equal(await find('#interfaceFont').getAttribute('aria-expanded'),'false');
  await find('#interfaceSize').press('End');
  await find('#interfaceDensity').press('End');
  await find('#interfaceRadius').press('Home');

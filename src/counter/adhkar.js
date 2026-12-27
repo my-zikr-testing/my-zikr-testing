@@ -14,8 +14,9 @@ function adhkarCard(x){
  const article=custom?'<article class="adhkarItem">':`<article id="adhkar-${esc(x.id)}" class="adhkarItem ${complete?'done':''} ${current?'is-current':''}">`;
  return article+`<div class="row"><b class="name">${esc(x.title)}</b>${!custom&&complete?'':`<span class="pill">${pill}</span>`}</div>`+
   (custom&&!x.arabic?'':`<div class="arabic${quranText!==null?' quran-three-suras':''}" dir="rtl" lang="ar">${esc(quranText??x.arabic)}</div>`)+
+  (custom?'':`<div class="adhkarTranslit">${esc(x.translit)}</div>`)+
   (custom&&!x.translation?'':`<div class="adhkarTranslation">${esc(x.translation)}</div>`)+
-  (custom?'':`<div class="adhkarTranslit">${esc(x.translit)}</div><div class="adhkarSource">Источник: ${esc(x.source)}</div>`)+
+  (custom?'':`<div class="adhkarSource">Источник: ${esc(x.source)}</div>`)+
   `<div class="adhkarControls">${(custom||target>1)&&!complete?`<b class="count grow" style="font-size:24px">${count} / ${target}</b>`:''}<button class="btn ${complete?'adhkarDone':'adhkarRepeat'}" ${action} aria-label="${complete?'Прочитано':'Отметить прочтение'}">Прочитано</button></div></article>`;
 }
 let renderingAdhkar=false;

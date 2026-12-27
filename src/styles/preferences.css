@@ -20,13 +20,13 @@
  #page-settings .settingsGrid>details:not(.mzpPersonalCabinet,[open]){border-inline:1px solid var(--line)!important}
  #page-settings .settingsGrid>details.groupFirst:not([open]){border-top:1px solid var(--line)!important}
  #page-settings .settingsGrid>details.groupLast:not([open]){border-bottom:1px solid var(--line)!important}
- #page-settings #personalCabinetSettings>summary{min-height:105px!important}
+ #page-settings #personalCabinetSettings>summary{min-height:calc(var(--row) + 12px)!important;padding:7px 14px!important}
  #page-settings #personalCabinetSettings>summary .mzpSettingIcon{
-  display:grid!important;place-items:center;width:50px!important;height:50px!important;flex:0 0 50px!important;
+  display:grid!important;place-items:center;width:36px!important;height:36px!important;min-height:36px!important;flex:0 0 36px!important;
   border-radius:50%!important;color:white!important;background:linear-gradient(145deg,#8ec7ff,#236be3 75%)!important;
   box-shadow:inset 0 1px 5px #ffffffac,0 4px 10px #081e5838
  }
- #page-settings #personalCabinetSettings>summary .mzpSettingIcon svg{display:block!important;width:30px!important;height:30px!important}
+ #page-settings #personalCabinetSettings>summary .mzpSettingIcon svg{display:block!important;width:23px!important;height:23px!important}
  #page-settings #personalCabinetSettings>summary .mzpSettingCopy{max-width:57%}
  html[data-high-contrast] :is(button,select,input,summary):focus-visible{outline:3px solid currentColor!important;outline-offset:-3px}
 }
@@ -71,7 +71,7 @@ html[data-density="2"]{--inset:12px;--space:8px;--row:44px}
   display:grid;gap:8px;min-width:0;padding:12px var(--inset);background:var(--panel);color:var(--ink);
   border-radius:calc(var(--corner) + 8px);border:1px solid var(--line);box-shadow:var(--shadow)
  }
- #appearanceBody .lookLine,#appearanceBody .sizeLine,#fontSheet header{
+ #appearanceBody .lookLine,#appearanceBody .sizeLine{
   display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important
  }
  #appearanceBody .lookCard :is(label,.lookLine,.lookLine span,.lookLine strong){
@@ -123,19 +123,17 @@ html[data-density="2"]{--inset:12px;--space:8px;--row:44px}
  #appearanceBody input[role=switch]:checked{background:var(--primary)!important}
  #appearanceBody input[role=switch]::before{content:'';display:block;width:21px;height:21px;border-radius:50%;background:white;transition:transform .18s}
  #appearanceBody input[role=switch]:checked::before{transform:translateX(19px)}
- #fontSheet{
-  width:min(440px,calc(100% - 20px));max-height:85dvh;margin:auto auto max(10px,env(safe-area-inset-bottom));padding:0 16px 16px;
-  color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 55px #081c4940
+ #appearanceBody #interfaceFont[aria-expanded=true]{border-color:var(--primary);background:var(--pale)}
+ #interfaceFont[aria-expanded=true] svg{transform:rotate(180deg)}
+ #fontList:not([hidden]){
+  position:relative;display:grid;gap:4px;max-height:min(190px,32vh);overflow-y:auto;overscroll-behavior:contain;
+  padding:4px;border:1px solid var(--line);border-radius:calc(var(--corner) + 4px)
  }
- #fontSheet::backdrop{background:#071b4355;backdrop-filter:blur(5px)}
- #fontSheet header{position:sticky;top:0;padding:12px 0;background:var(--panel);z-index:1;font-size:var(--heading)}
- #fontSheet header button{border:0;border-radius:50%;background:var(--quiet);color:var(--ink);font-size:22px;width:38px;height:38px;cursor:pointer}
- #fontList{display:grid;gap:6px}
  #fontList button{
-  display:flex;align-items:center;text-align:left;gap:12px;padding:10px;border:1px solid transparent;
+  display:flex;align-items:center;text-align:left;gap:9px;padding:6px;border:1px solid transparent;
   background:var(--quiet);color:var(--ink);border-radius:var(--corner);cursor:pointer;font-size:var(--body)
  }
- #fontList i{font-style:normal;font-weight:600;font-size:21px;color:var(--green);background:var(--panel);border-radius:12px;display:grid;place-items:center;width:42px;height:42px}
+ #fontList i{font-style:normal;font-weight:600;font-size:21px;color:var(--green);background:var(--panel);border-radius:12px;display:grid;place-items:center;width:36px;height:36px;flex-shrink:0}
  #fontList small{display:block;color:var(--sub);font-size:var(--caption)}
  #fontList [aria-pressed=true]{border-color:var(--primary);background:var(--pale)}
  #fontList [aria-pressed=true]::after{content:'✓';margin-left:auto;border-radius:50%;background:var(--primary);color:white;width:24px;line-height:24px;text-align:center}
