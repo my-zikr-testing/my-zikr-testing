@@ -16,7 +16,7 @@
   const keyboardVisible=!!(viewport&&window.innerHeight-viewport.height>120);
   document.body.classList.toggle('support-keyboard-open',editing&&keyboardVisible);
   if(editing&&keyboardVisible){
-   requestAnimationFrame(()=>active.scrollIntoView({block:'nearest',behavior:'smooth'}));
+   requestAnimationFrame(()=>active.scrollIntoView({block:'nearest',behavior:preferredScroll()}));
   }
  };
  form.addEventListener('focusin',()=>{clearTimeout(blurTimer);setTimeout(setKeyboardState,80)});

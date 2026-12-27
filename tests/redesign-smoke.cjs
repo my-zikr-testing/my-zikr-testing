@@ -110,8 +110,8 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
   await visible('#'+id+'[open]>.mzpSettingsBody');await noOverflow();
   await visible('#page-settings h2');
   if(id==='appearanceSettings'){
-   assert.equal(await page.locator('#palette button').count(),6);
-   await click('#palette button:nth-of-type(3)');
+   assert.equal(await page.locator('#palette button').count(),8);
+   await click('#palette button:nth-of-type(2)');
    assert.equal(await page.locator('html').getAttribute('data-accent'),'#00796d');
   }
   await click('#'+id+'>summary');
@@ -121,17 +121,32 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  await click('#appearanceSettings>summary');
  const rowSize=()=>find('#appearanceSettings>summary strong').evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
  const normalSize=await rowSize();
- await find('#interfaceFont').selectOption('serif');
- await find('#interfaceSize').selectOption('120');
+ await click('#interfaceFont');
+ await visible('#fontSheet[open]');
+ for(const family of ['inter','nunito','lora','rubik']){
+  assert(await page.evaluate(async family=>(await document.fonts.load('600 16px '+family,'Азкары AZKAR')).length>=2,family),family);
+ }
+ await click('#fontList [value=lora]');
+ assert(!await find('#fontSheet').isVisible());
+ await find('#interfaceSize').press('End');
+ await find('#interfaceDensity').press('End');
+ await find('#interfaceRadius').press('Home');
+ await click('#interfaceMotion');
  await click('#interfaceContrast');
  await page.reload();await nav('settings');
  assert(await page.evaluate(()=>document.documentElement.hasAttribute('data-high-contrast')));
- assert(await find('#appearanceSettings>summary strong').evaluate(el=>getComputedStyle(el).fontFamily.includes('Georgia')));
+ assert(await find('#appearanceSettings>summary strong').evaluate(el=>getComputedStyle(el).fontFamily.toLowerCase().includes('lora')));
  assert(Math.abs(await rowSize()-normalSize*1.2)<0.1);
  await click('#appearanceSettings>summary');
  assert(await find('#interfaceContrast').isChecked());
  await page.setViewportSize({width:320,height:667});await noOverflow();
- await find('#interfaceSize').selectOption('100');
+ assert.equal(await find('#interfaceDensity').inputValue(),'2');
+ assert.equal(await find('#interfaceRadius').inputValue(),'4');
+ assert(await page.evaluate(()=>document.documentElement.hasAttribute('data-static')));
+ await find('#interfaceSize').press('Home');
+ for(let i=0;i<2;i++)await find('#interfaceSize').press('ArrowRight');
+ assert.equal(await find('#interfaceSize').inputValue(),'100');
+ await click('#interfaceMotion');
  await click('#interfaceContrast');
  assert(!await page.evaluate(()=>document.documentElement.hasAttribute('data-high-contrast')));
  await page.setViewportSize({width:390,height:844});

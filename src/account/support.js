@@ -3,7 +3,7 @@ $('supportOpen')?.addEventListener('click',()=>{
  if(!supportForm)return;
  supportForm.hidden=false;supportForm.style.display='grid';
  $('supportOpen').hidden=true;
- document.getElementById('supportCard')?.scrollIntoView({behavior:'smooth',block:'start'});
+ document.getElementById('supportCard')?.scrollIntoView({behavior:preferredScroll(),block:'start'});
 });
 $('supportCancel')?.addEventListener('click',()=>{
  supportForm.reset();supportForm.hidden=true;supportForm.style.display='none';
