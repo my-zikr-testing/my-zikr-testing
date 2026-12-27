@@ -36,7 +36,7 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  assert.equal(await value('#azRead'),'0');
  assert.equal(await value('#page-adhkar h2'),'Азкары');
  assert.equal(await page.locator('#page-adhkar .metrics,#page-adhkar #statsExpandPanel,#page-adhkar .sectionHead button').count(),0);
- assert.equal(await value('#daySettings>summary strong'),'Текущее местоположение');
+ assert.equal(await value('#daySettings>summary strong'),'Местоположение');
  assert.equal(await page.locator('#azHeader nav svg .gold').count(),4);
  const front='#adhkarItems .adhkarItem.is-current';
  assert.equal(await page.locator('.azkarInstallBanner,footer,#dashboard .verse,.readingDeck,.textPager').count(),0);
@@ -117,6 +117,24 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
   await click('#'+id+'>summary');
   assert(!await find('#'+id).evaluate(e=>e.open));
  }
+ assert.equal(await value('#personalCabinetSettings>summary .mzpSettingCopy'),'Личный кабинет');
+ await click('#appearanceSettings>summary');
+ const rowSize=()=>find('#appearanceSettings>summary strong').evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
+ const normalSize=await rowSize();
+ await find('#interfaceFont').selectOption('serif');
+ await find('#interfaceSize').selectOption('120');
+ await click('#interfaceContrast');
+ await page.reload();await nav('settings');
+ assert(await page.evaluate(()=>document.documentElement.hasAttribute('data-high-contrast')));
+ assert(await find('#appearanceSettings>summary strong').evaluate(el=>getComputedStyle(el).fontFamily.includes('Georgia')));
+ assert(Math.abs(await rowSize()-normalSize*1.2)<0.1);
+ await click('#appearanceSettings>summary');
+ assert(await find('#interfaceContrast').isChecked());
+ await page.setViewportSize({width:320,height:667});await noOverflow();
+ await find('#interfaceSize').selectOption('100');
+ await click('#interfaceContrast');
+ assert(!await page.evaluate(()=>document.documentElement.hasAttribute('data-high-contrast')));
+ await page.setViewportSize({width:390,height:844});
  await noOverflow();
  console.log('Classic lists, auto advance, partial counts, round order, filters, custom items and settings OK');
  await page.emulateMedia({reducedMotion:'no-preference'});

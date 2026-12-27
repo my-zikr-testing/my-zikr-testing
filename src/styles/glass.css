@@ -31,10 +31,9 @@
  #azHeader .bottomTabs button.active{
   background:linear-gradient(160deg,#ffffff30,transparent 60%),color-mix(in srgb,var(--green) 17%,var(--panel))!important;
   box-shadow:0 2px 6px #14316b12,inset 0 1px 1px #fff9!important;color:var(--green)!important}
- #page-settings #personalCabinetSettings>summary .mzpSettingIcon,#page-settings #mzpCabinetAvatar{
+ #page-settings #mzpCabinetAvatar{
   background:transparent url(assets/profile-glass.webp) center/contain no-repeat!important;
   color:transparent!important;box-shadow:none!important;border:none!important}
- #personalCabinetSettings>summary .mzpSettingIcon svg{display:none!important}
  #page-namaz .prayerScheduleCard .sectionHead :is(b,.small){color:white!important;text-shadow:0 1px 4px #0e1e37a8}
  #page-namaz #prayerDateLabel{display:inline-flex!important;margin-top:8px!important;color:white!important;background:#10244175!important;border:1px solid #fff5!important}
  #page-namaz #prayerGrid{padding-top:10px!important}
@@ -104,7 +103,6 @@ html[data-accent]{
 @media(max-width:370px){
  #page-dashboard #azCommunity{background-size:auto,auto,540px auto,auto}
  @layer interface{
- #page-settings #personalCabinetSettings>summary .mzpSettingIcon{display:none!important}
   #page-settings #personalCabinetSettings>summary .mzpSettingCopy{max-width:60%}
  }
 }

@@ -1,0 +1,58 @@
+/* Compact grouped lists. Keep expanded sections in the native details flow. */
+@layer interface{
+ #page-settings .settingsGrid>details:not(.mzpPersonalCabinet)>summary{
+  min-height:51px!important;gap:11px!important;padding:10px 14px!important
+ }
+ #page-settings .settingsGrid>details:not(.mzpPersonalCabinet)>summary::before{left:47px!important;right:0!important}
+ #page-settings .settingsGrid>details:not(.mzpPersonalCabinet)>summary .mzpSettingIcon{
+  width:22px!important;height:22px!important;min-height:0!important;flex:0 0 22px!important;background:none!important
+ }
+ #page-settings .settingsGrid>details:not(.mzpPersonalCabinet)>summary .mzpSettingCopy{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important
+ }
+ #page-settings .settingsGrid>details>summary .mzpSettingCopy strong{font-weight:690!important}
+ #page-settings .settingsGrid>details>summary .mzpSettingCopy small{
+  text-align:right!important;max-width:42%;color:var(--sub)!important;font-size:var(--caption)!important
+ }
+ #page-settings .settingsGrid>details>summary .mzpChevron{width:10px!important}
+ #page-settings .settingsGrid :is(#appDataSettings,#supportCard,#installInstructionsSettings)>summary .mzpSettingIcon{color:var(--ink)!important}
+ #page-settings #azkarInstallSettingsHint{display:none!important}
+ #page-settings #textPreferences label>span{font-size:var(--body)!important;font-weight:650!important;line-height:1.35!important}
+ #page-settings #textPreferences select{font-size:16px!important}
+ #page-settings .settingsGrid>details:not(.mzpPersonalCabinet,[open]){border-inline:1px solid var(--line)!important}
+ #page-settings .settingsGrid>details.groupFirst:not([open]){border-top:1px solid var(--line)!important}
+ #page-settings .settingsGrid>details.groupLast:not([open]){border-bottom:1px solid var(--line)!important}
+ #page-settings #personalCabinetSettings>summary{min-height:105px!important}
+ #page-settings #personalCabinetSettings>summary .mzpSettingIcon{
+  display:grid!important;place-items:center;width:50px!important;height:50px!important;flex:0 0 50px!important;
+  border-radius:50%!important;color:white!important;background:linear-gradient(145deg,#8ec7ff,#236be3 75%)!important;
+  box-shadow:inset 0 1px 5px #ffffffac,0 4px 10px #081e5838
+ }
+ #page-settings #personalCabinetSettings>summary .mzpSettingIcon svg{display:block!important;width:30px!important;height:30px!important}
+ #page-settings #personalCabinetSettings>summary .mzpSettingCopy{max-width:57%}
+ #page-settings #textPreferences{display:grid!important;margin-top:16px!important}
+ #page-settings #textPreferences label{
+  display:flex!important;align-items:center;justify-content:space-between;gap:8px;min-height:56px;
+  padding:6px 0;border-top:1px solid var(--line);font-size:var(--body);font-weight:650;color:var(--ink)
+ }
+ #page-settings #textPreferences select{
+  width:auto!important;max-width:64%;min-height:44px;padding:6px 10px!important;
+  background:var(--quiet)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:12px!important
+ }
+ #page-settings #interfaceContrast{
+  appearance:none!important;display:block!important;position:static!important;opacity:1!important;flex:0 0 46px;
+  width:46px!important;height:28px!important;min-height:0!important;padding:3px!important;margin:0!important;cursor:pointer;
+  background:var(--sub)!important;border:0!important;border-radius:20px!important
+ }
+ #page-settings #interfaceContrast:checked{background:var(--primary)!important}
+ #interfaceContrast::before{content:'';display:block;width:22px;height:22px;border-radius:50%;background:white}
+ #interfaceContrast:checked::before{transform:translateX(18px)}
+ html:is([data-font=system],[data-font=serif]) body :not(:lang(ar),svg,svg *),html:is([data-font=system],[data-font=serif]) body{
+  font-family:var(--interface-font)!important
+ }
+ html[data-high-contrast] :is(button,select,input,summary):focus-visible{outline:3px solid currentColor!important;outline-offset:-3px}
+}
+html[data-font=system]{--interface-font:system-ui,sans-serif}
+html[data-font=serif]{--interface-font:Georgia,'Times New Roman',serif}
+html[data-high-contrast]{--ink:#030d20;--sub:#233650;--line:#778498;--panel:#fff;--bg:#edf1f8;--quiet:#f1f4fa;--muted:var(--sub);--text:var(--ink)}
+html[data-high-contrast][data-theme=dark]{--ink:#fff;--sub:#e9f2ff;--line:#94a9c5;--panel:#07101e;--bg:#000;--quiet:#14243a}

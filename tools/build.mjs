@@ -28,6 +28,9 @@ function assemble(name) {
   }
   if (name.endsWith('.js')) new Script(text, {filename: name});
   if (/<\/script\b|<\/style\b/i.test(text)) throw Error('Unexpected closing tag: ' + name);
+  // Scale fixed text sizes without scaling tap targets, icons or layout dimensions.
+  if (name.endsWith('.css')) return text.replace(/(font-size:\s*|--(?:body|heading|caption):)([\d.]+px)/g,
+    '$1calc($2 * var(--text-scale, 1))');
   return text;
 }
 

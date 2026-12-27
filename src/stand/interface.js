@@ -116,7 +116,7 @@ function startStand(){
   button.textContent=db.standReminders?'Выключить напоминания':'Включить напоминания';
   $('reminderStatus').textContent='На стенде напоминания о намазах и азкарах видны только в открытом приложении.';
  }
- button.onclick=()=>{db.standReminders=!db.standReminders;persist(false);update()};
+ button.onclick=()=>{db.standReminders=!db.standReminders;persist(false);update();settingsScreens.refresh()};
  update();
  refreshAdminPanelAccess();
  applyRuntimeAppSettings();
