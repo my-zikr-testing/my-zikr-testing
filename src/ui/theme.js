@@ -29,7 +29,7 @@ function preferredScroll(){
  }
  accent(colors.find(c=>c[1]===saved)||colors[0]);
 
- const font=$('interfaceFont'),sheet=$('fontSheet'),list=$('fontList');
+ const font=$('interfaceFont'),list=$('fontList');
  const fonts={manrope:'Manrope',inter:'Inter',nunito:'Nunito',lora:'Lora',rubik:'Rubik',system:'Системный',serif:'С засечками'};
  function choose(id){
   root.dataset.font=id;
@@ -41,13 +41,29 @@ function preferredScroll(){
   row.type='button';row.value=id;row.dataset.font=id;
   row.innerHTML='<i>Aa</i><span><b></b><small>Азкары на каждый день</small></span>';
   row.querySelector('b').textContent=title;
-  row.onclick=()=>{choose(id);sheet.close();profileStore.setItem(font.id,id)};
+  row.onclick=()=>{choose(id);expand(false);font.focus({preventScroll:true});profileStore.setItem(font.id,id)};
   list.append(row);
  }
  const stored=profileStore.getItem(font.id);
  choose(Object.hasOwn(fonts,stored)?stored:'manrope');
- font.onclick=()=>{sheet.showModal();list.querySelector('[aria-pressed=true]').focus()};
- sheet.onclick=e=>{if(e.target===sheet)sheet.close()};
+ function expand(open){
+  font.setAttribute('aria-expanded',String(open));
+  list.hidden=!open;
+  if(open){
+   const selected=list.querySelector('[aria-pressed=true]');
+   list.scrollTop=selected.offsetTop-(list.clientHeight-selected.offsetHeight)/2;
+  }
+ }
+ font.onclick=()=>expand(list.hidden);
+ font.closest('.lookCard').addEventListener('keydown',event=>{
+  if(event.key!=='Escape'||list.hidden)return;
+  event.stopPropagation();
+  expand(false);
+  font.focus({preventScroll:true});
+ });
+ $('appearanceSettings').addEventListener('toggle',event=>{
+  if(!event.target.open)expand(false);
+ });
 
  function update(input){
   if(input.type==='range'){

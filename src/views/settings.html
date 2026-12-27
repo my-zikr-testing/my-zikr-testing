@@ -35,7 +35,8 @@
   <div id="palette" role="group" aria-labelledby="paletteTitle"></div>
  </div>
  <div class="lookCard">
-  <div class="lookLine"><strong>Текст</strong><button id="interfaceFont" type="button" aria-haspopup="dialog" aria-controls="fontSheet"><span></span><svg viewBox="0 0 24 24"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg></button></div>
+  <div class="lookLine"><strong>Текст</strong><button id="interfaceFont" type="button" aria-expanded="false" aria-controls="fontList"><span></span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  <div id="fontList" role="group" aria-label="Шрифт" hidden></div>
   <div class="typeSample"><div lang="ar" dir="rtl">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div><span>Пречист Аллах и хвала Ему.</span></div>
   <div class="sizeLine"><small aria-hidden="true">A</small><input type="range" min="90" max="120" step="5" value="100" id="interfaceSize" aria-label="Размер шрифта"><b aria-hidden="true">A</b></div>
  </div>
@@ -49,10 +50,6 @@
   <label class="lookLine"><span>Плавные анимации</span><input id="interfaceMotion" type="checkbox" role="switch" checked></label>
   <label class="lookLine"><span>Повышенный контраст</span><input id="interfaceContrast" type="checkbox" role="switch"></label>
  </div>
- <dialog id="fontSheet" aria-labelledby="fontTitle">
-  <header><strong id="fontTitle">Шрифт</strong><form method="dialog"><button aria-label="Закрыть">×</button></form></header>
-  <div id="fontList"></div>
- </dialog>
 </div></details><details class="card mzpSettingsItem" id="feedbackSettings"><summary><span class="mzpSettingIcon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg></span><span class="mzpSettingCopy"><strong>Звук и вибрация</strong></span><span class="mzpChevron" aria-hidden="true">›</span></summary><div class="mzpSettingsBody mzpSoundBody">
 <p class="small mzpSoundIntro">Мягкая обратная связь при нажатиях, этапах зикра и завершении азкаров.</p>
 <div class="mzpCategories mzpSoundChoices">
