@@ -5,12 +5,13 @@ function setAdhkarCount(id,value){let k=communityDateKey(),items=BUILTIN_ADHKAR[
 function changeAdhkar(id,delta){let items=BUILTIN_ADHKAR[activeAdhkarTab]||[],item=items.find(x=>x.id===id);if(!item||Number(delta)<=0)return;let wasComplete=getAdhkarCount(item)>=item.target;setAdhkarCount(id,Math.min(item.target,getAdhkarCount(item)+Number(delta)));if(!wasComplete&&getAdhkarCount(item)>=item.target){let next=items.find(x=>getAdhkarCount(x)<x.target);if(next)scrollReadingItemIntoView(document.getElementById('adhkar-'+next.id))}}
 function markAdhkar(id,checked){let items=BUILTIN_ADHKAR[activeAdhkarTab]||[],item=items.find(x=>x.id===id);if(!item)return;setAdhkarCount(id,checked?item.target:0);if(checked){let next=items.find(x=>x.id!==id&&getAdhkarCount(x)<x.target);if(next)scrollReadingItemIntoView(document.getElementById('adhkar-'+next.id))}}
 function setAdhkarTab(tab){activeAdhkarTab=tab;renderAdhkar()}
+function customAdhkarHeading(){return '<h3 style="margin:18px 0 8px">Добавленные тобой азкары</h3>'}
 function adhkarCard(x){
  const {custom,target,count,current}=x,complete=count>=target;
  const quranText=custom?null:azkarThreeSuraText(x);
- const pill=custom?'Личный':target>1?'× '+target:'Не прочитано';
+ const pill=custom||target>1?count+' / '+target:'Не прочитано';
  const action=complete?'disabled aria-disabled="true"':(custom?'data-custom':'data-adhkar')+'="'+esc(x.id)+'"';
- const article=custom?'<article class="adhkarItem personal">':`<article id="adhkar-${esc(x.id)}" class="adhkarItem ${complete?'done':''} ${current?'is-current':''}">`;
+ const article=custom?'<article class="adhkarItem">':`<article id="adhkar-${esc(x.id)}" class="adhkarItem ${complete?'done':''} ${current?'is-current':''}">`;
  return article+`<div class="row"><b class="name">${esc(x.title)}</b>${!custom&&complete?'':`<span class="pill">${pill}</span>`}</div>`+
   (custom&&!x.arabic?'':`<div class="arabic${quranText!==null?' quran-three-suras':''}" dir="rtl" lang="ar">${esc(quranText??x.arabic)}</div>`)+
   (custom?'':`<div class="adhkarTranslit">${esc(x.translit)}</div>`)+
@@ -34,13 +35,15 @@ function renderAdhkar(key=communityDateKey()){
   });
   $('morningTab').classList.toggle('active',activeAdhkarTab==='morning');$('eveningTab').classList.toggle('active',activeAdhkarTab==='evening');
   for(const tab of ['morning','evening'])$(tab+'Tab').setAttribute('aria-pressed',String(tab===activeAdhkarTab));
+  $('adhkarHeading').textContent=activeAdhkarTab==='morning'?'Утренние азкары':'Вечерние азкары';
   $('adhkarProgress').textContent=`${done} / ${items.length} прочитано`;$('adhkarBar').style.width=(items.length?done/items.length*100:0)+'%';
   const custom=Array.isArray(db.items)?db.items.filter(x=>x&&x.group===activeAdhkarTab):[];
+  if(custom.length)rows.push({draw:customAdhkarHeading});
   for(const item of custom){
    const {id,name,arabic,translation,target}=item;
    rows.push({draw:adhkarCard,id,title:name,arabic,translation,target:Number(target)||99,count:getCount(item,key),custom:true});
   }
-  readingDeck.render($('adhkarItems'),rows,key+':'+activeAdhkarTab);
+  renderCards($('adhkarItems'),rows);
  }catch(error){
   console.error('Azkar rendering failed:',error);
   const target=$('adhkarItems');
