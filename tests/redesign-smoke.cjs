@@ -49,6 +49,19 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
   })),selector+' should share the parent surface');
  };
  const noOverflow=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ // Keep the initial frame for a layout comparison before the loader is released.
+ await page.route(origin,route=>route.fulfill({contentType:'text/html',body:html.replace(
+  'fallback=setTimeout(revealStartup,120);','window.finishLoading=revealStartup;').replace(
+  'requestAnimationFrame(revealStartup);','')}));
+ await page.goto(origin);
+ const layout=()=>page.locator('#schedule,.tile,#azCommunity,.bottomTabs button').evaluateAll(nodes=>
+  nodes.map(el=>[el.offsetTop,el.offsetLeft,el.offsetWidth,el.offsetHeight]));
+ const skeleton=await layout();
+ assert.equal(await find('#schedule').evaluate(el=>getComputedStyle(el,'::after').visibility),'visible');
+ assert.equal(await find('#schedule').evaluate(el=>getComputedStyle(el).visibility),'hidden');
+ await page.evaluate(()=>window.finishLoading());
+ assert.deepEqual(await layout(),skeleton);
+ await page.unroute(origin);
  // Each day starts on the first unread card. Browsing alone must never add an event.
  await page.goto(origin+'?azkar=morning');
  assert.equal(await value('#azRead'),'0');
@@ -288,7 +301,12 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
     &&el.offsetHeight+document.querySelector('#azCommunity').offsetHeight<innerHeight-document.querySelector('.bottomTabs').offsetHeight;
  }));
  assert.equal(await value('#myAzkarToday'),'Сегодня: 1');
+ await click('[data-metric="azkar_repeats"]');
+ assert.equal(await value('#communityWeek output b'),'1');
  await click('.weekBars button');
+ await click('[data-metric="participants"]');
+ assert.equal(await value('#communityWeek output b'),'0');
+ assert.equal(await page.locator('.weekFilters [aria-pressed=true]').count(),1);
  assert.equal(await find('.weekBars button').getAttribute('aria-pressed'),'true');
  assert.equal(await value('#myAzkarTotal'),'1');
  assert.equal(await value('#globalAzkarTotal'),'1');

@@ -150,19 +150,32 @@ function checkStandReminders(){
 
 function showCommunityWeek(){
  const chart=$('communityWeek'),week=stand.week();
- const peak=Math.max(1,...week.map(d=>d.zikr_repeats+d.azkar_repeats));
  const bars=chart.querySelector('.weekBars'),output=chart.querySelector('output');
- bars.replaceChildren();
- for(const d of week){
-  const b=document.createElement('button'),total=d.zikr_repeats+d.azkar_repeats;
-  b.type='button';b.setAttribute('aria-label',d.day+' · '+total);
-  b.innerHTML='<i></i><span>'+d.day.slice(-2)+'</span>';
-  b.firstChild.style.height=Math.round(40*total/peak)+4+'px';
-  b.onclick=()=>{
-   for(const node of bars.children)node.setAttribute('aria-pressed',String(node===b));
-   output.textContent=d.day.slice(5).split('-').reverse().join('.')+' · '+d.zikr_repeats+' '+azkarTranslate('Зикров')+' · '+d.azkar_repeats+' '+azkarTranslate('Азкаров')+' · '+d.participants+' '+azkarTranslate('Участников');
-  };
-  bars.append(b);
+ const filters=chart.querySelectorAll('[data-metric]');
+ let selected=week.length-1;
+ function draw(filter){
+  const key=filter.dataset.metric;
+  const peak=Math.max(1,...week.map(day=>day[key]));
+  for(const option of filters)option.setAttribute('aria-pressed',String(option===filter));
+  function select(index){
+   selected=index;
+   for(const button of bars.children)button.setAttribute('aria-pressed',String(button===bars.children[index]));
+   const day=week[index],number=document.createElement('b');
+   number.textContent=statsFmt(day[key]);
+   output.replaceChildren(day.day.slice(5).split('-').reverse().join('.')+' · ',number);
+  }
+  bars.replaceChildren();
+  week.forEach((day,index)=>{
+   const button=document.createElement('button');
+   button.type='button';
+   button.setAttribute('aria-label',day.day+' · '+filter.textContent+' '+statsFmt(day[key]));
+   button.innerHTML='<i></i><span>'+day.day.slice(-2)+'</span>';
+   button.firstChild.style.height=(day[key]?Math.max(5,Math.round(52*day[key]/peak)):2)+'px';
+   button.onclick=()=>select(index);
+   bars.append(button);
+  });
+  select(selected);
  }
- bars.lastChild.click();
+ for(const filter of filters)filter.onclick=()=>draw(filter);
+ draw(chart.querySelector('[data-metric][aria-pressed=true]'));
 }

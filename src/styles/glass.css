@@ -112,3 +112,25 @@ html[data-accent]{
   #page-settings #personalCabinetSettings>summary .mzpSettingCopy{max-width:60%}
  }
 }
+
+/* Daily summary and weekly detail */
+#page-dashboard #azCommunity #statsExpandButton{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+#statsExpandButton[aria-expanded=true] svg{transform:rotate(180deg)}
+#page-dashboard #communityWeek{padding:16px var(--inset)}
+.weekHeading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px}
+#communityWeek output{margin:0;font-variant-numeric:tabular-nums;font-size:14px}
+#communityWeek output b{display:inline-block;color:var(--ink);font-size:20px}
+.weekFilters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:3px;margin:12px 0;background:var(--quiet);border-radius:15px}
+#communityWeek .weekFilters button{min-height:40px;padding:3px;border:0;border-radius:12px;font-size:13px;font-weight:700;color:var(--sub);background:none;overflow-wrap:anywhere;cursor:pointer}
+#communityWeek .weekFilters button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 2px 5px #07193219}
+#communityWeek .weekBars{min-height:88px;align-items:stretch}
+#communityWeek .weekBars button{align-items:center;border-radius:12px}
+#communityWeek .weekBars button[aria-pressed=true]{background:color-mix(in srgb,var(--green) 10%,transparent);font-weight:800}
+#communityWeek .weekBars i{max-width:18px}
+#page-dashboard .statsExpandSection svg{color:var(--green)}
+#page-dashboard .statsVisualGroup:last-of-type .statsExpandGauge i{background:var(--primary)}
+@media(prefers-reduced-motion:no-preference){
+ #communityWeek output b{animation:weekValue .22s ease-out}
+ #statsExpandButton svg{transition:transform .2s ease}
+}
+@keyframes weekValue{from{opacity:.35;transform:translateY(.35em)}}

@@ -30,7 +30,7 @@
     </div>
  </div>
  <div id="azCommunity" class="surface">
-  <button id="statsExpandButton" aria-controls="statsExpandPanel" aria-expanded="false" aria-label="Показать статистику"><i data-icon="stats"></i></button>
+  <button id="statsExpandButton" aria-controls="statsExpandPanel" aria-expanded="false" aria-label="Показать статистику"><i data-icon="down"></i></button>
   <h3>Общая статистика<small>Тестовые профили в этом браузере</small></h3>
   <div class="azFigures">
    <div><b id="azZikr">—</b><span>Зикров сегодня</span></div>
@@ -39,7 +39,13 @@
   </div>
  </div>
 <div class="statsExpandPanel" id="statsExpandPanel" aria-hidden="true"><div class="statsExpandClip">
-<section id="communityWeek"><strong>Активность за неделю</strong><output aria-live="polite"></output><div class="weekBars"></div></section>
+<section id="communityWeek"><div class="weekHeading"><strong>Активность за неделю</strong><output aria-live="polite"></output></div>
+ <div class="weekFilters" role="group" aria-label="Показатель">
+  <button data-metric="zikr_repeats" aria-pressed="true">Зикров</button>
+  <button data-metric="azkar_repeats" aria-pressed="false">Азкаров</button>
+  <button data-metric="participants" aria-pressed="false">Участников</button>
+ </div>
+ <div class="weekBars"></div></section>
 <section class="statsExpandCard" aria-labelledby="totalHeading">
  <h3 id="totalHeading">За всё время</h3>
  <section class="statsVisualGroup"><h4 class="statsExpandSection"><i data-icon="people"></i>Все пользователи</h4>
