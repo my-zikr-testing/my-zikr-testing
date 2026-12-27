@@ -2449,7 +2449,8 @@ body.adminFullscreenOpen .bottom{display:none!important}
   <div id="palette" role="group" aria-labelledby="paletteTitle"></div>
  </div>
  <div class="lookCard">
-  <div class="lookLine"><strong>Текст</strong><button id="interfaceFont" type="button" aria-haspopup="dialog" aria-controls="fontSheet"><span></span><svg viewBox="0 0 24 24"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg></button></div>
+  <div class="lookLine"><strong>Текст</strong><button id="interfaceFont" type="button" aria-expanded="false" aria-controls="fontList"><span></span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  <div id="fontList" role="group" aria-label="Шрифт" hidden></div>
   <div class="typeSample"><div lang="ar" dir="rtl">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div><span>Пречист Аллах и хвала Ему.</span></div>
   <div class="sizeLine"><small aria-hidden="true">A</small><input type="range" min="90" max="120" step="5" value="100" id="interfaceSize" aria-label="Размер шрифта"><b aria-hidden="true">A</b></div>
  </div>
@@ -2463,10 +2464,6 @@ body.adminFullscreenOpen .bottom{display:none!important}
   <label class="lookLine"><span>Плавные анимации</span><input id="interfaceMotion" type="checkbox" role="switch" checked></label>
   <label class="lookLine"><span>Повышенный контраст</span><input id="interfaceContrast" type="checkbox" role="switch"></label>
  </div>
- <dialog id="fontSheet" aria-labelledby="fontTitle">
-  <header><strong id="fontTitle">Шрифт</strong><form method="dialog"><button aria-label="Закрыть">×</button></form></header>
-  <div id="fontList"></div>
- </dialog>
 </div></details><details class="card mzpSettingsItem" id="feedbackSettings"><summary><span class="mzpSettingIcon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg></span><span class="mzpSettingCopy"><strong>Звук и вибрация</strong></span><span class="mzpChevron" aria-hidden="true">›</span></summary><div class="mzpSettingsBody mzpSoundBody">
 <p class="small mzpSoundIntro">Мягкая обратная связь при нажатиях, этапах зикра и завершении азкаров.</p>
 <div class="mzpCategories mzpSoundChoices">
@@ -2618,7 +2615,7 @@ body.adminFullscreenOpen .bottom{display:none!important}
 </script>
 <script>
 'use strict';
-const APP_VERSION='1.2.142';
+const APP_VERSION='1.2.143';
 const $=id=>document.getElementById(id);
 document.querySelector('script[src]')?.addEventListener('load',()=>window.dispatchEvent(new Event('mzp-supabase-ready')),{once:true});
 $('morningTab').addEventListener('click',()=>setAdhkarTab('morning'));
@@ -4415,8 +4412,9 @@ function adhkarCard(x){
  const article=custom?'<article class="adhkarItem">':`<article id="adhkar-${esc(x.id)}" class="adhkarItem ${complete?'done':''} ${current?'is-current':''}">`;
  return article+`<div class="row"><b class="name">${esc(x.title)}</b>${!custom&&complete?'':`<span class="pill">${pill}</span>`}</div>`+
   (custom&&!x.arabic?'':`<div class="arabic${quranText!==null?' quran-three-suras':''}" dir="rtl" lang="ar">${esc(quranText??x.arabic)}</div>`)+
+  (custom?'':`<div class="adhkarTranslit">${esc(x.translit)}</div>`)+
   (custom&&!x.translation?'':`<div class="adhkarTranslation">${esc(x.translation)}</div>`)+
-  (custom?'':`<div class="adhkarTranslit">${esc(x.translit)}</div><div class="adhkarSource">Источник: ${esc(x.source)}</div>`)+
+  (custom?'':`<div class="adhkarSource">Источник: ${esc(x.source)}</div>`)+
   `<div class="adhkarControls">${(custom||target>1)&&!complete?`<b class="count grow" style="font-size:24px">${count} / ${target}</b>`:''}<button class="btn ${complete?'adhkarDone':'adhkarRepeat'}" ${action} aria-label="${complete?'Прочитано':'Отметить прочтение'}">Прочитано</button></div></article>`;
 }
 let renderingAdhkar=false;
@@ -5042,7 +5040,7 @@ function preferredScroll(){
  }
  accent(colors.find(c=>c[1]===saved)||colors[0]);
 
- const font=$('interfaceFont'),sheet=$('fontSheet'),list=$('fontList');
+ const font=$('interfaceFont'),list=$('fontList');
  const fonts={manrope:'Manrope',inter:'Inter',nunito:'Nunito',lora:'Lora',rubik:'Rubik',system:'Системный',serif:'С засечками'};
  function choose(id){
   root.dataset.font=id;
@@ -5054,13 +5052,29 @@ function preferredScroll(){
   row.type='button';row.value=id;row.dataset.font=id;
   row.innerHTML='<i>Aa</i><span><b></b><small>Азкары на каждый день</small></span>';
   row.querySelector('b').textContent=title;
-  row.onclick=()=>{choose(id);sheet.close();profileStore.setItem(font.id,id)};
+  row.onclick=()=>{choose(id);expand(false);font.focus({preventScroll:true});profileStore.setItem(font.id,id)};
   list.append(row);
  }
  const stored=profileStore.getItem(font.id);
  choose(Object.hasOwn(fonts,stored)?stored:'manrope');
- font.onclick=()=>{sheet.showModal();list.querySelector('[aria-pressed=true]').focus()};
- sheet.onclick=e=>{if(e.target===sheet)sheet.close()};
+ function expand(open){
+  font.setAttribute('aria-expanded',String(open));
+  list.hidden=!open;
+  if(open){
+   const selected=list.querySelector('[aria-pressed=true]');
+   list.scrollTop=selected.offsetTop-(list.clientHeight-selected.offsetHeight)/2;
+  }
+ }
+ font.onclick=()=>expand(list.hidden);
+ font.closest('.lookCard').addEventListener('keydown',event=>{
+  if(event.key!=='Escape'||list.hidden)return;
+  event.stopPropagation();
+  expand(false);
+  font.focus({preventScroll:true});
+ });
+ $('appearanceSettings').addEventListener('toggle',event=>{
+  if(!event.target.open)expand(false);
+ });
 
  function update(input){
   if(input.type==='range'){
@@ -7344,7 +7358,7 @@ html body main .page .prayerHero{background:linear-gradient(90deg,#112d60e6,#142
 html body main #page-namaz .prayerHero>*{color:white!important}
 html body main .page h2{font-size:calc(23px * var(--text-scale, 1));letter-spacing:-.03em}
 html body main .page .adhkarTranslation{font-size:calc(16px * var(--text-scale, 1));line-height:1.65}
-html body main .page .adhkarTranslit{color:var(--sub);line-height:1.6}
+html body main .page .adhkarTranslit{color:var(--ink);font-weight:750;font-size:var(--body);line-height:1.6}
 html body main .page .arabic{margin:18px 0;line-height:1.93}
 #page-settings .settingsGrid>.mzpSettingsItem>summary{background:var(--panel)!important}
 #page-settings .settingsGrid>.mzpSettingsItem>summary .mzpSettingIcon{background:var(--pale)!important;color:var(--green)!important}
@@ -7814,13 +7828,13 @@ html[data-accent]{
  #page-settings .settingsGrid>details:not(.mzpPersonalCabinet,[open]){border-inline:1px solid var(--line)!important}
  #page-settings .settingsGrid>details.groupFirst:not([open]){border-top:1px solid var(--line)!important}
  #page-settings .settingsGrid>details.groupLast:not([open]){border-bottom:1px solid var(--line)!important}
- #page-settings #personalCabinetSettings>summary{min-height:105px!important}
+ #page-settings #personalCabinetSettings>summary{min-height:calc(var(--row) + 12px)!important;padding:7px 14px!important}
  #page-settings #personalCabinetSettings>summary .mzpSettingIcon{
-  display:grid!important;place-items:center;width:50px!important;height:50px!important;flex:0 0 50px!important;
+  display:grid!important;place-items:center;width:36px!important;height:36px!important;min-height:36px!important;flex:0 0 36px!important;
   border-radius:50%!important;color:white!important;background:linear-gradient(145deg,#8ec7ff,#236be3 75%)!important;
   box-shadow:inset 0 1px 5px #ffffffac,0 4px 10px #081e5838
  }
- #page-settings #personalCabinetSettings>summary .mzpSettingIcon svg{display:block!important;width:30px!important;height:30px!important}
+ #page-settings #personalCabinetSettings>summary .mzpSettingIcon svg{display:block!important;width:23px!important;height:23px!important}
  #page-settings #personalCabinetSettings>summary .mzpSettingCopy{max-width:57%}
  html[data-high-contrast] :is(button,select,input,summary):focus-visible{outline:3px solid currentColor!important;outline-offset:-3px}
 }
@@ -7865,7 +7879,7 @@ html[data-density="2"]{--inset:12px;--space:8px;--row:44px}
   display:grid;gap:8px;min-width:0;padding:12px var(--inset);background:var(--panel);color:var(--ink);
   border-radius:calc(var(--corner) + 8px);border:1px solid var(--line);box-shadow:var(--shadow)
  }
- #appearanceBody .lookLine,#appearanceBody .sizeLine,#fontSheet header{
+ #appearanceBody .lookLine,#appearanceBody .sizeLine{
   display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important
  }
  #appearanceBody .lookCard :is(label,.lookLine,.lookLine span,.lookLine strong){
@@ -7917,19 +7931,17 @@ html[data-density="2"]{--inset:12px;--space:8px;--row:44px}
  #appearanceBody input[role=switch]:checked{background:var(--primary)!important}
  #appearanceBody input[role=switch]::before{content:'';display:block;width:21px;height:21px;border-radius:50%;background:white;transition:transform .18s}
  #appearanceBody input[role=switch]:checked::before{transform:translateX(19px)}
- #fontSheet{
-  width:min(440px,calc(100% - 20px));max-height:85dvh;margin:auto auto max(10px,env(safe-area-inset-bottom));padding:0 16px 16px;
-  color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 55px #081c4940
+ #appearanceBody #interfaceFont[aria-expanded=true]{border-color:var(--primary);background:var(--pale)}
+ #interfaceFont[aria-expanded=true] svg{transform:rotate(180deg)}
+ #fontList:not([hidden]){
+  position:relative;display:grid;gap:4px;max-height:min(190px,32vh);overflow-y:auto;overscroll-behavior:contain;
+  padding:4px;border:1px solid var(--line);border-radius:calc(var(--corner) + 4px)
  }
- #fontSheet::backdrop{background:#071b4355;backdrop-filter:blur(5px)}
- #fontSheet header{position:sticky;top:0;padding:12px 0;background:var(--panel);z-index:1;font-size:var(--heading)}
- #fontSheet header button{border:0;border-radius:50%;background:var(--quiet);color:var(--ink);font-size:calc(22px * var(--text-scale, 1));width:38px;height:38px;cursor:pointer}
- #fontList{display:grid;gap:6px}
  #fontList button{
-  display:flex;align-items:center;text-align:left;gap:12px;padding:10px;border:1px solid transparent;
+  display:flex;align-items:center;text-align:left;gap:9px;padding:6px;border:1px solid transparent;
   background:var(--quiet);color:var(--ink);border-radius:var(--corner);cursor:pointer;font-size:var(--body)
  }
- #fontList i{font-style:normal;font-weight:600;font-size:calc(21px * var(--text-scale, 1));color:var(--green);background:var(--panel);border-radius:12px;display:grid;place-items:center;width:42px;height:42px}
+ #fontList i{font-style:normal;font-weight:600;font-size:calc(21px * var(--text-scale, 1));color:var(--green);background:var(--panel);border-radius:12px;display:grid;place-items:center;width:36px;height:36px;flex-shrink:0}
  #fontList small{display:block;color:var(--sub);font-size:var(--caption)}
  #fontList [aria-pressed=true]{border-color:var(--primary);background:var(--pale)}
  #fontList [aria-pressed=true]::after{content:'✓';margin-left:auto;border-radius:50%;background:var(--primary);color:white;width:24px;line-height:24px;text-align:center}
