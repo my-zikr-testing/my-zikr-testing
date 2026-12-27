@@ -68,8 +68,8 @@ html body main .page :is(.metric,.adhkarTabs,.mzpSettingsBody,.statsVisualGroup,
 html body main .page .prayerHero{background:linear-gradient(90deg,#112d60e6,#142f6155),var(--sunset) center/cover!important;color:white!important;border-radius:20px}
 html body main #page-namaz .prayerHero>*{color:white!important}
 html body main .page h2{font-size:23px;letter-spacing:-.03em}
-html body main .page .adhkarTranslation{font-size:16px;line-height:1.65}
-html body main .page .adhkarTranslit{color:var(--ink);font-weight:750;font-size:var(--body);line-height:1.6}
+html body main .page .adhkarTranslation{font-size:16px;line-height:1.65;font-weight:400}
+html body main .page .adhkarTranslit{color:var(--ink);font-weight:800;font-size:var(--body);line-height:1.6}
 html body main .page .arabic{margin:18px 0;line-height:1.93}
 #page-settings .settingsGrid>.mzpSettingsItem>summary{background:var(--panel)!important}
 #page-settings .settingsGrid>.mzpSettingsItem>summary .mzpSettingIcon{background:var(--pale)!important;color:var(--green)!important}

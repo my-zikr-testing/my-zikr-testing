@@ -64,7 +64,8 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  }
  const checkReadingOrder=async()=>assert(await page.locator('#adhkarItems .adhkarTranslit').evaluateAll(rows=>
   rows.length>0&&rows.every(row=>row.previousElementSibling.matches('.arabic')&&
-   row.nextElementSibling.matches('.adhkarTranslation')&&Number(getComputedStyle(row).fontWeight)>=700)));
+   row.nextElementSibling.matches('.adhkarTranslation')&&getComputedStyle(row).fontWeight==='800'&&
+   getComputedStyle(row.nextElementSibling).fontWeight==='400')));
  await checkReadingOrder();
  await page.locator('#adhkarItems article').last().scrollIntoViewIfNeeded();
  assert.equal(await value('#azRead'),'0');
@@ -130,8 +131,16 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  await click('#appearanceSettings>summary');
  const rowSize=()=>find('#appearanceSettings>summary strong').evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
  const normalSize=await rowSize();
+ assert.equal(await value('#interfaceFont span'),'Inter');
+ const sampleOffset=()=>find('.typeSample').evaluate(el=>el.getBoundingClientRect().top+scrollY);
+ const beforeMenu=await sampleOffset();
  await click('#interfaceFont');
  await visible('#fontList');
+ assert.equal(await sampleOffset(),beforeMenu);
+ assert(await find('#fontList').evaluate(el=>{
+  const menu=el.getBoundingClientRect(),button=document.querySelector('#interfaceFont').getBoundingClientRect();
+  return menu.width<=190&&Math.abs(menu.right-button.right)<2&&menu.top>=0&&menu.bottom<=innerHeight;
+ }));
  assert(await find('#fontList').evaluate(el=>!el.closest('dialog')&&el.clientHeight<innerHeight/3&&el.scrollHeight>el.clientHeight));
  await page.keyboard.press('Escape');
  assert(!await find('#fontList').isVisible());

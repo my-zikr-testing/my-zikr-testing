@@ -30,7 +30,7 @@ function preferredScroll(){
  accent(colors.find(c=>c[1]===saved)||colors[0]);
 
  const font=$('interfaceFont'),list=$('fontList');
- const fonts={manrope:'Manrope',inter:'Inter',nunito:'Nunito',lora:'Lora',rubik:'Rubik',system:'Системный',serif:'С засечками'};
+ const fonts={inter:'Inter',manrope:'Manrope',nunito:'Nunito',lora:'Lora',rubik:'Rubik',system:'Системный',serif:'С засечками'};
  function choose(id){
   root.dataset.font=id;
   font.firstElementChild.textContent=fonts[id];
@@ -39,22 +39,42 @@ function preferredScroll(){
  for(const [id,title] of Object.entries(fonts)){
   const row=document.createElement('button');
   row.type='button';row.value=id;row.dataset.font=id;
-  row.innerHTML='<i>Aa</i><span><b></b><small>Азкары на каждый день</small></span>';
-  row.querySelector('b').textContent=title;
+  row.textContent=title;
   row.onclick=()=>{choose(id);expand(false);font.focus({preventScroll:true});profileStore.setItem(font.id,id)};
   list.append(row);
  }
  const stored=profileStore.getItem(font.id);
- choose(Object.hasOwn(fonts,stored)?stored:'manrope');
+ choose(Object.hasOwn(fonts,stored)?stored:'inter');
+ // The top layer keeps the menu above clipped settings cards without moving them.
+ const popover=typeof list.showPopover==='function';
+ if(popover)list.popover='manual';
+ function position(){
+  const anchor=font.getBoundingClientRect();
+  const below=innerHeight-anchor.bottom-12,above=anchor.top-12;
+  const up=below<196&&above>below;
+  list.style.maxHeight=Math.min(196,innerHeight*.32,Math.max(up?above:below,96))+'px';
+  list.style.left=Math.max(8,anchor.right-list.offsetWidth)+'px';
+  list.style.top=(up?anchor.top-list.offsetHeight-6:anchor.bottom+6)+'px';
+ }
  function expand(open){
   font.setAttribute('aria-expanded',String(open));
+  if(!open&&popover)list.hidePopover();
   list.hidden=!open;
   if(open){
+   if(popover)list.showPopover();
+   position();
    const selected=list.querySelector('[aria-pressed=true]');
    list.scrollTop=selected.offsetTop-(list.clientHeight-selected.offsetHeight)/2;
   }
  }
  font.onclick=()=>expand(list.hidden);
+ function dismiss(event){
+  if(!list.hidden&&!font.contains(event.target)&&!list.contains(event.target))expand(false);
+ }
+ document.addEventListener('click',dismiss);
+ document.addEventListener('focusin',dismiss);
+ window.addEventListener('scroll',()=>{if(!list.hidden)expand(false)},{passive:true});
+ window.addEventListener('resize',()=>{if(!list.hidden)position()});
  font.closest('.lookCard').addEventListener('keydown',event=>{
   if(event.key!=='Escape'||list.hidden)return;
   event.stopPropagation();
