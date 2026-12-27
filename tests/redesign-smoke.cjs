@@ -93,6 +93,11 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
   await page.setViewportSize({width,height:844});
   await verifyList('#adhkarItems .adhkarItem',16);
  }
+ const checkSources=async()=>{
+  const sources=await page.locator('#adhkarItems .adhkarSource').allTextContents();
+  assert(sources.every(text=>!/azkar\.ru/i.test(text)&&text.replace('Источник:','').trim()));
+  assert(sources.includes('Источник: сура Ан-Нас'));
+ };
  const checkReadingOrder=async()=>assert(await page.locator('#adhkarItems .adhkarTranslit').evaluateAll(rows=>
   rows.length>0&&rows.every(row=>row.previousElementSibling.matches('.arabic')&&
    row.nextElementSibling.matches('.adhkarTranslation')&&getComputedStyle(row).fontWeight==='600'&&
@@ -100,7 +105,7 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
    row.getBoundingClientRect().top-row.previousElementSibling.getBoundingClientRect().bottom>=19&&
    row.nextElementSibling.getBoundingClientRect().top-row.getBoundingClientRect().bottom>=15&&
    getComputedStyle(row.nextElementSibling).fontWeight==='400')));
- await checkReadingOrder();
+ await checkReadingOrder();await checkSources();
  await page.locator('#adhkarItems article').last().scrollIntoViewIfNeeded();
  assert.equal(await value('#globalAzkarTotal'),'0');
  await page.emulateMedia({reducedMotion:'reduce'});
@@ -115,7 +120,7 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  assert.equal(await value(front+' .count'),'1 / 10');
  await page.reload();
  assert.equal(await value(front+' .count'),'1 / 10');
- await click('#eveningTab');await visible('#eveningTab.active');await checkReadingOrder();
+ await click('#eveningTab');await visible('#eveningTab.active');await checkReadingOrder();await checkSources();
  assert.equal(await page.locator('#adhkarItems article.done').count(),0);
  await click('#morningTab');
  assert.equal(await value(front+' .count'),'1 / 10');

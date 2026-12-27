@@ -1,7 +1,12 @@
+// Also clean source labels from previously cached catalogs and saved edits.
+function adhkarSource(value){
+ return String(value||'').split('·').map(part=>part.trim())
+  .filter(part=>part&&!/^(?:https?:\/\/)?(?:www\.)?azkar\.ru(?:[/?#].*)?$/i.test(part)).join(' · ');
+}
 const AZKAR_CONTENT_CACHE_KEY='azkar_public_content_v1';
 function mapAzkarContent(rows){
  const next={morning:[],evening:[]};
- (Array.isArray(rows)?rows:[]).filter(x=>x&&x.is_published!==false&&x.content_type==='adhkar'&&['morning','evening'].includes(x.collection)).sort((a,b)=>a.collection.localeCompare(b.collection)||Number(a.sort_order)-Number(b.sort_order)).forEach(x=>next[x.collection].push({id:String(x.slug),title:String(x.title||''),arabic:String(x.arabic||''),translation:String(x.translation||''),translit:String(x.transliteration||''),source:String(x.source||''),target:Math.max(1,Number(x.target)||1)}));
+ (Array.isArray(rows)?rows:[]).filter(x=>x&&x.is_published!==false&&x.content_type==='adhkar'&&['morning','evening'].includes(x.collection)).sort((a,b)=>a.collection.localeCompare(b.collection)||Number(a.sort_order)-Number(b.sort_order)).forEach(x=>next[x.collection].push({id:String(x.slug),title:String(x.title||''),arabic:String(x.arabic||''),translation:String(x.translation||''),translit:String(x.transliteration||''),source:adhkarSource(x.source),target:Math.max(1,Number(x.target)||1)}));
  return next;
 }
 async function loadPublishedAdhkar(){

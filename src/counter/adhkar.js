@@ -16,7 +16,7 @@ function adhkarCard(x){
   (custom&&!x.arabic?'':`<div class="arabic${quranText!==null?' quran-three-suras':''}" dir="rtl" lang="ar">${esc(quranText??x.arabic)}</div>`)+
   (custom?'':`<div class="adhkarTranslit">${esc(x.translit)}</div>`)+
   (custom&&!x.translation?'':`<div class="adhkarTranslation">${esc(x.translation)}</div>`)+
-  (custom?'':`<div class="adhkarSource">Источник: ${esc(x.source)}</div>`)+
+  (custom||!x.source?'':`<div class="adhkarSource">Источник: ${esc(x.source)}</div>`)+
   `<div class="adhkarControls">${(custom||target>1)&&!complete?`<b class="count grow" style="font-size:24px">${count} / ${target}</b>`:''}<button class="btn ${complete?'adhkarDone':'adhkarRepeat'}" ${action} aria-label="${complete?'Прочитано':'Отметить прочтение'}">Прочитано</button></div></article>`;
 }
 let renderingAdhkar=false;

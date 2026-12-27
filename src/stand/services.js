@@ -59,7 +59,8 @@ const stand=(()=>{
  })));
  function catalog(s=read()){
   const bySlug=new Map(baseRows.map(x=>[x.slug,x]));
-  for(const entry of s.edits)bySlug.set(entry.slug,entry);
+  for(const entry of s.edits)bySlug.set(entry.slug,entry.content_type==='adhkar'
+   ?{...entry,source:adhkarSource(entry.source)}:entry);
   return [...bySlug.values()].sort((a,b)=>a.sort_order-b.sort_order);
  }
  function days(n){
