@@ -5,7 +5,7 @@
  .page>h2,.page>.sectionHead>h2,#page-dashboard .heading h2,
  #adminScreenTitle{
   color:var(--ink)!important;font-size:var(--title)!important;letter-spacing:-.035em!important;line-height:1.26!important;font-weight:800!important}
- .page :is(.sectionHead b,.mzpCabinetSectionTitle,.mzpCabinetAchievementsTab summary>span:first-child,.adminChartCard>strong,.adminAnalyticsHeader>strong),dialog h2{
+ .page :is(.sectionHead b,.mzpCabinetSectionTitle,.mzpCabinetAchievementsTab>summary>span:first-child,.adminChartCard>strong,.adminAnalyticsHeader>strong),dialog h2{
   font-size:var(--heading)!important;line-height:1.35!important;font-weight:780!important;letter-spacing:-.025em!important;color:var(--ink)!important}
  .page :is(.small,.mzpDataNote,.mzpSettingCopy small,.mzpCategoryContent small,.adminModuleTile small,.adminChartTitle small,.adminFullscreen .metric span,.statsExpandSection span,.statsExpandNumbers span,.statsExpandNote,.communityTodayLabel,.mzpCabinetLabel,.mzpCabinetIdentity small,.mzpCabinetAchievementsCount,.prayerCardLabel,.statsVisualGroup small),.appModal .small{
   font-size:var(--caption)!important;line-height:1.42!important;font-weight:550!important;letter-spacing:normal!important}

@@ -53,7 +53,7 @@ html body main.shell>#page-settings{max-width:680px;margin-top:18px}
  #page-settings .ornament{position:absolute!important;z-index:-1;right:-58px;top:50%;transform:translateY(-50%);width:218px!important;height:218px!important;opacity:.25;color:white!important;pointer-events:none}
  #personalCabinetSettings[open]>.mzpSettingsBody{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important;padding:0!important;box-shadow:none!important;background:transparent!important}
  .mzpCabinetGroup{padding:18px!important}
- .mzpCabinetAchievementsTab summary{padding:0!important;flex-wrap:wrap!important;gap:6px!important}
+ .mzpCabinetAchievementsTab>summary{padding:0!important;flex-wrap:wrap!important;gap:6px!important}
  .mzpCabinetProfile{padding:18px!important;margin:-18px -18px 16px!important;background:linear-gradient(112deg,var(--pale),var(--panel))!important}
  #page-settings #mzpCabinetAvatar{background:var(--primary)!important;color:white!important}
  .mzpCabinetIdentity small,.mzpCabinetLabel{color:var(--sub)!important}

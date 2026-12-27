@@ -111,10 +111,27 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  await nav('settings');
  for(const id of ['appearanceSettings','daySettings','feedbackSettings','automaticRemindersSettings','appDataSettings','installInstructionsSettings']){
   await click('#'+id+'>summary');
-  if(id==='installInstructionsSettings')await click('#azkarInstallGuide');
+  if(id==='installInstructionsSettings'){
+   for(const [button,steps,other] of [['guideAndroid','androidSteps','iosSteps'],['guideIOS','iosSteps','androidSteps']]){
+    await click('#'+button);
+    await visible('#'+steps);
+    assert.equal(await page.locator('#'+steps+' li').count(),4);
+    assert(!await find('#'+other).isVisible());
+    assert.equal(await find('#'+button).getAttribute('aria-pressed'),'true');
+   }
+   await page.evaluate(()=>{
+    window.__azkarEarlyInstallPrompt={prompt:async()=>{window.promptRequested=true},userChoice:Promise.resolve({outcome:'dismissed'})};
+    window.__azkarRefreshInstallUI();
+   });
+   assert(!await find('#azkarInstallAction').isVisible());
+   await click('#guideAndroid');await click('#azkarInstallAction');
+   assert(await page.evaluate(()=>window.promptRequested));
+   assert(!await find('#azkarInstallAction').isVisible());
+   await visible('#androidSteps');
+  }
   await visible('#'+id+'[open]>.mzpSettingsBody');await noOverflow();
   await visible('#page-settings h2');
-  for(const panel of await page.locator('#'+id+' :is(.installPlatformHead,.lookCard,.mzpPushPanel,.mzpSoundVolumeCard,.mzpDataPanel,.mzpSoundChoice)').all()){
+  for(const panel of await page.locator('#'+id+' :is(.lookCard,.mzpPushPanel,.mzpSoundVolumeCard,.mzpDataPanel,.mzpSoundChoice)').all()){
    assert(await panel.evaluate(el=>{
     const style=getComputedStyle(el);
     return style.boxShadow==='none'&&style.borderLeftWidth==='0px'&&style.borderRadius==='0px';
@@ -305,6 +322,15 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  assert(await hasPhoto('#personalCabinetSettings>summary'));
  await click('#personalCabinetSettings>summary');
  assert(await hasPhoto('#personalCabinetSettings>summary'));
+ assert(!await find('#mzpCabinetPeriods').isVisible());
+ assert(!await find('.standProfiles form').isVisible());
+ assert(await find('#personalCabinetSettings').evaluate(e=>e.offsetHeight<500));
+ await click('.mzpCabinetAchievementsTab>summary');
+ assert.equal(await page.locator('#mzpCabinetAchievements details').count(),4);
+ assert.equal(await page.locator('.awardRow').count(),23);
+ await click('#mzpCabinetAchievements summary');await visible('.awardRow');await noOverflow();
+ await click('.mzpCabinetAchievementsTab>summary');
+ await click('.periodDetails>summary');
  for(const n of [7,30,90,365]){
   await click('#mzpCabinetPeriods [data-days="'+n+'"]');
   assert.equal(await value('#mzpCabinetPeriodZikr'),'1');
@@ -316,6 +342,7 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  const accountTitle=()=>value('#personalCabinetSettings>summary strong');
  assert(!await find(nickname).isVisible());
  assert.equal(await page.locator('#personalCabinetSettings .profileList').count(),0);
+ await click('.mzpCabinetProfile');
  await click('.profileModes button:last-child');
  await find(nickname).fill('Тест');
  await find(mail).fill('test@example.com');
