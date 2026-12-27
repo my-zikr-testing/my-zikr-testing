@@ -66,7 +66,7 @@ html body main .page :is(.metric,.adhkarTabs,.mzpSettingsBody,.adminModuleButton
  background:var(--quiet)!important;color:var(--ink)!important;border-color:var(--line)!important}
 html body main .page h2{font-size:23px;letter-spacing:-.03em}
 html body main .page .adhkarTranslation{font-size:16px;line-height:1.65;font-weight:400}
-html body main .page .adhkarTranslit{color:var(--ink);font-weight:800;font-size:calc(var(--body) * .94);line-height:1.7}
+html body main .page .adhkarTranslit{color:var(--ink);font-weight:500;font-size:calc(var(--body) * .94);line-height:1.7}
 html body main .page .arabic{margin:18px 0;line-height:1.93}
 #page-settings .settingsGrid>.mzpSettingsItem>summary{background:var(--panel)!important}
 #page-settings .settingsGrid>.mzpSettingsItem>summary .mzpSettingIcon{background:var(--pale)!important;color:var(--green)!important}

@@ -2664,7 +2664,7 @@ html body main .page :is(.metric,.adhkarTabs,.mzpSettingsBody,.adminModuleButton
  background:var(--quiet)!important;color:var(--ink)!important;border-color:var(--line)!important}
 html body main .page h2{font-size:calc(23px * var(--text-scale, 1));letter-spacing:-.03em}
 html body main .page .adhkarTranslation{font-size:calc(16px * var(--text-scale, 1));line-height:1.65;font-weight:400}
-html body main .page .adhkarTranslit{color:var(--ink);font-weight:800;font-size:calc(var(--body) * .94);line-height:1.7}
+html body main .page .adhkarTranslit{color:var(--ink);font-weight:500;font-size:calc(var(--body) * .94);line-height:1.7}
 html body main .page .arabic{margin:18px 0;line-height:1.93}
 #page-settings .settingsGrid>.mzpSettingsItem>summary{background:var(--panel)!important}
 #page-settings .settingsGrid>.mzpSettingsItem>summary .mzpSettingIcon{background:var(--pale)!important;color:var(--green)!important}
@@ -3069,7 +3069,9 @@ html[data-theme=dark] #page-dashboard #azCommunity{--totals-bg:#172b48;--totals-
  #adhkarItems .adhkarItem,#zikrList .zikrCard{margin-block:0 12px!important;padding:16px!important}
  .adhkarItem>:is(.row,.arabic,.adhkarTranslit,.adhkarTranslation,.adhkarSource,.adhkarControls){margin-block:0!important}
  #adhkarItems .adhkarItem>:not(:first-child){margin-top:8px!important}
- #adhkarItems .adhkarItem>.adhkarControls{margin-top:12px!important}
+ #adhkarItems .adhkarItem>.adhkarTranslit{margin-top:20px!important}
+ #adhkarItems .adhkarItem>.adhkarTranslation{margin-top:16px!important}
+ #adhkarItems .adhkarItem>:is(.adhkarSource,.adhkarControls){margin-top:12px!important}
  .adhkarItem>.adhkarTranslit:empty,.adhkarItem>.adhkarTranslation:empty{display:none!important}
 }
 @keyframes photoDrift{to{transform:scale(1.05) translateX(-.8%)}}
@@ -3802,7 +3804,7 @@ html[data-density="2"]{--inset:12px;--space:8px;--row:44px}
 </script>
 <script>
 'use strict';
-const APP_VERSION='1.2.154';
+const APP_VERSION='1.2.155';
 const $=id=>document.getElementById(id);
 document.querySelector('script[src]')?.addEventListener('load',()=>window.dispatchEvent(new Event('mzp-supabase-ready')),{once:true});
 $('morningTab').addEventListener('click',()=>setAdhkarTab('morning'));

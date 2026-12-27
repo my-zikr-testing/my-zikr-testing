@@ -95,7 +95,9 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  }
  const checkReadingOrder=async()=>assert(await page.locator('#adhkarItems .adhkarTranslit').evaluateAll(rows=>
   rows.length>0&&rows.every(row=>row.previousElementSibling.matches('.arabic')&&
-   row.nextElementSibling.matches('.adhkarTranslation')&&getComputedStyle(row).fontWeight==='800'&&
+   row.nextElementSibling.matches('.adhkarTranslation')&&getComputedStyle(row).fontWeight==='500'&&
+   row.getBoundingClientRect().top-row.previousElementSibling.getBoundingClientRect().bottom>=19&&
+   row.nextElementSibling.getBoundingClientRect().top-row.getBoundingClientRect().bottom>=15&&
    getComputedStyle(row.nextElementSibling).fontWeight==='400')));
  await checkReadingOrder();
  await page.locator('#adhkarItems article').last().scrollIntoViewIfNeeded();
