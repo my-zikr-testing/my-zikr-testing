@@ -1,0 +1,62 @@
+/* Each passage has its natural height. The page is the only scroll surface. */
+#page-adhkar,#page-home{overflow-anchor:none;overflow-x:clip;overflow-clip-margin:12px}
+.deckProgress{color:var(--sub);font-size:13px}
+.deckProgress .bar{flex-basis:100%;height:4px;margin:0}
+#page-adhkar .deckProgress{display:grid;min-width:0;gap:4px;text-align:right}
+.deckToolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+#page-adhkar .deckToolbar .adhkarTabs{flex:1;margin:0;gap:3px;padding:3px;border-radius:16px}
+#page-adhkar .deckToolbar .adhkarTabs button{padding:9px 5px;min-height:40px;font-size:14px}
+.deckToolbar .deckNav{gap:2px;margin:0}
+.deckToolbar .deckNav button{padding:0 10px}
+.deckToolbar .deckNav label{padding:0 5px;gap:5px}
+@media(max-width:365px){
+ .deckToolbar .deckNav label svg{display:none}
+ .deckToolbar .deckNav button{padding:0 8px}
+}
+.deckNav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;scroll-margin-top:8px}
+.deckNav[hidden],.readingDeck article[hidden],.readingDeck .resumeDeck+.zikrPlus{display:none!important}
+.deckNav :is(button,label){
+ display:flex;align-items:center;justify-content:center;position:relative;gap:8px;cursor:pointer;
+ color:var(--green);background:var(--panel);border:1px solid var(--line);border-radius:24px;
+ margin:0;padding:0 15px;height:44px;font-size:14px;font-weight:750;font-variant-numeric:tabular-nums
+}
+.deckNav label{color:var(--ink);background:transparent;border:none}
+.deckNav svg{width:20px;height:20px}
+.deckNav label svg{width:16px;color:var(--green)}
+.deckNav select{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;font-size:16px}
+.deckNav label:focus-within{outline:2px solid var(--green)}
+.readingDeck{position:relative;isolation:isolate;margin:0 auto 16px}
+.readingDeck.stacked{margin-bottom:34px}
+.readingDeck.stacked::before,.readingDeck.stacked::after{
+ content:"";position:absolute;inset:0;border:1px solid var(--line);pointer-events:none;
+ border-radius:calc(var(--corner,12px) + 8px);transform-origin:center bottom;
+ background:color-mix(in srgb,var(--green) 15%,var(--panel));
+ transform:translateY(calc(18px - 9px * var(--lift,0))) scale(calc(.88 + .06 * var(--lift,0)))
+}
+.readingDeck.stacked::after{
+ background:color-mix(in srgb,var(--green) 7%,var(--panel));
+ transform:translateY(calc(9px - 9px * var(--lift,0))) scale(calc(.94 + .06 * var(--lift,0)))
+}
+.readingDeck article{position:relative;z-index:2;touch-action:pan-y pinch-zoom;overflow-wrap:anywhere;cursor:grab}
+.readingDeck article:active{cursor:grabbing}
+.readingDeck article:is(.leaving,.peeking){user-select:none}
+.readingDeck article:is(.leaving,.peeking){position:absolute;inset:0 0 auto;pointer-events:none}
+.readingDeck article.leaving{z-index:3}
+.readingDeck article.peeking{z-index:1;max-height:100%;overflow:hidden;transform:translateY(calc(9px - 9px * var(--lift))) scale(calc(.94 + .06 * var(--lift)))}
+.readingDeck .resumeDeck{flex:1}
+@layer interface{
+ html[data-density] #page-adhkar #adhkarItems article.adhkarItem,html[data-density] #page-home #zikrList article.zikrCard{margin:0!important}
+ .readingDeck .adhkarControls .btn{flex:1}
+ .readingDeck .adhkarControls .count{flex:none}
+ .readingDeck .adhkarSource{font-size:12px!important;color:var(--sub)!important}
+}
+html body main .page .readingDeck .arabic{font-size:23px;line-height:1.75;margin-block:10px}
+html body main .page .readingDeck .adhkarTranslation{font-size:14px;line-height:1.5}
+html body main .page .readingDeck .adhkarTranslit{line-height:1.55}
+@media(min-width:700px){
+ html body main .page .readingDeck .arabic{font-size:27px}
+ html body main .page .readingDeck .adhkarTranslation{font-size:16px}
+}
+.readingDeck article>.row:first-child{flex-wrap:wrap}
+.readingDeck article>.row:first-child .name{flex:1 1 130px;min-width:0}
+.readingDeck article>.row:first-child .pill{flex:none}

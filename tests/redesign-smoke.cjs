@@ -70,39 +70,70 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  assert.equal(await value('#daySettings>summary strong'),'Местоположение');
  assert.equal(await page.locator('#azHeader nav svg .gold').count(),4);
  const front='#adhkarItems .adhkarItem.is-current';
- assert.equal(await page.locator('.azkarInstallBanner,footer,#dashboard .verse,.readingDeck,.textPager').count(),0);
+ assert.equal(await page.locator('.azkarInstallBanner,footer,#dashboard .verse,.textPager').count(),0);
  assert.equal(await page.locator('[name=azkarLanguage]').count(),2);
- const verifyList=async(selector,n)=>{
+ const verifyDeck=async(selector,n)=>{
   const items=page.locator(selector);
   assert.equal(await items.count(),n);
-  assert(await items.evaluateAll(nodes=>nodes.every((node,i)=>{
+  assert.equal(await page.locator(selector+':visible').count(),1);
+  assert(await page.locator(selector+':visible').evaluate(node=>{
    const bounds=node.getBoundingClientRect();
-   const prev=nodes[i-1]?.getBoundingClientRect();
-   if(!bounds.height||prev&&bounds.top<prev.bottom&&bounds.left<prev.right)return false;
-   return [...node.querySelectorAll('.arabic,.adhkarTranslation,.adhkarTranslit,.desc')].every(el=>{
+   return node.scrollWidth<=node.clientWidth+1&&[...node.querySelectorAll('.arabic,.adhkarTranslation,.adhkarTranslit,.desc,.adhkarSource,button:not([disabled])')].every(el=>{
     const range=document.createRange();
     range.selectNodeContents(el);
-    const text=range.getBoundingClientRect();
-    return text.top>=bounds.top&&text.bottom<=bounds.bottom&&
+    const rect=range.getBoundingClientRect();
+    return rect.height>0&&rect.top>=bounds.top&&rect.bottom<=bounds.bottom&&
      (getComputedStyle(el).overflowY==='visible'||el.scrollHeight<=el.clientHeight+1);
    });
-  })));
+  }));
   await noOverflow();
+ };
+ const swipe=async(selector,dx)=>{
+  const box=await find(selector).boundingBox();
+  const x=box.x+box.width/2,y=box.y+55;
+  await page.mouse.move(x,y);await page.mouse.down();
+  await page.mouse.move(x+dx,y+4,{steps:10});await page.mouse.up();
+  await page.waitForFunction(()=>!document.querySelector('.leaving'));
  };
  for(const width of [320,390,1440,390]){
   await page.setViewportSize({width,height:844});
-  await verifyList('#adhkarItems .adhkarItem',16);
+  await verifyDeck('#adhkarItems .adhkarItem',16);
  }
  const checkReadingOrder=async()=>assert(await page.locator('#adhkarItems .adhkarTranslit').evaluateAll(rows=>
   rows.length>0&&rows.every(row=>row.previousElementSibling.matches('.arabic')&&
    row.nextElementSibling.matches('.adhkarTranslation')&&getComputedStyle(row).fontWeight==='800'&&
    getComputedStyle(row.nextElementSibling).fontWeight==='400')));
  await checkReadingOrder();
- await page.locator('#adhkarItems article').last().scrollIntoViewIfNeeded();
- assert.equal(await value('#globalAzkarTotal'),'0');
+ // Touch capture starts on the Arabic text, then moves to the deck.
+ const touchSession=await context.newCDPSession(page);
+ const touchSwipe=async dx=>{
+  const box=await find('#adhkarItems article:visible .arabic').boundingBox();
+  for(let i=0;i<=8;i++){
+   await touchSession.send('Input.dispatchTouchEvent',{type:i?'touchMove':'touchStart',
+    touchPoints:[{x:box.x+box.width/2+dx*i/8,y:box.y+12}]});
+  }
+  await touchSession.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  await page.waitForFunction(()=>!document.querySelector('.leaving'));
+ };
+ await touchSwipe(-122);
+ assert.equal(await value('#page-adhkar .deckNav span'),'2 / 16');
+ await touchSwipe(122);
+ assert.equal(await value('#page-adhkar .deckNav span'),'1 / 16');
+ assert.equal(await value('#adhkarProgress'),'0 / 16 прочитано');
+ await touchSession.detach();
+ await swipe(front,-138);
+ await visible('#adhkarItems article:nth-child(2)');
+ await swipe('#adhkarItems article:nth-child(2)',138);
+ await visible(front);
+ await swipe(front,14);await visible(front);
  await page.emulateMedia({reducedMotion:'reduce'});
+ for(let i=15;i>=0;i--){
+  await find('#page-adhkar .deckNav select').selectOption(String(i));
+  await verifyDeck('#adhkarItems .adhkarItem',16);
+ }
+ assert.equal(await value('#globalAzkarTotal'),'0');
  await click(front+' [data-adhkar]');
- await visible('#adhkarItems article:first-child.done button:disabled');
+ assert(await find('#adhkarItems article:first-child.done button').isDisabled());
  assert.equal(await value('#adhkarProgress'),'1 / 16 прочитано');
  await page.waitForFunction(()=>{
   const rect=document.querySelector('#adhkarItems article:nth-child(2).is-current')?.getBoundingClientRect();
@@ -114,15 +145,25 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  assert.equal(await value(front+' .count'),'1 / 10');
  await click('#eveningTab');await visible('#eveningTab.active');await checkReadingOrder();
  assert.equal(await page.locator('#adhkarItems article.done').count(),0);
+ await page.setViewportSize({width:320,height:844});
+ for(let i=15;i>=0;i--){
+  await find('#page-adhkar .deckNav select').selectOption(String(i));
+  await verifyDeck('#adhkarItems .adhkarItem',16);
+ }
+ await page.setViewportSize({width:390,height:844});
  await click('#morningTab');
  assert.equal(await value(front+' .count'),'1 / 10');
  await nav('home');
  const z='#zikrList .zikrCard.is-current';
  for(const width of [320,390,1440,390]){
   await page.setViewportSize({width,height:844});
-  await verifyList('#zikrList .zikrCard',6);
+  await verifyDeck('#zikrList .zikrCard',6);
  }
  assert.equal(await page.locator('#zikrList .is-waiting .zikrPlus:disabled').count(),5);
+ await swipe(z,-125);
+ await visible('#zikrList .resumeDeck:visible');
+ await click('#zikrList .resumeDeck:visible');await visible(z);
+ assert.equal(await value(z+' .count'),'0');
  await click(z+' [data-edit]');await find('#editZikrTarget').fill('2');
  await click('#saveEditZikr');await settled(z);
  await click(z+' [data-repeat]');assert.equal(await value(z+' .count'),'1');await settled(z);
@@ -131,13 +172,15 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  assert(await find('#zikrList article:first-child .zikrPlus').isDisabled());
  await nav('dashboard');assert.equal(await value('#globalZikrTotal'),'2');await nav('home');
  await click('#filterTrigger');await click('[data-filter=active]');await visible(z+' [data-repeat]');
- await verifyList('#zikrList .zikrCard',5);
+ await verifyDeck('#zikrList .zikrCard',5);
  await click('#filterTrigger');await click('[data-filter=done]');
- await verifyList('#zikrList .zikrCard.is-done',1);
+ await verifyDeck('#zikrList .zikrCard.is-done',1);
  assert(await find('#zikrList .zikrPlus').isDisabled());
  await click('#addBtn');await find('#fName').fill('Личный азкар');
  await find('#fGroup').selectOption('morning');await find('#fTarget').fill('1');
- await click('#saveZikr');await nav('adhkar');await click('#adhkarItems [data-custom]');
+ await click('#saveZikr');await nav('adhkar');
+ await find('#page-adhkar .deckNav select').selectOption('16');
+ await click('#adhkarItems [data-custom]');
  assert(await find('#adhkarItems article:last-child button').isDisabled());
  await nav('settings');
  for(const id of ['appearanceSettings','daySettings','feedbackSettings','automaticRemindersSettings','appDataSettings','installInstructionsSettings']){
@@ -248,7 +291,7 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  assert(!await page.evaluate(()=>document.documentElement.hasAttribute('data-high-contrast')));
  await page.setViewportSize({width:390,height:844});
  await noOverflow();
- console.log('Classic lists, auto advance, partial counts, round order, filters, custom items and settings OK');
+ console.log('Reading decks, auto advance, partial counts, round order, filters, custom items and settings OK');
  await page.emulateMedia({reducedMotion:'no-preference'});
  await page.evaluate(()=>localStorage.clear());
  await page.goto(origin);

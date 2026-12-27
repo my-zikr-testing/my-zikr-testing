@@ -150,14 +150,14 @@ for(const tile of tiles)tile.onclick=()=>{
   if($('filter').value!=='all')document.querySelector('[data-filter="all"]').click();
   schedulePageScroll('home',0);
   const card=document.querySelector('#zikrList .is-current');
-  if(card?.previousElementSibling)scrollReadingItemIntoView(card);
+  if(card)scrollReadingItemIntoView(card);
  }else{
   navigate('adhkar');
   if(currentPage!=='adhkar')return;
   setAdhkarTab(group);
   schedulePageScroll('adhkar',0);
   const card=document.querySelector('#adhkarItems .is-current');
-  if(card?.previousElementSibling)scrollReadingItemIntoView(card);
+  if(card)scrollReadingItemIntoView(card);
  }
 };
 function refresh(){refreshDate();progress()}

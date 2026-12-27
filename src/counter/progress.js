@@ -17,6 +17,7 @@ function normalizeZikrLabel(value){return String(value||'').toLocaleLowerCase('r
 $('zikrList').addEventListener('click',event=>{
  const button=event.target.closest('button');
  if(!button||button.disabled)return;
+ if(button.classList.contains('resumeDeck'))return scrollToNextZikr();
  if(button.hasAttribute('data-repeat'))changeCount(button.dataset.repeat,1);
  if(button.hasAttribute('data-edit')){
   const item=db.items.find(x=>String(x.id)===button.dataset.edit);
