@@ -56,7 +56,7 @@ window.addEventListener('online',()=>{
 async function requestAllTime(){
  if(!PUSH_PROJECT_URL){
   stand.refreshStats();
-  $('globalTotalsStatus').textContent='Учитываются только тестовые профили в этом браузере.';
+  $('globalTotalsStatus').textContent='';
   renderAllTime();
   return;
  }
@@ -99,8 +99,8 @@ $('statsExpandButton').addEventListener('click',()=>{
  $('statsExpandPanel').classList.toggle('open',opened);
  $('statsExpandPanel').setAttribute('aria-hidden',String(!opened));
  if(opened){
-  $('azCommunity').scrollIntoView({block:'start',behavior:preferredScroll()});
   if(!PUSH_PROJECT_URL)showCommunityWeek();
   renderAllTime();requestAllTime();loadRecoveredPersonalStats();
+  $('azCommunity').scrollIntoView({block:'start',behavior:preferredScroll()});
  }
 });

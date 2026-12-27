@@ -12,27 +12,25 @@
 .statsExpandPanel.open{grid-template-rows:1fr;opacity:1;pointer-events:auto;margin-top:12px}
 .statsExpandClip{min-height:0;overflow:hidden}
 .statsExpandCard{padding:clamp(14px,3vw,20px);background:var(--surface);border:1px solid var(--line);border-radius:20px;color:var(--ink)}
-.statsExpandCard h3{margin:0 0 12px;font-size:17px}
-.statsExpandSection{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:750}
-.statsExpandSection span{font-size:10px;color:var(--muted);font-weight:400;text-align:right}
-.statsExpandRow{padding:10px 0 3px}
-.statsExpandNumbers{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px}
-.statsExpandNumbers strong{font-size:18px;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
-.statsExpandRow small{display:block;color:var(--muted);font-size:10px;margin:6px 0 3px}
-.statsExpandGauge{height:7px;margin-top:8px;background:var(--surface2);border-radius:20px;overflow:hidden}
-.statsExpandGauge i{display:block;height:100%;width:0;background:var(--green);border-radius:20px;transition:width .6s cubic-bezier(.22,1,.36,1)}
-.statsExpandNote{font-size:11px;color:var(--muted);line-height:1.5;margin:10px 0}
-.statsExpandDays{margin-top:14px}
-#page-adhkar > .statsExpandPanel.open{margin-bottom:14px}
-@media(max-width:365px){#page-adhkar > .metrics .metric{padding:7px 5px}.statsExpandButton svg{width:21px;height:21px}}
+#page-dashboard .statsExpandCard{padding:14px var(--inset)}
+.statsExpandCard h3{margin:0 0 10px;font-size:17px}
+.statsVisualGroup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:7px}
+.statsVisualGroup+.statsVisualGroup{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.statsExpandSection{grid-column:1/-1;margin:0;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
+.statsExpandNumbers{display:grid;justify-items:center;align-content:start;gap:3px;text-align:center;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.statsExpandNumbers+.statsExpandNumbers{border-inline-start:1px solid var(--line)}
+.statsExpandNumbers strong{font-size:20px;line-height:1.15;letter-spacing:-.03em}
+.statsExpandGauge{width:72%;max-width:112px;height:4px;margin:2px 0;background:var(--quiet);border-radius:8px;overflow:hidden}
+.statsExpandGauge i{display:block;height:100%;width:0;background:var(--green);border-radius:8px;transition:width .4s ease}
+.statsExpandSection svg{width:17px;height:17px;flex:none}
+.statsExpandNote:empty{display:none}
+.statsExpandNote{line-height:1.4;margin:12px 0 0}
+@media(min-width:740px){
+ .statsExpandCard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+ .statsExpandCard :is(h3,p){grid-column:1/-1}
+ .statsVisualGroup+.statsVisualGroup{border:0;border-left:1px solid var(--line);margin:0;padding:0 0 0 20px}
+}
 @media(prefers-reduced-motion:reduce){.statsExpandPanel,.statsExpandGauge i{transition:none!important}}
-
-/* Visual separation of community and personal statistics; data and update logic unchanged. */
-.statsVisualGroup{padding:0}
-.statsVisualGroup+.statsVisualGroup{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
-.statsVisualGroup .statsExpandSection{padding:2px 0 10px;border-bottom-color:color-mix(in srgb,var(--ink) 10%,transparent)}
-.statsVisualGroup .statsExpandRow{padding-top:10px}
-.statsVisualGroup .statsExpandNote{margin-bottom:2px}
 
 /* v1.1.34 — prayer settings use the same branded selection cards as Appearance. */
 #page-settings .mzpSettingsGroupTitle{margin:15px 0 8px;color:var(--muted);font-size:12px;font-weight:750;line-height:1.4}

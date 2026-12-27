@@ -1,5 +1,7 @@
 const dailyView=(()=>{
 const paths = {
+  person:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 8 0 0 1 16 0',
+  people:'M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M2 21v-1a7 7 0 0 1 14 0v1M16 3a4 4 0 0 1 0 8m2 3a6 6 0 0 1 4 6v1',
   plus:'M12 5v14M5 12h14',left:'m15 6-6 6 6 6',
   grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
   share:'M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2',
