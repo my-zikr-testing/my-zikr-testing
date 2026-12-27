@@ -63,14 +63,32 @@ html[data-density="2"]{--inset:12px;--space:8px;--row:44px}
   border-radius:calc(var(--corner) + 8px)!important
  }
  html[data-density] .page .btn{border-radius:var(--corner)!important}
- #page-settings #appearanceSettings[open]>.mzpSettingsBody{
-  display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;
-  background:var(--bg)!important;padding:10px 0!important;margin:0!important
+ /* Expanded preferences share a single surface. */
+ #page-settings .settingsGrid>details[open]:not(#adminPanelCard,#personalCabinetSettings)>.mzpSettingsBody{
+  margin:0!important;padding:var(--inset)!important;gap:var(--space)!important;grid-template-columns:minmax(0,1fr)
  }
- #appearanceBody .lookCard{
-  display:grid;gap:8px;min-width:0;padding:12px var(--inset);background:var(--panel);color:var(--ink);
-  border-radius:calc(var(--corner) + 8px);border:1px solid var(--line);box-shadow:var(--shadow)
+ #page-settings .settingsGrid .mzpSettingsBody :is(.installPlatformHead,.mzpPushPanel,.mzpSoundVolumeCard,.mzpDataPanel,.mzpPrayerAccordion,.mzpPrayerAccordionBody,.mzpCategory,.mzpCategoryContent,.mzpSoundSlider){
+  padding:0!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important
  }
+ #page-settings .settingsGrid .mzpSettingsBody :is(.mzpCategories,.mzpSoundChoices){gap:0!important;grid-template-columns:1fr!important}
+ #page-settings .settingsGrid .mzpSettingsBody :is(.mzpCategoryContent,.mzpSoundChoice){
+  display:flex!important;align-items:center;gap:10px;min-height:var(--row)!important;cursor:pointer;
+  margin:0!important;color:var(--ink)!important;font-size:var(--body)!important;font-weight:600!important
+ }
+ #page-settings .settingsGrid .mzpSettingsBody :is(.mzpCategory,.mzpSoundChoice)+label,
+ #appearanceBody .lookCard+.lookCard{border-top:1px solid var(--line)!important}
+ #page-settings .settingsGrid .mzpCategory:focus-within .mzpCategoryContent{outline:2px solid var(--primary);outline-offset:-2px}
+ #page-settings #azkarLanguageSettings .mzpCategoryContent b{font-size:var(--body)!important;font-weight:600}
+ #page-settings #azkarLanguageSettings input:checked+.mzpCategoryContent::after{content:"✓";margin-left:auto;color:var(--primary);font-size:20px}
+ #page-settings #feedbackSettings .mzpSoundChoice svg{color:var(--primary);flex:none;width:19px}
+ #page-settings #feedbackSettings .mzpSoundChoice input[role=switch]{margin-left:auto!important}
+ #page-settings #feedbackSettings .mzpSoundVolumeHead{margin:0}
+ #page-settings #feedbackSettings .mzpSoundVolumeHead label{font-size:var(--body)!important;color:var(--ink)!important}
+ #page-settings #feedbackSettings .mzpSoundValue{background:none;padding:0;color:var(--primary);font-variant-numeric:tabular-nums}
+ #page-settings #feedbackSettings #soundVolume{height:44px!important}
+ #page-settings #appearanceSettings[open]>.mzpSettingsBody{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+ #appearanceBody .lookCard{display:grid;gap:8px;min-width:0;color:var(--ink)}
+ #appearanceBody .lookCard+.lookCard{padding-top:var(--space)}
  #appearanceBody .lookLine,#appearanceBody .sizeLine{
   display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important
  }
@@ -115,14 +133,14 @@ html[data-density="2"]{--inset:12px;--space:8px;--row:44px}
  .rangeTicks:has(:nth-child(4)) span:nth-child(3){left:66%}
  #appearanceBody label.lookLine{cursor:pointer;min-height:36px}
  #appearanceBody .rangeTicks+label.lookLine{border-top:1px solid var(--line);padding-top:10px}
- #appearanceBody input[role=switch]{
+ :is(#appearanceBody,#feedbackSettings) input[role=switch]{
   appearance:none!important;position:static!important;display:block!important;opacity:1!important;flex:0 0 46px;cursor:pointer;
   width:46px!important;height:27px!important;min-height:0!important;padding:3px!important;margin:0!important;
   border:none!important;border-radius:20px!important;background:color-mix(in srgb,var(--sub) 40%,var(--panel))!important
  }
- #appearanceBody input[role=switch]:checked{background:var(--primary)!important}
- #appearanceBody input[role=switch]::before{content:'';display:block;width:21px;height:21px;border-radius:50%;background:white;transition:transform .18s}
- #appearanceBody input[role=switch]:checked::before{transform:translateX(19px)}
+ :is(#appearanceBody,#feedbackSettings) input[role=switch]:checked{background:var(--primary)!important}
+ :is(#appearanceBody,#feedbackSettings) input[role=switch]::before{content:'';display:block;width:21px;height:21px;border-radius:50%;background:white;transition:transform .18s}
+ :is(#appearanceBody,#feedbackSettings) input[role=switch]:checked::before{transform:translateX(19px)}
  #appearanceBody #interfaceFont[aria-expanded=true]{border-color:var(--primary);background:var(--pale)}
  #interfaceFont[aria-expanded=true] svg{transform:rotate(180deg)}
  #fontList:not([hidden]){
