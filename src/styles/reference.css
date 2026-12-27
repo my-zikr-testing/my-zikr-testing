@@ -9,7 +9,7 @@
   color-scheme:light
 }
 html[data-theme="dark"]{
-  --bg:#0d1626;--panel:#18263c;--ink:#f4f8ff;--sub:#b1c2dd;--line:#2c3c56;
+  --bg:#000;--panel:#18263c;--ink:#f4f8ff;--sub:#b1c2dd;--line:#2c3c56;
   --green:#94bcff;--pale:#233f66;--quiet:#202f49;color-scheme:dark
 }
 html body{background:var(--bg);color:var(--ink);font:500 16px/1.5 Manrope,Arial,sans-serif}

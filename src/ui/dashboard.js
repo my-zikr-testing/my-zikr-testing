@@ -122,10 +122,18 @@ for(const [city,lat,lon] of presets){
 $('azOpenPrayer').onclick=()=>navigate('namaz');
 $('azBrand').onclick=()=>navigate('dashboard');
 $('azSettings').onclick=()=>navigate('settings');
+function showStatsTotals(open){
+ $('statsExpandPanel').hidden=!open;
+ $('statsExpandButton').setAttribute('aria-expanded',String(open));
+ if(open){
+  loadCommunityStats();
+  $('azCommunity').scrollIntoView({block:'center',behavior:preferredScroll()});
+ }
+}
+$('statsExpandButton').onclick=()=>showStatsTotals($('statsExpandPanel').hidden);
 $('azStats').onclick=()=>{
- const summary=$('azCommunity');
- summary.focus({preventScroll:true});
- summary.scrollIntoView({block:'center',behavior:preferredScroll()});
+ $('statsExpandButton').focus({preventScroll:true});
+ showStatsTotals(true);
 };
 for(const tile of tiles)tile.onclick=()=>{
  const group=tile.dataset.collection;
@@ -147,5 +155,5 @@ for(const tile of tiles)tile.onclick=()=>{
  }
 };
 function refresh(){refreshDate();progress()}
-return {icon,refresh,refreshDate,progress,sections,schedule,prayerSettings};
+return {showStatsTotals,icon,refresh,refreshDate,progress,sections,schedule,prayerSettings};
 })();

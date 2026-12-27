@@ -74,7 +74,11 @@ const stand=(()=>{
    daily:{zikr_repeats:sum('todayZikr'),azkar_repeats:sum('todayAzkar'),active_users:people.filter(x=>x.todayZikr+x.todayAzkar).length}};
  }
  function refreshStats(){
-  allTimeCommunity=totals(read()).all;
+  const {all,daily}=totals(read());
+  allTimeCommunity=all;
+  showStatValue('azZikr',daily.zikr_repeats);
+  showStatValue('azRead',daily.azkar_repeats);
+  showStatValue('azPeople',daily.active_users);
   renderAllTime();
  }
  function activity(people,dates){

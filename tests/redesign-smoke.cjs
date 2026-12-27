@@ -178,6 +178,9 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
    }
    await find('#soundVolume').fill('54');
    assert.equal(await find('#soundVolumeLabel').textContent(),'54%');
+   await find('#soundVolume').press('ArrowRight');
+   assert.equal(await value('#volumeDrop'),'55');
+   assert.equal(await find('#soundVolume').getAttribute('aria-valuetext'),'55%');
   }
   if(id==='automaticRemindersSettings'){
    const button=find('#toggleReminders'),before=await button.getAttribute('aria-pressed');
@@ -258,10 +261,10 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
   await noOverflow();
   assert.equal(await page.locator('#dashboard .tile:visible').count(),3);
   assert(await find('#azCommunity').evaluate(el=>{
-   const rows=[...el.querySelectorAll('dl>div')];
+   const rows=[...el.querySelectorAll('.communityToday dl>div')];
    return rows.length===3&&rows.every((row,i)=>row.scrollWidth<=row.clientWidth&&
-    (!i||row.getBoundingClientRect().top>=rows[i-1].getBoundingClientRect().bottom));
-  }),'Stacked lifetime totals at '+w);
+    (!i||row.getBoundingClientRect().left>=rows[i-1].getBoundingClientRect().right));
+  }),'Horizontal daily totals at '+w);
   assert(await page.evaluate(()=>{
    const rect=s=>document.querySelector(s).getBoundingClientRect();
    const brand=rect('#azBrand'),time=rect('#ramadanCountdown'),actions=rect('.azActions');
@@ -289,12 +292,20 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  assert.equal(await value('#globalUsersTotal'),'1');
  assert.equal(await find('[data-collection="morning"] progress').evaluate(e=>e.value),1);
  const hasPhoto=selector=>find(selector).evaluate(el=>getComputedStyle(el).backgroundImage.includes('data:image/webp'));
- assert(await hasPhoto('#communityTitle'));
- await click('#azStats');
- await visible('#azCommunity');
- assert.equal(await page.locator('#azCommunity button,#azCommunity progress,#communityWeek,#statsExpandPanel').count(),0);
- assert.deepEqual(await page.locator('#azCommunity dt').allTextContents(),['Зикров','Азкаров','Участников']);
- assert.equal(await value('#communityTitle small'),'За всё время');
+ assert(await hasPhoto('.communityToday'));
+ assert.equal(await value('#azRead'),'1');
+ assert.equal(await value('#azPeople'),'1');
+ assert.equal(await find('#statsExpandPanel').isVisible(),false);
+ await click('#statsExpandButton');await visible('#statsExpandPanel');
+ assert.equal(await value('#totalHeading'),'За всё время');
+ assert.equal(await page.locator('#azCommunity progress,#communityWeek').count(),0);
+ for(const row of ['.communityToday','#statsExpandPanel']){
+  assert.deepEqual(await page.locator(row+' dt').allTextContents(),['Зикров','Азкаров','Участников']);
+  assert(await page.locator(row+' dl>div').evaluateAll(cells=>new Set(cells.map(el=>el.offsetTop)).size===1));
+ }
+ await click('#statsExpandButton');
+ assert.equal(await find('#statsExpandPanel').isVisible(),false);
+ await click('#azStats');await visible('#statsExpandPanel');
  await nav('dashboard');await click('[data-collection="zikr"]');
  const repeat=find('#zikrList [data-repeat]');
  assert.equal(await repeat.innerText(),'Нажми');
@@ -311,6 +322,7 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  const theme=()=>page.locator('html').getAttribute('data-theme');
  const previous=await theme();await click('#themeQuickToggle');
  const changed=await theme();assert.notEqual(changed,previous);
+ assert.equal(await find('#themeQuickToggle').getAttribute('aria-pressed'),String(changed==='light'));
  await page.reload();assert.equal(await theme(),changed);
  console.log('Navigation, schedule, reading, personal counter, persistence, theme and totals OK');
  await click('#azSettings');await click('#azkarLanguageSettings>summary');

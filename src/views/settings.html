@@ -58,8 +58,15 @@
 </div>
 <div class="mzpSoundVolumeCard">
 <div class="mzpSoundVolumeHead"><label for="soundVolume">Громкость звука</label><span class="mzpSoundValue" id="soundVolumeLabel">35%</span></div>
-<input class="mzpSoundSlider" id="soundVolume" type="range" min="0" max="100" step="1" value="35">
-<div class="mzpSoundScale" aria-hidden="true"><span>0%</span><span>100%</span></div></div>
+<!-- Jelly Slider adapted from DesignBookmark. The native range handles touch and keyboard. -->
+<div class="volumeRail">
+ <input class="mzpSoundSlider" id="soundVolume" type="range" min="0" max="100" step="1" value="35">
+ <div class="volumeArt" aria-hidden="true">
+  <svg width="0" height="0"><filter id="volumeGoo" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="5"/><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -10"/></filter></svg>
+  <div class="volumeBlobs"><i></i><b></b></div><span id="volumeDrop"></span>
+ </div>
+ <div class="volumeTicks" aria-hidden="true"></div>
+</div></div>
 <button class="btn mzpSoundTest" id="soundTest" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg> Проверить звук и вибрацию</button>
 <div class="small mzpSoundStatus" id="soundStatus" role="status">Настройки звука и вибрации сохраняются на этом устройстве.</div>
 </div></details><details class="card mzpSettingsItem" id="daySettings"><summary><span class="mzpSettingIcon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="mzpSettingCopy"><strong>Местоположение</strong><small>Расписание и местоположение</small></span><span class="mzpChevron" aria-hidden="true">›</span></summary><div class="mzpSettingsBody"><p class="small">Новый дневной период начинается по расчётному времени Магриба. Расписание загружается автоматически по местоположению устройства.</p><div class="actions"><button class="btn primary grow" id="locatePrayer">Определить по GPS</button></div><details class="mzpPrayerAccordion" id="mzpMethodAccordion"><summary><span class="mzpPrayerAccordionCopy"><strong>Метод расчёта времени молитв</strong><small id="mzpMethodAccordionValue">ДУМ РФ (метод AlAdhan)</small></span><span class="mzpPrayerAccordionChevron" aria-hidden="true">⌄</span></summary><div class="mzpPrayerAccordionBody">

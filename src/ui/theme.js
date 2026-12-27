@@ -1,7 +1,29 @@
-function syncThemeChoices(){document.querySelectorAll('input[name="mzpThemeChoice"]').forEach(input=>{input.checked=input.value===(db.theme||'system')})}document.querySelectorAll('input[name="mzpThemeChoice"]').forEach(input=>input.addEventListener('change',()=>{if(!input.checked)return;db.theme=input.value;applyTheme();syncThemeToggle();persist(false)}));function applyTheme(){let t=db.theme||'system',dark=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light';let meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',dark?'#18263c':'#ffffff')}applyTheme();
-function syncThemeToggle(){let dark=document.documentElement.dataset.theme==='dark';let input=$('themeQuickToggle');if(input){input.checked=dark;input.setAttribute('aria-label',dark?'Включить светлую тему':'Включить тёмную тему');input.title=dark?'Светлая тема':'Тёмная тема'}syncThemeChoices()}
-$('themeQuickToggle').addEventListener('click',()=>{let dark=document.documentElement.dataset.theme==='dark';db.theme=dark?'light':'dark';applyTheme();syncThemeToggle();persist(false)});
-syncThemeToggle();
+function syncThemeChoices(){document.querySelectorAll('input[name="mzpThemeChoice"]').forEach(input=>{input.checked=input.value===(db.theme||'system')})}document.querySelectorAll('input[name="mzpThemeChoice"]').forEach(input=>input.addEventListener('change',()=>{if(!input.checked)return;db.theme=input.value;applyTheme();persist(false)}));function applyTheme(){let t=db.theme||'system',dark=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light';let meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',dark?'#18263c':'#ffffff');syncThemeToggle()}applyTheme();
+function syncThemeToggle(){
+ $('themeQuickToggle').setAttribute('aria-pressed',String(document.documentElement.dataset.theme==='light'));
+ syncThemeChoices();
+}
+(()=>{
+ const button=$('themeQuickToggle');
+ let start,swipe;
+ button.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  start=e.clientX;swipe=null;
+  button.setPointerCapture(e.pointerId);
+ };
+ button.onpointerup=e=>{
+  if(!e.isPrimary||start==null)return;
+  const dx=e.clientX-start;
+  if(Math.abs(dx)>8)swipe=dx>0?'light':'dark';
+  start=null;
+ };
+ button.onpointercancel=()=>{start=null;swipe=null};
+ button.onclick=e=>{
+  db.theme=(e.detail&&swipe)||(document.documentElement.dataset.theme==='dark'?'light':'dark');
+  swipe=null;
+  applyTheme();persist(false);
+ };
+})();
 
 function preferredScroll(){
  return document.documentElement.hasAttribute('data-static')||matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';

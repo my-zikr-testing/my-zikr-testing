@@ -17,8 +17,15 @@ html body main.shell>#page-settings{max-width:880px}
 #azHeader nav button.active,#azHeader nav button:hover,#azHeader .azIcon:hover{color:var(--green)!important;background:var(--pale)!important}
 #azHeader .azIcon{background:var(--quiet);border-radius:50%;width:43px;height:43px;position:relative;justify-content:center}
 #azHeader .azIcon:focus-within{outline:2px solid var(--green)}
-#azHeader input{position:absolute;inset:0;cursor:pointer;opacity:0;margin:0;width:100%;height:100%}
-html:not([data-theme=dark]) #azHeader label svg:nth-of-type(2),[data-theme=dark] #azHeader label svg:first-of-type,
+#azHeader #themeQuickToggle{width:48px;border-radius:24px;overflow:hidden;touch-action:pan-y;color:var(--ink)}
+#azHeader #themeQuickToggle svg{width:40px;height:28px}
+#themeQuickToggle circle{fill:var(--sub)}
+#themeQuickToggle[aria-pressed=true] circle{fill:#4be597}
+#themeQuickToggle[aria-pressed=true] .jack{transform:translateX(5.5px)}
+#themeQuickToggle[aria-pressed=true] .socket{transform:translateX(-5.5px)}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-static]) #themeQuickToggle g{transition:transform .32s cubic-bezier(.25,1.55,.45,1)}
+}
 #azHeader [hidden],#page-dashboard [hidden],.adminFullscreenOpen #azHeader,body.support-keyboard-open #azHeader nav{display:none!important}
 #page-dashboard h2,#page-dashboard blockquote{margin-left:0;margin-right:0}
 #page-dashboard h2,#page-dashboard h3{margin:0;color:var(--ink)}

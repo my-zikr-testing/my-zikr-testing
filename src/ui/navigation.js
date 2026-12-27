@@ -18,6 +18,7 @@ function navigate(page){
  }
  if(currentPage==='settings')settingsScreens.close();
  if(page===currentPage){schedulePageScroll(page,0);return;}
+ if(currentPage==='dashboard')dailyView.showStatsTotals(false);
  const previous=navEntries.get(currentPage);
  document.documentElement.dataset.navDirection=previous&&next.index<previous.index?'back':'forward';
  if(!navScrollFrame)pageScrollPositions.set(currentPage,window.scrollY||document.documentElement.scrollTop||0);
