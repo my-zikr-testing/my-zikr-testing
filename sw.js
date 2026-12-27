@@ -1,8 +1,8 @@
 // Keep shell, worker and release metadata synchronized. A worker can activate
 // automatically when tabs close. Only a persisted user decision may switch an
 // existing installation to the new shell or retire the previous release.
-const APP_VERSION='1.2.158';
-const CACHE_NAME='moy-zikr-pro-v309';
+const APP_VERSION='1.2.159';
+const CACHE_NAME='moy-zikr-pro-v310';
 const CONSENT_DB = 'mzp-update-control';
 // Historic variants stay on their reviewed migration path.
 const canonicalMigrations=new Set();
@@ -233,6 +233,10 @@ async function stageRelease(){
   cache.put('./release-history.json',historyAsset.response),
   cache.put('./release.json',releaseAsset.response)
  ]);
+ // Optional artwork must never block installation of the offline reader.
+ const icons=['16','32','180','192','512','maskable'].map(size=>'./icons/azkar-v1-'+size+'.png');
+ await Promise.allSettled([...icons,'./icons/icon-192.png','./manifest.webmanifest','./manifest.webmanifest?icons=v1']
+  .map(path=>cache.add(new Request(new URL(path,self.registration.scope),{cache:'reload',signal:AbortSignal.timeout?.(8000)}))));
  await cache.put('./pending-shell',shell);
  await installLegacyConsentBridge();
 }
@@ -358,7 +362,12 @@ self.addEventListener('fetch',event=>{
  }
  // Arbitrary fetches (notably fetch('./index.html')) must never overwrite
  // approved documents, consent metadata or staged releases.
- if(request.url.includes('?')||request.headers.has('authorization')||request.headers.has('range'))return;
+ if(request.headers.has('authorization')||request.headers.has('range'))return;
+ if(request.url===new URL('manifest.webmanifest?icons=v1',scope).href){
+  event.respondWith(staticResponse(request,true));
+  return;
+ }
+ if(request.url.includes('?'))return;
  const immutable=/^icons\/azkar-v1-(16|32|180|192|512|maskable)\.png$/.test(path);
  if(immutable||path==='manifest.webmanifest'||path==='icons/icon-192.png'){
   event.respondWith(staticResponse(request,immutable));

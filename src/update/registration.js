@@ -8,6 +8,9 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     if (status) status.textContent = 'Обновление готово — новая версия будет использована при следующем запуске';
   });
 
+  navigator.serviceWorker.ready.then(()=>{
+    $('offlineReady').textContent='Готово к работе без интернета. Азкары, зикры и личный прогресс доступны на устройстве.';
+  });
   navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
     .then(registration => {
       if(!registration)return;
@@ -15,7 +18,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.ready.then(refreshWorkerLabel);
       navigator.serviceWorker.addEventListener('controllerchange',()=>refreshWorkerLabel(registration));
       preparePushDependencies();
-      $('offlineStatus').textContent = 'Офлайн-режим и проверка обновлений включены';
+
       // Проверяем обновления при запуске, возвращении в приложение и периодически.
       const checkAppUpdate = () => {
         if (document.visibilityState === 'visible' && navigator.onLine) {

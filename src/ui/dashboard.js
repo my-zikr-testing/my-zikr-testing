@@ -71,7 +71,7 @@ function progress(key=periodKey()){
   label.textContent=max?value+' из '+max+(zikr?' повторений':' прочитано'):(zikr?'Добавить зикр':'Пока нет текстов');
  }
 }
-function schedule(names,next){
+function schedule(names,next,nextTime){
  const p=db.prayerTimes;
  const valid=!!names&&db.prayerDate===localPrayerDate();
  const city=presets.find(([,lat,lon])=>lat===db.coords?.lat&&lon===db.coords?.lon);
@@ -84,11 +84,11 @@ function schedule(names,next){
   scheduleKey='';
   return;
  }
- const signature=[next,...prayerKeys.map(k=>p[k])].join('/');
+ const signature=[next,nextTime,...prayerKeys.map(k=>p[k])].join('/');
  if(scheduleKey===signature)return;
  scheduleKey=signature;
  $('azNext').textContent=names.find(([id])=>id===next)[1];
- $('azTime').textContent=p[next];
+ $('azTime').textContent=nextTime||p[next];
  $('times').innerHTML=names.map(([id,label],i)=>
   `<div class="slot ${next===id?'selected':''}"><span>${icon(symbols[i])}${label}</span><b>${esc(p[id])}</b></div>`).join('');
 }

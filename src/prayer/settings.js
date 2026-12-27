@@ -12,7 +12,15 @@ function syncPrayerChoiceCards(){
  }
 }
 syncPrayerChoiceCards();
-async function savePrayerCalculationSettings(){db.method=Number($('calcMethod').value)||14;db.school=0;db.latitudeAdjustmentMethod=Number($('latitudeAdjustment').value)||1;syncPrayerChoiceCards();persist(false);if(db.coords)await loadPrayer(db.coords.lat,db.coords.lon);if(db.pushEnabled)toast('Настройки сохранены. Переподключи уведомления для обновления расписания на сервере.')}
+async function savePrayerCalculationSettings(){
+ const method=Number($('calcMethod').value)||14,adjustment=Number($('latitudeAdjustment').value)||1;
+ if(method!==Number(db.method||14)||adjustment!==Number(db.latitudeAdjustmentMethod||1)){
+  db.prayerTimes=null;db.prayerDate=null;
+ }
+ db.method=method;db.school=0;db.latitudeAdjustmentMethod=adjustment;
+ syncPrayerChoiceCards();persist(false);renderPrayer();
+ if(db.coords)await loadPrayer(db.coords.lat,db.coords.lon);
+ if(db.pushEnabled)toast('Настройки сохранены. Переподключи уведомления для обновления расписания на сервере.')}
 $('calcMethod').onchange=savePrayerCalculationSettings;$('latitudeAdjustment').onchange=savePrayerCalculationSettings;
 document.querySelectorAll('input[name="mzpPrayerMethodChoice"],input[name="mzpLatitudeChoice"]').forEach(input=>{
  input.addEventListener('change',()=>{

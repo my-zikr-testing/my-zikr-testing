@@ -3776,6 +3776,7 @@ html[data-density="2"]{--inset:12px;--space:8px;--row:44px}
  <button type="button" id="guideAndroid" aria-controls="androidSteps">Android</button>
 </div>
 <p id="installState" role="status" hidden></p>
+<p id="offlineReady" class="small" role="status">После установки откройте AZKAR с главного экрана при подключении к интернету.</p>
 <button type="button" class="btn primary" id="azkarInstallAction" hidden>Установить AZKAR</button>
 <ol id="iosSteps" class="phoneSteps">
  <li><strong>Откройте AZKAR в Safari</strong><span>Если вы в чате, скопируйте ссылку ниже и вставьте её в адресную строку Safari.</span></li>
@@ -3831,7 +3832,7 @@ html[data-density="2"]{--inset:12px;--space:8px;--row:44px}
 </script>
 <script>
 'use strict';
-const APP_VERSION='1.2.158';
+const APP_VERSION='1.2.159';
 const $=id=>document.getElementById(id);
 document.querySelector('script[src]')?.addEventListener('load',()=>window.dispatchEvent(new Event('mzp-supabase-ready')),{once:true});
 $('morningTab').addEventListener('click',()=>setAdhkarTab('morning'));
@@ -5824,17 +5825,83 @@ function parsePrayerTimes(timings){
  return clean;
 }
 
+// Keep the calendar device-local, outside cloud snapshots and reading history.
+const prayerCacheKey='azkar_prayer_calendar_v1';
+let calendarAttempt='',calendarRetry=0;
+function prayerParams(lat,lon){
+ return new URLSearchParams({latitude:lat,longitude:lon,method:db.method||14,school:0,latitudeAdjustmentMethod:db.latitudeAdjustmentMethod||1});
+}
+function savedCalendar(key){
+ try{
+  const cache=JSON.parse(profileStore.getItem(prayerCacheKey));
+  if(cache?.key===key&&cache.days)return cache.days;
+ }catch{}
+ return {};
+}
+async function preparePrayerCalendar(){
+ if(!navigator.onLine||!db.coords)return;
+ const key=String(prayerParams(db.coords.lat,db.coords.lon));
+ const now=new Date(),end=new Date(now);
+ end.setDate(now.getDate()+7);
+ const attempt=key+'/'+localPrayerDate(now);
+ if(calendarAttempt===attempt&&Date.now()<calendarRetry)return;
+ calendarAttempt=attempt;
+ calendarRetry=Date.now()+3600000;
+ const months=new Set([localPrayerDate(now).slice(3),localPrayerDate(end).slice(3)]);
+ const days=savedCalendar(key);
+ for(const month of months){
+  const [m,y]=month.split('-');
+  const last=new Date(+y,+m,0);
+  if(validPrayerTimes(days[localPrayerDate(last)])&&validPrayerTimes(days['01-'+month]))continue;
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
+  try{
+   const response=await fetch('https://api.aladhan.com/v1/calendar/'+y+'/'+Number(m)+'?'+key,{signal:controller.signal});
+   if(!response.ok)continue;
+   const result=await response.json();
+   if(result.code!==200||!Array.isArray(result.data))continue;
+   if(!db.coords||key!==String(prayerParams(db.coords.lat,db.coords.lon)))return;
+   for(const row of result.data){
+    const date=row?.date?.gregorian?.date;
+    if(typeof date!=='string'||date.slice(3)!==month||!/^\d{2}-/.test(date))continue;
+    try{days[date]=parsePrayerTimes(row.timings)}catch{}
+   }
+   for(const date in days)if(!months.has(date.slice(3)))delete days[date];
+   profileStore.setItem(prayerCacheKey,JSON.stringify({key,days}));
+   renderPrayer();
+  }catch{/* Daily timings remain available if the calendar cannot be saved. */}
+  finally{clearTimeout(timeout)}
+ }
+}
 let pendingPrayerRequest, nextPrayerRetry=0;
+let lastPrayerDay='';
+
 function refreshPrayerForCurrentDate(){
- if(document.hidden||!navigator.onLine||pendingPrayerRequest||Date.now()<nextPrayerRetry)return;
+ if(document.hidden)return;
+ const today=localPrayerDate();
+ if(lastPrayerDay!==today){lastPrayerDay=today;nextPrayerRetry=0;renderPrayer()}
+ if(pendingPrayerRequest)return;
  if(!Number.isFinite(db.coords?.lat)||!Number.isFinite(db.coords?.lon))return;
- if(db.prayerDate===localPrayerDate()&&validPrayerTimes(db.prayerTimes))return;
+ if(db.prayerDate===today&&validPrayerTimes(db.prayerTimes)){preparePrayerCalendar();return}
+ const {lat,lon}=db.coords;
+ const saved=savedCalendar(String(prayerParams(lat,lon)))[today];
+ if(validPrayerTimes(saved)){
+  Object.assign(db,{prayerTimes:saved,prayerDate:today,maghrib:saved.Maghrib});
+  persist();
+  preparePrayerCalendar();
+  return;
+ }
+ if(!navigator.onLine||Date.now()<nextPrayerRetry)return;
  nextPrayerRetry=Date.now()+300000;
  return loadPrayer(db.coords.lat,db.coords.lon);
 }
 function loadPrayer(lat,lon){
  const date=localPrayerDate(),method=db.method||14;
- const params=new URLSearchParams({latitude:lat,longitude:lon,method,school:0,latitudeAdjustmentMethod:db.latitudeAdjustmentMethod||1});
+ const params=prayerParams(lat,lon);
+ if(!navigator.onLine){
+  pendingPrayerRequest?.controller.abort();
+  const message='Для обновления расписания подключитесь к интернету.';
+  setPrayerStatus(message);toast(message);return;
+ }
  const url='https://api.aladhan.com/v1/timings/'+date+'?'+params;
  // Startup, push restoration and a manual refresh can need the same data.
  if(pendingPrayerRequest?.url===url)return pendingPrayerRequest.result;
@@ -5859,6 +5926,7 @@ async function fetchPrayer(request,{lat,lon,date,method}){
   Object.assign(db,{prayerTimes:clean,prayerDate:date,maghrib:clean.Maghrib,coords:{lat,lon}});
   persist();
   setPrayerStatus(`Расчёт AlAdhan, метод ${method}. Магриб: ${clean.Maghrib}. Сверь расписание с местной мечетью.`);
+  preparePrayerCalendar();
   toast('Расписание обновлено');
  }catch(error){
   if(request!==pendingPrayerRequest)return;
@@ -5869,7 +5937,9 @@ async function fetchPrayer(request,{lat,lon,date,method}){
   if(pendingPrayerRequest===request)pendingPrayerRequest=null;
  }
 }
-function noPrayerSchedule(){return '<div class="small">Включи геолокацию в настройках, чтобы получить расписание.</div>'}
+function noPrayerSchedule(){
+ if(db.coords)return '<div class="small">Расписания на сегодня пока нет. Для загрузки нужен интернет.</div>';
+ return '<div class="small">Включи геолокацию в настройках, чтобы получить расписание.</div>'}
 function prayerCard({key,label,time,next}){
  return '<div class="prayer '+(next?'next':'')+'"><span class="prayerCardIcon" aria-hidden="true">'+prayerCardIcon(key)+'</span><div class="prayerCardCopy"><span class="prayerCardLabel">'+label+'</span><b class="prayerCardTime">'+esc(time)+'</b></div></div>';
 }
@@ -5886,13 +5956,13 @@ function prayerSky(times,now){
 }
 function syncPrayerSky(){
  const panel=$('page-namaz'),now=new Date();
- const sky=validPrayerTimes(db.prayerTimes)?prayerSky(db.prayerTimes,now):
+ const sky=db.prayerDate===localPrayerDate(now)&&validPrayerTimes(db.prayerTimes)?prayerSky(db.prayerTimes,now):
   ['night','dawn','day','evening','night'][[5,8,18,21].filter(hour=>now.getHours()>=hour).length];
  if(panel.dataset.sky!==sky)panel.dataset.sky=sky;
 }
 function renderPrayer(){
  let p=db.prayerTimes;
- if(!validPrayerTimes(p)){
+ if(db.prayerDate!==localPrayerDate()||!validPrayerTimes(p)){
   syncPrayerSky();
   delete $('azRemaining').dataset.target;
   dailyView.schedule();
@@ -5904,8 +5974,17 @@ function renderPrayer(){
  }
  const names=[['Fajr','Фаджр'],['Sunrise','Восход'],['Dhuhr','Зухр'],['Asr','Аср'],['Maghrib','Магриб'],['Isha','Иша']],prayerNames=names.filter(([key])=>key!=='Sunrise'),now=new Date();let nextEntry=null,nextDate=null;
  for(const [key,label] of prayerNames){const [hh,mm]=p[key].split(':').map(Number),candidate=new Date(now);candidate.setHours(hh,mm,0,0);if(candidate>now){nextEntry=[key,label];nextDate=candidate;break}}
- if(!nextEntry){nextEntry=['Fajr','Фаджр'];nextDate=new Date(now);nextDate.setDate(nextDate.getDate()+1);const [hh,mm]=p.Fajr.split(':').map(Number);nextDate.setHours(hh,mm,0,0)}
- dailyView.schedule(names,nextEntry[0]);
+ let nextTime;
+ if(!nextEntry){
+  nextEntry=['Fajr','Фаджр'];
+  nextDate=new Date(now);
+  nextDate.setDate(nextDate.getDate()+1);
+  const tomorrow=db.coords&&savedCalendar(String(prayerParams(db.coords.lat,db.coords.lon)))[localPrayerDate(nextDate)];
+  nextTime=validPrayerTimes(tomorrow)?tomorrow.Fajr:p.Fajr;
+  const [hh,mm]=nextTime.split(':').map(Number);
+  nextDate.setHours(hh,mm,0,0);
+ }
+ dailyView.schedule(names,nextEntry[0],nextTime);
  $('azRemaining').dataset.target=String(nextDate.getTime());
  renderCards($('prayerGrid'),names.map(([key,label])=>({draw:prayerCard,key,label,time:p[key],next:key===nextEntry[0]})));
  $('prayerDateLabel').textContent=db.prayerDate||'Сегодня';updatePrayerCountdown();
@@ -6109,7 +6188,7 @@ function progress(key=periodKey()){
   label.textContent=max?value+' из '+max+(zikr?' повторений':' прочитано'):(zikr?'Добавить зикр':'Пока нет текстов');
  }
 }
-function schedule(names,next){
+function schedule(names,next,nextTime){
  const p=db.prayerTimes;
  const valid=!!names&&db.prayerDate===localPrayerDate();
  const city=presets.find(([,lat,lon])=>lat===db.coords?.lat&&lon===db.coords?.lon);
@@ -6122,11 +6201,11 @@ function schedule(names,next){
   scheduleKey='';
   return;
  }
- const signature=[next,...prayerKeys.map(k=>p[k])].join('/');
+ const signature=[next,nextTime,...prayerKeys.map(k=>p[k])].join('/');
  if(scheduleKey===signature)return;
  scheduleKey=signature;
  $('azNext').textContent=names.find(([id])=>id===next)[1];
- $('azTime').textContent=p[next];
+ $('azTime').textContent=nextTime||p[next];
  $('times').innerHTML=names.map(([id,label],i)=>
   `<div class="slot ${next===id?'selected':''}"><span>${icon(symbols[i])}${label}</span><b>${esc(p[id])}</b></div>`).join('');
 }
@@ -6262,7 +6341,15 @@ function syncPrayerChoiceCards(){
  }
 }
 syncPrayerChoiceCards();
-async function savePrayerCalculationSettings(){db.method=Number($('calcMethod').value)||14;db.school=0;db.latitudeAdjustmentMethod=Number($('latitudeAdjustment').value)||1;syncPrayerChoiceCards();persist(false);if(db.coords)await loadPrayer(db.coords.lat,db.coords.lon);if(db.pushEnabled)toast('Настройки сохранены. Переподключи уведомления для обновления расписания на сервере.')}
+async function savePrayerCalculationSettings(){
+ const method=Number($('calcMethod').value)||14,adjustment=Number($('latitudeAdjustment').value)||1;
+ if(method!==Number(db.method||14)||adjustment!==Number(db.latitudeAdjustmentMethod||1)){
+  db.prayerTimes=null;db.prayerDate=null;
+ }
+ db.method=method;db.school=0;db.latitudeAdjustmentMethod=adjustment;
+ syncPrayerChoiceCards();persist(false);renderPrayer();
+ if(db.coords)await loadPrayer(db.coords.lat,db.coords.lon);
+ if(db.pushEnabled)toast('Настройки сохранены. Переподключи уведомления для обновления расписания на сервере.')}
 $('calcMethod').onchange=savePrayerCalculationSettings;$('latitudeAdjustment').onchange=savePrayerCalculationSettings;
 document.querySelectorAll('input[name="mzpPrayerMethodChoice"],input[name="mzpLatitudeChoice"]').forEach(input=>{
  input.addEventListener('change',()=>{
@@ -7505,6 +7592,9 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     if (status) status.textContent = 'Обновление готово — новая версия будет использована при следующем запуске';
   });
 
+  navigator.serviceWorker.ready.then(()=>{
+    $('offlineReady').textContent='Готово к работе без интернета. Азкары, зикры и личный прогресс доступны на устройстве.';
+  });
   navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
     .then(registration => {
       if(!registration)return;
@@ -7512,7 +7602,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.ready.then(refreshWorkerLabel);
       navigator.serviceWorker.addEventListener('controllerchange',()=>refreshWorkerLabel(registration));
       preparePushDependencies();
-      $('offlineStatus').textContent = 'Офлайн-режим и проверка обновлений включены';
+
       // Проверяем обновления при запуске, возвращении в приложение и периодически.
       const checkAppUpdate = () => {
         if (document.visibilityState === 'visible' && navigator.onLine) {

@@ -19,6 +19,7 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  await context.route('**/*',route=>{
   const url=route.request().url();
   if(url.startsWith(origin))return route.continue();
+  if(url.startsWith('https://api.aladhan.com/v1/calendar/'))return route.fulfill({json:{code:200,data:[]}});
   if(url.startsWith('https://api.aladhan.com/v1/timings/'))return route.fulfill({json:{code:200,data:{timings}}});
   errors.push('Unexpected request: '+url);return route.abort();
  });
@@ -484,10 +485,49 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  installed.on('pageerror',e=>errors.push(e.message));
  await installed.goto(origin);
  await installed.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:15000});
+ await installed.route('https://api.aladhan.com/v1/timings/**',route=>route.fulfill({json:{code:200,data:{timings}}}));
+ const tomorrow=await installed.evaluate(()=>{
+  const date=new Date();date.setDate(date.getDate()+1);return localPrayerDate(date);
+ });
+ await installed.route('https://api.aladhan.com/v1/calendar/**',route=>route.fulfill({json:{code:200,data:[
+  {date:{gregorian:{date:tomorrow}},timings:{...timings,Fajr:'05:36'}}
+ ]}}));
+ await installed.click('#azChoose');await installed.locator('#azCities button').first().click();
+ await installed.waitForFunction(()=>localStorage.azkar_prayer_calendar_v1?.includes('05:36'),null,{timeout:5000});
+ await installed.close();
  await offline.setOffline(true);
- await installed.reload();await installed.locator('#page-dashboard').waitFor({state:'visible'});
- await installed.locator('#azSettings').click();
- await installed.locator('#page-settings').waitFor({state:'visible'});
+ async function launch(){
+  const app=await offline.newPage();
+  app.on('pageerror',e=>errors.push(e.message));
+  app.setDefaultTimeout(7500);
+  const response=await app.goto(new URL(manifest.start_url,origin).href);
+  assert(response.fromServiceWorker());
+  await app.locator('#page-dashboard').waitFor({state:'visible'});
+  assert(!await app.evaluate(()=>navigator.onLine));
+  return app;
+ }
+ const reader=await launch();
+ assert(await reader.evaluate(async()=>{
+  const manifest=await (await fetch('./manifest.webmanifest?icons=v1')).json();
+  return (await Promise.all(manifest.icons.map(async icon=>(await fetch(icon.src)).ok))).every(Boolean);
+ }));
+ assert.equal(await reader.locator('#times b').first().textContent(),'05:32');
+ await reader.click('[data-collection="morning"]');
+ await reader.locator('#adhkarItems [data-adhkar]').first().click();
+ await reader.click('.bottomTabs [data-page="home"]');
+ await reader.locator('#zikrList [data-repeat]').first().click();
+ await reader.close();
+ const reopened=await launch();
+ assert.equal(await reopened.textContent('#azZikr'),'1');
+ assert.equal(await reopened.textContent('#azRead'),'1');
+ await reopened.click('#azSettings');await reopened.locator('#page-settings').waitFor({state:'visible'});
+ await reopened.clock.setFixedTime(new Date(tomorrow.split('-').reverse().join('-')+'T10:00:00'));
+ await reopened.evaluate(()=>refreshVisibleData());
+ await reopened.click('.bottomTabs [data-page="namaz"]');
+ assert.equal(await reopened.textContent('#prayerDateLabel'),tomorrow);
+ assert.equal(await reopened.locator('.prayerCardTime').first().textContent(),'05:36');
+ await reopened.evaluate(()=>{db.prayerDate='01-01-2000';db.method=999;refreshVisibleData();renderPrayer()});
+ assert.equal(await reopened.locator('.prayerCardTime').count(),0);
  assert.deepEqual(errors,[]);
  console.log('Offline PWA startup OK');
  }finally{await browser.close()}
