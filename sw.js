@@ -1,8 +1,9 @@
 // Keep shell, worker and release metadata synchronized. A worker can activate
 // automatically when tabs close. Only a persisted user decision may switch an
 // existing installation to the new shell or retire the previous release.
-const APP_VERSION='1.2.167';
-const CACHE_NAME='moy-zikr-pro-v318';
+const APP_VERSION='1.2.168';
+const SHELL_SHA256='d50e94b4b0572402665478a66d8097f15ccd2e4503eaed82b1b4230eee108104';
+const CACHE_NAME='moy-zikr-pro-v319';
 const CONSENT_DB = 'mzp-update-control';
 // Historic variants stay on their reviewed migration path.
 const canonicalMigrations=new Set();
@@ -215,6 +216,7 @@ async function stageRelease(){
  // Root and index must agree. Keep a single copy of the large document.
  const [root,index,historyAsset,releaseAsset]=await Promise.all(CORE_ASSETS.map(downloadAsset));
  const html=index.data,history=historyAsset.data,release=releaseAsset.data;
+ if(await shellDigest(index.response.clone())!==SHELL_SHA256)throw Error('Release shell digest mismatch');
  if(root.data!==html)throw Error('Inconsistent HTML');
  if(!html.includes("const APP_VERSION='"+APP_VERSION+"';")||!html.includes('</html>'))throw Error('HTML version mismatch');
  if(release.version!==APP_VERSION||release.showChanges!==true||release.visibility==='internal'||
@@ -236,12 +238,14 @@ async function stageRelease(){
  // Optional artwork must never block installation of the offline reader.
  const icons=['16','32','180','192','512','maskable'].map(size=>'./icons/azkar-v1-'+size+'.png');
  await Promise.allSettled([...icons,'./icons/icon-192.png','./manifest.webmanifest','./manifest.webmanifest?icons=v1']
-  .map(path=>cache.add(new Request(new URL(path,self.registration.scope),{cache:'reload',signal:AbortSignal.timeout?.(8000)}))));
+  .map(path=>cache.add(new Request(new URL(path,self.registration.scope),{cache:'reload',redirect:'error',signal:AbortSignal.timeout?.(8000)}))));
  await cache.put('./pending-shell',shell);
  await installLegacyConsentBridge();
 }
 self.addEventListener('install',event=>event.waitUntil(stageRelease()));
 self.addEventListener('message',event=>{
+ const source=event.source;
+ if(source?.type!=='window'||!source.url.startsWith(self.registration.scope))return;
  const type=event.data?.type;
  if(type==='MZP_GET_VERSION')event.ports[0]?.postMessage({version:APP_VERSION});
  if(type==='MZP_SKIP_WAITING'||type==='MZP_APPROVE_UPDATE'){
@@ -339,7 +343,7 @@ async function staticResponse(request,immutable){
  const cached=await cache?.match(request).catch(()=>null);
  if(immutable&&cached)return cached;
  let response;
- try{response=await fetch(request,{cache:'no-store'});}
+ try{response=await fetch(request,{cache:'no-store',redirect:'error'});}
  catch(_){return cached||Response.error();}
  if(cache&&response.status===200&&!response.redirected&&response.type!=='opaque'&&
     !/\b(?:private|no-store)\b/i.test(response.headers.get('cache-control')||'')){
