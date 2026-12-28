@@ -12,7 +12,7 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  assert(html.includes("connect-src 'self' https://api.aladhan.com;"));
  const manifest=JSON.parse(fs.readFileSync('manifest.webmanifest','utf8'));
  for(const icon of manifest.icons)assert(fs.existsSync(icon.src),icon.src);
- const browser=await chromium.launch(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{});
+ const browser=await chromium.launch(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{channel:'chromium'});
  const errors=[];
  try{
  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});
@@ -537,7 +537,9 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
   const response=await app.goto(new URL(manifest.start_url,origin).href);
   assert(response.fromServiceWorker());
   await app.locator('#page-dashboard').waitFor({state:'visible'});
-  assert(!await app.evaluate(()=>navigator.onLine));
+  // Probe an uncached endpoint too. The shell must not depend on network access.
+  assert(await app.evaluate(()=>fetch('./release.json',{cache:'no-store'}).then(()=>false,()=>true)));
+  await app.waitForFunction(()=>!navigator.onLine);
   return app;
  }
  const reader=await launch();

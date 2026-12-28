@@ -9,7 +9,7 @@ jobs:
   browser:
     runs-on: ubuntu-latest
     env:
-      AZKAR_TEST_ORIGIN: http://127.0.0.1:8080/
+      AZKAR_TEST_ORIGIN: http://localhost:8080/
     steps:
       - uses: actions/checkout@v5
         with:
