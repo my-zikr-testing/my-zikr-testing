@@ -1,13 +1,13 @@
 // Keep shell, worker and release metadata synchronized. A worker can activate
 // automatically when tabs close. Only a persisted user decision may switch an
 // existing installation to the new shell or retire the previous release.
-const APP_VERSION='1.2.170';
-const SHELL_SHA256='44b84098a745f6fab68832c5b929e25ff45681775c10dc7654c0f7ba562ea93c';
-const CACHE_NAME='moy-zikr-pro-v321';
+const APP_VERSION='1.2.171';
+const SHELL_SHA256='132a842912836adac68b4073e713148286ff5ad8eb5d7987a0d44e7fe8a582ea';
+const CACHE_NAME='moy-zikr-pro-v322';
 const CONSENT_DB = 'mzp-update-control';
 // Historic variants stay on their reviewed migration path.
 const canonicalMigrations=new Set();
-const CORE_ASSETS = ['./','./index.html','./release-history.json','./release.json'];
+const CORE_ASSETS = ['./index.html','./release-history.json','./release.json'];
 function isNewerVersion(version){
  const parts=String(version).split('.').map(Number);
  const current=APP_VERSION.split('.').map(Number);
@@ -201,24 +201,26 @@ async function requestAsset(path,retry=false){
  const url=new URL(path,self.registration.scope);
  url.searchParams.set('build',APP_VERSION);
  if(retry)url.searchParams.set('retry',Date.now());
- const response=await fetch(url.href,{cache:'no-store',redirect:'error'});
+ const response=await fetch(url.href,{cache:'no-store',redirect:'error',signal:AbortSignal.timeout?.(30000)});
  if(response.status!==200||response.redirected)throw Error('Asset unavailable: '+path);
  return response;
 }
 async function downloadAsset(path,retry){
  const response=await requestAsset(path,retry);
- // Drain each body immediately. Chromium may queue the fourth install
- // request until an earlier, large response has been consumed.
- const body=path==='./'?response:response.clone();
- const data=path.endsWith('.json')?await body.json():await body.text();
- return {response,data};
+ // Read each response once. In particular, avoid teeing a multi-megabyte
+ // response into multiple unread streams on mobile browsers.
+ const bytes=await response.arrayBuffer();
+ const data=new TextDecoder().decode(bytes);
+ const headers=new Headers(response.headers);
+ for(const name of ['content-length','content-encoding','transfer-encoding'])headers.delete(name);
+ return {response:new Response(bytes,{headers}),data:path.endsWith('.json')?JSON.parse(data):data};
 }
 async function verifiedAssets(retry){
- // Root and index must agree. Keep a single copy of the large document.
- const [root,index,historyAsset,releaseAsset]=await Promise.all(CORE_ASSETS.map(path=>downloadAsset(path,retry)));
+ // The build pins the canonical index bytes. Pages CI compares / with index.html
+ // so devices do not need to download the whole application twice.
+ const [index,historyAsset,releaseAsset]=await Promise.all(CORE_ASSETS.map(path=>downloadAsset(path,retry)));
  const html=index.data,history=historyAsset.data,release=releaseAsset.data;
  if(await shellDigest(index.response.clone())!==SHELL_SHA256)throw Error('Release shell digest mismatch');
- if(root.data!==html)throw Error('Inconsistent HTML');
  if(!html.includes("const APP_VERSION='"+APP_VERSION+"';")||!html.includes('</html>'))throw Error('HTML version mismatch');
  if(release.version!==APP_VERSION||release.showChanges!==true||release.visibility==='internal'||
     !Array.isArray(release.changes)||!release.changes.length)throw Error('Release mismatch');

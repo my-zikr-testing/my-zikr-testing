@@ -23,7 +23,7 @@ function readAppRelease(){
  }
  return releaseRequest;
 }
-function waitForAppUpdateWorker(registration,timeout=90000){
+function waitForAppUpdateWorker(registration,timeout=45000){
  if(!registration.installing)return Promise.resolve(registration.waiting);
  return new Promise(resolve=>{
   const installing=registration.installing;
@@ -48,21 +48,75 @@ function waitForAppUpdateWorker(registration,timeout=90000){
   inspect();
  });
 }
-async function findAppUpdate(registration,release){
- if(!isNewerAppRelease(release.version)||isAppUpdateSnoozed(release.version)||appUpdateReloadApproved)return;
- const candidate=registration.waiting||registration.active;
- const version=candidate&&await workerRelease(candidate);
- if(version&&compareAppVersions(version,release.version)>0)return;
- if(version!==release.version){
-  if(!registration.installing)await registration.update();
-  await waitForAppUpdateWorker(registration);
- }
- await showWaitingAppUpdate(registration,release);
+// A waiting worker (or one activated while the app was closed) already
+// downloaded verified metadata. Read only the cache for its exact version.
+async function preparedRelease(registration){
+ const worker=registration.waiting||registration.active;
+ if(!worker||!window.caches)return null;
+ const version=await workerRelease(worker);
+ if(!isNewerAppRelease(version)||isAppUpdateSnoozed(version))return null;
+ try{
+  const keys=(await caches.keys()).filter(key=>/^moy-zikr-pro-v\d+$/.test(key));
+  for(const cacheName of keys.reverse()){
+   const response=await caches.match('./release.json',{cacheName});
+   if(!response)continue;
+   const release=await response.json();
+   if(release.version===version&&release.showChanges===true&&release.visibility!=='internal'){
+    return release;
+   }
+  }
+ }catch(error){console.warn('Cached release unavailable',error)}
+ return null;
 }
+
+let updateDownload;
+async function refreshUpdateWorker(registration){
+ if(!updateDownload){
+  updateDownload=(async()=>{
+   if(!registration.installing)await registration.update();
+   await waitForAppUpdateWorker(registration);
+  })().finally(()=>{updateDownload=null});
+ }
+ return updateDownload;
+}
+
+async function findAppUpdate(registration,manual=false){
+ const ready=await preparedRelease(registration);
+ if(ready){
+  await showWaitingAppUpdate(registration,ready);
+  return ready;
+ }
+ if(!navigator.onLine)throw Error('Offline');
+ // A stale or unreachable release.json must not prevent a direct worker check.
+ // Manual checks always ask the browser. Background refreshes normally use
+ // the small JSON file, with an independent check on startup and every 5 min.
+ let advertised;
+ const now=Date.now();
+ const force=manual||now-lastWorkerProbe>=300000;
+ const metadata=readAppRelease().catch(()=>null);
+ if(!force)advertised=await metadata;
+ if(force||!advertised||(isNewerAppRelease(advertised.version)&&!isAppUpdateSnoozed(advertised.version))){
+  lastWorkerProbe=now;
+  try{await refreshUpdateWorker(registration)}
+  catch(error){
+   if(!registration.waiting)throw error;
+  }
+  const downloaded=await preparedRelease(registration);
+  if(downloaded){
+   await showWaitingAppUpdate(registration,downloaded);
+   return downloaded;
+  }
+ }
+ advertised=await metadata;
+ if(!advertised)throw Error('Release unavailable');
+ if(isNewerAppRelease(advertised.version))await showWaitingAppUpdate(registration,advertised);
+ return advertised;
+}
+let lastWorkerProbe=0;
 async function checkAppRelease(registration){
- if(!registration||!navigator.onLine||updateCheckInFlight||appUpdateReloadApproved)return;
+ if(!registration||updateCheckInFlight||appUpdateReloadApproved||pendingAppRelease)return;
  updateCheckInFlight=true;
- try{await findAppUpdate(registration,await readAppRelease())}
- catch(error){console.warn('App release check failed',error)}
+ try{await findAppUpdate(registration)}
+ catch(error){if(navigator.onLine)console.warn('App release check failed',error)}
  finally{updateCheckInFlight=false}
 }

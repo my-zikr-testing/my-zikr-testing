@@ -29,6 +29,10 @@ let current=original,stale=true,retried=false;
 const server=createServer((req,res)=>{
  const url=new URL(req.url,'http://localhost');
  const file=url.pathname.slice('/stand/'.length)||'index.html';
+ // The public announcement can fail while the versioned worker assets are valid.
+ if(current===next&&file==='release.json'&&url.searchParams.has('check')){
+  res.writeHead(503);res.end();return;
+ }
  const icon=/^icons\/[\w.-]+\.png$/.test(file);
  if(!files.includes(file)&&!icon&&file!=='manifest.webmanifest'){
   res.writeHead(404);res.end();return;
@@ -63,20 +67,23 @@ const server=createServer((req,res)=>{
   assert.equal(await page.locator('.releaseMeta span').first().textContent(),previous.version);
   await page.keyboard.press('Escape');
   await page.waitForSelector('#appUpdateModal.visible',{state:'hidden'});
-  await page.context().setOffline(false);
+  await page.waitForFunction(()=>!updateCheckInFlight);
   current=next;
-  await page.click('#manualAppUpdate');
+  await page.context().setOffline(false);
+  // Some browser engines don't emit an online event in network emulation.
+  await page.evaluate(()=>window.dispatchEvent(new Event('online')));
   await page.waitForSelector('#appUpdateModal.visible');
   assert(retried);
   assert.equal(await page.textContent('#appUpdateTo'),version);
   await page.click('#appUpdateLater');
   await page.waitForSelector('#appUpdateModal.visible',{state:'hidden'});
   assert.equal(await page.evaluate(()=>APP_VERSION),previous.version);
+  await page.context().setOffline(true);
   await page.click('#manualAppUpdate');
   await page.click('#appUpdateModal.visible #appUpdateNow');
   await page.waitForFunction(v=>document.getElementById('appVersionLabel')?.textContent===v,version);
   assert.equal(await page.evaluate(()=>APP_VERSION),version);
   assert.equal(await page.evaluate(()=>getCount(db.items[0])),1);
-  console.log('Update retry, deferral, manual approval and saved count OK');
+  console.log('Automatic recovery, stale asset retry, offline approval and saved count OK');
  }finally{await browser.close();server.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

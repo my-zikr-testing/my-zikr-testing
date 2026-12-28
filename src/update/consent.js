@@ -29,7 +29,7 @@ function reportAppUpdateFailure(){
 // worker and wait for an older probe to finish if the candidate changed.
 async function showWaitingAppUpdate(registration,metadata){
  const worker=registration?.waiting||registration?.active;
- if(!worker||!navigator.onLine)return;
+ if(!worker)return;
  if(updateModalInFlight){
   await updateModalInFlight;
   if($('appUpdateModal').classList.contains('visible')&&verifiedWaitingWorker===worker)return;
@@ -41,7 +41,7 @@ async function showWaitingAppUpdate(registration,metadata){
 }
 async function verifyAppUpdate(registration,worker,metadata){
  try{
-  const release={...(metadata||await readAppRelease())};
+  const release={...(metadata||await preparedRelease(registration)||await readAppRelease())};
   if(!isNewerAppRelease(release.version)||isAppUpdateSnoozed(release.version)||appUpdateReloadApproved)return;
   if(verifiedWaitingWorker===worker&&pendingAppRelease?.version===release.version&&$('appUpdateModal').classList.contains('visible'))return;
   const active=registration.active;
@@ -51,7 +51,7 @@ async function verifyAppUpdate(registration,worker,metadata){
   // The worker can be newer than the approved document after all tabs were closed.
   release.fromVersion=APP_VERSION;
   let history;
-  try{if(release.previousVersion!==APP_VERSION)history=await fetchUpdateJson('./release-history.json',2500)}
+  try{if(release.previousVersion!==APP_VERSION&&navigator.onLine)history=await fetchUpdateJson('./release-history.json',2500)}
   catch(error){console.warn('Release history unavailable',error)}
   const entries=Array.isArray(history?.releases)?history.releases:[];
   release.releases=entries.filter(entry=>entry&&entry.visibility!=='internal'&&isNewerAppRelease(entry.version)&&compareAppVersions(entry.version,release.version)<=0)
