@@ -25,10 +25,21 @@ function reportAppUpdateFailure(){
  const status=$('offlineStatus');
  if(status)status.textContent='Не удалось установить обновление. Проверь интернет и повтори попытку.';
 }
+// The installed event can race a manual check. Share verification for the same
+// worker and wait for an older probe to finish if the candidate changed.
 async function showWaitingAppUpdate(registration,metadata){
  const worker=registration?.waiting||registration?.active;
- if(!worker||!navigator.onLine||updateModalInFlight)return;
- updateModalInFlight=true;
+ if(!worker||!navigator.onLine)return;
+ if(updateModalInFlight){
+  await updateModalInFlight;
+  if($('appUpdateModal').classList.contains('visible')&&verifiedWaitingWorker===worker)return;
+  if((registration.waiting||registration.active)!==worker)return;
+ }
+ const task=verifyAppUpdate(registration,worker,metadata);
+ updateModalInFlight=task;
+ try{await task}finally{if(updateModalInFlight===task)updateModalInFlight=null}
+}
+async function verifyAppUpdate(registration,worker,metadata){
  try{
   const release={...(metadata||await readAppRelease())};
   if(!isNewerAppRelease(release.version)||isAppUpdateSnoozed(release.version)||appUpdateReloadApproved)return;
@@ -40,7 +51,7 @@ async function showWaitingAppUpdate(registration,metadata){
   // The worker can be newer than the approved document after all tabs were closed.
   release.fromVersion=APP_VERSION;
   let history;
-  try{history=await fetchUpdateJson('./release-history.json')}
+  try{if(release.previousVersion!==APP_VERSION)history=await fetchUpdateJson('./release-history.json',2500)}
   catch(error){console.warn('Release history unavailable',error)}
   const entries=Array.isArray(history?.releases)?history.releases:[];
   release.releases=entries.filter(entry=>entry&&entry.visibility!=='internal'&&isNewerAppRelease(entry.version)&&compareAppVersions(entry.version,release.version)<=0)
@@ -51,7 +62,7 @@ async function showWaitingAppUpdate(registration,metadata){
   verifiedWaitingWorker=worker;
   pendingAppUpdateRegistration=registration;
   openAppUpdateModal(release);
- }catch(error){console.warn('Could not load update history',error)}finally{updateModalInFlight=false}
+ }catch(error){console.warn('Could not load update history',error)}
 }
 $('appUpdateLater').onclick=()=>{
  if(appUpdateReloadApproved)return;
@@ -59,6 +70,7 @@ $('appUpdateLater').onclick=()=>{
  verifiedWaitingWorker=null;
  pendingAppRelease=null;
  closeAppUpdateModal();
+ $('manualAppUpdateStatus').textContent='Обновление отложено. Чтобы установить его, нажми «Проверить обновления».';
 };
 $('appUpdateModal').addEventListener('click',event=>{if(event.target===$('appUpdateModal'))$('appUpdateLater').click()});
 $('appUpdateNow').onclick=()=>{

@@ -1,0 +1,71 @@
+// Exercise a real waiting worker under a Pages-style path. The second release
+// is generated in memory so the test also works with a shallow checkout.
+const {chromium}=require('playwright');
+const {readFileSync}=require('node:fs');
+const {createServer}=require('node:http');
+const {createHash}=require('node:crypto');
+const assert=require('node:assert/strict');
+const {inlinePolicy}=require('../tools/policy.cjs');
+
+const files=['index.html','release-history.json','release.json','sw.js'];
+const original=Object.fromEntries(files.map(f=>[f,readFileSync(f,'utf8')]));
+const previous=JSON.parse(original['release.json']);
+const version=previous.version.replace(/\d+$/,n=>String(Number(n)+1));
+const release={...previous,previousVersion:previous.version,version};
+const history=JSON.parse(original['release-history.json']);
+history.releases.unshift(release);
+const bump=text=>text.replace("const APP_VERSION='"+previous.version+"';","const APP_VERSION='"+version+"';");
+const html=inlinePolicy(bump(original['index.html']).replace(/script-src [^;]+;/,'script-src @scripts@;'));
+const digest=createHash('sha256').update(html).digest('hex');
+const next={
+ 'index.html':html,
+ 'sw.js':bump(original['sw.js']).replace(/moy-zikr-pro-v(\d+)/,(_,n)=>'moy-zikr-pro-v'+(Number(n)+1))
+  .replace(/const SHELL_SHA256='\w+';/,"const SHELL_SHA256='"+digest+"';"),
+ 'release.json':JSON.stringify(release),
+ 'release-history.json':JSON.stringify(history)
+};
+
+let current=original,stale=true,retried=false;
+const server=createServer((req,res)=>{
+ const url=new URL(req.url,'http://localhost');
+ const file=url.pathname.slice('/stand/'.length)||'index.html';
+ const icon=/^icons\/[\w.-]+\.png$/.test(file);
+ if(!files.includes(file)&&!icon&&file!=='manifest.webmanifest'){
+  res.writeHead(404);res.end();return;
+ }
+ const type=icon?'image/png':file.endsWith('.html')?'text/html; charset=utf-8':
+  file.endsWith('.js')?'application/javascript':'application/json';
+ res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-store'});
+ if(current===next&&file==='index.html'&&url.searchParams.has('build')){
+  if(stale){stale=false;res.end(original[file]);return}
+  if(url.searchParams.has('retry'))retried=true;
+ }
+ res.end(current[file]||readFileSync(file));
+});
+
+(async()=>{
+ const browser=await chromium.launch(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{});
+ try{
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const address='http://127.0.0.1:'+server.address().port+'/stand/?page=settings';
+  const page=await browser.newPage({viewport:{width:390,height:700},isMobile:true,hasTouch:true});
+  page.setDefaultTimeout(30000);
+  await page.goto(address);
+  await page.waitForFunction(()=>navigator.serviceWorker.controller);
+  await page.click('#appDataSettings>summary');
+  await page.evaluate(()=>changeCount(currentZikr().id,1));
+  current=next;
+  await page.click('#manualAppUpdate');
+  await page.waitForSelector('#appUpdateModal.visible');
+  assert(retried);
+  assert.equal(await page.textContent('#appUpdateTo'),version);
+  await page.click('#appUpdateLater');
+  await page.waitForSelector('#appUpdateModal.visible',{state:'hidden'});
+  assert.equal(await page.evaluate(()=>APP_VERSION),previous.version);
+  await page.click('#manualAppUpdate');
+  await page.click('#appUpdateModal.visible #appUpdateNow');
+  await page.waitForFunction(v=>APP_VERSION===v,version);
+  assert.equal(await page.evaluate(()=>getCount(db.items[0])),1);
+  console.log('Update retry, deferral, manual approval and saved count OK');
+ }finally{await browser.close();server.close()}
+})().catch(error=>{console.error(error);process.exitCode=1});

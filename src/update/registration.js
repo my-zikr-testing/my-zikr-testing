@@ -33,7 +33,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         const onStateChange = () => {
           if(installing.state==='redundant'||installing.state==='installed')installing.removeEventListener('statechange',onStateChange);
           if(installing.state==='installed'){
-            $('offlineStatus').textContent='Доступно обновление приложения';
+            if(registration.active)$('offlineStatus').textContent='Проверяем загруженную версию…';
             // Состояние installed может наступить раньше, чем registration.waiting станет доступен.
             // Запускаем полный цикл проверки здесь, чтобы не оставить пользователя только с объявлением.
             if(registration.waiting)showWaitingAppUpdate(registration);
@@ -60,6 +60,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 $('manualAppUpdate').onclick=async()=>{
  const button=$('manualAppUpdate'),status=$('manualAppUpdateStatus');
  button.disabled=true;
+ status.textContent='Проверяем версию…';
  try{
   if(!navigator.onLine)throw Error('Нет интернета');
   const release=await readAppRelease();
@@ -68,8 +69,17 @@ $('manualAppUpdate').onclick=async()=>{
   if(!registration)throw Error('Сервис обновлений недоступен');
   snoozedRelease=null;
   try{sessionStorage.removeItem('mzp_update_snoozed_version')}catch(_){}
-  await findAppUpdate(registration,release);
-  status.textContent='Проверка обновления завершена.';
+  status.textContent='Загружаем обновление '+release.version+'…';
+  for(let attempt=0;attempt<2;attempt++){
+   await findAppUpdate(registration,release);
+   if(isAppUpdateSnoozed(release.version)||appUpdateReloadApproved)return;
+   if($('appUpdateModal').classList.contains('visible')){
+    status.textContent='';
+    return;
+   }
+   if(!attempt)await new Promise(resolve=>setTimeout(resolve,1200));
+  }
+  status.textContent='Версия '+release.version+' найдена, но ещё не готова к установке. Повтори проверку через минуту.';
  }catch(error){status.textContent=error.message}
  finally{button.disabled=false}
 };

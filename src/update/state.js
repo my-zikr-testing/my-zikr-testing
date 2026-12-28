@@ -2,5 +2,5 @@
 let pendingAppUpdateRegistration = null;
 let pendingAppRelease = null;
 let updateCheckInFlight = false;
-let updateModalInFlight = false;
+let updateModalInFlight = null;
 let verifiedWaitingWorker = null;

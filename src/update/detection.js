@@ -1,9 +1,9 @@
 function isNewerAppRelease(version){
  return /^\d+\.\d+\.\d+$/.test(version)&&compareAppVersions(version,APP_VERSION)>0;
 }
-async function fetchUpdateJson(path){
+async function fetchUpdateJson(path,timeoutMs=15000){
  const controller=new AbortController();
- const timeout=setTimeout(()=>controller.abort(),15000);
+ const timeout=setTimeout(()=>controller.abort(),timeoutMs);
  try{
   const response=await fetch(path+'?check='+Date.now(),{cache:'no-store',redirect:'error',signal:controller.signal});
   if(!response.ok)throw Error('Не удалось проверить версию');
