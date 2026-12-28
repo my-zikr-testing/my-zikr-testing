@@ -1,9 +1,9 @@
 // Keep shell, worker and release metadata synchronized. A worker can activate
 // automatically when tabs close. Only a persisted user decision may switch an
 // existing installation to the new shell or retire the previous release.
-const APP_VERSION='1.2.168';
-const SHELL_SHA256='d50e94b4b0572402665478a66d8097f15ccd2e4503eaed82b1b4230eee108104';
-const CACHE_NAME='moy-zikr-pro-v319';
+const APP_VERSION='1.2.169';
+const SHELL_SHA256='c3545c74fb106530de8bee5094e75dceea1137e5a3834d7040cc7ad836088928';
+const CACHE_NAME='moy-zikr-pro-v320';
 const CONSENT_DB = 'mzp-update-control';
 // Historic variants stay on their reviewed migration path.
 const canonicalMigrations=new Set();
@@ -197,24 +197,25 @@ async function historicalShell(candidate){
  }
  return null;
 }
-async function requestAsset(path){
+async function requestAsset(path,retry=false){
  const url=new URL(path,self.registration.scope);
  url.searchParams.set('build',APP_VERSION);
+ if(retry)url.searchParams.set('retry',Date.now());
  const response=await fetch(url.href,{cache:'no-store',redirect:'error'});
  if(response.status!==200||response.redirected)throw Error('Asset unavailable: '+path);
  return response;
 }
-async function downloadAsset(path){
- const response=await requestAsset(path);
+async function downloadAsset(path,retry){
+ const response=await requestAsset(path,retry);
  // Drain each body immediately. Chromium may queue the fourth install
  // request until an earlier, large response has been consumed.
  const body=path==='./'?response:response.clone();
  const data=path.endsWith('.json')?await body.json():await body.text();
  return {response,data};
 }
-async function stageRelease(){
+async function verifiedAssets(retry){
  // Root and index must agree. Keep a single copy of the large document.
- const [root,index,historyAsset,releaseAsset]=await Promise.all(CORE_ASSETS.map(downloadAsset));
+ const [root,index,historyAsset,releaseAsset]=await Promise.all(CORE_ASSETS.map(path=>downloadAsset(path,retry)));
  const html=index.data,history=historyAsset.data,release=releaseAsset.data;
  if(await shellDigest(index.response.clone())!==SHELL_SHA256)throw Error('Release shell digest mismatch');
  if(root.data!==html)throw Error('Inconsistent HTML');
@@ -227,6 +228,16 @@ async function stageRelease(){
     first.visibility==='internal'||first.showChanges!==true||!release.previousVersion||
     first.previousVersion!==release.previousVersion||previous?.version!==release.previousVersion||
     JSON.stringify(first.changes)!==JSON.stringify(release.changes))throw Error('Release history mismatch');
+ return {index,historyAsset,releaseAsset};
+}
+async function stageRelease(){
+ // Pages can publish the worker before every cached URL has caught up.
+ // Retry the entire set once. Never mix responses from separate attempts.
+ const {index,historyAsset,releaseAsset}=await verifiedAssets(false).catch(async error=>{
+  console.warn('Retrying release download',error);
+  await new Promise(resolve=>setTimeout(resolve,1200));
+  return verifiedAssets(true);
+ });
  const shell=await historicalShell(index.response)||index.response;
  const cache=await caches.open(CACHE_NAME);
  // Published legacy workers scan every other cache for index.html. Hide
@@ -244,10 +255,14 @@ async function stageRelease(){
 }
 self.addEventListener('install',event=>event.waitUntil(stageRelease()));
 self.addEventListener('message',event=>{
- const source=event.source;
- if(source?.type!=='window'||!source.url.startsWith(self.registration.scope))return;
  const type=event.data?.type;
- if(type==='MZP_GET_VERSION')event.ports[0]?.postMessage({version:APP_VERSION});
+ // Public version probes from older clients need no access to installation state.
+ if(type==='MZP_GET_VERSION'){
+  event.ports[0]?.postMessage({version:APP_VERSION});
+  return;
+ }
+ const source=event.source;
+ if(!source?.url?.startsWith(self.registration.scope)||source.type!=='window')return;
  if(type==='MZP_SKIP_WAITING'||type==='MZP_APPROVE_UPDATE'){
   const port=event.ports?.[0];
   event.waitUntil((async()=>{
