@@ -522,24 +522,21 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  ]}}));
  await installed.click('#azChoose');await installed.locator('#azCities button').first().click();
  await installed.waitForFunction(()=>localStorage.azkar_prayer_calendar_v1?.includes('05:36'),null,{timeout:5000});
+ // navigator.onLine can remain true on a disconnected Chromium target.
+ // Require the same network-only resource to succeed before disconnection
+ // and fail on both cold launches while cached pages and artwork still load.
+ const networkProbe=()=>fetch('./release.json',{cache:'no-store'}).then(r=>r.status,()=>null);
+ assert.equal(await installed.evaluate(networkProbe),200);
  await installed.close();
  await offline.setOffline(true);
  async function launch(){
   const app=await offline.newPage();
-  // Chromium tracks navigator.onLine separately from request emulation on a fresh target.
-  // Keep the entire context offline and set the target state before first navigation.
-  const session=await offline.newCDPSession(app);
-  await session.send('Network.overrideNetworkState',{
-   offline:true,latency:0,downloadThroughput:0,uploadThroughput:0
-  });
   app.on('pageerror',e=>errors.push(e.message));
   app.setDefaultTimeout(7500);
   const response=await app.goto(new URL(manifest.start_url,origin).href);
   assert(response.fromServiceWorker());
   await app.locator('#page-dashboard').waitFor({state:'visible'});
-  // Probe an uncached endpoint too. The shell must not depend on network access.
-  assert(await app.evaluate(()=>fetch('./release.json',{cache:'no-store'}).then(()=>false,()=>true)));
-  await app.waitForFunction(()=>!navigator.onLine);
+  assert.equal(await app.evaluate(networkProbe),null);
   return app;
  }
  const reader=await launch();
