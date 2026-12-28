@@ -13,10 +13,13 @@ const html=require('../tools/policy.cjs').inlinePolicy(require('node:fs').readFi
  for(const conflict of [false,true]){
   const page=await browser.newPage({serviceWorkers:'block',viewport:{width:360,height:800}});
   const failures=[];
+  let offline=false;
   page.on('pageerror',e=>failures.push(e.message));
   await page.route('**/*',r=>{
    const url=r.request().url();
    if(url===origin)return r.fulfill({contentType:'text/html',body:html});
+   // A fulfilled RPC bypasses the browser's offline emulation. Only serve the fixture shell offline.
+   if(offline)return r.abort('internetdisconnected');
    if(url.endsWith('/get_community_stats'))return r.fulfill({json:{zikr_repeats:12480,azkar_completed:1624,active_users:386}});
    if(url.endsWith('/get_community_stats_all_time'))return r.fulfill({json:[{total_zikr_repeats:2846310,total_azkar_repeats:184526,total_users:8412}]});
    return r.abort();
@@ -26,6 +29,7 @@ const html=require('../tools/policy.cjs').inlinePolicy(require('node:fs').readFi
   await page.waitForFunction(()=>document.querySelector('#globalUsersTotal').textContent==='8 412',{},{timeout:5000});
   const totals=['12 480','1 624','386','2 846 310','184 526','8 412'];
   assert.deepEqual(await values(),totals);
+  offline=true;
   await page.context().setOffline(true);
   await page.reload();
   assert.deepEqual(await values(),totals);
@@ -37,6 +41,7 @@ const html=require('../tools/policy.cjs').inlinePolicy(require('node:fs').readFi
   });
   await page.reload();
   assert.deepEqual(await values(),['—','—','—',...totals.slice(3)]);
+  offline=false;
   await page.context().setOffline(false);
   await page.evaluate(conflict=>{
    const day=communityDateKey();
