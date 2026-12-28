@@ -1,9 +1,9 @@
 // Keep shell, worker and release metadata synchronized. A worker can activate
 // automatically when tabs close. Only a persisted user decision may switch an
 // existing installation to the new shell or retire the previous release.
-const APP_VERSION='1.2.171';
-const SHELL_SHA256='132a842912836adac68b4073e713148286ff5ad8eb5d7987a0d44e7fe8a582ea';
-const CACHE_NAME='moy-zikr-pro-v322';
+const APP_VERSION='1.2.172';
+const SHELL_SHA256='396c3b9405f2987e1e79694915c4453b954a35ebcca3bd8c5e895e5fdb7f16e0';
+const CACHE_NAME='moy-zikr-pro-v323';
 const CONSENT_DB = 'mzp-update-control';
 // Historic variants stay on their reviewed migration path.
 const canonicalMigrations=new Set();
