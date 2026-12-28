@@ -147,16 +147,3 @@ input:focus, select:focus, textarea:focus {
 .adhkarItem.done{opacity:.72}
 .adhkarItem.done .adhkarDone{background:var(--surface2);color:var(--muted)}
 .adhkarItem .arabic{font-size:25px;line-height:2;margin:13px 0}
-
-/* Ease native disclosures without replacing summary keyboard behaviour. */
-@supports (interpolate-size: allow-keywords) and selector(details::details-content){
- @media (prefers-reduced-motion:no-preference){
-  html:not([data-static]) details:not(#adminPanelCard)::details-content{
-   interpolate-size:allow-keywords;
-   height:0;
-   overflow:clip;
-   transition:height 190ms ease-in-out,content-visibility 190ms allow-discrete;
-  }
-  html:not([data-static]) details[open]:not(#adminPanelCard)::details-content{height:auto}
- }
-}

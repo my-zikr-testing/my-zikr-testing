@@ -14,38 +14,22 @@ function expansionViewport(){
 let expansionFrame,expandedBlock;
 const expansionSpace=document.createElement('div');
 expansionSpace.setAttribute('aria-hidden','true');
-function stopExpansionScroll(){
- cancelAnimationFrame(expansionFrame);
-}
-for(const type of ['pointerdown','wheel','touchstart','keydown']){
- document.addEventListener(type,stopExpansionScroll,{capture:true,passive:true});
-}
-
 function clearExpansionSpace(block){
  if(block&&(!expandedBlock||!block.contains(expandedBlock)))return;
- stopExpansionScroll();
+ expansionSpace.remove();
  expandedBlock=null;
- // Ease the page boundary back with the closing list, even at maximum scroll.
- if(block&&expansionSpace.isConnected&&preferredScroll()==='smooth'){
-  expansionSpace.style.transition='height 240ms ease-in-out';
-  expansionSpace.style.height='0px';
- }else expansionSpace.remove();
 }
-expansionSpace.addEventListener('transitionend',()=>{
- if(!expandedBlock)expansionSpace.remove();
-});
 document.addEventListener('toggle',event=>{
  if(event.target.matches('details:not([open])'))clearExpansionSpace(event.target);
 },true);
 
 function centerExpansion(element,end=element){
- stopExpansionScroll();
- let started,origin;
- const admin=element.closest('.adminFullscreen > .mzpSettingsBody');
- const root=admin||document.scrollingElement;
- function frame(now){
+ cancelAnimationFrame(expansionFrame);
+ expansionFrame=requestAnimationFrame(()=>{
   if(!element.getClientRects().length||!end.getClientRects().length)return;
   if(element.matches('details:not([open]),[aria-expanded=false]'))return;
+  clearExpansionSpace();
+  const admin=element.closest('.adminFullscreen > .mzpSettingsBody');
   const {top,bottom}=admin?admin.getBoundingClientRect():expansionViewport();
   const start=element.getBoundingClientRect();
   const finish=end.getBoundingClientRect();
@@ -53,30 +37,21 @@ function centerExpansion(element,end=element){
   const height=Math.max(start.bottom,finish.bottom)-first;
   const available=bottom-top;
   if(available<=0)return;
-  // Recalculate while details unfolds. Keep the beginning of tall lists visible.
+  // Long lists start at the top so the title and first items remain reachable.
   const inset=Math.max(admin?12:0,(available-height)/2);
-  const target=Math.max(0,root.scrollTop+first-top-inset);
-  if(started===undefined){
-   started=now;
-   origin=root.scrollTop;
-   expandedBlock=element;
-   expansionSpace.style.transition='none';
-  }
-  const progress=preferredScroll()==='instant'?1:Math.min(1,(now-started)/300);
-  const position=origin+(target-origin)*(1-Math.cos(Math.PI*progress))/2;
-  if(!admin){
-   // Keep enough room for the current frame when moving away from the page end.
-   const naturalEnd=root.scrollHeight-expansionSpace.offsetHeight-root.clientHeight;
-   const missing=Math.ceil(position-naturalEnd);
+  const delta=first-top-inset;
+  // Only extend the page when its natural end prevents centering the last list.
+  if(!admin&&delta>0){
+   const root=document.scrollingElement;
+   const missing=Math.ceil(root.scrollTop+delta+root.clientHeight-root.scrollHeight);
    if(missing>0){
+    expandedBlock=element;
     expansionSpace.style.height=missing+'px';
-    if(!expansionSpace.isConnected)document.body.append(expansionSpace);
-   }else if(expansionSpace.isConnected)expansionSpace.remove();
+    document.body.append(expansionSpace);
+   }
   }
-  root.scrollTop=position;
-  if(progress<1)expansionFrame=requestAnimationFrame(frame);
- }
- expansionFrame=requestAnimationFrame(frame);
+  if(Math.abs(delta)>1)(admin||window).scrollBy({top:delta,behavior:preferredScroll()});
+ });
 }
 
 // Summary activation includes keyboard input. Ignore groups rendered open by
