@@ -526,6 +526,12 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  await offline.setOffline(true);
  async function launch(){
   const app=await offline.newPage();
+  // Chromium tracks navigator.onLine separately from request emulation on a fresh target.
+  // Keep the entire context offline and set the target state before first navigation.
+  const session=await offline.newCDPSession(app);
+  await session.send('Network.overrideNetworkState',{
+   offline:true,latency:0,downloadThroughput:0,uploadThroughput:0
+  });
   app.on('pageerror',e=>errors.push(e.message));
   app.setDefaultTimeout(7500);
   const response=await app.goto(new URL(manifest.start_url,origin).href);
