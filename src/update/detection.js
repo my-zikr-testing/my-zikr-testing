@@ -5,7 +5,7 @@ async function fetchUpdateJson(path){
  const controller=new AbortController();
  const timeout=setTimeout(()=>controller.abort(),15000);
  try{
-  const response=await fetch(path+'?check='+Date.now(),{cache:'no-store',signal:controller.signal});
+  const response=await fetch(path+'?check='+Date.now(),{cache:'no-store',redirect:'error',signal:controller.signal});
   if(!response.ok)throw Error('Не удалось проверить версию');
   return await response.json();
  }finally{clearTimeout(timeout)}

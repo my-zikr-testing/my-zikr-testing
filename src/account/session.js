@@ -23,11 +23,13 @@ async function initPersonalCloudSync(){
   cloudClient=window.supabase.createClient(PUSH_PROJECT_URL,PUSH_ANON_KEY,{
    global:{fetch:(input,options)=>{
     // The SDK resolves the current bearer asynchronously, after an RPC starts.
-    if(String(input).startsWith(PUSH_PROJECT_URL+'/rest/v1/')&&
+    const url=new URL(input instanceof Request?input.url:input,location.href);
+    if(url.origin!==new URL(PUSH_PROJECT_URL).origin)throw new Error('Неизвестный адрес сервиса');
+    if(url.pathname.startsWith('/rest/v1/')&&
        (leavingAccount||accountId(storedUser())!==activeAccount)){
      throw new Error('Сессия изменилась. Операция отменена.');
     }
-    return fetch(input,options);
+    return fetch(input,{...options,redirect:'error',cache:'no-store'});
    }},
    auth:{storage:sessionStorageAdapter,storageKey:authStorageKey,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   cloudClient.auth.onAuthStateChange((_event,session)=>{if(!profileMatches(session?.user))return;if(session?.user){cloudUser=session.user;refreshPasswordAuthPanel(session.user);setTimeout(()=>{refreshAdminPanelAccess();if($('personalCabinetSettings')?.open)loadRecoveredPersonalStats()},0)}else{cloudUser=null;recoveredPersonalRequest++;recoveredPersonalStats=null;recoveredPersonalUser=null;setTimeout(()=>{refreshAdminPanelAccess();renderAllTime()},0)}});

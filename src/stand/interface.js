@@ -65,8 +65,11 @@ function mountStandAccount(){
  signIn.onsubmit=e=>{
   e.preventDefault();
   const account=read();
+  const validDemo=password.value==='azkar-demo';
+  password.value='';
+  if(password.type==='text')signIn.querySelector('.passwordEye').click();
   if(!account){message.textContent='Сначала зарегистрируйтесь на этом устройстве.';return}
-  if(account.email!==loginEmail.value.trim().toLowerCase()||password.value!=='azkar-demo'){
+  if(account.email!==loginEmail.value.trim().toLowerCase()||!validDemo){
    message.textContent='Проверьте почту и тестовый пароль.';return
   }
   save({...account,active:true});

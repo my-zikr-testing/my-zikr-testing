@@ -74,10 +74,10 @@ async function saveAdminAdCampaign(){
  const title=$('adminAdTitle').value.trim();
  const normalizeAdUrl=value=>{
   const raw=String(value||'').trim();if(!raw)return '';
-  const candidate=/^https?:\/\//i.test(raw)?raw:'https://'+raw;
-  const parsed=new URL(candidate);
-  if(!['http:','https:'].includes(parsed.protocol)||!parsed.hostname||parsed.username||parsed.password)throw new Error('Укажите корректную ссылку, начинающуюся с http:// или https://');
-  return parsed.href;
+  const candidate=/^[a-z][a-z0-9+.-]*:/i.test(raw)?raw:'https://'+raw;
+  const url=publicCampaignUrl(candidate);
+  if(!url)throw new Error('Укажите ссылку HTTPS без логина и пароля.');
+  return url;
  };
  let target='',imageUrl='';
  try{target=normalizeAdUrl($('adminAdTarget').value);imageUrl=normalizeAdUrl($('adminAdImage').value)}catch(urlError){status.textContent=urlError.message;return}

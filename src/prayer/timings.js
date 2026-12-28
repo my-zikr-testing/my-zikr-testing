@@ -30,6 +30,10 @@ function savedCalendar(key){
  }catch{}
  return {};
 }
+// Coordinates belong only in the request to the selected timetable service.
+function fetchTimetable(url,signal){
+ return fetch(url,{signal,credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'});
+}
 async function preparePrayerCalendar(){
  if(!navigator.onLine||!db.coords)return;
  const key=String(prayerParams(db.coords.lat,db.coords.lon));
@@ -47,7 +51,7 @@ async function preparePrayerCalendar(){
   if(validPrayerTimes(days[localPrayerDate(last)])&&validPrayerTimes(days['01-'+month]))continue;
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
   try{
-   const response=await fetch('https://api.aladhan.com/v1/calendar/'+y+'/'+Number(m)+'?'+key,{signal:controller.signal});
+   const response=await fetchTimetable('https://api.aladhan.com/v1/calendar/'+y+'/'+Number(m)+'?'+key,controller.signal);
    if(!response.ok)continue;
    const result=await response.json();
    if(result.code!==200||!Array.isArray(result.data))continue;
@@ -107,7 +111,7 @@ async function fetchPrayer(request,{lat,lon,date,method}){
  const timeout=setTimeout(()=>request.controller.abort(),15000);
  try{
   setPrayerStatus('Загружаем расчётное расписание…');
-  const response=await fetch(request.url,{signal:request.controller.signal});
+  const response=await fetchTimetable(request.url,request.controller.signal);
   if(!response.ok)throw Error('network');
   const result=await response.json();
   if(request!==pendingPrayerRequest)return;

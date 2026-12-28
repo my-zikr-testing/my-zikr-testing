@@ -24,6 +24,9 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
   errors.push('Unexpected request: '+url);return route.abort();
  });
  const page=await context.newPage();
+ page.on('console',msg=>{
+  if(/content security policy/i.test(msg.text()))errors.push(msg.text().slice(0,160));
+ });
  page.setDefaultTimeout(7500);
  page.on('pageerror',e=>{errors.push(e.message);console.error(e.stack)});
  const find=s=>page.locator(s).first();
@@ -51,9 +54,9 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  };
  const noOverflow=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  // Keep the initial frame for a layout comparison before the loader is released.
- await page.route(origin,route=>route.fulfill({contentType:'text/html',body:html.replace(
+ await page.route(origin,route=>route.fulfill({contentType:'text/html',body:require('../tools/policy.cjs').inlinePolicy(html.replace(
   'fallback=setTimeout(revealStartup,120);','window.finishLoading=revealStartup;').replace(
-  'requestAnimationFrame(revealStartup);','')}));
+  'requestAnimationFrame(revealStartup);','').replace(/script-src [^;]+;/,'script-src @scripts@;'))}));
  await page.goto(origin);
  const layout=()=>page.locator('#schedule,.tile,#azCommunity,.bottomTabs button').evaluateAll(nodes=>
   nodes.map(el=>[el.offsetTop,el.offsetLeft,el.offsetWidth,el.offsetHeight]));
@@ -457,6 +460,7 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  await pw.fill('wrong');
  await pw.press('Enter');
  await visible('#passwordSignIn [role=alert]');
+ assert.equal(await pw.inputValue(),'');
  await pw.fill('azkar-demo');
  await click('#passwordSignIn .passwordEye');
  assert.equal(await pw.getAttribute('type'),'text');

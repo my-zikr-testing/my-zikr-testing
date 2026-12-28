@@ -1,3 +1,31 @@
+// Store only rendered pixels, never original file names or camera metadata.
+async function supportScreenshot(file){
+ const invalid=()=>new Error('Выбери корректный скриншот JPG, PNG или WebP до 3 МБ.');
+ const limit=3*1024*1024;
+ if(!file.size||file.size>limit)throw invalid();
+ const bytes=new Uint8Array(await file.slice(0,12).arrayBuffer());
+ const magic=String.fromCharCode(...bytes);
+ const type=magic.startsWith('\xff\xd8\xff')?'image/jpeg':
+  magic.startsWith('\x89PNG\r\n\x1a\n')?'image/png':
+  magic.startsWith('RIFF')&&magic.slice(8)==='WEBP'?'image/webp':null;
+ if(!type||file.type!==type)throw invalid();
+ const bitmap=await createImageBitmap(file).catch(()=>{throw invalid()});
+ try{
+  const {width,height}=bitmap;
+  if(width*height>16000000||Math.max(width,height)>8192)throw invalid();
+  const canvas=document.createElement('canvas');
+  const scale=Math.min(1,2560/Math.max(width,height));
+  canvas.width=Math.max(1,Math.round(width*scale));
+  canvas.height=Math.max(1,Math.round(height*scale));
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#fff';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+  const base64=canvas.toDataURL('image/jpeg',0.9).split(',')[1];
+  if(!base64||base64.length>limit*4/3)throw invalid();
+  return {name:'screenshot.jpg',mimeType:'image/jpeg',base64};
+ }finally{bitmap.close()}
+}
 const supportForm=$('supportForm');
 $('supportOpen')?.addEventListener('click',()=>{
  if(!supportForm)return;
@@ -23,10 +51,10 @@ supportForm?.addEventListener('submit',async event=>{
  if(file&&(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>3*1024*1024)){status.textContent='Можно прикрепить JPG, PNG или WebP размером до 3 МБ.';return}
  button.disabled=true;button.textContent='Отправляем…';status.textContent='Передаём обращение в службу поддержки…';
  try{
-  let attachment=null;
-  if(file){
-   const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Не удалось прочитать файл'));reader.readAsDataURL(file)});
-   attachment={name:file.name,mimeType:file.type,base64:String(dataUrl).split(',')[1]};
+  const attachment=file?await supportScreenshot(file):null;
+  if(supportForm.hidden||file!==($('supportAttachment').files?.[0]||null)){
+   button.disabled=false;button.textContent=PUSH_PROJECT_URL?'Отправить обращение':'Сохранить обращение';
+   return;
   }
   if(!PUSH_PROJECT_URL){
    const number=stand.saveTicket({category,message,contact,attachment});
@@ -36,7 +64,7 @@ supportForm?.addEventListener('submit',async event=>{
    return;
   }
   const response=await fetch(PUSH_PROJECT_URL+'/functions/v1/support-submit',{
-   method:'POST',
+   method:'POST',cache:'no-store',redirect:'error',credentials:'omit',
    headers:{'Content-Type':'application/json','apikey':PUSH_ANON_KEY},
    body:JSON.stringify({requestId:supportRequestId??=crypto.randomUUID(),category,message,contact:contact||null,appVersion:APP_VERSION,deviceInfo:{platform:navigator.platform||'',userAgent:navigator.userAgent||'',language:navigator.language||'',screen:screen?screen.width+'x'+screen.height:''},attachment})
   });

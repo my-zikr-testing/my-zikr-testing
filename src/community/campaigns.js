@@ -21,7 +21,7 @@ function trackAdCampaignEvent(campaignId,eventType){
 function publicCampaignUrl(value){
  try{
   const url=new URL(value);
-  return ['http:','https:'].includes(url.protocol)&&!url.username&&!url.password?url.href:'';
+  return url.protocol==='https:'&&!url.username&&!url.password?url.href:'';
  }catch(_){return ''}
 }
 let campaignRequest=null;

@@ -1,6 +1,8 @@
 // Keep the single-document wire format understood by installed Azkar workers.
 // Templates control evaluation order. Only HTML may include other sources.
 import { readFileSync, readdirSync, writeFileSync, renameSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import policy from './policy.cjs';
 import { Script } from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
@@ -41,18 +43,26 @@ const template = assemble('index.html').replace(/url\(assets\/([\w.-]+)\)/g, (_,
   return 'url(data:' + type + ';base64,' + readFileSync(join(root, 'assets', file), 'base64') + ')';
 });
 if (template.split('@release.version@').length !== 2) throw Error('Expected exactly one release version placeholder');
-const html = template.replace('@release.version@', version);
+const html = policy.inlinePolicy(template.replace('@release.version@', version));
+const workerPath = join(root, 'sw.js');
+const worker = readFileSync(workerPath, 'utf8');
+const digest = createHash('sha256').update(html).digest('hex');
+const marker = /^const SHELL_SHA256='[a-f0-9]{64}';$/gm;
+if (worker.match(marker)?.length !== 1) throw Error('Expected one worker shell digest');
+const updatedWorker = worker.replace(marker, "const SHELL_SHA256='" + digest + "';");
 if (inputs.size) throw Error('Unused sources: ' + [...inputs].join(', '));
 if (/^\{\{/m.test(html)) throw Error('Unresolved include');
 for (const [, body] of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
   new Script(body, {filename: 'index.html'});
 }
 if (process.argv.length === 3 && process.argv[2] === '--check') {
+  if (worker !== updatedWorker) throw Error('Stale shell digest. Run node tools/build.mjs');
   if (readFileSync(output, 'utf8') !== html) throw Error('Stale index.html. Run node tools/build.mjs');
 } else {
   if (process.argv.length !== 2) throw Error('Usage: node tools/build.mjs [--check]');
   const temporary = output + '.' + process.pid + '.tmp';
   writeFileSync(temporary, html, {flag: 'wx'});
   renameSync(temporary, output);
+  if (worker !== updatedWorker) writeFileSync(workerPath, updatedWorker);
 }
 console.log('Azkar index.html', Buffer.byteLength(html), 'bytes');

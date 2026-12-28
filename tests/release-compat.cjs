@@ -2,9 +2,11 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const origin=process.env.AZKAR_TEST_ORIGIN||'http://localhost:8080/';
-const html=require('node:fs').readFileSync('index.html','utf8')
+// The synthetic cloud fixture changes script text. Bind its CSP to those exact scripts.
+const html=require('../tools/policy.cjs').inlinePolicy(require('node:fs').readFileSync('index.html','utf8')
  .replace("const PUSH_PROJECT_URL=''","const PUSH_PROJECT_URL=location.origin")
- .replace('if(PUSH_PROJECT_URL)initPersonalCloudSync();else startStand();','');
+ .replace('if(PUSH_PROJECT_URL)initPersonalCloudSync();else startStand();','')
+ .replace(/script-src [^;]+;/,'script-src @scripts@;'));
 (async()=>{
  const browser=await chromium.launch(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{});
  try{

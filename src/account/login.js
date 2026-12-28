@@ -70,6 +70,7 @@ async function loginAccount(pair=null){
  if(personalCloudConflict||profileStore.getItem('mzp_cloud_conflict_v1')==='1'){status.textContent='Сначала разреши конфликт синхронизации. Локальная копия сохранена.';return}
  if(personalCloudBusy){status.textContent='Дождись завершения текущей синхронизации и повтори вход.';return}
  button.disabled=true;button.textContent='Входим…';status.textContent='Сохраняем текущие данные и проверяем аккаунт…';
+ $('accountLoginPassword').value='';
  const guestPayload=buildPersonalCloudPayload();
  const wasReady=personalCloudReady;
  let signedIn=false;

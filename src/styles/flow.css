@@ -49,9 +49,10 @@
  #adhkarItems .adhkarItem.is-current,#zikrList .zikrCard.is-current{
   border-color:color-mix(in srgb,var(--green) 32%,var(--line))!important
  }
- html[data-theme="light"] #zikrList .zikrCard.is-current{
-  border-color:color-mix(in srgb,var(--green) 72%,var(--line))!important;
-  background-color:color-mix(in srgb,var(--green) 6%,var(--panel))!important
+ html[data-accent="#205ed7"]{--reading-tint:#e6f1ff}
+ html[data-theme="light"] :is(#zikrList .zikrCard,#adhkarItems .adhkarItem).is-current{
+  border-color:color-mix(in srgb,var(--green) 86%,var(--line))!important;
+  background-color:var(--reading-tint,color-mix(in srgb,var(--green) 11%,var(--panel)))!important
  }
  .is-current .name,.zikrRoundPill{display:flex;align-items:center;gap:8px}
  .is-current .name::before,.zikrRoundPill::before{
