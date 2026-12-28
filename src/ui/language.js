@@ -56,7 +56,7 @@
   'Активны сегодня':['Active today','Bugun faol'],'Зикры · 7 дней':['Dhikr · 7 days','Zikr · 7 kun'],
   'Азкары · 7 дней':['Adhkar · 7 days','Azkor · 7 kun'],'Управление':['Admin panel','Boshqaruv'],
   'Выключены':['Off','Oʻchiq'],'Включены':['On','Yoqilgan'],
-  'AZKAR · Главная':['AZKAR · Home','AZKAR · Asosiy'],'Главная':['Home','Asosiy'],'Мой день':['My day','Bugun'],'Через':['In','Qoldi'],
+  'AZKAR · Главная':['AZKAR · Home','AZKAR · Asosiy'],'Главная':['Home','Asosiy'],'Мой день':['My day','Bugun'],'Через':['In','Qoldi'],'через':['in','gacha'],
   'Мой город':['My city','Shahrim'],'Моё место':['My location','Joylashuvim'],
   'Выбрать город':['Choose city','Shahar tanlash'],'Обнови расписание':['Update timetable','Jadvalni yangilang'],
   'Расписание на сегодня':['Today’s timetable','Bugungi jadval'],'Время намаза':['Prayer times','Namoz vaqtlari'],

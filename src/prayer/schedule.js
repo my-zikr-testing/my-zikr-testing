@@ -22,15 +22,18 @@ function syncPrayerSky(){
  if(panel.dataset.sky!==sky)panel.dataset.sky=sky;
 }
 function renderPrayer(){
- let p=db.prayerTimes;
- if(db.prayerDate!==localPrayerDate()||!validPrayerTimes(p)){
+ const p=db.prayerTimes;
+ const available=db.prayerDate===localPrayerDate()&&validPrayerTimes(p);
+ $('scheduleTimer').hidden=$('prayerDateLabel').hidden=!available;
+ $('prayerLocationHint').hidden=available;
+ if(!available){
   syncPrayerSky();
   delete $('azRemaining').dataset.target;
   dailyView.schedule();
   const grid=$('prayerGrid');
   if(paintedCards.get(grid.firstElementChild)?.draw===noPrayerSchedule)return;
   renderCards(grid,[{draw:noPrayerSchedule}]);
-  $('prayerDateLabel').textContent='Нет данных';
+  $('prayerDateLabel').textContent='';
   return;
  }
  const names=[['Fajr','Фаджр'],['Sunrise','Восход'],['Dhuhr','Зухр'],['Asr','Аср'],['Maghrib','Магриб'],['Isha','Иша']],prayerNames=names.filter(([key])=>key!=='Sunrise'),now=new Date();let nextEntry=null,nextDate=null;
@@ -46,8 +49,21 @@ function renderPrayer(){
   nextDate.setHours(hh,mm,0,0);
  }
  dailyView.schedule(names,nextEntry[0],nextTime);
+ $('scheduleNext').textContent=nextEntry[1];
  $('azRemaining').dataset.target=String(nextDate.getTime());
  renderCards($('prayerGrid'),names.map(([key,label])=>({draw:prayerCard,key,label,time:p[key],next:key===nextEntry[0]})));
  $('prayerDateLabel').textContent=db.prayerDate||'Сегодня';updatePrayerCountdown();
 }
-function updatePrayerCountdown(){syncPrayerSky();const target=Number($('azRemaining').dataset.target);if(!Number.isFinite(target))return;const remainingMs=target-Date.now(),sec=Math.max(0,Math.ceil(remainingMs/1000)),hh=Math.floor(sec/3600),mm=Math.floor(sec%3600/60),ss=sec%60;$('azRemaining').textContent=[hh,mm,ss].map(v=>String(v).padStart(2,'0')).join(':');if(remainingMs<=0&&!window.__mzpPrayerRefreshPending){window.__mzpPrayerRefreshPending=true;setTimeout(()=>{try{renderPrayer()}finally{window.__mzpPrayerRefreshPending=false}},1000)}}
+function updatePrayerCountdown(){
+ syncPrayerSky();
+ const target=Number($('azRemaining').dataset.target);
+ if(!Number.isFinite(target))return;
+ const seconds=Math.ceil((target-Date.now())/1000);
+ if(seconds<=0||db.prayerDate!==localPrayerDate()){
+  renderPrayer();
+  return;
+ }
+ const parts=[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60];
+ const remaining=parts.map(value=>String(value).padStart(2,'0')).join(':');
+ $('azRemaining').textContent=$('scheduleRemaining').textContent=remaining;
+}

@@ -9,13 +9,23 @@
 #page-namaz[data-sky=day]{--sky:33.333%}
 #page-namaz[data-sky=evening]{--sky:66.667%}
 #page-namaz[data-sky=night]{--sky:100%}
-#page-namaz .prayerScheduleCard{position:relative;isolation:isolate;overflow:hidden}
+#page-namaz .prayerScheduleCard{--banner-height:clamp(168px,30vw,210px);position:relative;isolation:isolate;overflow:hidden}
 .prayerScheduleCard:before{
- content:"";position:absolute;inset:0 0 auto;z-index:-1;height:clamp(135px,28vw,210px);
+ content:"";position:absolute;inset:0 0 auto;z-index:-1;height:var(--banner-height);
  background:var(--photo-shade),url(assets/prayer-skies.webp) 68% var(--sky)/max(100%,405px) 400% no-repeat;
 }
-#page-namaz .prayerScheduleCard>.sectionHead{display:block;height:clamp(120px,calc(28vw - 15px),195px);margin:0;padding:4px 0}
-#page-namaz .prayerScheduleCard .sectionHead>div{max-width:65%}
+#page-namaz .prayerScheduleCard>.sectionHead{display:block;height:calc(var(--banner-height) - var(--inset,16px));margin:0;padding:4px 0}
+#page-namaz .prayerScheduleCard .sectionHead>b{display:block;max-width:85%}
+#prayerLocationHint{max-width:65%}
+#prayerDateLabel{margin-top:4px;font-variant-numeric:tabular-nums}
+#scheduleTimer{
+ margin-top:12px;color:white;font-size:15px;line-height:1.35;font-weight:550;
+ text-shadow:0 1px 4px #071e4570
+}
+#scheduleRemaining{
+ display:block;width:fit-content;margin-top:2px;font-size:clamp(34px,9vw,44px);
+ line-height:1.12;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.02em
+}
 #azCommunity{scroll-margin:18px}
 @layer interface{
  #azHeader .azBar .bottomTabs{
@@ -30,14 +40,12 @@
   background:var(--pale)!important;box-shadow:none!important;color:var(--green)!important
  }
  #page-namaz .prayerScheduleCard .sectionHead :is(b,.small){color:white!important;text-shadow:0 1px 4px #0e1e37a8}
- #page-namaz #prayerDateLabel{display:inline-flex!important;margin-top:8px!important;color:white!important;background:#10244175!important;border:1px solid #fff5!important}
  #page-namaz #prayerGrid{padding-top:10px!important}
  @media(max-width:760px){#azHeader .bottomTabs button svg{width:25px;height:25px}}
 }
 @media(prefers-reduced-motion:reduce){#azHeader .bottomTabs svg{transition:none}}
 @media(max-width:370px){
- .prayerScheduleCard:before{height:160px;background-size:auto,480px 400%}
- #page-namaz .prayerScheduleCard>.sectionHead{height:145px}
+ .prayerScheduleCard:before{background-size:auto,480px 400%}
 }
 
 /* Keep the subject clear on the right, with a solid accent behind text. */

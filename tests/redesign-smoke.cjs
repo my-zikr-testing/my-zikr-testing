@@ -283,6 +283,7 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
    return brand.right<time.left&&time.right<actions.left&&actions.right<=innerWidth-4;
   }),'Header at '+w);
  }
+ assert(await find('#scheduleTimer').evaluate(el=>el.hidden));
  await click('#azChoose');await click('#azCities button');
  await visible('#times .selected');
  assert.deepEqual(await page.locator('#times b').allTextContents(),Object.values(timings));
@@ -290,6 +291,9 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  assert.equal(await page.locator('#page-namaz .prayerHero,#prayerCountdown').count(),0);
  assert.match(await value('#azRemaining'),/^\d{2}:\d{2}:\d{2}$/);
  assert.equal(await page.locator('#prayerGrid .next').count(),1);
+ await visible('#scheduleTimer');
+ assert(await page.evaluate(()=>document.querySelector('#scheduleRemaining').textContent===document.querySelector('#azRemaining').textContent&&
+  document.querySelector('#scheduleNext').textContent===document.querySelector('#prayerGrid .next .prayerCardLabel').textContent));
  await flat('.prayerConfigStatus');
  const skies=await page.evaluate(()=>{
   const real=Date;
@@ -528,8 +532,18 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  await reopened.click('.bottomTabs [data-page="namaz"]');
  assert.equal(await reopened.textContent('#prayerDateLabel'),tomorrow);
  assert.equal(await reopened.locator('.prayerCardTime').first().textContent(),'05:36');
+ // The clock skips sunrise and switches prayers at the exact boundary, even offline.
+ const datePrefix=tomorrow.split('-').reverse().join('-')+'T';
+ for(const [clock,prayer,remaining] of [['05:36:00','Зухр','06:38:00'],['12:13:59','Зухр','00:00:01'],['12:14:00','Аср','03:21:00']]){
+  await reopened.clock.setFixedTime(new Date(datePrefix+clock));
+  await reopened.evaluate(()=>updatePrayerCountdown());
+  assert.equal(await reopened.textContent('#scheduleNext'),prayer);
+  assert.equal(await reopened.textContent('#scheduleRemaining'),remaining);
+  assert.equal(await reopened.textContent('#azRemaining'),remaining);
+ }
  await reopened.evaluate(()=>{db.prayerDate='01-01-2000';db.method=999;refreshVisibleData();renderPrayer()});
  assert.equal(await reopened.locator('.prayerCardTime').count(),0);
+ assert(await reopened.locator('#scheduleTimer').isHidden());
  assert.deepEqual(errors,[]);
  console.log('Offline PWA startup OK');
  }finally{await browser.close()}
