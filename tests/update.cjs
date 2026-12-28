@@ -78,12 +78,30 @@ const server=createServer((req,res)=>{
   await page.click('#appUpdateLater');
   await page.waitForSelector('#appUpdateModal.visible',{state:'hidden'});
   assert.equal(await page.evaluate(()=>APP_VERSION),previous.version);
-  await page.context().setOffline(true);
+  // Stop the actual server. WebKit's protocol-level offline emulation can
+  // abort a navigation before it even reaches a service worker.
+  server.close();
+  server.closeAllConnections();
+  await assert.rejects(fetch(address,{cache:'no-store'}));
+  if(engine.name()==='chromium')await page.context().setOffline(true);
+  page.on('requestfailed',request=>console.log(request.resourceType(),request.failure()?.errorText));
+  page.on('response',response=>{
+   if(response.request().isNavigationRequest())console.log('Navigation from worker:',response.fromServiceWorker());
+  });
   await page.click('#manualAppUpdate');
   await page.click('#appUpdateModal.visible #appUpdateNow');
-  await page.waitForFunction(v=>document.getElementById('appVersionLabel')?.textContent===v,version);
+  try{
+   await page.waitForFunction(v=>document.getElementById('appVersionLabel')?.textContent===v,version);
+  }catch(error){
+   console.log(await page.evaluate(async()=>({
+    page:document.title,version:document.getElementById('appVersionLabel')?.textContent,
+    button:document.getElementById('appUpdateNow')?.textContent,
+    controller:navigator.serviceWorker?.controller?.state,caches:await window.caches?.keys()
+   })));
+   throw error;
+  }
   assert.equal(await page.evaluate(()=>APP_VERSION),version);
   assert.equal(await page.evaluate(()=>getCount(db.items[0])),1);
   console.log('Automatic recovery, stale asset retry, offline approval and saved count OK');
- }finally{await browser.close();server.close()}
+ }finally{await browser.close();if(server.listening)server.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});
