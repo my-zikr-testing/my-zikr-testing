@@ -3126,6 +3126,10 @@ html[data-theme=dark] #page-dashboard #azCommunity{--totals-bg:#172b48;--totals-
  #adhkarItems .adhkarItem.is-current,#zikrList .zikrCard.is-current{
   border-color:color-mix(in srgb,var(--green) 32%,var(--line))!important
  }
+ html[data-theme="light"] #zikrList .zikrCard.is-current{
+  border-color:color-mix(in srgb,var(--green) 72%,var(--line))!important;
+  background-color:color-mix(in srgb,var(--green) 6%,var(--panel))!important
+ }
  .is-current .name,.zikrRoundPill{display:flex;align-items:center;gap:8px}
  .is-current .name::before,.zikrRoundPill::before{
   content:'';flex:none;width:8px;height:8px;border-radius:50%;background:var(--green)
@@ -3871,7 +3875,7 @@ html[data-density="2"]{--inset:12px;--space:8px;--row:44px}
 </script>
 <script>
 'use strict';
-const APP_VERSION='1.2.166';
+const APP_VERSION='1.2.167';
 const $=id=>document.getElementById(id);
 document.querySelector('script[src]')?.addEventListener('load',()=>window.dispatchEvent(new Event('mzp-supabase-ready')),{once:true});
 $('morningTab').addEventListener('click',()=>setAdhkarTab('morning'));
