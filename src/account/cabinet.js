@@ -36,12 +36,12 @@
   byId('mzpCabinetGreeting').textContent=name||'Мой профиль';
   byId('mzpCabinetZikr').textContent=statsFmt(p.zikr);byId('mzpCabinetAzkar').textContent=statsFmt(p.azkar);byId('mzpCabinetDays').textContent=statsFmt(p.days);
   const today=communityDateKey();
-  const groups=[['Зикры',[['🌱','1 зикр',p.zikr>=1],['🌿','100 зикров',p.zikr>=100],['🌳','500 зикров',p.zikr>=500],['🏅','1 000 зикров',p.zikr>=1000],['🏆','5 000 зикров',p.zikr>=5000],['💎','10 000 зикров',p.zikr>=10000],['👑','50 000 зикров',p.zikr>=50000],['✨','100 000 зикров',p.zikr>=100000]]],
-   ['Азкары',[['📿','1 азкар',p.azkar>=1],['🌙','10 азкаров',p.azkar>=10],['⭐','50 азкаров',p.azkar>=50],['🕌','100 азкаров',p.azkar>=100],['🌟','500 азкаров',p.azkar>=500],['💫','1 000 азкаров',p.azkar>=1000]]],
-   ['Активные дни',[['📅','1 активный день',p.days>=1],['🗓️','7 активных дней',p.days>=7],['🔥','30 активных дней',p.days>=30],['🏵️','100 активных дней',p.days>=100],['🥇','365 активных дней',p.days>=365]]],
-   ['Друзья',[['🤝','1 приглашённый друг',cabinetReferralCount>=1],['👥','10 приглашённых друзей',cabinetReferralCount>=10],['💚','50 приглашённых друзей',cabinetReferralCount>=50],['🌍','100 приглашённых друзей',cabinetReferralCount>=100]]]];
+  const groups=[['Зикры',[['1 зикр',p.zikr>=1],['100 зикров',p.zikr>=100],['500 зикров',p.zikr>=500],['1 000 зикров',p.zikr>=1000],['5 000 зикров',p.zikr>=5000],['10 000 зикров',p.zikr>=10000],['50 000 зикров',p.zikr>=50000],['100 000 зикров',p.zikr>=100000]]],
+   ['Азкары',[['1 азкар',p.azkar>=1],['10 азкаров',p.azkar>=10],['50 азкаров',p.azkar>=50],['100 азкаров',p.azkar>=100],['500 азкаров',p.azkar>=500],['1 000 азкаров',p.azkar>=1000]]],
+   ['Активные дни',[['1 активный день',p.days>=1],['7 активных дней',p.days>=7],['30 активных дней',p.days>=30],['100 активных дней',p.days>=100],['365 активных дней',p.days>=365]]],
+   ['Друзья',[['1 приглашённый друг',cabinetReferralCount>=1],['10 приглашённых друзей',cabinetReferralCount>=10],['50 приглашённых друзей',cabinetReferralCount>=50],['100 приглашённых друзей',cabinetReferralCount>=100]]]];
   const milestones=groups.flatMap(([,items])=>items);
-  const score=items=>items.filter(item=>item[2]).length+' / '+items.length;
+  const score=items=>items.filter(([,done])=>done).length+' / '+items.length;
   byId('mzpCabinetAchievementsCount').textContent=score(milestones);
   const list=byId('mzpCabinetAchievements');
   groups.forEach(([title,items],index)=>{
@@ -53,7 +53,7 @@
     list.append(section);
    }
    section.querySelector('small').textContent=score(items);
-   section.lastElementChild.innerHTML=items.map(([icon,label,done])=>'<div class="awardRow"><i aria-hidden="true">'+icon+'</i><span>'+label+'</span><small>'+(done?'Получено':'Ещё впереди')+'</small></div>').join('');
+   section.lastElementChild.innerHTML=items.map(([label,done])=>'<div class="awardRow'+(done?' earned':'')+'"><i aria-hidden="true"></i><span>'+label+'</span><small>'+(done?'Получено':'Ещё впереди')+'</small></div>').join('');
   });
   const selected=Number(root.querySelector('.mzpCabinetPeriods button.is-selected')?.dataset.days)||7;
   const end=Date.parse(today);

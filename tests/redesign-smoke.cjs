@@ -328,7 +328,7 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  await click('#azStats');await visible('#statsExpandPanel');
  await nav('dashboard');await click('[data-collection="zikr"]');
  const repeat=find('#zikrList [data-repeat]');
- assert.equal(await repeat.innerText(),'Нажми');
+ assert.equal(await repeat.innerText(),'Повторить');
  assert.equal(await repeat.locator('svg').count(),0);
  const id=await repeat.getAttribute('data-repeat');
  const count=()=>find('#zikrList [data-repeat="'+id+'"]').locator('xpath=ancestor::article').locator('.count').innerText();
@@ -400,6 +400,8 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  await click('.mzpCabinetAchievementsTab>summary');
  assert.equal(await page.locator('#mzpCabinetAchievements details').count(),4);
  assert.equal(await page.locator('.awardRow').count(),23);
+ assert.equal(await page.locator('.awardRow.earned').count(),Number((await value('#mzpCabinetAchievementsCount')).split('/')[0]));
+ assert(await page.locator('.awardRow.earned').count()>0);
  await click('#mzpCabinetAchievements summary');await visible('.awardRow');await noOverflow();
  await click('.mzpCabinetAchievementsTab>summary');
  await click('.periodDetails>summary');

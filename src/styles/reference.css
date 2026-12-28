@@ -65,7 +65,7 @@ html body{background:var(--bg);color:var(--ink);font:500 16px/1.5 Manrope,Arial,
   background:linear-gradient(90deg,var(--paper) 0%,transparent 80%),var(--day) center var(--pct)/100% 301.5% no-repeat
 }
 #page-dashboard .tile svg{width:31px;height:31px;color:var(--accent);margin-bottom:13px}
-#page-dashboard .tile strong{font-size:19px;letter-spacing:-.025em;font-weight:800}
+#page-dashboard .tile strong{font-size:19px;letter-spacing:normal;font-weight:600}
 #page-dashboard .tile span{font-size:14px;color:#404d52;margin:5px 0 13px;font-weight:600}
 #page-dashboard progress{display:block;border:none;appearance:none;width:52%;height:6px;background:#2c3b4219;border-radius:9px;overflow:hidden}
 #page-dashboard progress::-webkit-progress-bar{background:transparent}
@@ -82,7 +82,7 @@ html body{background:var(--bg);color:var(--ink);font:500 16px/1.5 Manrope,Arial,
 @media (hover:hover){
 #page-dashboard .round:hover,#page-dashboard nav a:hover,#page-dashboard .tabs a:hover,#page-dashboard button.row:hover{background:var(--pale);color:var(--green)}
 #page-dashboard .link:hover,#page-dashboard .meta button:hover{color:var(--ink);text-decoration:underline}
-#page-dashboard .tile:hover{transform:translateY(-3px);box-shadow:0 7px 18px #18312a15}
+#page-dashboard .tile:hover{transform:translateY(-1px)}
 }
 [data-theme=dark] #page-dashboard .morning{--paper:#483126;--accent:#ffc165}
 [data-theme=dark] #page-dashboard .evening{--paper:#2c2a52;--accent:#bbb0ff}

@@ -54,10 +54,10 @@ html body main .page :is(.card,.zikrCard,.adhkarItem,.statsExpandCard,.dailyAyah
 html body main .page :is(.card,.zikrCard,.adhkarItem,.statsExpandCard):not(.adminFullscreen,.mzpSettingsItem){padding:20px}
 html body main .page :is(.is-current,.mzpSettingsItem[open]):not(.adminFullscreen){border-color:var(--green)!important}
 html body main .page :is(.btn.primary,.btn.adhkarRepeat,.btn.zikrPlus,.adhkarTabs button.active,.prayer.next,.freeTasbihCounter .tapCircle):not(:disabled),
-html body #azPlaces .primary{background:var(--primary)!important;color:#fff!important;border-color:var(--primary)!important;box-shadow:0 4px 12px #076b5817!important}
+html body #azPlaces .primary{background:var(--primary)!important;color:#fff!important;border-color:var(--primary)!important;box-shadow:none!important}
 html body main .page :is(.pill,.prayerCardIcon,.mzpSettingIcon,.adminModuleIcon,.qiblaEntryIcon,.prayerConfigIcon,.btn.soft,.zikrSettings,.adhkarDone,.shareInviteIcon,.adminFullscreenBack,.statsExpandButton,.filterTrigger){
  color:var(--green)!important;background:var(--pale)!important;border-color:transparent!important}
-html body main .page :is(.dailyAyahLabel,.dailyAyahSource,.statsExpandSection,.count,.shareInviteTitle,.adminChartTitle,.mzpCabinetSectionTitle,.prayerCardTime,.qiblaBearing,.adhkarSource,.mzpChevron,.adminModuleArrow){
+html body main .page :is(.dailyAyahLabel,.statsExpandSection,.count,.shareInviteTitle,.adminChartTitle,.mzpCabinetSectionTitle,.prayerCardTime,.qiblaBearing,.adhkarSource,.mzpChevron,.adminModuleArrow){
  color:var(--green)!important}
 html body main .page .prayer.next :is(.prayerCardTime,.prayerCardLabel){color:white!important}
 html body main .page :is(.bar i,.statsExpandGauge i,.adminChartBar){background:var(--green)!important}

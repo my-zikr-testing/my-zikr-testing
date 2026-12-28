@@ -17,16 +17,43 @@
  #adhkarItems .adhkarItem>:is(.adhkarSource,.adhkarControls){margin-top:12px!important}
  .adhkarItem>.adhkarTranslit:empty,.adhkarItem>.adhkarTranslation:empty{display:none!important}
 }
-@keyframes photoDrift{to{transform:scale(1.05) translateX(-.8%)}}
-@media (prefers-reduced-motion:no-preference){
- #page-dashboard :is(.azLandscape),#personalCabinetSettings>summary{
-  isolation:isolate;position:relative;overflow:hidden
+
+/* Reading pages use the same inset for the quotation, progress and reading text. */
+@layer interface{
+ :is(#page-adhkar,#page-home)>.dailyAyah{
+  margin:0 0 20px!important;padding:0 var(--inset)!important;
+  background:none!important;border:0!important;border-inline-start:2px solid var(--green)!important;
+  border-radius:0!important;box-shadow:none!important
  }
- #page-dashboard :is(.azLandscape)::before,#personalCabinetSettings>summary::before{
-  content:"";position:absolute;inset:0;z-index:-1;background:inherit;pointer-events:none
+ #page-adhkar>.readingProgress{
+  background:none!important;box-shadow:none!important;border:0!important;
+  padding:4px 4px 8px!important;margin-bottom:12px!important
  }
- #page-dashboard :is(.azLandscape,.tile)::before,#personalCabinetSettings>summary::before,
- .prayerScheduleCard::before{animation:photoDrift 14s ease-in-out infinite alternate}
- .prayerScheduleCard::before{transform-origin:50% 100%}
- #page-dashboard .tile::before{transform-origin:left center;animation-duration:18s}
+ .readingProgress .row,.zikrCard .row,.adhkarItem .row{gap:8px;align-items:center}
+ .readingProgress .bar{height:6px;margin:8px 0!important;background:var(--line)!important}
+ #zikrList .zikrCard .count{font-weight:600;letter-spacing:normal}
+ #zikrList .zikrCard .row>.tiny{font-size:var(--caption)!important;color:var(--sub);font-variant-numeric:tabular-nums}
+ #zikrList .zikrCard .desc{font-size:var(--body)!important;line-height:1.55}
+ #adhkarItems .adhkarItem .name,#zikrList .zikrCard .name,#adhkarHeading{
+  font-weight:600!important;line-height:1.4;overflow-wrap:anywhere;min-width:0
+ }
+ #adhkarItems .adhkarItem .row>.pill{flex-shrink:0;max-width:45%;white-space:normal;text-align:end}
+ #adhkarHint{margin-top:8px}
+ :is(#adhkarItems,#zikrList,.readingProgress) .pill{
+  background:none!important;padding:0!important;border:none!important;
+  font-size:var(--caption)!important;letter-spacing:normal;font-weight:550!important;
+  font-variant-numeric:tabular-nums;color:var(--sub)!important
+ }
+ #adhkarProgress,#zikrList .is-current .row:first-child>.pill{color:var(--green)!important}
+ #adhkarItems .adhkarItem,#zikrList .zikrCard{box-shadow:none!important}
+ #adhkarItems .adhkarItem.is-current,#zikrList .zikrCard.is-current{
+  border-color:color-mix(in srgb,var(--green) 32%,var(--line))!important
+ }
+ .is-current .name,.zikrRoundPill{display:flex;align-items:center;gap:8px}
+ .is-current .name::before,.zikrRoundPill::before{
+  content:'';flex:none;width:8px;height:8px;border-radius:50%;background:var(--green)
+ }
+ .zikrRoundPill::before{background:none;border:1.5px solid currentColor}
+ .page .arabic:lang(ar){letter-spacing:0!important;unicode-bidi:isolate;font-style:normal}
+ .adhkarItem .adhkarSource{font-size:var(--caption);line-height:1.5}
 }

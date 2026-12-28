@@ -29,7 +29,7 @@ html[data-accent][data-theme=dark]{--green:color-mix(in srgb,var(--primary) 42%,
  #page-namaz .prayer:not(.next){background:transparent!important}
  #page-namaz #prayerGrid .prayerCardCopy>*{width:auto!important}
  #page-namaz #prayerGrid .prayerCardCopy{display:flex!important;flex-direction:row!important;flex:1!important;justify-content:space-between!important;align-items:center!important}
- #page-namaz #prayerGrid .prayerCardLabel{font-size:15px!important;font-weight:700!important}
+ #page-namaz #prayerGrid .prayerCardLabel{font-size:15px!important;font-weight:600!important}
  #page-namaz #prayerGrid .prayerCardTime{font-size:18px!important}
 }
 .profileList span{overflow-wrap:anywhere;min-width:0}

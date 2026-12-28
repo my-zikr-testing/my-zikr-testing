@@ -3,11 +3,7 @@ html body main.shell>#page-settings{max-width:680px;margin-top:18px}
 #page-settings>#settingsBack{display:none}
 #page-settings>h2{display:flex;align-items:center;justify-content:space-between;margin:0 0 15px}
 #page-settings .settingsGrid{display:block!important;margin-top:0}
-#page-settings .preferenceLabel{margin:23px 0 10px 4px;color:var(--sub);font-size:14px;font-weight:750}
-#appearanceSettings,#installInstructionsSettings,#adminModuleNav :is([data-admin-view=statistics],[data-admin-view=ads],[data-admin-view=access]){--tone:#8c68d5}
-#daySettings,#supportCard,#adminModuleNav :is([data-admin-view=content],[data-admin-view=audit]){--tone:#ca771d}
-#automaticRemindersSettings,#adminModuleNav [data-admin-view=notifications]{--tone:#d65d75}
-#feedbackSettings,#adminModuleNav [data-admin-view=team]{--tone:#149784}
+#page-settings .preferenceLabel{margin:24px 0 12px 4px;color:var(--sub);font-size:14px;font-weight:600}
 #inboxCount[hidden]{display:none}
 #adminModuleNav #inboxCount{position:absolute;z-index:1;left:25px;top:2px;background:#b9374a;color:white;border-radius:15px;min-width:22px;text-align:center;padding:2px 6px;font-size:12px}
 .activityPlot:not([hidden]){display:flex;align-items:end;justify-content:space-around;gap:7px;height:56px;margin:17px 5px 0}
@@ -35,7 +31,7 @@ html body main.shell>#page-settings{max-width:680px;margin-top:18px}
  #page-settings .settingsGrid>details:not(.groupFirst,.mzpPersonalCabinet,[open])>summary:before{content:'';position:absolute;left:71px;right:16px;top:0;height:1px;background:var(--line)}
  #page-settings :is(.mzpSettingIcon,.adminModuleIcon){
   height:42px!important;width:42px!important;min-height:42px!important;flex:0 0 42px!important;border-radius:15px!important;
-  color:var(--tone,var(--green))!important;background:color-mix(in srgb,var(--tone,var(--green)) 11%,var(--panel))!important;margin:0!important}
+  color:var(--green)!important;background:color-mix(in srgb,var(--green) 11%,var(--panel))!important;margin:0!important}
  #page-settings :is(.adminModuleIcon,.mzpSettingIcon) svg{height:22px!important;width:22px!important}
  #page-settings :is(.mzpSettingCopy,.adminModuleTile span:has(strong)){display:grid!important;flex:1!important;min-width:0!important;text-align:left!important;gap:3px!important;padding:0!important;margin:0!important}
  #page-settings :is(.mzpSettingCopy,.adminModuleTile) :is(strong,small){text-align:left!important;overflow-wrap:anywhere!important;white-space:normal!important}
@@ -59,7 +55,7 @@ html body main.shell>#page-settings{max-width:680px;margin-top:18px}
  .mzpCabinetGroup :is(.mzpCabinetMetrics,.mzpCabinetReport)>div+div{border-left:1px solid var(--line)!important}
  .mzpCabinetMetrics+.mzpCabinetSectionTitle{margin:18px 0 12px!important;padding-top:16px;border-top:1px solid var(--line)}
  #mzpCabinetPeriods,.adminPeriodSwitch{background:var(--quiet)!important;padding:4px!important;gap:3px!important;border:0!important;border-radius:15px!important}
- :is(#mzpCabinetPeriods,.adminPeriodSwitch) button{font-size:var(--caption)!important;line-height:1.3!important;font-weight:750!important;padding:6px 2px!important;border:none!important;min-height:38px!important;background:none!important;border-radius:11px!important;color:var(--sub)!important}
+ :is(#mzpCabinetPeriods,.adminPeriodSwitch) button{font-size:var(--caption)!important;line-height:1.3!important;font-weight:600!important;padding:6px 2px!important;border:none!important;min-height:38px!important;background:none!important;border-radius:11px!important;color:var(--sub)!important}
  :is(#mzpCabinetPeriods,.adminPeriodSwitch) button:is(.active,.is-selected){background:var(--panel)!important;color:var(--green)!important;box-shadow:0 2px 6px #142c591c!important}
  #adminPanelCard.adminFullscreen .adminFullscreenTop{border:0!important;margin:0 0 8px!important;padding:4px 0!important}
  .adminFullscreenTop>div{flex:1;min-width:0}

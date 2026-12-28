@@ -1,9 +1,9 @@
-#azHeader .bottomTabs svg{transition:transform .23s ease}
+#azHeader .bottomTabs svg{transition:transform .18s ease-out}
 #azHeader .bottomTabs .wash{fill:color-mix(in srgb,currentColor 23%,var(--panel))}
 #azHeader .bottomTabs .gold{stroke:none;fill:#efa932}
 #azHeader .bottomTabs button.active .wash{fill:color-mix(in srgb,currentColor 40%,var(--panel))}
-#azHeader .bottomTabs button.active svg{transform:translateY(-1px) scale(1.09);filter:drop-shadow(0 2px 3px color-mix(in srgb,var(--green) 26%,transparent))}
-#azHeader .bottomTabs button:active svg{transform:scale(.88)}
+#azHeader .bottomTabs button.active svg{transform:translateY(-1px)}
+#azHeader .bottomTabs button:active svg{transform:scale(.96)}
 #page-namaz{--sky:50%}
 #page-namaz[data-sky=dawn]{--sky:0%}
 #page-namaz[data-sky=day]{--sky:33.333%}
@@ -19,23 +19,16 @@
 #azCommunity{scroll-margin:18px}
 @layer interface{
  #azHeader .azBar .bottomTabs{
-  border-radius:28px!important;padding:5px!important;
-  --glass-base:color-mix(in srgb,var(--panel) 52%,transparent);
-  background:linear-gradient(115deg,#ffffff3d,transparent 24% 65%,#ffffff1c 81%,transparent),
-   linear-gradient(180deg,#ffffff30,transparent 48%,#89a8dd10 51%,transparent),var(--glass-base)!important;
-  border:1px solid color-mix(in srgb,var(--panel) 72%,var(--sub))!important;
-  box-shadow:inset 0 1.5px 1px #ffffffdf,inset 1px 0 3px #ffffff80,inset 0 -2px 4px #8ba9cd45,0 6px 26px #102f6021!important;
-  -webkit-backdrop-filter:blur(23px) saturate(185%);backdrop-filter:blur(23px) saturate(185%);
+  border-radius:24px!important;padding:4px!important;
+  background:var(--panel)!important;border:1px solid var(--line)!important;
+  box-shadow:0 4px 16px #0f172a12!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important
  }
- html[data-theme=dark] #azHeader .azBar .bottomTabs{--glass-base:color-mix(in srgb,var(--panel) 64%,transparent)}
- html[data-high-contrast] #azHeader .azBar .bottomTabs{background:var(--panel)!important}
- @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  #azHeader .azBar .bottomTabs{background:var(--panel)!important}
- }
- #azHeader .bottomTabs button{border-radius:22px!important}
+ html[data-theme=dark] #azHeader .azBar .bottomTabs{box-shadow:none!important}
+ #azHeader .bottomTabs button{border-radius:20px!important}
  #azHeader .bottomTabs button.active{
-  background:linear-gradient(160deg,#ffffff30,transparent 60%),color-mix(in srgb,var(--green) 17%,var(--panel))!important;
-  box-shadow:0 2px 6px #14316b12,inset 0 1px 1px #fff9!important;color:var(--green)!important}
+  background:var(--pale)!important;box-shadow:none!important;color:var(--green)!important
+ }
  #page-namaz .prayerScheduleCard .sectionHead :is(b,.small){color:white!important;text-shadow:0 1px 4px #0e1e37a8}
  #page-namaz #prayerDateLabel{display:inline-flex!important;margin-top:8px!important;color:white!important;background:#10244175!important;border:1px solid #fff5!important}
  #page-namaz #prayerGrid{padding-top:10px!important}
