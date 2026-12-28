@@ -286,7 +286,7 @@ input:focus, select:focus, textarea:focus {
    interpolate-size:allow-keywords;
    height:0;
    overflow:clip;
-   transition:height 320ms ease-in-out,content-visibility 320ms allow-discrete;
+   transition:height 190ms ease-in-out,content-visibility 190ms allow-discrete;
   }
   html:not([data-static]) details[open]:not(#adminPanelCard)::details-content{height:auto}
  }
@@ -3884,7 +3884,7 @@ html[data-density="2"]{--inset:12px;--space:8px;--row:44px}
 </script>
 <script>
 'use strict';
-const APP_VERSION='1.2.164';
+const APP_VERSION='1.2.165';
 const $=id=>document.getElementById(id);
 document.querySelector('script[src]')?.addEventListener('load',()=>window.dispatchEvent(new Event('mzp-supabase-ready')),{once:true});
 $('morningTab').addEventListener('click',()=>setAdhkarTab('morning'));
@@ -5624,7 +5624,7 @@ function clearExpansionSpace(block){
  expandedBlock=null;
  // Ease the page boundary back with the closing list, even at maximum scroll.
  if(block&&expansionSpace.isConnected&&preferredScroll()==='smooth'){
-  expansionSpace.style.transition='height 420ms ease-in-out';
+  expansionSpace.style.transition='height 240ms ease-in-out';
   expansionSpace.style.height='0px';
  }else expansionSpace.remove();
 }
@@ -5659,7 +5659,7 @@ function centerExpansion(element,end=element){
    expandedBlock=element;
    expansionSpace.style.transition='none';
   }
-  const progress=preferredScroll()==='instant'?1:Math.min(1,(now-started)/520);
+  const progress=preferredScroll()==='instant'?1:Math.min(1,(now-started)/300);
   const position=origin+(target-origin)*(1-Math.cos(Math.PI*progress))/2;
   if(!admin){
    // Keep enough room for the current frame when moving away from the page end.

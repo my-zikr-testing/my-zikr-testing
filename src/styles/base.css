@@ -155,7 +155,7 @@ input:focus, select:focus, textarea:focus {
    interpolate-size:allow-keywords;
    height:0;
    overflow:clip;
-   transition:height 320ms ease-in-out,content-visibility 320ms allow-discrete;
+   transition:height 190ms ease-in-out,content-visibility 190ms allow-discrete;
   }
   html:not([data-static]) details[open]:not(#adminPanelCard)::details-content{height:auto}
  }

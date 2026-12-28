@@ -27,7 +27,7 @@ function clearExpansionSpace(block){
  expandedBlock=null;
  // Ease the page boundary back with the closing list, even at maximum scroll.
  if(block&&expansionSpace.isConnected&&preferredScroll()==='smooth'){
-  expansionSpace.style.transition='height 420ms ease-in-out';
+  expansionSpace.style.transition='height 240ms ease-in-out';
   expansionSpace.style.height='0px';
  }else expansionSpace.remove();
 }
@@ -62,7 +62,7 @@ function centerExpansion(element,end=element){
    expandedBlock=element;
    expansionSpace.style.transition='none';
   }
-  const progress=preferredScroll()==='instant'?1:Math.min(1,(now-started)/520);
+  const progress=preferredScroll()==='instant'?1:Math.min(1,(now-started)/300);
   const position=origin+(target-origin)*(1-Math.cos(Math.PI*progress))/2;
   if(!admin){
    // Keep enough room for the current frame when moving away from the page end.
