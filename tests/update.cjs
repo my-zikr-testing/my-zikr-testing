@@ -1,6 +1,6 @@
 // Exercise a real waiting worker under a Pages-style path. The second release
 // is generated in memory so the test also works with a shallow checkout.
-const {chromium}=require('playwright');
+const engine=require('playwright')[process.env.BROWSER||'chromium'];
 const {readFileSync}=require('node:fs');
 const {createServer}=require('node:http');
 const {createHash}=require('node:crypto');
@@ -44,12 +44,14 @@ const server=createServer((req,res)=>{
 });
 
 (async()=>{
- const browser=await chromium.launch(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{});
+ const browser=await engine.launch(engine.name()==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{});
  try{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const address='http://127.0.0.1:'+server.address().port+'/stand/?page=settings';
   const page=await browser.newPage({viewport:{width:390,height:700},isMobile:true,hasTouch:true});
   page.setDefaultTimeout(30000);
+  page.on('pageerror',e=>console.error(e.message));
+  page.on('console',m=>{if(['warning','error'].includes(m.type()))console.log(m.text().slice(0,200))});
   await page.goto(address);
   await page.waitForFunction(()=>navigator.serviceWorker.controller);
   await page.click('#appDataSettings>summary');
