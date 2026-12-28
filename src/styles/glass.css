@@ -32,7 +32,25 @@
   border-radius:24px!important;padding:4px!important;
   background:var(--panel)!important;border:1px solid var(--line)!important;
   box-shadow:0 4px 16px #0f172a12!important;
-  -webkit-backdrop-filter:none!important;backdrop-filter:none!important
+ }
+ @media(max-width:760px){
+  @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+   #azHeader .azBar .bottomTabs{
+    background:color-mix(in srgb,var(--panel) 70%,transparent)!important;
+    border-color:color-mix(in srgb,var(--sub) 17%,transparent)!important;
+    -webkit-backdrop-filter:blur(18px) saturate(155%)!important;
+    backdrop-filter:blur(18px) saturate(155%)!important
+   }
+   #azHeader .azBar .bottomTabs button.active{
+    background:color-mix(in srgb,var(--green) 15%,transparent)!important
+   }
+  }
+  @media(prefers-reduced-transparency:reduce){
+   #azHeader .azBar .bottomTabs{
+    background:var(--panel)!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important
+   }
+  }
  }
  html[data-theme=dark] #azHeader .azBar .bottomTabs{box-shadow:none!important}
  #azHeader .bottomTabs button{border-radius:20px!important}

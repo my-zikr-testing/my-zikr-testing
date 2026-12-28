@@ -131,6 +131,8 @@ function startStand(){
  // Preserve the canonical build marker in the source for legacy update readers.
  $('appBuildVariant').textContent='Тестовая';
  setPersonalCloudStatus('Только на этом устройстве');
+ $('syncDetails').hidden=true;
+ $('storageModeLabel').textContent='Только в этом браузере';
  $('accountSecuritySettings').hidden=true;
  $('accountSecuritySettings').inert=true;
  mountStandAccount();

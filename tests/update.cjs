@@ -54,6 +54,14 @@ const server=createServer((req,res)=>{
   await page.waitForFunction(()=>navigator.serviceWorker.controller);
   await page.click('#appDataSettings>summary');
   await page.evaluate(()=>changeCount(currentZikr().id,1));
+  await page.context().setOffline(true);
+  await page.click('#releaseHistory');
+  await page.waitForSelector('#appUpdateModal.visible.historyOnly');
+  assert.equal(await page.locator('#appUpdateNow').isVisible(),false);
+  assert.equal(await page.locator('.releaseMeta span').first().textContent(),previous.version);
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('#appUpdateModal.visible',{state:'hidden'});
+  await page.context().setOffline(false);
   current=next;
   await page.click('#manualAppUpdate');
   await page.waitForSelector('#appUpdateModal.visible');
@@ -64,7 +72,8 @@ const server=createServer((req,res)=>{
   assert.equal(await page.evaluate(()=>APP_VERSION),previous.version);
   await page.click('#manualAppUpdate');
   await page.click('#appUpdateModal.visible #appUpdateNow');
-  await page.waitForFunction(v=>APP_VERSION===v,version);
+  await page.waitForFunction(v=>document.getElementById('appVersionLabel')?.textContent===v,version);
+  assert.equal(await page.evaluate(()=>APP_VERSION),version);
   assert.equal(await page.evaluate(()=>getCount(db.items[0])),1);
   console.log('Update retry, deferral, manual approval and saved count OK');
  }finally{await browser.close();server.close()}

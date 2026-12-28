@@ -1,4 +1,5 @@
 function workerRelease(worker){return new Promise(resolve=>{const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(null)},3000);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data?.version||null)};try{worker.postMessage({type:'MZP_GET_VERSION'},[channel.port2])}catch(_){clearTimeout(timer);channel.port1.close();resolve(null)}})}
+let updateTrigger=null;
 let appUpdateReloadApproved = false;
 let appUpdateReloadStarted = false;
 let appUpdateInstallTimer = null;
@@ -6,6 +7,9 @@ let pendingAppUpdateWorker = null;
 function closeAppUpdateModal(){
  const modal=$('appUpdateModal');
  modal.classList.remove('visible');
+ if(modal.contains(document.activeElement))document.activeElement.blur();
+ updateTrigger?.focus({preventScroll:true});
+ updateTrigger=null;
  modal.setAttribute('aria-hidden','true');
 }
 function compareAppVersions(a,b){

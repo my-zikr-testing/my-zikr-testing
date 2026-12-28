@@ -25,27 +25,6 @@
 @media(prefers-reduced-motion:reduce){.filterMenu,.filterTrigger:after{transition:none}}
 
 
-/* Update dialog: scoped layout, independent scrolling and fixed actions. */
-#appUpdateModal .updateModalPanel{width:min(100%,420px);max-height:min(86vh,680px);max-height:min(86dvh,680px);padding:20px 16px 16px;gap:0}
-#appUpdateModal .appModalMark{flex-shrink:0;margin-bottom:12px}
-#appUpdateModal #appUpdateTitle{font-size:20px;line-height:1.25}
-#appUpdateModal .updateVersionLine{margin:12px 0 8px}
-#appUpdateModal #appUpdateDescription{margin:4px 0 14px}
-#appUpdateModal #appUpdateChanges{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;gap:12px;padding:2px 2px 6px;margin:0 0 10px;list-style:none}
-#appUpdateModal #appUpdateChanges > .updateReleaseEntry{flex:0 0 auto;padding:14px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--green) 5%,var(--surface))}
-#appUpdateModal .updateReleaseEntryHead{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding-bottom:12px;margin-bottom:12px}
-#appUpdateModal .releaseVersion{justify-self:start;padding:5px 9px;border-radius:8px;background:color-mix(in srgb,var(--green) 13%,var(--surface));font-size:12px}
-#appUpdateModal .releaseDate{font-weight:500;font-size:11px}
-#appUpdateModal .releaseTitle{grid-column:1/-1;font-size:15px;line-height:1.35}
-#appUpdateModal .updateReleaseEntryChanges{display:grid;gap:10px;padding:0;list-style:none}
-#appUpdateModal .updateReleaseEntryChanges li{padding:0;display:flex;align-items:flex-start;gap:9px;font-weight:400;font-size:13px;line-height:1.5}
-#appUpdateModal #appUpdateChanges li:before{content:none}
-#appUpdateModal .releaseChangeIcon{width:24px;height:24px;flex:0 0 24px;border-radius:7px}
-#appUpdateModal .releaseChangeText{padding-top:2px;font-weight:400}
-#appUpdateModal .appModalActions{flex:0 0 auto;margin:0;padding-top:12px;background:var(--surface)}
-#appUpdateModal .appModalActions .btn{min-height:46px}
-@media(max-height:550px){#appUpdateModal .updateModalPanel{padding:10px 12px;max-height:92dvh}#appUpdateModal .appModalMark{display:none}#appUpdateModal #appUpdateDescription{margin:2px 0 6px}#appUpdateModal .updateVersionLine{margin:6px 0}}
-
 /* v1.1.31 — fully rounded floating bottom navigation on all screens.
    Keep the five tab widths and controls unchanged; leave the iPhone home indicator outside the card. */
 body{

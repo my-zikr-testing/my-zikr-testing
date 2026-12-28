@@ -66,6 +66,7 @@ async function verifyAppUpdate(registration,worker,metadata){
 }
 $('appUpdateLater').onclick=()=>{
  if(appUpdateReloadApproved)return;
+ if(!pendingAppRelease){closeAppUpdateModal();return}
  if(pendingAppRelease?.version)snoozeAppUpdate(pendingAppRelease.version);
  verifiedWaitingWorker=null;
  pendingAppRelease=null;

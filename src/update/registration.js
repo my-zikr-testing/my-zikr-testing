@@ -63,15 +63,25 @@ $('manualAppUpdate').onclick=async()=>{
  status.textContent='Проверяем версию…';
  try{
   if(!navigator.onLine)throw Error('Нет интернета');
-  const release=await readAppRelease();
+  let release;
+  try{release=await readAppRelease()}
+  catch(error){
+   if(error.name!=='AbortError'&&error.name!=='TypeError')throw error;
+   status.textContent='Повторяем проверку…';
+   release=await readAppRelease();
+  }
   if(!isNewerAppRelease(release.version)){status.textContent='Установлена последняя версия';return}
   const registration=await navigator.serviceWorker?.getRegistration();
-  if(!registration)throw Error('Сервис обновлений недоступен');
+  if(!registration){status.textContent='Сервис обновлений недоступен.';return}
   snoozedRelease=null;
   try{sessionStorage.removeItem('mzp_update_snoozed_version')}catch(_){}
   status.textContent='Загружаем обновление '+release.version+'…';
   for(let attempt=0;attempt<2;attempt++){
-   await findAppUpdate(registration,release);
+   try{await findAppUpdate(registration,release)}
+   catch(error){
+    if(attempt||!navigator.onLine||!['AbortError','TypeError'].includes(error.name))throw error;
+    status.textContent='Повторяем проверку…';
+   }
    if(isAppUpdateSnoozed(release.version)||appUpdateReloadApproved)return;
    if($('appUpdateModal').classList.contains('visible')){
     status.textContent='';
@@ -80,6 +90,9 @@ $('manualAppUpdate').onclick=async()=>{
    if(!attempt)await new Promise(resolve=>setTimeout(resolve,1200));
   }
   status.textContent='Версия '+release.version+' найдена, но ещё не готова к установке. Повтори проверку через минуту.';
- }catch(error){status.textContent=error.message}
+ }catch(error){
+  status.textContent=!navigator.onLine?'Нет интернета. Проверь подключение.':
+   error.name==='AbortError'?'Сервер не ответил. Повтори проверку позже.':'Не удалось проверить обновления. Попробуй ещё раз.';
+ }
  finally{button.disabled=false}
 };
