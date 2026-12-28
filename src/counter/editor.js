@@ -3,11 +3,13 @@ $('addBtn').onclick=()=>openAdd();$('cancelZikr').onclick=()=>$('addForm').class
 $('saveZikr').onclick=()=>{let name=$('fName').value.trim(),target=Number($('fTarget').value);if(!name||!Number.isSafeInteger(target)||target<1){toast('Укажи название и цель больше нуля');return}db.items.push({id:db.nextId++,name,arabic:$('fArabic').value.trim(),translation:$('fTrans').value.trim(),target,group:$('fGroup').value,counts:{}});['fName','fArabic','fTrans'].forEach(id=>$(id).value='');$('fTarget').value=99;$('addForm').classList.add('hidden');if($('filter').value!=='all')document.querySelector('[data-filter="all"]').click();
 persist();scrollReadingItemIntoView($('zikrList').lastElementChild);toast('Зикр добавлен')};
 function closeZikrFilter(){
+ clearExpansionSpace($('filterTrigger'));
  const control=$('filterControl');control.classList.remove('open');$('filterTrigger').setAttribute('aria-expanded','false');
 }
 $('filterTrigger').onclick=()=>{
  const control=$('filterControl'),open=!control.classList.contains('open');
  control.classList.toggle('open',open);$('filterTrigger').setAttribute('aria-expanded',String(open));
+ if(open)centerExpansion($('filterTrigger'),$('filterMenu'));
 };
 document.querySelectorAll('.filterOption').forEach(option=>option.addEventListener('click',()=>{
  const value=option.dataset.filter,select=$('filter');select.value=value;$('filterCurrent').textContent=option.textContent.trim();

@@ -36,6 +36,7 @@ const settingsScreens=(()=>{
   if(opened!==item)close();
   opened=item;
   item.open=true;
+  centerExpansion(item);
  }
  for(const [name,ids] of sections){
   const heading=document.createElement('h3');
@@ -50,13 +51,7 @@ const settingsScreens=(()=>{
  }
  for(const item of grid.querySelectorAll(':scope > details')){
   item.addEventListener('toggle',()=>{
-   if(item.open){
-    opened=item;
-    requestAnimationFrame(()=>{
-     if(item.open&&opened===item&&item.getClientRects().length)
-      item.scrollIntoView({block:'start',behavior:preferredScroll()});
-    });
-   }
+   if(item.open)opened=item;
    else if(opened===item)opened=null;
    refresh();
   });

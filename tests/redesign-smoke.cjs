@@ -321,6 +321,11 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  assert.equal(await value('#communityTitle small'),'Все пользователи · Сегодня');
  await find('#statsExpandPanel').evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished)));
  assert.equal(await find('#statsExpandPanel').getAttribute('aria-hidden'),'false');
+ await settled('#azCommunity');
+ assert(await find('#azCommunity').evaluate(el=>{
+  const bounds=el.getBoundingClientRect(),edge=document.querySelector('.bottomTabs').getBoundingClientRect().top;
+  return Math.abs((bounds.top+bounds.bottom-edge)/2)<3;
+ }),'Totals at the end of the page should be centered above navigation');
  assert.equal(await page.locator('#azCommunity progress,#communityWeek').count(),0);
  for(const row of ['.communityToday','#statsExpandPanel']){
   assert.deepEqual(await page.locator(row+' dt').allTextContents(),['Зикров','Азкаров','Участников']);
@@ -407,6 +412,19 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  assert.equal(await page.locator('.awardRow.earned').count(),Number((await value('#mzpCabinetAchievementsCount')).split('/')[0]));
  assert(await page.locator('.awardRow.earned').count()>0);
  await click('#mzpCabinetAchievements summary');await visible('.awardRow');await noOverflow();
+ const activeDays='#mzpCabinetAchievements details:nth-child(3)';
+ await settled(activeDays);
+ await find(activeDays+'>summary').press('Enter');
+ await visible(activeDays+' .awardRow');
+ await settled(activeDays);
+ assert(await find(activeDays).evaluate(el=>{
+  const bounds=el.getBoundingClientRect(),edge=document.querySelector('.bottomTabs').getBoundingClientRect().top;
+  return bounds.bottom<edge&&Math.abs((bounds.top+bounds.bottom-edge)/2)<3;
+ }),'Active days list should be centered above navigation');
+ const openOffset=await page.evaluate(()=>scrollY);
+ await click(activeDays+'>summary');
+ await settled(activeDays);
+ assert.equal(await page.evaluate(()=>scrollY),openOffset);
  await click('.mzpCabinetAchievementsTab>summary');
  await click('.periodDetails>summary');
  for(const n of [7,30,90,365]){

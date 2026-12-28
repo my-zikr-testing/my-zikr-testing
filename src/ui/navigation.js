@@ -16,6 +16,7 @@ function navigate(page){
  if(window.__mzpRuntimeSettings?.sections?.[page]===false&&page!=='settings'){
   toast('Этот раздел временно отключён');return;
  }
+ clearExpansionSpace();
  if(currentPage==='settings')settingsScreens.close();
  if(page===currentPage){schedulePageScroll(page,0);return;}
  if(currentPage==='dashboard')dailyView.showStatsTotals(false);

@@ -3871,7 +3871,7 @@ html[data-density="2"]{--inset:12px;--space:8px;--row:44px}
 </script>
 <script>
 'use strict';
-const APP_VERSION='1.2.162';
+const APP_VERSION='1.2.163';
 const $=id=>document.getElementById(id);
 document.querySelector('script[src]')?.addEventListener('load',()=>window.dispatchEvent(new Event('mzp-supabase-ready')),{once:true});
 $('morningTab').addEventListener('click',()=>setAdhkarTab('morning'));
@@ -4870,7 +4870,7 @@ function editAdminAdCampaign(id){
  $('adminAdPlacement').value=c.placement||'home';$('adminAdPriority').value=String(c.priority??0);
  $('adminAdStarts').value=adminAdDateInput(c.starts_at);$('adminAdEnds').value=adminAdDateInput(c.ends_at);
  $('adminAdActive').checked=!!c.is_active&&!c.archived_at;$('adminAdFormTitle').textContent=c.archived_at?'Восстановление кампании':'Редактирование кампании';
- $('adminAdSave').textContent=c.archived_at?'Восстановить кампанию':'Сохранить изменения';$('adminAdEditor').scrollIntoView({behavior:preferredScroll(),block:'start'});
+ $('adminAdSave').textContent=c.archived_at?'Восстановить кампанию':'Сохранить изменения';centerExpansion($('adminAdEditor'));
 }
 async function saveAdminAdCampaign(){
  const status=$('adminAdStatus');status.textContent='Сохраняем…';
@@ -5582,6 +5582,68 @@ function scrollToNextZikr(){
  if(next)scrollReadingItemIntoView(next);
 }
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+// Measure the visible screen on mobile, excluding the fixed tab bar and keyboard.
+function expansionViewport(){
+ const viewport=window.visualViewport;
+ const top=viewport?.offsetTop||0;
+ let bottom=top+(viewport?.height||innerHeight);
+ const tabs=document.querySelector('.bottomTabs');
+ if(tabs?.getClientRects().length&&getComputedStyle(tabs).position==='fixed'){
+  bottom=Math.min(bottom,tabs.getBoundingClientRect().top);
+ }
+ return {top:top+12,bottom:bottom-12};
+}
+
+// Wait for native details layout (including another group closing) before measuring.
+let expansionFrame,expandedBlock;
+const expansionSpace=document.createElement('div');
+expansionSpace.setAttribute('aria-hidden','true');
+function clearExpansionSpace(block){
+ if(block&&(!expandedBlock||!block.contains(expandedBlock)))return;
+ expansionSpace.remove();
+ expandedBlock=null;
+}
+document.addEventListener('toggle',event=>{
+ if(event.target.matches('details:not([open])'))clearExpansionSpace(event.target);
+},true);
+
+function centerExpansion(element,end=element){
+ cancelAnimationFrame(expansionFrame);
+ expansionFrame=requestAnimationFrame(()=>{
+  if(!element.getClientRects().length||!end.getClientRects().length)return;
+  if(element.matches('details:not([open]),[aria-expanded=false]'))return;
+  clearExpansionSpace();
+  const admin=element.closest('.adminFullscreen > .mzpSettingsBody');
+  const {top,bottom}=admin?admin.getBoundingClientRect():expansionViewport();
+  const start=element.getBoundingClientRect();
+  const finish=end.getBoundingClientRect();
+  const first=Math.min(start.top,finish.top);
+  const height=Math.max(start.bottom,finish.bottom)-first;
+  const available=bottom-top;
+  if(available<=0)return;
+  // Long lists start at the top so the title and first items remain reachable.
+  const inset=Math.max(admin?12:0,(available-height)/2);
+  const delta=first-top-inset;
+  // Only extend the page when its natural end prevents centering the last list.
+  if(!admin&&delta>0){
+   const root=document.scrollingElement;
+   const missing=Math.ceil(root.scrollTop+delta+root.clientHeight-root.scrollHeight);
+   if(missing>0){
+    expandedBlock=element;
+    expansionSpace.style.height=missing+'px';
+    document.body.append(expansionSpace);
+   }
+  }
+  if(Math.abs(delta)>1)(admin||window).scrollBy({top:delta,behavior:preferredScroll()});
+ });
+}
+
+// Summary activation includes keyboard input. Ignore groups rendered open by
+// default (e.g. admin catalog refresh) and the separate full-screen admin view.
+document.addEventListener('click',event=>{
+ const details=event.target.closest('summary')?.parentElement;
+ if(details?.matches('details:not([open]):not(#adminPanelCard)'))centerExpansion(details);
+},true);
 // Compare the values used to draw each row, never translated DOM text or mutable profiles.
 // Detached cards can be collected even after a catalog or account change.
 const paintedCards=new WeakMap();
@@ -5836,7 +5898,8 @@ function prayerCardIcon(key){return '<svg viewBox="0 0 24 24" fill="none" stroke
  el('qiblaOpenButton')?.addEventListener('click',()=>{
   const panel=el('qiblaPanel'),opening=panel.hidden;panel.hidden=!opening;
   el('qiblaOpenButton').setAttribute('aria-expanded',String(opening));
-  if(opening){locate();startOrientation()}
+  if(opening){locate();startOrientation();centerExpansion(el('qiblaOpenButton'),panel)}
+  else clearExpansionSpace(el('qiblaOpenButton'));
  });
  el('qiblaCalibrate')?.addEventListener('click',startOrientation);
  el('qiblaRetry')?.addEventListener('click',locate);
@@ -6107,6 +6170,7 @@ function navigate(page){
  if(window.__mzpRuntimeSettings?.sections?.[page]===false&&page!=='settings'){
   toast('Этот раздел временно отключён');return;
  }
+ clearExpansionSpace();
  if(currentPage==='settings')settingsScreens.close();
  if(page===currentPage){schedulePageScroll(page,0);return;}
  if(currentPage==='dashboard')dailyView.showStatsTotals(false);
@@ -6290,28 +6354,22 @@ for(const [city,lat,lon] of presets){
 $('azOpenPrayer').onclick=()=>navigate('namaz');
 $('azBrand').onclick=()=>navigate('dashboard');
 $('azSettings').onclick=()=>navigate('settings');
-function revealTotals(){
- const card=$('azCommunity'),tabs=document.querySelector('.bottomTabs');
- const edge=getComputedStyle(tabs).position==='fixed'?tabs.getBoundingClientRect().top:innerHeight;
- const overlap=card.getBoundingClientRect().bottom+12-edge;
- if(overlap>0)window.scrollBy({top:overlap,behavior:preferredScroll()});
-}
-$('statsExpandPanel').addEventListener('transitionend',event=>{
- if(event.propertyName==='grid-template-rows'&&event.target.getAttribute('aria-hidden')==='false')revealTotals();
-});
 function showStatsTotals(open){
- $('statsExpandPanel').setAttribute('aria-hidden',String(!open));
+ const panel=$('statsExpandPanel');
+ panel.setAttribute('aria-hidden',String(!open));
  $('statsExpandButton').setAttribute('aria-expanded',String(open));
- if(open){
-  loadCommunityStats();
-  if(preferredScroll()==='instant')revealTotals();
- }
+ if(!open){clearExpansionSpace($('azCommunity'));return}
+ loadCommunityStats();
+ // Include the full height of the animated panel, also when motion is disabled.
+ const animations=panel.getAnimations?.()||[];
+ Promise.allSettled(animations.map(animation=>animation.finished)).then(()=>{
+  if(panel.getAttribute('aria-hidden')==='false')centerExpansion($('azCommunity'));
+ });
 }
 $('statsExpandButton').onclick=()=>showStatsTotals($('statsExpandButton').getAttribute('aria-expanded')!=='true');
 $('azStats').onclick=()=>{
  $('statsExpandButton').focus({preventScroll:true});
  showStatsTotals(true);
- $('azCommunity').scrollIntoView({block:'center',behavior:preferredScroll()});
 };
 for(const tile of tiles)tile.onclick=()=>{
  const group=tile.dataset.collection;
@@ -6340,11 +6398,13 @@ $('addBtn').onclick=()=>openAdd();$('cancelZikr').onclick=()=>$('addForm').class
 $('saveZikr').onclick=()=>{let name=$('fName').value.trim(),target=Number($('fTarget').value);if(!name||!Number.isSafeInteger(target)||target<1){toast('Укажи название и цель больше нуля');return}db.items.push({id:db.nextId++,name,arabic:$('fArabic').value.trim(),translation:$('fTrans').value.trim(),target,group:$('fGroup').value,counts:{}});['fName','fArabic','fTrans'].forEach(id=>$(id).value='');$('fTarget').value=99;$('addForm').classList.add('hidden');if($('filter').value!=='all')document.querySelector('[data-filter="all"]').click();
 persist();scrollReadingItemIntoView($('zikrList').lastElementChild);toast('Зикр добавлен')};
 function closeZikrFilter(){
+ clearExpansionSpace($('filterTrigger'));
  const control=$('filterControl');control.classList.remove('open');$('filterTrigger').setAttribute('aria-expanded','false');
 }
 $('filterTrigger').onclick=()=>{
  const control=$('filterControl'),open=!control.classList.contains('open');
  control.classList.toggle('open',open);$('filterTrigger').setAttribute('aria-expanded',String(open));
+ if(open)centerExpansion($('filterTrigger'),$('filterMenu'));
 };
 document.querySelectorAll('.filterOption').forEach(option=>option.addEventListener('click',()=>{
  const value=option.dataset.filter,select=$('filter');select.value=value;$('filterCurrent').textContent=option.textContent.trim();
@@ -6492,7 +6552,8 @@ function preferredScroll(){
  if(popover)list.popover='manual';
  function position(){
   const anchor=font.getBoundingClientRect();
-  const below=innerHeight-anchor.bottom-12,above=anchor.top-12;
+  const {top,bottom}=expansionViewport();
+  const below=bottom-anchor.bottom,above=anchor.top-top;
   const up=below<196&&above>below;
   list.style.maxHeight=Math.min(196,innerHeight*.32,Math.max(up?above:below,96))+'px';
   list.style.left=Math.max(8,anchor.right-list.offsetWidth)+'px';
@@ -6500,11 +6561,13 @@ function preferredScroll(){
  }
  function expand(open){
   font.setAttribute('aria-expanded',String(open));
+  if(!open)clearExpansionSpace(font);
   if(!open&&popover)list.hidePopover();
   list.hidden=!open;
   if(open){
    if(popover)list.showPopover();
    position();
+   centerExpansion(font,list);
    const selected=list.querySelector('[aria-pressed=true]');
    list.scrollTop=selected.offsetTop-(list.clientHeight-selected.offsetHeight)/2;
   }
@@ -6515,7 +6578,12 @@ function preferredScroll(){
  }
  document.addEventListener('click',dismiss);
  document.addEventListener('focusin',dismiss);
- window.addEventListener('scroll',()=>{if(!list.hidden)expand(false)},{passive:true});
+ window.addEventListener('scroll',()=>{
+  if(list.hidden)return;
+  const {top,bottom}=expansionViewport(),anchor=font.getBoundingClientRect();
+  if(anchor.bottom<top||anchor.top>bottom)expand(false);
+  else position();
+ },{passive:true});
  window.addEventListener('resize',()=>{if(!list.hidden)position()});
  font.closest('.lookCard').addEventListener('keydown',event=>{
   if(event.key!=='Escape'||list.hidden)return;
@@ -6627,7 +6695,7 @@ function openAdminContentEditor(x){
  $('adminContentTranslit').value=item.transliteration||'';$('adminContentSource').value=item.source||'';
  $('adminContentTarget').value=String(item.target||1);$('adminContentOrder').value=String(item.sort_order??0);
  $('adminContentPublished').checked=item.is_published!==false;$('adminArchiveContentButton').hidden=!x||!x.is_published;
- $('adminContentEditor').hidden=false;$('adminContentEditor').scrollIntoView({behavior:preferredScroll(),block:'nearest'});
+ $('adminContentEditor').hidden=false;centerExpansion($('adminContentEditor'));
 }
 async function saveAdminContent(){
  const button=$('adminSaveContentButton');if(!appServices()||!adminDashboardData)return;
@@ -7751,6 +7819,7 @@ const settingsScreens=(()=>{
   if(opened!==item)close();
   opened=item;
   item.open=true;
+  centerExpansion(item);
  }
  for(const [name,ids] of sections){
   const heading=document.createElement('h3');
@@ -7765,13 +7834,7 @@ const settingsScreens=(()=>{
  }
  for(const item of grid.querySelectorAll(':scope > details')){
   item.addEventListener('toggle',()=>{
-   if(item.open){
-    opened=item;
-    requestAnimationFrame(()=>{
-     if(item.open&&opened===item&&item.getClientRects().length)
-      item.scrollIntoView({block:'start',behavior:preferredScroll()});
-    });
-   }
+   if(item.open)opened=item;
    else if(opened===item)opened=null;
    refresh();
   });
@@ -7814,9 +7877,10 @@ $('supportOpen')?.addEventListener('click',()=>{
  if(!supportForm)return;
  supportForm.hidden=false;supportForm.style.display='grid';
  $('supportOpen').hidden=true;
- document.getElementById('supportCard')?.scrollIntoView({behavior:preferredScroll(),block:'start'});
+ centerExpansion($('supportCard'));
 });
 $('supportCancel')?.addEventListener('click',()=>{
+ clearExpansionSpace($('supportCard'));
  supportForm.reset();supportForm.hidden=true;supportForm.style.display='none';
  $('supportOpen').hidden=false;$('supportFormStatus').textContent='Не указывай пароли, коды подтверждения и другие секретные данные.';
 });

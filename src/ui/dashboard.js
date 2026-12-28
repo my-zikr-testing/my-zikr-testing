@@ -118,28 +118,22 @@ for(const [city,lat,lon] of presets){
 $('azOpenPrayer').onclick=()=>navigate('namaz');
 $('azBrand').onclick=()=>navigate('dashboard');
 $('azSettings').onclick=()=>navigate('settings');
-function revealTotals(){
- const card=$('azCommunity'),tabs=document.querySelector('.bottomTabs');
- const edge=getComputedStyle(tabs).position==='fixed'?tabs.getBoundingClientRect().top:innerHeight;
- const overlap=card.getBoundingClientRect().bottom+12-edge;
- if(overlap>0)window.scrollBy({top:overlap,behavior:preferredScroll()});
-}
-$('statsExpandPanel').addEventListener('transitionend',event=>{
- if(event.propertyName==='grid-template-rows'&&event.target.getAttribute('aria-hidden')==='false')revealTotals();
-});
 function showStatsTotals(open){
- $('statsExpandPanel').setAttribute('aria-hidden',String(!open));
+ const panel=$('statsExpandPanel');
+ panel.setAttribute('aria-hidden',String(!open));
  $('statsExpandButton').setAttribute('aria-expanded',String(open));
- if(open){
-  loadCommunityStats();
-  if(preferredScroll()==='instant')revealTotals();
- }
+ if(!open){clearExpansionSpace($('azCommunity'));return}
+ loadCommunityStats();
+ // Include the full height of the animated panel, also when motion is disabled.
+ const animations=panel.getAnimations?.()||[];
+ Promise.allSettled(animations.map(animation=>animation.finished)).then(()=>{
+  if(panel.getAttribute('aria-hidden')==='false')centerExpansion($('azCommunity'));
+ });
 }
 $('statsExpandButton').onclick=()=>showStatsTotals($('statsExpandButton').getAttribute('aria-expanded')!=='true');
 $('azStats').onclick=()=>{
  $('statsExpandButton').focus({preventScroll:true});
  showStatsTotals(true);
- $('azCommunity').scrollIntoView({block:'center',behavior:preferredScroll()});
 };
 for(const tile of tiles)tile.onclick=()=>{
  const group=tile.dataset.collection;

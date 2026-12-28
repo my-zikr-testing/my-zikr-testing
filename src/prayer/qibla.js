@@ -66,7 +66,8 @@
  el('qiblaOpenButton')?.addEventListener('click',()=>{
   const panel=el('qiblaPanel'),opening=panel.hidden;panel.hidden=!opening;
   el('qiblaOpenButton').setAttribute('aria-expanded',String(opening));
-  if(opening){locate();startOrientation()}
+  if(opening){locate();startOrientation();centerExpansion(el('qiblaOpenButton'),panel)}
+  else clearExpansionSpace(el('qiblaOpenButton'));
  });
  el('qiblaCalibrate')?.addEventListener('click',startOrientation);
  el('qiblaRetry')?.addEventListener('click',locate);

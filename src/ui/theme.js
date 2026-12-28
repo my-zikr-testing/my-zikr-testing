@@ -72,7 +72,8 @@ function preferredScroll(){
  if(popover)list.popover='manual';
  function position(){
   const anchor=font.getBoundingClientRect();
-  const below=innerHeight-anchor.bottom-12,above=anchor.top-12;
+  const {top,bottom}=expansionViewport();
+  const below=bottom-anchor.bottom,above=anchor.top-top;
   const up=below<196&&above>below;
   list.style.maxHeight=Math.min(196,innerHeight*.32,Math.max(up?above:below,96))+'px';
   list.style.left=Math.max(8,anchor.right-list.offsetWidth)+'px';
@@ -80,11 +81,13 @@ function preferredScroll(){
  }
  function expand(open){
   font.setAttribute('aria-expanded',String(open));
+  if(!open)clearExpansionSpace(font);
   if(!open&&popover)list.hidePopover();
   list.hidden=!open;
   if(open){
    if(popover)list.showPopover();
    position();
+   centerExpansion(font,list);
    const selected=list.querySelector('[aria-pressed=true]');
    list.scrollTop=selected.offsetTop-(list.clientHeight-selected.offsetHeight)/2;
   }
@@ -95,7 +98,12 @@ function preferredScroll(){
  }
  document.addEventListener('click',dismiss);
  document.addEventListener('focusin',dismiss);
- window.addEventListener('scroll',()=>{if(!list.hidden)expand(false)},{passive:true});
+ window.addEventListener('scroll',()=>{
+  if(list.hidden)return;
+  const {top,bottom}=expansionViewport(),anchor=font.getBoundingClientRect();
+  if(anchor.bottom<top||anchor.top>bottom)expand(false);
+  else position();
+ },{passive:true});
  window.addEventListener('resize',()=>{if(!list.hidden)position()});
  font.closest('.lookCard').addEventListener('keydown',event=>{
   if(event.key!=='Escape'||list.hidden)return;

@@ -3,9 +3,10 @@ $('supportOpen')?.addEventListener('click',()=>{
  if(!supportForm)return;
  supportForm.hidden=false;supportForm.style.display='grid';
  $('supportOpen').hidden=true;
- document.getElementById('supportCard')?.scrollIntoView({behavior:preferredScroll(),block:'start'});
+ centerExpansion($('supportCard'));
 });
 $('supportCancel')?.addEventListener('click',()=>{
+ clearExpansionSpace($('supportCard'));
  supportForm.reset();supportForm.hidden=true;supportForm.style.display='none';
  $('supportOpen').hidden=false;$('supportFormStatus').textContent='Не указывай пароли, коды подтверждения и другие секретные данные.';
 });
