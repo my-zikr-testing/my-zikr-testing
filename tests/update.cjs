@@ -37,9 +37,11 @@ const assetPaths=new Set(assets.map(path=>path.slice(2)));
 // SHA must fail, so staging retries instead of caching incorrect bytes.
 const tamperAsset='assets/immutable/'+createHash('sha256').update(readFileSync('assets/rubik-latin-wght-normal.woff2')).digest('hex')+'.woff2';
 assert(assetPaths.has(tamperAsset));
-let current=original,stale=!legacy,retried=false,contentTampered=false;
+let current=original,stale=!legacy,retried=false,contentTampered=false,originUnavailable=false;
+let blockedOriginRequests=0;
 const assetRequests={initial:0,update:0};
 const server=createServer((req,res)=>{
+ if(originUnavailable){blockedOriginRequests++;req.socket.destroy();return;}
  const url=new URL(req.url,'http://localhost');
  const file=url.pathname.slice('/stand/'.length)||'index.html';
  // The public announcement can fail while the versioned worker assets are valid.
@@ -53,7 +55,10 @@ const server=createServer((req,res)=>{
  }
  const type=icon?'image/png':asset?({webp:'image/webp',woff2:'font/woff2',ttf:'font/ttf'}[file.split('.').pop()]):file.endsWith('.html')?'text/html; charset=utf-8':
   file.endsWith('.js')?'application/javascript':'application/json';
- res.writeHead(200,{'Content-Type':type,'Cache-Control':asset?'public, max-age=31536000, immutable':'no-store'});
+ // Deliberately disable the browser HTTP cache in this fixture. This proves
+ // update reuse and offline fetches come from verified Cache Storage rather
+ // than HTTP-cache hits, and eviction cannot silently self-repair offline.
+ res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-store'});
  if(asset){
   assetRequests[current===next?'update':'initial']++;
   if(file===tamperAsset&&!contentTampered){
@@ -91,7 +96,13 @@ const server=createServer((req,res)=>{
   }
   await page.click('#appDataSettings>summary');
   await page.evaluate(()=>changeCount(currentZikr().id,1));
-  await page.context().setOffline(true);
+  // WebKit's protocol-level offline emulation aborts fetches before they reach
+  // the service worker. Take the real origin offline instead, without changing
+  // the actual cache/SW implementation or the integrity assertion.
+  originUnavailable=true;
+  await assert.rejects(fetch(address,{cache:'no-store'}));
+  const requestsBeforeOffline={...assetRequests};
+  if(engine.name()==='chromium')await page.context().setOffline(true);
   async function checkEveryAssetOffline(){assert.deepEqual(await page.evaluate(async paths=>Promise.all(paths.map(async path=>{
    const response=await fetch(path,{cache:'no-store'});
    const data=await response.arrayBuffer();
@@ -99,6 +110,7 @@ const server=createServer((req,res)=>{
    return Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
   })),assets),assets.map(path=>path.match(/([a-f0-9]{64})\./)[1]));}
   if(!legacy)await checkEveryAssetOffline();
+  assert.deepEqual(assetRequests,requestsBeforeOffline,'Offline reads must not download resources');
   await page.click('#releaseHistory');
   await page.waitForSelector('#appUpdateModal.visible.historyOnly');
   assert.equal(await page.locator('#appUpdateNow').isVisible(),false);
@@ -107,6 +119,7 @@ const server=createServer((req,res)=>{
   await page.waitForSelector('#appUpdateModal.visible',{state:'hidden'});
   await page.waitForFunction(()=>!updateCheckInFlight);
   current=next;
+  originUnavailable=false;
   await page.context().setOffline(false);
   // Some browser engines don't emit an online event in network emulation.
   await page.evaluate(()=>window.dispatchEvent(new Event('online')));
@@ -146,12 +159,14 @@ const server=createServer((req,res)=>{
   await checkEveryAssetOffline();
   // Evict only the shared resource cache, retaining the approved shell.
   // Never claim complete offline readiness until the resources are repaired.
+  await page.waitForFunction(()=>offlineReadinessCheck===null);
   await page.evaluate(async()=>{
    const key=(await caches.keys()).find(name=>name.startsWith('mzp-content-sha256-v1:'));
-   await caches.delete(key);
+   if(!key||!await caches.delete(key))throw Error('Missing resource cache to evict');
    window.dispatchEvent(new Event('focus'));
   });
   await page.waitForFunction(()=>offlineReadinessCheck===null&&!document.getElementById('offlineReady').textContent.startsWith('Готово к работе без интернета'));
+  assert(blockedOriginRequests>0,'Expected at least one real disconnected-origin probe');
   console.log(legacy?'Exact embedded legacy migration, tamper retry, offline assets, consent and saved count OK':'Asset tamper retry, offline integrity, zero immutable refetch on next worker, stale shell retry, consent and saved count OK',assetRequests);
  }finally{await browser.close();if(server.listening)server.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

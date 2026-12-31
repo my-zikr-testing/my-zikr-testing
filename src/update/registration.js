@@ -36,9 +36,9 @@ function connectReleaseWorker(){
 }
 // Readiness now includes the separate, integrity-checked resource cache. A
 // surviving shell alone is not proof of offline artwork/fonts after eviction.
-let offlineReadinessCheck=null;
+let offlineReadinessCheck=null,offlineRecheckQueued=false;
 function refreshOfflineReader(registration){
- if(offlineReadinessCheck)return offlineReadinessCheck;
+ if(offlineReadinessCheck){offlineRecheckQueued=true;return offlineReadinessCheck;}
  const worker=navigator.serviceWorker.controller||registration?.active;
  const status=$('offlineReady');
  const pendingText='После установки откройте AZKAR с главного экрана при подключении к интернету.';
@@ -49,8 +49,14 @@ function refreshOfflineReader(registration){
   channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data?.ready===true&&e.data.version===APP_VERSION)};
   try{worker.postMessage({type:'MZP_CHECK_OFFLINE_ASSETS',version:APP_VERSION,repair:navigator.onLine},[channel.port2]);}
   catch(_){clearTimeout(timer);channel.port1.close();resolve(false);}
- }).then(ready=>{status.textContent=ready?'Готово к работе без интернета. Азкары, зикры и личный прогресс доступны на устройстве.':pendingText;})
-  .finally(()=>{offlineReadinessCheck=null;});
+ }).then(ready=>{
+  // A later focus/visibility event can arrive during an earlier checksum pass.
+  // Its state may already have changed; never leave the old result as final.
+  status.textContent=ready&&!offlineRecheckQueued?'Готово к работе без интернета. Азкары, зикры и личный прогресс доступны на устройстве.':pendingText;
+ }).finally(()=>{
+  offlineReadinessCheck=null;
+  if(offlineRecheckQueued){offlineRecheckQueued=false;return refreshOfflineReader(observedRegistration||registration);}
+ });
  return offlineReadinessCheck;
 }
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){ 
@@ -58,7 +64,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  navigator.serviceWorker.ready.then(refreshOfflineReader);
  navigator.serviceWorker.addEventListener('controllerchange',()=>{refreshWorkerLabel(observedRegistration);refreshOfflineReader(observedRegistration)});
  const refreshOfflineWhenVisible=()=>{if(document.visibilityState==='visible')refreshOfflineReader(observedRegistration);};
- for(const event of ['focus','pageshow','online'])window.addEventListener(event,refreshOfflineWhenVisible);
+ for(const event of ['focus','pageshow','online','offline'])window.addEventListener(event,refreshOfflineWhenVisible);
  document.addEventListener('visibilitychange',refreshOfflineWhenVisible);
  $('installInstructionsSettings').addEventListener('toggle',()=>{if($('installInstructionsSettings').open)refreshOfflineWhenVisible();});
  const checkAppUpdate=async()=>{

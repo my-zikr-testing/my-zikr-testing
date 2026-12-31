@@ -48,9 +48,16 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts
       - run: npx --no-install playwright install --with-deps webkit
       - run: BROWSER=webkit node tests/update.cjs
+      - name: Test upgrade from the published embedded 1.2.172
+        run: |
+          legacy="$(mktemp -d)"
+          git archive 57de4d2f7aa4dc59e6f8bd22aff001bb89a6ce55 index.html sw.js release.json release-history.json | tar -x -C "$legacy"
+          BROWSER=webkit AZKAR_LEGACY_DIR="$legacy" node tests/update.cjs
+          rm -rf "$legacy"
