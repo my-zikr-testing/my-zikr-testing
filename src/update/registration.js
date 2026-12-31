@@ -34,12 +34,33 @@ function connectReleaseWorker(){
  }
  return connectingWorker;
 }
-if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+// Readiness now includes the separate, integrity-checked resource cache. A
+// surviving shell alone is not proof of offline artwork/fonts after eviction.
+let offlineReadinessCheck=null;
+function refreshOfflineReader(registration){
+ if(offlineReadinessCheck)return offlineReadinessCheck;
+ const worker=navigator.serviceWorker.controller||registration?.active;
+ const status=$('offlineReady');
+ const pendingText='После установки откройте AZKAR с главного экрана при подключении к интернету.';
+ if(!worker){status.textContent=pendingText;return;}
+ offlineReadinessCheck=new Promise(resolve=>{
+  const channel=new MessageChannel();
+  const timer=setTimeout(()=>{channel.port1.close();resolve(false)},12000);
+  channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data?.ready===true&&e.data.version===APP_VERSION)};
+  try{worker.postMessage({type:'MZP_CHECK_OFFLINE_ASSETS',version:APP_VERSION,repair:navigator.onLine},[channel.port2]);}
+  catch(_){clearTimeout(timer);channel.port1.close();resolve(false);}
+ }).then(ready=>{status.textContent=ready?'Готово к работе без интернета. Азкары, зикры и личный прогресс доступны на устройстве.':pendingText;})
+  .finally(()=>{offlineReadinessCheck=null;});
+ return offlineReadinessCheck;
+}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){ 
  navigator.serviceWorker.ready.then(refreshWorkerLabel);
- navigator.serviceWorker.ready.then(()=>{
-  $('offlineReady').textContent='Готово к работе без интернета. Азкары, зикры и личный прогресс доступны на устройстве.';
- });
- navigator.serviceWorker.addEventListener('controllerchange',()=>refreshWorkerLabel(observedRegistration));
+ navigator.serviceWorker.ready.then(refreshOfflineReader);
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{refreshWorkerLabel(observedRegistration);refreshOfflineReader(observedRegistration)});
+ const refreshOfflineWhenVisible=()=>{if(document.visibilityState==='visible')refreshOfflineReader(observedRegistration);};
+ for(const event of ['focus','pageshow','online'])window.addEventListener(event,refreshOfflineWhenVisible);
+ document.addEventListener('visibilitychange',refreshOfflineWhenVisible);
+ $('installInstructionsSettings').addEventListener('toggle',()=>{if($('installInstructionsSettings').open)refreshOfflineWhenVisible();});
  const checkAppUpdate=async()=>{
   if(document.visibilityState!=='visible')return;
   try{await checkAppRelease(await connectReleaseWorker())}

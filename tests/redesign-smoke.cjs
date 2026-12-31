@@ -303,7 +303,15 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
   return ['05:31','05:32','07:52','12:14','15:35','18:27','19:56','23:59'].map(time=>prayerSky(db.prayerTimes,new real('2026-12-26T'+time)));
  });
  assert.deepEqual(skies,['night','dawn','day','day','day','evening','night','night']);
- assert(await find('.prayerScheduleCard').evaluate(el=>getComputedStyle(el,'::before').backgroundImage.includes('data:image/webp')));
+ // The approved illustrations now use immutable same-origin files instead of data URLs.
+ const hasPhoto=(selector,pseudo=null)=>find(selector).evaluate(async(el,pseudo)=>{
+  const style=getComputedStyle(el,pseudo).backgroundImage;
+  const match=style.match(/url\(["']?([^)"']*\/assets\/immutable\/[a-f0-9]{64}\.webp)["']?\)/);
+  if(!match||new URL(match[1],location.href).origin!==location.origin)return false;
+  const image=new Image();image.src=match[1];
+  try{await image.decode();return image.naturalWidth>0&&image.naturalHeight>0}catch(_){return false}
+ },pseudo);
+ assert(await hasPhoto('.prayerScheduleCard','::before'));
  await click('#qiblaOpenButton');await visible('#qiblaCompass');
  for(const id of ['adhkar','home','namaz','settings','dashboard'])await nav(id);
  await click('[data-collection="evening"]');await visible('#eveningTab.active');
@@ -313,7 +321,7 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  assert.equal(await value('#globalAzkarTotal'),'1');
  assert.equal(await value('#globalUsersTotal'),'1');
  assert.equal(await find('[data-collection="morning"] progress').evaluate(e=>e.value),1);
- const hasPhoto=selector=>find(selector).evaluate(el=>getComputedStyle(el).backgroundImage.includes('data:image/webp'));
+
  assert(await hasPhoto('.communityToday'));
  assert.equal(await value('#azRead'),'1');
  assert.equal(await value('#azPeople'),'1');

@@ -19,7 +19,11 @@ jobs:
           node-version: '22'
       - run: npm ci --ignore-scripts
       - run: npx --no-install playwright install --with-deps chromium
+      - run: node tools/build.mjs --check
       - run: node --check sw.js
+      - run: node tests/assets.cjs
+      - run: node tests/community-polling.cjs
+      - run: node .github/scripts/validate-update-contract.mjs
       - run: python3 -m http.server 8080 --bind 127.0.0.1 > /tmp/azkar-server.log 2>&1 &
       - run: node tests/security.cjs
       - run: node tests/update.cjs

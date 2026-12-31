@@ -63,11 +63,13 @@ async function loadCommunityStats(){
 async function loadLifetimeCommunityStats(){
  const date=communityDateKey();
  if(allTimeLoading)return;
- if(allTimeFetchedAt>0&&Date.now()-allTimeFetchedAt<60*1000){
+ const age=Date.now()-allTimeFetchedAt;
+ if(allTimeFetchedAt>0&&age>=0&&age<60*1000){
   $('globalTotalsStatus').textContent='';
   renderAllTime();
   return;
  }
+ if(document.hidden){renderAllTime();return}
  if(!navigator.onLine){
   $('globalTotalsStatus').textContent='Нет интернета. Личная статистика доступна по сохранённой истории.';
   renderAllTime();
@@ -77,6 +79,12 @@ async function loadLifetimeCommunityStats(){
  $('globalTotalsStatus').textContent='Получаем суммарные данные сообщества…';
  try{
   try{await syncCommunityPersonalHistory()}catch(syncError){console.warn('Personal activity history sync deferred:',syncError)}
+  // A visibility change during an existing write must not start a new public
+  // read. The write itself still completes and retains its own retry behavior.
+  if(document.hidden||!navigator.onLine){
+   $('globalTotalsStatus').textContent=document.hidden?'':'Нет интернета. Личная статистика доступна по сохранённой истории.';
+   return;
+  }
   const response=await fetch(COMMUNITY_STATS_URL+'get_community_stats_all_time',{method:'POST',headers:{'Content-Type':'application/json','apikey':PUSH_ANON_KEY},body:'{}',cache:'no-store'});
   if(!response.ok)throw Error('HTTP '+response.status);
   const totals=parseCommunityTotals(await response.json());

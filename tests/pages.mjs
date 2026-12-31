@@ -5,6 +5,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 const expected=JSON.parse(readFileSync('release.json','utf8')).version;
 const site='https://my-zikr-testing.github.io/my-zikr-testing/';
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
+const assets=JSON.parse(readFileSync('sw.js','utf8').match(/^const HASHED_ASSETS=(\[.*\]);$/m)[1]);
 async function check(path,attempt){
  const url=new URL(path,site);
  url.searchParams.set(path==='release.json'?'check':'build',path==='release.json'?Date.now():expected);
@@ -17,7 +18,7 @@ async function check(path,attempt){
 for(let attempt=0;;attempt++){
  try{
   await check('release.json',attempt);
-  await Promise.all(['','index.html','sw.js','release-history.json'].map(path=>check(path,attempt)));
+  await Promise.all(['','index.html','sw.js','release-history.json',...assets].map(path=>check(path,attempt)));
   console.log('Pages release verified',expected);
   break;
  }catch(error){

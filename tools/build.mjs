@@ -1,6 +1,6 @@
-// Keep the single-document wire format understood by installed Azkar workers.
+// Keep the release-specific HTML wire format understood by installed Azkar workers.
 // Templates control evaluation order. Only HTML may include other sources.
-import { readFileSync, readdirSync, writeFileSync, renameSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, renameSync, mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import policy from './policy.cjs';
 import { Script } from 'node:vm';
@@ -37,10 +37,17 @@ function assemble(name) {
 }
 
 sourceFiles(src);
-// The worker caches a single document. Embed the artwork and type for offline starts.
+// Separate stable artwork and fonts from the release-specific shell. Content
+// identity is independent of APP_VERSION, so workers reuse verified bytes.
+const checking=process.argv.length===3&&process.argv[2]==='--check';
+const assets=new Map();
 const template = assemble('index.html').replace(/url\(assets\/([\w.-]+)\)/g, (_, file) => {
-  const type = file.endsWith('.woff2') ? 'font/woff2' : 'image/webp';
-  return 'url(data:' + type + ';base64,' + readFileSync(join(root, 'assets', file), 'base64') + ')';
+  const extension=file.match(/\.(webp|woff2|ttf)$/)?.[1];
+  if(!extension)throw Error('Unsupported asset: '+file);
+  const bytes=readFileSync(join(root,'assets',file));
+  const path='./assets/immutable/'+createHash('sha256').update(bytes).digest('hex')+'.'+extension;
+  assets.set(path,bytes);
+  return 'url('+path+')';
 });
 if (template.split('@release.version@').length !== 2) throw Error('Expected exactly one release version placeholder');
 const html = policy.inlinePolicy(template.replace('@release.version@', version));
@@ -49,17 +56,27 @@ const worker = readFileSync(workerPath, 'utf8');
 const digest = createHash('sha256').update(html).digest('hex');
 const marker = /^const SHELL_SHA256='[a-f0-9]{64}';$/gm;
 if (worker.match(marker)?.length !== 1) throw Error('Expected one worker shell digest');
-const updatedWorker = worker.replace(marker, "const SHELL_SHA256='" + digest + "';");
+const assetMarker=/^const HASHED_ASSETS=\[.*\];$/gm;
+if(worker.match(assetMarker)?.length!==1)throw Error('Expected one worker asset manifest');
+const updatedWorker = worker.replace(marker, "const SHELL_SHA256='" + digest + "';")
+  .replace(assetMarker,'const HASHED_ASSETS='+JSON.stringify([...assets.keys()].sort())+';');
 if (inputs.size) throw Error('Unused sources: ' + [...inputs].join(', '));
 if (/^\{\{/m.test(html)) throw Error('Unresolved include');
 for (const [, body] of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
   new Script(body, {filename: 'index.html'});
 }
-if (process.argv.length === 3 && process.argv[2] === '--check') {
+if(!checking&&process.argv.length!==2)throw Error('Usage: node tools/build.mjs [--check]');
+for(const [path,bytes] of assets){
+  const destination=join(root,path);
+  if(existsSync(destination)&&readFileSync(destination).equals(bytes))continue;
+  if(checking)throw Error('Missing or stale asset: '+path);
+  mkdirSync(join(root,'assets','immutable'),{recursive:true});
+  writeFileSync(destination,bytes);
+}
+if (checking) {
   if (worker !== updatedWorker) throw Error('Stale shell digest. Run node tools/build.mjs');
   if (readFileSync(output, 'utf8') !== html) throw Error('Stale index.html. Run node tools/build.mjs');
 } else {
-  if (process.argv.length !== 2) throw Error('Usage: node tools/build.mjs [--check]');
   const temporary = output + '.' + process.pid + '.tmp';
   writeFileSync(temporary, html, {flag: 'wx'});
   renameSync(temporary, output);
