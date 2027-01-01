@@ -1,0 +1,39 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ <uses-permission android:name="android.permission.INTERNET"/>
+ <application android:label="AZKAR Тест" android:allowBackup="false" android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+  <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop" android:windowSoftInputMode="adjustResize">
+   <intent-filter>
+    <action android:name="android.intent.action.MAIN"/>
+    <category android:name="android.intent.category.LAUNCHER"/>
+   </intent-filter>
+  </activity>
+  <receiver android:name=".Widgets$Prayer" android:exported="false" android:label="Следующий намаз">
+   <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+   <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"/>
+  </receiver>
+  <receiver android:name=".Widgets$Timer" android:exported="false" android:label="До намаза">
+   <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+   <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"/>
+  </receiver>
+  <receiver android:name=".Widgets$Morning" android:exported="false" android:label="Утренние азкары">
+   <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+   <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"/>
+  </receiver>
+  <receiver android:name=".Widgets$Evening" android:exported="false" android:label="Вечерние азкары">
+   <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+   <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"/>
+  </receiver>
+  <receiver android:name=".Widgets$Zikr" android:exported="false" android:label="Мои зикры">
+   <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+   <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"/>
+  </receiver>
+  <receiver android:name=".Widgets$Verse" android:exported="false" android:label="Аят дня">
+   <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+   <meta-data android:name="android.appwidget.provider" android:resource="@xml/wide"/>
+  </receiver>
+  <receiver android:name=".Widgets$Reading" android:exported="false" android:label="Чтение Корана">
+   <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+   <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"/>
+  </receiver>
+ </application>
+</manifest>

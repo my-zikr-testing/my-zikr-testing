@@ -1,0 +1,36 @@
+name: Test mobile widgets
+on:
+  push:
+    branches: [feature/native-widgets]
+    paths: ['mobile/**', '.github/workflows/native-widgets.yml']
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: node mobile/prepare.mjs
+      - run: gradle -p mobile/android :app:assembleDebug
+        env:
+          JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AZKAR-test
+          path: mobile/android/app/build/outputs/apk/debug/*.apk
+  studio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: node mobile/prepare.mjs
+      - run: npm ci --ignore-scripts
+      - run: npx --no-install playwright install --with-deps chromium webkit
+      - run: |
+          python3 -m http.server 8081 --bind 127.0.0.1 -d mobile/build/web &
+          node mobile/check.cjs

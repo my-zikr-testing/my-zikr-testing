@@ -1,0 +1,33 @@
+<details class="card mzpSettingsItem" id="widgetSettings">
+ <summary>
+  <span class="mzpSettingIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
+  <span class="mzpSettingCopy"><strong>Виджеты</strong><small>Главный экран и блокировка</small></span>
+  <span class="mzpChevron" aria-hidden="true">›</span>
+ </summary>
+ <div class="mzpSettingsBody" id="widgetStudio" lang="ru" translate="no">
+  <div class="wSwitch" role="group" aria-label="Размещение">
+   <button type="button" aria-pressed="true" id="wHome">Главный экран</button>
+   <button type="button" aria-pressed="false" id="wLock">Экран блокировки</button>
+  </div>
+  <label for="wKind">Содержимое</label>
+  <select id="wKind"></select>
+  <div id="wStage">
+   <div id="wPreview" role="group" aria-label="Предпросмотр">
+    <strong id="wTitle"></strong><span id="wValue"></span>
+    <span id="wDetail"></span><progress id="wBar" aria-label="Прогресс"></progress>
+   </div>
+  </div>
+  <div id="wAppearance">
+   <label for="wTheme">Оформление виджета</label>
+   <select id="wTheme"><option value="auto">Как на телефоне</option><option value="light">Небесное</option><option value="dark">Ночное</option></select>
+  </div>
+  <label id="wPrivacy"><input type="checkbox" id="wReveal"> Показывать прогресс на заблокированном экране</label>
+  <div id="wBookmark">
+   <label for="wPage">Прочитано страниц из 604</label>
+   <div class="wSwitch"><input type="number" inputmode="numeric" id="wPage" min="0" max="604" step="1" required><button type="button" id="wSave">Сохранить</button></div>
+  </div>
+  <p id="wHelp"></p>
+  <button type="button" class="btn primary" id="wPin">Добавить на главный экран</button>
+  <p id="wStatus" role="status"></p>
+ </div>
+</details>
