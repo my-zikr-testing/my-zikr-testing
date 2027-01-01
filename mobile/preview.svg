@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="844" viewBox="0 0 1160 844" role="img" aria-labelledby="name">
+<title id="name">AZKAR. Макет настроек, главного экрана и экрана блокировки</title>
+<defs>
+ <linearGradient id="sky" x2=".95" y2=".85"><stop stop-color="#eff8ff"/><stop offset="1" stop-color="#b9dfff"/></linearGradient>
+ <linearGradient id="night" x2=".88" y2="1"><stop stop-color="#203f69"/><stop offset="1" stop-color="#0a1934"/></linearGradient>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#245381"/><stop offset=".5" stop-color="#91c5f8"/><stop offset=".83" stop-color="#f6e1d1"/></linearGradient>
+ <path id="moon" fill="currentColor" d="M12 1a9 9 0 1 0 7 14A10 10 0 0 1 12 1Z"/>
+ <clipPath id="frame"><rect width="336" height="660" rx="40"/></clipPath>
+ <g id="land" clip-path="url(#frame)">
+  <rect width="336" height="660" fill="url(#wall)"/>
+  <circle cx="225" cy="410" r="44" fill="#ffefdb"/>
+  <path d="M0 416 Q75 401 161 469 T340 466 V660H0" fill="#789ccc"/>
+  <path d="M0 510 Q115 522 248 446 Q316 405 366 430V660H0" fill="#4a78a8"/>
+  <path d="M0 455 Q84 470 165 530 T360 579V660H0" fill="#234c7a"/>
+  <path d="M0 590 Q120 610 236 545 T350 511 V660H0" fill="#112d53"/>
+ </g>
+ <g id="status" fill="currentColor" font-size="13" font-weight="600">
+  <text x="24" y="29">09:41</text>
+  <rect x="126" y="12" width="84" height="24" rx="12" fill="#081323"/>
+  <path d="M260 28v-4h3v4zm5 0v-7h3v7zm5 0V18h3v10zm5 0V15h3v13z"/>
+  <rect x="286" y="17" width="22" height="11" rx="3" fill="none" stroke="currentColor"/>
+  <rect x="288" y="19" width="17" height="7" rx="2"/>
+  <rect x="112" y="643" width="112" height="5" rx="3"/>
+ </g>
+</defs>
+<rect width="1160" height="844" fill="#eaf1f9"/>
+<g font-family="Inter,Arial,sans-serif" fill="#10335e">
+<g transform="translate(44 33)" color="#205ed7"><use href="#moon" transform="scale(1.45)"/><text x="37" y="24" font-size="25" font-weight="700">AZKAR</text></g>
+<text x="1116" y="56" text-anchor="end" font-size="17">Виджеты  /  Макет для тестирования</text>
+<g font-size="20" font-weight="600" text-anchor="middle">
+ <text x="212" y="106">Настройки</text><text x="580" y="106">Главный экран</text><text x="948" y="106">Экран блокировки</text>
+</g>
+<g transform="translate(44 132)" font-size="15" color="#10335e">
+ <rect width="336" height="660" rx="40" fill="#fff"/><use href="#status"/>
+ <text x="22" y="82" font-size="26" font-weight="700">Настройки</text>
+ <rect x="16" y="104" width="304" height="63" rx="17" fill="#edf5ff"/>
+ <g fill="none" stroke="#205ed7" stroke-width="1.8" transform="translate(33 123)">
+  <rect width="22" height="9" rx="2"/><rect y="13" width="9" height="9" rx="2"/><rect x="13" y="13" width="9" height="9" rx="2"/><path d="M255 10l5 5 5-5"/>
+ </g>
+ <text x="71" y="132" font-weight="600">Виджеты</text><text x="71" y="151" font-size="12">Главный экран и блокировка</text>
+ <rect x="24" y="182" width="288" height="54" rx="14" fill="#edf2f8"/>
+ <rect x="28" y="186" width="139" height="46" rx="11" fill="white"/>
+ <g font-size="13" text-anchor="middle" font-weight="600"><text x="97" y="214">Главный экран</text><text x="238" y="206">Экран</text><text x="238" y="222">блокировки</text></g>
+ <text x="24" y="266" font-weight="600">Содержимое</text>
+ <rect x="24" y="278" width="288" height="46" rx="12" fill="#f3f7fc" stroke="#d7e3f1"/>
+ <text x="39" y="307">Следующий намаз</text>
+ <path d="M282 298l5 5 5-5m-10 243 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/>
+ <rect x="24" y="342" width="288" height="133" rx="23" fill="url(#sky)"/>
+ <use href="#moon" x="42" y="362"/><text x="68" y="377" font-weight="600">Следующий намаз</text>
+ <text x="43" y="423" font-size="36" font-weight="600">12:24</text><text x="44" y="450">Зухр</text>
+ <text x="24" y="505" font-weight="600">Оформление виджета</text>
+ <rect x="24" y="516" width="288" height="46" rx="12" fill="#f3f7fc" stroke="#d7e3f1"/>
+ <text x="39" y="545">Небесное</text><path d="M282 536l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/>
+ <text x="24" y="592" font-size="14">Удерживай главный экран → Изменить</text>
+ <text x="24" y="613" font-size="14">→ Добавить виджет → AZKAR.</text>
+</g>
+<g transform="translate(412 132)" color="#fff">
+ <use href="#land"/><use href="#status"/>
+ <g transform="translate(16 72)" color="#10335e">
+  <rect width="304" height="142" rx="24" fill="url(#sky)"/>
+  <use href="#moon" x="19" y="21"/><text x="46" y="36" font-size="15" font-weight="600">Следующий намаз</text>
+  <text x="20" y="91" font-size="44" font-weight="600">12:24</text><text x="22" y="119">Зухр</text>
+ </g>
+ <g transform="translate(16 248)" fill="white">
+  <rect width="144" height="146" rx="24" fill="url(#night)"/>
+  <use href="#moon" x="14" y="18"/><text x="40" y="33" font-size="13">Мои зикры</text>
+  <text x="15" y="79" font-weight="600" font-size="29">24 / 33</text><text x="16" y="101" font-size="13">повторений</text>
+  <rect x="16" y="118" width="112" height="5" rx="2.5" fill="#39567a"/><rect x="16" y="118" width="81" height="5" rx="2.5" fill="#92ccff"/>
+ </g>
+ <g transform="translate(176 248)" color="#10335e">
+  <rect width="144" height="146" rx="24" fill="url(#sky)"/>
+  <use href="#moon" x="14" y="18"/><text x="40" y="33" font-size="13">До намаза</text>
+  <text x="15" y="84" font-weight="600" font-size="27">2:43:00</text><text x="16" y="115" font-size="13">Зухр · 12:24</text>
+ </g>
+ <g font-size="12" fill="white" text-anchor="middle"><text x="168" y="232">AZKAR</text><text x="88" y="413">AZKAR</text><text x="248" y="413">AZKAR</text></g>
+</g>
+<g transform="translate(780 132)" color="#fff" fill="#fff">
+ <use href="#land"/><use href="#status"/>
+ <text x="168" y="92" text-anchor="middle" font-size="18">Пятница, 15 мая</text>
+ <text x="168" y="182" text-anchor="middle" font-size="96" font-weight="600" letter-spacing="-5">09:41</text>
+ <g transform="translate(26 208)"><use href="#moon" transform="scale(.75)"/><text x="19" y="12" font-size="12" font-weight="600">Следующий намаз</text><text x="1" y="39" font-size="24" font-weight="600">12:24</text><text x="1" y="57" font-size="13">Зухр</text></g>
+ <g transform="translate(185 208)"><use href="#moon" transform="scale(.75)"/><text x="20" y="12" font-size="12" font-weight="600">Мои зикры</text><text x="1" y="39" font-size="21" font-weight="600">24 / 33</text></g>
+</g>
+</g></svg>

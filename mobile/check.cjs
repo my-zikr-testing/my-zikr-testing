@@ -33,6 +33,10 @@ const assert=require('node:assert/strict');
     await page.reload();
     await page.waitForFunction(()=>window.payload);
     assert.equal(await page.evaluate(()=>window.payload.counts.reading.value),222);
+    for(const [id,target] of Object.entries({prayer:'namaz',timer:'namaz',morning:'adhkar',evening:'adhkar',zikr:'home',verse:'home',reading:'settings'})){
+     await page.evaluate(k=>window.openAzkarWidget(k),id);
+     assert.equal(await page.evaluate(()=>document.documentElement.dataset.currentPage),target);
+    }
     assert.equal(await page.evaluate(()=>window.violation),undefined);
     assert.deepEqual(errors,[]);
     await page.close();

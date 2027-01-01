@@ -112,9 +112,7 @@ struct Card: View {
     }
 }
 
-struct AzkarWidget: Widget {
-    let id: String
-    var body: some WidgetConfiguration {
+private func azkarConfiguration(_ id: String) -> some WidgetConfiguration {
         StaticConfiguration(kind:"test.azkar." + id, provider:Schedule(id:id)) { entry in
             Card(id:id,entry:entry)
         }
@@ -122,23 +120,44 @@ struct AzkarWidget: Widget {
         .description("Нажми, чтобы открыть раздел в AZKAR.")
         .supportedFamilies(id == "verse" ? [.systemMedium,.accessoryRectangular] :
             [.systemSmall,.systemMedium,.accessoryRectangular])
-    }
+}
+
+struct PrayerWidget: Widget {
+    var body: some WidgetConfiguration { azkarConfiguration("prayer") }
+}
+struct TimerWidget: Widget {
+    var body: some WidgetConfiguration { azkarConfiguration("timer") }
+}
+struct MorningWidget: Widget {
+    var body: some WidgetConfiguration { azkarConfiguration("morning") }
+}
+struct EveningWidget: Widget {
+    var body: some WidgetConfiguration { azkarConfiguration("evening") }
+}
+struct ZikrWidget: Widget {
+    var body: some WidgetConfiguration { azkarConfiguration("zikr") }
+}
+struct VerseWidget: Widget {
+    var body: some WidgetConfiguration { azkarConfiguration("verse") }
+}
+struct ReadingWidget: Widget {
+    var body: some WidgetConfiguration { azkarConfiguration("reading") }
 }
 
 @main struct AzkarWidgets: WidgetBundle {
     var body: some Widget {
-        AzkarWidget(id:"prayer")
-        AzkarWidget(id:"timer")
-        AzkarWidget(id:"morning")
-        AzkarWidget(id:"evening")
+        PrayerWidget()
+        TimerWidget()
+        MorningWidget()
+        EveningWidget()
         MoreWidgets().body
     }
 }
 
 struct MoreWidgets: WidgetBundle {
     var body: some Widget {
-        AzkarWidget(id:"zikr")
-        AzkarWidget(id:"verse")
-        AzkarWidget(id:"reading")
+        ZikrWidget()
+        VerseWidget()
+        ReadingWidget()
     }
 }
