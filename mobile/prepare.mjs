@@ -30,3 +30,8 @@ mkdirSync('build/web',{recursive:true});
 writeFileSync('build/web/index.html',html);
 cpSync('../assets/immutable','build/web/assets/immutable',{recursive:true});
 cpSync('../icons','build/web/icons',{recursive:true});
+const names=Object.entries(JSON.parse(read('catalog.json'))).map(([k,v])=>JSON.stringify(k)+': '+JSON.stringify(v));
+writeFileSync('build/Catalog.swift','enum Catalog { static let names = ['+names.join(', ')+'] }\n');
+await import('./ios/project.mjs');
+mkdirSync('build/res/drawable-xxxhdpi',{recursive:true});
+cpSync('../icons/azkar-v1-180.png','build/res/drawable-xxxhdpi/azkar.png');

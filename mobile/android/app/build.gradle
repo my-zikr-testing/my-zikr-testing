@@ -9,5 +9,6 @@ android {
         versionCode 1
         versionName '1.0-test'
     }
+    sourceSets.main.res.srcDir '../../build/res'
     sourceSets.main.assets.srcDir '../../build/web'
 }

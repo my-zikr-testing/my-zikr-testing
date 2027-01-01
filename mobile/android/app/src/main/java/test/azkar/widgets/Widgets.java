@@ -64,7 +64,9 @@ public abstract class Widgets extends AppWidgetProvider {
                 v.setInt(R.id.card,"setBackgroundResource",dark?R.drawable.night:R.drawable.sky);
                 int ink=Color.parseColor(dark?"#edf7ff":"#10335e");
                 for(int view:new int[]{R.id.title,R.id.value,R.id.detail,R.id.timer}) v.setTextColor(view,ink);
-                String title=manager.getAppWidgetInfo(id).loadLabel(c.getPackageManager()).toString();
+                AppWidgetProviderInfo info=manager.getAppWidgetInfo(id);
+                if(info==null) continue;
+                String title=info.loadLabel(c.getPackageManager()).toString();
                 v.setTextViewText(R.id.title,"☾  "+title);
                 String value="AZKAR", detail="Открыть приложение";
                 boolean timer=false, bar=false;

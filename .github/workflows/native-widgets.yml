@@ -34,3 +34,14 @@ jobs:
       - run: |
           python3 -m http.server 8081 --bind 127.0.0.1 -d mobile/build/web &
           node mobile/check.cjs
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: node mobile/prepare.mjs
+      - run: |
+          xcodebuild -project mobile/ios/AZKAR.xcodeproj -target AZKAR -configuration Debug -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO SYMROOT="$PWD/mobile/build/simulator" build
+          test -d mobile/build/simulator/Debug-iphonesimulator/AZKAR.app/PlugIns/Widgets.appex

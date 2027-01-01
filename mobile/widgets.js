@@ -7,7 +7,11 @@
  const storageKey = 'widgetStudio.v1';
  let prefs = {};
  try { prefs = JSON.parse(profileStore.getItem(storageKey)) || {}; } catch {}
- const themes = prefs.themes || {};
+ const themes = {};
+ for(const id of Object.keys(catalog)) {
+  const theme=prefs?.themes?.[id];
+  if(['light','dark'].includes(theme)) themes[id]=theme;
+ }
  let page = Number.isInteger(prefs.page) && prefs.page >= 0 && prefs.page <= 604 ? prefs.page : 0;
  let locked = false;
  let last = '', debounce;
@@ -135,9 +139,9 @@
  window.addEventListener('azkar-data',()=>{clearTimeout(debounce);debounce=setTimeout(sync,350)});
  document.addEventListener('visibilitychange',sync);
  window.addEventListener('pagehide',sync);
- setInterval(()=>{if(!document.hidden)sync()},60000);
+ setInterval(()=>{if(!document.hidden && panel.open)sync()},15000);
  window.openAzkarWidget = id => {
-  if(!Object.hasOwn(catalog,id))return;
+  if(!Object.prototype.hasOwnProperty.call(catalog,id))return;
   if(id==='reading'){
    navigate('settings');$('wKind').value=id;settingsScreens.open(panel);select(false);
    $('wPage').scrollIntoView({block:'center'});
