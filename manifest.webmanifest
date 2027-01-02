@@ -28,5 +28,55 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Время намаза",
+      "url": "./?openWidget=prayer",
+      "icons": [
+        {
+          "src": "./icons/azkar-v1-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Утренние азкары",
+      "url": "./?openWidget=morning",
+      "icons": [
+        {
+          "src": "./icons/azkar-v1-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Вечерние азкары",
+      "url": "./?openWidget=evening",
+      "icons": [
+        {
+          "src": "./icons/azkar-v1-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Мои зикры",
+      "url": "./?openWidget=zikr",
+      "icons": [
+        {
+          "src": "./icons/azkar-v1-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    }
   ]
 }
