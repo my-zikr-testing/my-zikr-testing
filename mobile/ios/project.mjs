@@ -1,5 +1,17 @@
 // Generate a two-target Xcode project using only Node, alongside the packaged web assets.
 import {mkdirSync,writeFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+// Use the existing opaque web icon for the test application.
+if(process.platform==='darwin'){
+ const path='build/Assets.xcassets/AppIcon.appiconset';
+ mkdirSync(path,{recursive:true});
+ const info={version:1,author:'xcode'};
+ writeFileSync('build/Assets.xcassets/Contents.json',JSON.stringify({info}));
+ execFileSync('/usr/bin/sips',['-z','1024','1024','../icons/azkar-v1-512.png','--out',path+'/AZKAR.png']);
+ writeFileSync(path+'/Contents.json',JSON.stringify({info,images:[
+  {filename:'AZKAR.png',idiom:'universal',platform:'ios',size:'1024x1024'}
+ ]}));
+}
 const objects = {};
 let number=0;
 function add(isa,fields) {
@@ -24,11 +36,12 @@ const phase=(kind,refs,extra={})=>add('PBX'+kind+'BuildPhase',{
 const app=file('App.swift'), widgets=file('Widgets.swift'), shared=file('Shared.swift');
 const names=file('../build/Catalog.swift'), web=file('../build/web','folder');
 const scenes=file('../build/Scenes','folder');
+const icons=file('../build/Assets.xcassets','folder.assetcatalog');
 const binary=file('AZKAR.app','wrapper.application','BUILT_PRODUCTS_DIR');
 const bundle=file('Widgets.appex','wrapper.app-extension','BUILT_PRODUCTS_DIR');
 const products=group([binary,bundle]);
 objects[products].name='Products';
-const mainGroup=group([app,widgets,shared,names,web,scenes,products]);
+const mainGroup=group([app,widgets,shared,names,web,scenes,icons,products]);
 const base={
  SDKROOT:'iphoneos',IPHONEOS_DEPLOYMENT_TARGET:'16.0',TARGETED_DEVICE_FAMILY:'1,2',
  CLANG_ENABLE_MODULES:'YES',SWIFT_VERSION:'5.0',AZKAR_ID:'test.azkar.mobile',
@@ -36,7 +49,7 @@ const base={
 };
 function target(name,source,productReference,extension,dependencies){
  const buildPhases=[phase('Sources',[source,shared,names]),phase('Frameworks',[]),
-   phase('Resources',extension?[scenes]:[web])];
+   phase('Resources',extension?[scenes]:[web,icons])];
  if(!extension) buildPhases.push(phase('CopyFiles',[bundle],{
   name:'Embed App Extensions',dstPath:'',dstSubfolderSpec:13
  }));
@@ -44,7 +57,7 @@ function target(name,source,productReference,extension,dependencies){
   PRODUCT_NAME:name,INFOPLIST_FILE:extension?'Widgets.plist':'App.plist',
   PRODUCT_BUNDLE_IDENTIFIER:extension?'$(AZKAR_ID).widgets':'$(AZKAR_ID)',
   LD_RUNPATH_SEARCH_PATHS:extension?'$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks':'$(inherited) @executable_path/Frameworks',
-  ...(extension?{APPLICATION_EXTENSION_API_ONLY:'YES',SKIP_INSTALL:'YES'}:{})
+  ...(extension?{APPLICATION_EXTENSION_API_ONLY:'YES',SKIP_INSTALL:'YES'}:{ASSETCATALOG_COMPILER_APPICON_NAME:'AppIcon'})
  });
  return add('PBXNativeTarget',{name,productName:name,productReference,buildPhases,dependencies,
   buildConfigurationList,buildRules:[],productType:'com.apple.product-type.'+(extension?'app-extension':'application')});

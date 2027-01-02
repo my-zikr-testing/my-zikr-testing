@@ -7,6 +7,8 @@ permissions:
   contents: read
 jobs:
   android:
+    outputs:
+      apk: ${{ steps.apk.outputs.artifact-id }}
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -18,10 +20,12 @@ jobs:
         env:
           JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
       - uses: actions/upload-artifact@v4
+        id: apk
         with:
           name: AZKAR-test
           path: mobile/android/app/build/outputs/apk/debug/*.apk
   studio:
+    needs: android
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -34,6 +38,14 @@ jobs:
       - run: |
           python3 -m http.server 8081 --bind 127.0.0.1 -d mobile/build/web &
           node mobile/check.cjs
+          AZKAR_ARTIFACT="${{ github.run_id }}/artifacts/${{ needs.android.outputs.apk }}" node mobile/prepare.mjs --site
+          node mobile/check-site.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AZKAR-widget-previews
+          path: mobile/build/*.png
+          if-no-files-found: ignore
   ios:
     runs-on: macos-latest
     timeout-minutes: 15
@@ -45,3 +57,12 @@ jobs:
       - run: |
           xcodebuild -project mobile/ios/AZKAR.xcodeproj -target AZKAR -configuration Debug -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO SYMROOT="$PWD/mobile/build/simulator" build
           test -d mobile/build/simulator/Debug-iphonesimulator/AZKAR.app/PlugIns/Widgets.appex
+          test -f mobile/build/simulator/Debug-iphonesimulator/AZKAR.app/PlugIns/Widgets.appex/Scenes/day.webp
+          cd mobile
+          ditto -c -k --keepParent build/simulator/Debug-iphonesimulator/AZKAR.app AZKAR-Simulator.zip
+          zip -qr AZKAR-Xcode.zip ios build/Assets.xcassets build/Catalog.swift build/Scenes build/web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AZKAR-iOS
+          path: mobile/AZKAR-*.zip
+          if-no-files-found: error

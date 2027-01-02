@@ -12,7 +12,15 @@ function patch(before,after){
 const oldScripts=Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g),m=>m[1]);
 const hash = source=>"'sha256-"+createHash('sha256').update(source).digest('base64')+"'";
 const marker='<details class="card mzpSettingsItem" id="appearanceSettings">';
-patch(marker,read('settings.html')+marker);
+let settings=read('settings.html');
+if(site && process.env.AZKAR_ARTIFACT){
+ const ids=process.env.AZKAR_ARTIFACT;
+ if(!/^\d+\/artifacts\/\d+$/.test(ids))throw Error('Expected run/artifacts/id');
+ settings=settings.replace('https://github.com/my-zikr-testing/my-zikr-testing/actions/workflows/native-widgets.yml?query=branch%3Afeature%2Fnative-widgets',
+   'https://github.com/my-zikr-testing/my-zikr-testing/actions/runs/'+ids)
+  .replace('Сборки Android на GitHub ↗','Скачать AZKAR-test для Android ↗');
+}
+patch(marker,settings+marker);
 patch("'appearanceSettings','daySettings'","'appearanceSettings','widgetSettings','daySettings'");
 patch("const APP_VERSION='1.2.187'","const APP_VERSION='1.2.190'");
 if(!site) patch("if('serviceWorker' in navigator&&location.protocol.startsWith('http')){","if(false){");

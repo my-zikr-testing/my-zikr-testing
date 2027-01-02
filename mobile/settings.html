@@ -35,6 +35,7 @@
    <div class="wSwitch"><input type="number" inputmode="numeric" id="wPage" min="0" max="604" step="1" required><button type="button" id="wSave">Сохранить</button></div>
   </div>
   <p id="wCaption"></p>
+  <button type="button" class="wAction" id="wCity" hidden>Выбрать город для намаза</button>
   <button type="button" class="wAction" id="wApply" hidden>Применить оформление с сайта</button>
   <div id="wPlatforms" class="wSwitch" role="group" aria-label="Телефон">
    <button id="wAndroid" type="button" aria-pressed="true">Android</button>
@@ -44,11 +45,11 @@
   <div id="wBrowser" hidden>
    <a id="wNative" class="wAction">Открыть в AZKAR Тест</a>
    <div id="wInstall">
-    <p>Если приложения ещё нет, скачай архив AZKAR-test через GitHub, распакуй и установи APK на Android 8 или новее. Для скачивания нужен вход в GitHub. Тестовые данные сайта не переносятся.</p>
+    <p>Если приложения ещё нет, войди в GitHub, скачай архив AZKAR-test, распакуй и установи APK на Android 8 или новее. Затем вернись сюда и нажми «Настроить в AZKAR Тест». У сайта и приложения разные данные.</p>
     <a id="wBuild" href="https://github.com/my-zikr-testing/my-zikr-testing/actions/workflows/native-widgets.yml?query=branch%3Afeature%2Fnative-widgets" target="_blank" rel="noopener noreferrer">Сборки Android на GitHub ↗</a>
    </div>
    <div id="wScriptable" hidden>
-    <h3>На iPhone без сборки AZKAR</h3>
+    <h3>Установка через Scriptable</h3>
     <ol>
      <li>Установи <a href="https://apps.apple.com/app/id1405459188" target="_blank" rel="noopener noreferrer">Scriptable</a>. Скопируй код виджета ниже.</li>
      <li><a href="scriptable:///add">Создай скрипт</a>, вставь код, назови его «<span id="wExportName"></span>» и сохрани.</li>

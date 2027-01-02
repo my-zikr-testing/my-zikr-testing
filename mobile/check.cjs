@@ -76,6 +76,11 @@ const assert=require('node:assert/strict');
     assert.match(await site.getAttribute('#wNative','href'),/^azkartest:\/\/studio\/reading\?place=lock/);
     assert.equal(await site.evaluate(()=>window.violation),undefined);
     assert.deepEqual(errors,[]);
+    await site.selectOption('#wKind','timer');
+    assert(await site.isDisabled('#wCopy'));
+    await site.click('#wCity');
+    assert(await site.isVisible('#azPlaces'));
+    await site.keyboard.press('Escape');
     await site.close();
    }
   }finally{await browser.close()}

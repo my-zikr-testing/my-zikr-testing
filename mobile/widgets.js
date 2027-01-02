@@ -117,17 +117,19 @@
   $('wBrowser').hidden=native;
   $('wInstall').hidden=apple;
   $('wScriptable').hidden=!apple;
+  if(apple && !native && $('wBrowser').firstElementChild!==$('wScriptable'))$('wBrowser').prepend($('wScriptable'));
   pressed('wAndroid',!apple);pressed('wApple',apple);
   const target=locked?'lock':'home';
   $('wNative').href='azkartest://studio/'+id+'?place='+target+'&art='+(art[id]||'auto')+'&theme='+(themes[id]||'auto');
   $('wNative').textContent=apple?'Открыть в установленном AZKAR Тест':'Настроить в AZKAR Тест';
+  $('wCity').hidden=!isPrayer(id)||!!event||$('azCity').hidden;
   $('wCaption').textContent=locked
    ? apple?'iOS задаёт цвет и фон на экране блокировки.':'Вид и доступность зависят от редактора экрана блокировки телефона.'
    : 'Предпросмотр. Размер задаётся при размещении. Оформление общее для этого типа виджета.';
   const path=apple
    ? locked?'Удерживай экран блокировки → Настроить → Экран блокировки → область под часами':'Удерживай главный экран → Изменить → Добавить виджет или «+»'
    : locked?'Открой редактор экрана блокировки → Виджеты':'Удерживай главный экран → Виджеты';
-  $('wHelp').textContent=(native?'':'С установленным AZKAR Тест. ')+path+' → AZKAR Тест → '+name+'.'+
+  $('wHelp').textContent=apple&&!native?'Выбери Scriptable или открой уже установленное приложение AZKAR Тест. iOS просит подтвердить размещение в редакторе экрана.':(native?'':'С установленным AZKAR Тест. ')+path+' → AZKAR Тест → '+name+'.'+
     (!apple&&locked?' Если такого раздела нет, для намаза доступен таймер в уведомлении приложения.':'');
   $('wExportName').textContent='AZKAR · '+catalog[id];
   $('wScriptStep').textContent=path+' → Scriptable → '+(locked?'прямоугольный виджет':'виджет среднего размера')+'. Нажми на него в редакторе и выбери сохранённый скрипт.';
@@ -178,6 +180,7 @@
   $('wStatus').textContent='';
   sync();
  }
+ $('wCity').onclick=()=>$('azCity').click();
  $('wAndroid').onclick=()=>{apple=false;select(locked)};
  $('wApple').onclick=()=>{apple=true;select(locked)};
  $('wSmall').onclick=()=>{small=true;sync()};
@@ -199,7 +202,9 @@
  };
  $('wPin').onclick=()=>{
   sync();
-  $('wStatus').textContent=android.pin(kind())?'Подтверди добавление в системном окне.':'Добавь виджет через меню главного экрана.';
+  const requested=android.pin(kind());
+  if(requested)setTimeout(checkNative,1800);
+  $('wStatus').textContent=requested?'Подтверди добавление в системном окне.':'Добавь виджет через меню главного экрана.';
  };
  panel.addEventListener('toggle',()=>{if(panel.open){checkNative();sync()}else clearExport()});
  night.addEventListener('change',sync);
@@ -299,12 +304,18 @@
  $('wCopy').onclick=async()=>{
   clearExport();
   try{
-   const code=await exportCode();
+   const pending=exportCode();
    try{
-    await navigator.clipboard.writeText(code);
+    // Safari requires starting the write synchronously in the tap handler.
+    if(window.ClipboardItem && navigator.clipboard?.write) {
+     await navigator.clipboard.write([new ClipboardItem({'text/plain':pending.then(code=>new Blob([code],{type:'text/plain'}))})]);
+    } else {
+     const code=await pending;
+     await navigator.clipboard.writeText(code);
+    }
     $('wStatus').textContent='Код скопирован. Вставь его в новый скрипт Scriptable.';
    }catch{
-    $('wCode').value=code;$('wCode').hidden=false;$('wCode').select();
+    $('wCode').value=await pending;$('wCode').hidden=false;$('wCode').select();
     $('wStatus').textContent='Выдели и скопируй весь код из поля.';
    }
   }catch{$('wStatus').textContent='Иллюстрация недоступна. Выбери «Чистое стекло» или повтори позже.'}
