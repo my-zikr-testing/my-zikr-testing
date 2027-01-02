@@ -43,6 +43,9 @@ async function check(browser,width,apple){
  assert.equal(await page.getAttribute('#wList .wFace','data-art'),'moon');
  await page.goto(base);
  await page.waitForSelector('#wList .wFace.night');
+ assert.equal(await page.locator('#wList .wFace').count(),1);
+ assert.equal(await page.locator('#wList .wFace').evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);
+ assert.equal(await page.locator('#wList .wFace').evaluate(el=>getComputedStyle(el,':before').backgroundImage.includes('.webp')),true);
  await page.click('#wList [data-kind=morning]');
  assert.equal(await page.getAttribute('html','data-current-page'),'adhkar');
  await page.goto(open);
@@ -101,6 +104,7 @@ async function check(browser,width,apple){
  assert(!script.includes('"value":42'));
  await layout();
  await page.click('#wInside');
+ assert.equal(page.url(),before);
  await page.selectOption('#wKind','morning');
  await page.click('#wRemove');
  await page.goto(base);
@@ -144,11 +148,12 @@ async function check(browser,width,apple){
   await preview.locator('#widgetStudio').scrollIntoViewIfNeeded();
   await preview.waitForTimeout(300);
   await preview.screenshot({path:previews+width+'-'+mode+'.png'});
-  if(apple||mode==='azkar'){
-   const thumbnail=await preview.screenshot({type:'jpeg',quality:45});
-   console.log('Frame '+width+mode+' '+thumbnail.toString('base64'));
-  }
  }
+ await preview.click('#wInside');
+ await preview.click('#wPin');
+ await preview.waitForSelector('#wList [data-kind=morning]');
+ await preview.waitForFunction(()=>document.fonts.status==='loaded');
+ await preview.screenshot({path:previews+width+'-dashboard.png'});
  await preview.close();
 }
 (async()=>{
