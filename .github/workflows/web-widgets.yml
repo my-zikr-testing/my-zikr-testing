@@ -1,0 +1,27 @@
+name: Test AZKAR web widgets
+on:
+  push:
+    branches: [feature/native-widgets]
+    paths: ['web-widgets/**', '.github/workflows/web-widgets.yml', 'mobile/catalog.json', 'mobile/glass.css', 'mobile/scriptable.js']
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: node web-widgets/prepare.mjs
+      - run: npm ci --ignore-scripts
+      - run: npx --no-install playwright install --with-deps chromium webkit
+      - run: |
+          python3 -m http.server 8081 --bind 127.0.0.1 -d web-widgets/build >/tmp/web-widgets.log 2>&1 &
+          node web-widgets/check.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AZKAR-web-previews
+          path: web-widgets/previews/*.png
+          if-no-files-found: ignore

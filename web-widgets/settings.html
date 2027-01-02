@@ -1,0 +1,66 @@
+<details class="card mzpSettingsItem" id="widgetSettings">
+ <summary>
+  <span class="mzpSettingIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
+  <span class="mzpSettingCopy"><strong>Виджеты и ярлыки</strong><small id="wHint">Быстрый доступ</small></span>
+  <span class="mzpChevron" aria-hidden="true">›</span>
+ </summary>
+ <div class="mzpSettingsBody" id="widgetStudio" lang="ru" translate="no">
+  <div class="wSwitch" role="group" aria-label="Где добавить">
+   <button type="button" id="wInside" aria-pressed="true" aria-controls="wCards">В AZKAR</button>
+   <button type="button" id="wPhone" aria-pressed="false" aria-controls="wLinks">На телефоне</button>
+  </div>
+  <label for="wKind" id="wLabel">Что показать на главной AZKAR</label>
+  <select id="wKind"></select>
+  <div id="wCards">
+   <div id="wSample"></div>
+   <div id="wBookmark" hidden>
+    <label for="wPage">Прочитано страниц из 604</label>
+    <div class="wRow">
+     <input type="number" inputmode="numeric" id="wPage" min="0" max="604" step="1" required>
+     <button type="button" id="wSave">Сохранить</button>
+    </div>
+   </div>
+   <button type="button" id="wStyle" class="wDisclosure" aria-expanded="false" aria-controls="wLooks">
+    <span>Оформление</span><span id="wLook"></span>
+   </button>
+   <div id="wLooks" hidden>
+    <label for="wArt">Фон</label>
+    <select id="wArt"><option value="auto">По содержимому</option><option value="mosque">Мечеть на закате</option><option value="dawn">Рассвет в горах</option><option value="moon">Лунная долина</option><option value="beads">Чётки</option><option value="glass">Без рисунка</option></select>
+    <label for="wTheme">Тема</label>
+    <select id="wTheme"><option value="auto">Как в AZKAR</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select>
+   </div>
+   <button type="button" class="wPrimary" id="wPin">Добавить на главную AZKAR</button>
+   <button type="button" id="wRemove" hidden>Убрать с главной AZKAR</button>
+  </div>
+  <div id="wLinks" hidden>
+   <div class="wShortcut">
+    <img alt="" src="./icons/azkar-v1-180.png" width="48" height="48">
+    <p id="wLinkNote">Ярлык откроет этот раздел. Данные появятся после нажатия.</p>
+   </div>
+   <button type="button" class="wPrimary" id="wInstall" hidden>Добавить AZKAR на экран</button>
+   <button type="button" class="wPrimary" id="wLink">Скопировать ссылку</button>
+   <p role="status" id="wFeedback"></p>
+   <input type="text" readonly id="wAddress" hidden aria-label="Ссылка на раздел">
+   <div id="wGuide">
+    <div class="wRow"><strong id="wOS"></strong><button type="button" id="wChangeOS"></button></div>
+    <ol id="wSteps"></ol>
+   </div>
+   <button type="button" id="wMore" class="wDisclosure" aria-expanded="false" aria-controls="wExtra">Виджет через Scriptable</button>
+   <div id="wExtra" hidden>
+    <p>Чтобы видеть данные на экране «Домой» или под часами, понадобится <a href="https://apps.apple.com/app/id1405459188" target="_blank" rel="noopener noreferrer">Scriptable</a>.</p>
+    <label for="wPlace">Где разместить</label>
+    <select id="wPlace"><option value="home">Экран «Домой»</option><option value="lock">Экран блокировки</option></select>
+    <label id="wPrivacy" hidden><input type="checkbox" id="wReveal"> Показывать прогресс на заблокированном экране</label>
+    <p id="wNote"></p>
+    <button type="button" class="wPrimary" id="wCopy">Скопировать код</button>
+    <textarea id="wCode" readonly hidden aria-label="Код для Scriptable" rows="4"></textarea>
+    <ol id="wHow" hidden>
+     <li>В Scriptable <a href="scriptable:///add">создай скрипт</a>. Вставь код и сохрани под именем «<span id="wName"></span>».</li>
+     <li id="wStep"></li>
+     <li>Нажми на виджет в редакторе и выбери сохранённый скрипт.</li>
+    </ol>
+   </div>
+  </div>
+  <p id="wStatus" role="status"></p>
+ </div>
+</details>
