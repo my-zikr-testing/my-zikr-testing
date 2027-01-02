@@ -34,12 +34,9 @@ const url='http://127.0.0.1:8081/?page=settings&widgets=timer&place=lock';
    }
    await page.selectOption('#wKind','morning');
    assert.equal(await page.evaluate(()=>window.violation),undefined);
-   // Leave the caret alone so the screenshot helper doesn't inject inline CSS.
-   await page.locator('#wStage').scrollIntoViewIfNeeded();
-   await page.screenshot({caret:'initial',path:__dirname+'/build/'+engine.name()+'-home.png'});
    await page.click('#wLock');
    await page.locator('#wStage').scrollIntoViewIfNeeded();
-   await page.screenshot({caret:'initial',path:__dirname+'/build/'+engine.name()+'-lock.png'});
+   await page.waitForSelector('#wDeviceTime');
    assert.equal(await page.evaluate(()=>window.violation),undefined);
    if(engine===chromium) {
     await page.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration())?.active);
@@ -53,6 +50,16 @@ const url='http://127.0.0.1:8081/?page=settings&widgets=timer&place=lock';
     await page.context().setOffline(false);
    }
    assert.deepEqual(errors,[]);
+   // Keep screenshots separate from the CSP test. Playwright's WebKit
+   // capture helper itself attempts to add a style element to the page.
+   const preview=await browser.newPage({viewport:{width:375,height:812}});
+   await preview.goto(url.replace('timer&place=lock','morning&place=home'));
+   for(const place of ['home','lock']){
+    if(place==='lock')await preview.click('#wLock');
+    await preview.locator('#wStage').scrollIntoViewIfNeeded();
+    await preview.screenshot({caret:'initial',path:__dirname+'/build/'+engine.name()+'-'+place+'.png'});
+   }
+   await preview.close();
   }finally{await browser.close()}
  }
 })().catch(err=>{console.error(err);process.exitCode=1});
