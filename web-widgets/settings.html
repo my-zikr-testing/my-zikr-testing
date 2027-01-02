@@ -1,7 +1,7 @@
 <details class="card mzpSettingsItem" id="widgetSettings">
  <summary>
   <span class="mzpSettingIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
-  <span class="mzpSettingCopy"><strong>Виджеты и ярлыки</strong><small id="wHint">Быстрый доступ</small></span>
+  <span class="mzpSettingCopy"><strong>Виджеты и ярлыки</strong><small id="wHint" hidden></small></span>
   <span class="mzpChevron" aria-hidden="true">›</span>
  </summary>
  <div class="mzpSettingsBody" id="widgetStudio" lang="ru" translate="no">
@@ -38,14 +38,15 @@
     <p id="wLinkNote">Ярлык откроет этот раздел. Данные появятся после нажатия.</p>
    </div>
    <button type="button" class="wPrimary" id="wInstall" hidden>Добавить AZKAR на экран</button>
-   <button type="button" class="wPrimary" id="wLink">Скопировать ссылку</button>
+   <button type="button" class="wPrimary" id="wPrepare" hidden>Подготовить ярлык</button>
    <p role="status" id="wFeedback"></p>
    <input type="text" readonly id="wAddress" hidden aria-label="Ссылка на раздел">
    <div id="wGuide">
     <div class="wRow"><strong id="wOS"></strong><button type="button" id="wChangeOS"></button></div>
     <ol id="wSteps"></ol>
+    <button type="button" id="wLink">Скопировать ссылку</button>
    </div>
-   <button type="button" id="wMore" class="wDisclosure" aria-expanded="false" aria-controls="wExtra">Виджет через Scriptable</button>
+   <button type="button" id="wMore" class="wDisclosure" aria-expanded="false" aria-controls="wExtra">Виджет на экране iPhone</button>
    <div id="wExtra" hidden>
     <p>Чтобы видеть данные на экране «Домой» или под часами, понадобится <a href="https://apps.apple.com/app/id1405459188" target="_blank" rel="noopener noreferrer">Scriptable</a>.</p>
     <label for="wPlace">Где разместить</label>

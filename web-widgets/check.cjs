@@ -62,13 +62,19 @@ async function check(browser,width,apple){
  await page.keyboard.press('Escape');
  await page.selectOption('#wKind','reading');
  await page.click('#wPhone');
- await shown('#wLink');await hidden('#wCards');await hidden('#wExtra');await layout();
+ await shown('#wPrepare');await hidden('#wCards');await hidden('#wExtra');await layout();
+ const before=page.url();
+ await page.click('#wPrepare');
+ assert.equal(page.url(),base+'?openWidget=reading');
+ assert.equal(await page.title(),'Чтение Корана');
+ await shown('#wLink');
  assert.equal(await page.textContent('#wOS'),apple?'На iPhone':'На Android');
  await page.click('#wLink');
  assert.equal(await page.evaluate(()=>window.copied),base+'?openWidget=reading');
  if(!apple){
   await hidden('#wMore');
   await page.selectOption('#wKind','dashboard');
+  assert.equal(page.url(),before);
   await page.evaluate(()=>{
    const e=new Event('beforeinstallprompt',{cancelable:true});
    e.prompt=async()=>{window.installRequested=true};
@@ -78,9 +84,11 @@ async function check(browser,width,apple){
   await page.click('#wInstall');
   assert(await page.evaluate(()=>window.installRequested));
   await page.selectOption('#wKind','reading');
+  await page.click('#wPrepare');
   await page.click('#wChangeOS');
  }
  await page.click('#wMore');
+ assert.equal(page.url(),before);
  await page.click('#wCopy');
  await page.waitForSelector('#wHow');
  assert((await page.evaluate(()=>window.copied)).includes('"image":"/9j/'));
@@ -97,6 +105,13 @@ async function check(browser,width,apple){
  await page.click('#wRemove');
  await page.goto(base);
  await hidden('#wShelf');
+ await page.evaluate(()=>Object.defineProperty(navigator,'standalone',{value:true}));
+ await page.evaluate(()=>{navigate('settings');settingsScreens.open(document.getElementById('widgetSettings'))});
+ await page.click('#wPhone');
+ await hidden('#wPrepare');await shown('#wLink');
+ await page.click('#wLink');
+ assert.equal(await page.evaluate(()=>window.copied),base+'?openWidget=morning');
+ assert.equal(page.url(),base);
  assert.deepEqual(errors,[]);
  for(const id of kinds){
   await page.goto(base+'?openWidget='+id);
@@ -122,7 +137,10 @@ async function check(browser,width,apple){
  await preview.addInitScript(isApple=>Object.defineProperty(navigator,'userAgent',{value:isApple?'iPhone':'Android'}),apple);
  await preview.goto(open);
  for(const mode of ['azkar','phone']){
-  if(mode==='phone')await preview.click('#wPhone');
+  if(mode==='phone'){
+   await preview.click('#wPhone');
+   await preview.click('#wPrepare');
+  }
   await preview.locator('#widgetStudio').scrollIntoViewIfNeeded();
   await preview.waitForTimeout(300);
   await preview.screenshot({path:previews+width+'-'+mode+'.png'});

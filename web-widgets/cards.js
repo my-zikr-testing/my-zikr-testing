@@ -119,7 +119,8 @@
  }
  function render(){
   const data=snapshot(),id=kind();
-  $('wHint').textContent=pins.size?'На главной · '+pins.size:'Быстрый доступ';
+  $('wHint').hidden=!pins.size;
+  $('wHint').textContent=pins.size?'На главной · '+pins.size:'';
   $('wShelf').hidden=!pins.size;
   for(const [name,node] of faces){
    if(!pins.has(name)){node.remove();faces.delete(name)}
@@ -251,24 +252,53 @@
  function standalone(){
   return window.__azkarInstallCompleted||navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
  }
+ // A browser bookmark must capture the section URL, not this setup screen.
+ // The original address is restored as soon as the user leaves this step.
+ let prepared=null,copyOnly=false;
+ const appleTitle=document.querySelector('meta[name="apple-mobile-web-app-title"]');
+ function restore(){
+  if(!prepared)return;
+  if(location.href===prepared.to)history.replaceState(history.state,'',prepared.from);
+  document.title=prepared.title;
+  if(appleTitle)appleTitle.content=prepared.apple;
+  prepared=null;
+ }
+ $('wPrepare').onclick=()=>{
+  resetCopy();
+  const to=sectionLink(kind());
+  const title=valid(kind())?catalog[kind()]:'AZKAR';
+  const original={from:location.href,to,title:document.title,apple:appleTitle?.content};
+  try{
+   history.replaceState(history.state,'',to);
+   prepared=original;
+   document.title=title;
+   if(appleTitle)appleTitle.content=title;
+  }catch{copyOnly=true}
+  render();
+  $('wOS').focus({preventScroll:true});
+  centerExpansion($('wGuide'));
+ };
  function resetCopy(){
+  restore();
   for(const id of ['wHow','wAddress','wCode'])$(id).hidden=true;
   $('wCode').value=$('wAddress').value=$('wFeedback').textContent=$('wStatus').textContent='';
  }
  function showGuide(data){
   const id=kind(),home=id==='dashboard';
-  const canInstall=home&&!apple&&!standalone()&&!!window.__azkarEarlyInstallPrompt;
+  const manual=standalone()||copyOnly||!/Android|iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.maxTouchPoints<2;
+  const canInstall=home&&!apple&&!manual&&!prepared&&!!window.__azkarEarlyInstallPrompt;
   $('wInstall').hidden=!canInstall;
 
   $('wLinkNote').textContent=home?'Ярлык откроет главную AZKAR с твоими виджетами.':'Ярлык откроет раздел. Время и счётчики видны внутри AZKAR.';
   $('wOS').textContent=apple?'На iPhone':'На Android';
+  $('wOS').tabIndex=-1;
   $('wChangeOS').textContent=apple?'У меня Android':'У меня iPhone';
   const steps=canInstall?['Подтверди добавление в окне Chrome.']:apple?[
-   'Вставь ссылку в адресную строку Safari и открой её.',
+   ...(manual?['Открой скопированную ссылку в Safari.']:[]),
    'Нажми «Поделиться», затем «На экран Домой».',
    home?'Нажми «Добавить».':'Если есть переключатель «Открывать как веб-приложение», выключи его. Нажми «Добавить».'
   ]:[
-   'Вставь ссылку в адресную строку Chrome и открой её.',
+   ...(manual?['Открой скопированную ссылку в Chrome.']:[]),
    'В меню ⋮ выбери «Добавить на главный экран».',
    home?'Нажми «Установить» или «Создать ярлык».':'Выбери «Создать ярлык» и нажми «Добавить».'
   ];
@@ -277,7 +307,10 @@
   }
   $('wMore').hidden=!apple||home;
   if($('wMore').hidden)setDisclosure('wMore','wExtra',false);
-  $('wLink').hidden=canInstall||!$('wExtra').hidden;
+  $('wPrepare').hidden=canInstall||manual||!!prepared||!$('wExtra').hidden;
+  $('wGuide').hidden=(!manual&&!prepared)||!$('wExtra').hidden;
+  $('wGuide').classList.toggle('manual',manual);
+  $('wLink').classList.toggle('wPrimary',manual);
   if($('wExtra').hidden)return;
   $('wPrivacy').hidden=!locked||!privateKind(id);
   $('wName').textContent='AZKAR · '+catalog[id];
@@ -298,7 +331,6 @@
  for(const event of ['beforeinstallprompt','appinstalled'])window.addEventListener(event,()=>{if(phone)render()});
  $('wLink').onclick=async()=>{
   const link=sectionLink(kind());
-  resetCopy();
   try{
    await navigator.clipboard.writeText(link);
    $('wFeedback').textContent='Ссылка скопирована';
@@ -308,7 +340,7 @@
    $('wFeedback').textContent='Скопируй выделенную ссылку';
   }
  };
- $('wChangeOS').onclick=()=>{apple=!apple;resetCopy();render()};
+ $('wChangeOS').onclick=()=>{apple=!apple;render()};
  $('wMore').onclick=()=>{
   const show=$('wExtra').hidden;
   resetCopy();setDisclosure('wMore','wExtra',show);
