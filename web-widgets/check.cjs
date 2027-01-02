@@ -81,6 +81,9 @@ async function check(browser,width,apple){
   await page.click('#wChangeOS');
  }
  await page.click('#wMore');
+ await page.click('#wCopy');
+ await page.waitForSelector('#wHow');
+ assert((await page.evaluate(()=>window.copied)).includes('"image":"/9j/'));
  await page.selectOption('#wPlace','lock');
  await shown('#wPrivacy');
  await page.click('#wCopy');
@@ -116,12 +119,17 @@ async function check(browser,width,apple){
  assert.deepEqual(errors,[]);
  await page.close();
  const preview=await browser.newPage(options);
+ await preview.addInitScript(isApple=>Object.defineProperty(navigator,'userAgent',{value:isApple?'iPhone':'Android'}),apple);
  await preview.goto(open);
  for(const mode of ['azkar','phone']){
   if(mode==='phone')await preview.click('#wPhone');
   await preview.locator('#widgetStudio').scrollIntoViewIfNeeded();
   await preview.waitForTimeout(300);
   await preview.screenshot({path:previews+width+'-'+mode+'.png'});
+  if(apple||mode==='azkar'){
+   const thumbnail=await preview.screenshot({type:'jpeg',quality:45});
+   console.log('Frame '+width+mode+' '+thumbnail.toString('base64'));
+  }
  }
  await preview.close();
 }

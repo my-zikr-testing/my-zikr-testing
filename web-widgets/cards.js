@@ -289,7 +289,12 @@
    privateKind(id)?locked&&!data.reveal?'На заблокированном экране счётчик будет скрыт.':'Для обновления счётчика заменяй код в Scriptable.':'Виджет откроет аят в AZKAR.';
   $('wNote').textContent=note+(missing?'':' Код попадёт в буфер обмена и может сохраниться в iCloud.');
  }
- $('wInstall').onclick=()=>$('azkarInstallAction').click();
+ $('wInstall').onclick=()=>{
+  const prompt=window.__azkarEarlyInstallPrompt;
+  if(!prompt){render();return}
+  $('azkarInstallAction').click();
+  Promise.resolve(prompt.userChoice).then(render,render);
+ };
  for(const event of ['beforeinstallprompt','appinstalled'])window.addEventListener(event,()=>{if(phone)render()});
  $('wLink').onclick=async()=>{
   const link=sectionLink(kind());
@@ -307,7 +312,6 @@
  $('wMore').onclick=()=>{
   const show=$('wExtra').hidden;
   resetCopy();setDisclosure('wMore','wExtra',show);
-  $('wLink').hidden=show;
   render();
   if(show)centerExpansion($('wMore'),$('wCopy'));
  };
@@ -343,7 +347,7 @@
   const active=!locked||data.reveal;
   const model={
    id,title:catalog[id],dark:night,locked,
-   events:isPrayer(id)?data.events:[],verse:id==='verse'?data.verse:'',
+   events:prayer(id)?data.events:[],verse:id==='verse'?data.verse:'',
    showLocked:data.reveal,count:active?data.counts[id]:null,
    expires:id==='reading'?Number.MAX_SAFE_INTEGER:data.dayEnd,
    stamp:'На '+new Date().toLocaleString('ru',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),
@@ -372,7 +376,7 @@
    }
    $('wHow').hidden=false;
    centerExpansion($('wCopy'),$('wStatus'));
-  }catch{$('wStatus').textContent='Иллюстрация недоступна. Выбери «Чистое стекло» или повтори позже.'}
+  }catch{$('wStatus').textContent='Иллюстрация недоступна. Выбери «Без рисунка» или повтори позже.'}
  };
 
  function refresh(){
