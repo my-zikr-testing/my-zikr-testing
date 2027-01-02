@@ -20,7 +20,7 @@ const url='http://127.0.0.1:8081/?page=settings&widgets=timer&place=lock';
    const errors=[];
    page.on('pageerror',e=>errors.push(String(e)));
    await page.addInitScript(()=>{
-    document.addEventListener('securitypolicyviolation',e=>window.violation=e.violatedDirective);
+    document.addEventListener('securitypolicyviolation',e=>window.violation=[e.violatedDirective,e.sourceFile,e.lineNumber,e.blockedURI]);
    });
    await page.goto(url);
    await page.waitForSelector('#wDeviceTime');
@@ -33,11 +33,13 @@ const url='http://127.0.0.1:8081/?page=settings&widgets=timer&place=lock';
     assert.equal(await page.getAttribute('#wPreview','data-art'),scene);
    }
    await page.selectOption('#wKind','morning');
+   assert.equal(await page.evaluate(()=>window.violation),undefined);
+   // Leave the caret alone so the screenshot helper doesn't inject inline CSS.
    await page.locator('#wStage').scrollIntoViewIfNeeded();
-   await page.screenshot({path:__dirname+'/build/'+engine.name()+'-home.png'});
+   await page.screenshot({caret:'initial',path:__dirname+'/build/'+engine.name()+'-home.png'});
    await page.click('#wLock');
    await page.locator('#wStage').scrollIntoViewIfNeeded();
-   await page.screenshot({path:__dirname+'/build/'+engine.name()+'-lock.png'});
+   await page.screenshot({caret:'initial',path:__dirname+'/build/'+engine.name()+'-lock.png'});
    assert.equal(await page.evaluate(()=>window.violation),undefined);
    if(engine===chromium) {
     await page.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration())?.active);
@@ -47,6 +49,7 @@ const url='http://127.0.0.1:8081/?page=settings&widgets=timer&place=lock';
     await page.reload();
     await page.waitForSelector('#wDeviceTime');
     assert.equal(await page.inputValue('#wKind'),'timer');
+    assert.equal(await page.evaluate(()=>window.violation),undefined);
     await page.context().setOffline(false);
    }
    assert.deepEqual(errors,[]);
