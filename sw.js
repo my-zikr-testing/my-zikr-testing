@@ -2,7 +2,7 @@
 // automatically when tabs close. Only a persisted user decision may switch an
 // existing installation to the new shell or retire the previous release.
 const APP_VERSION='1.2.187';
-const SHELL_SHA256='392e091d9e9fe40e4c55481544935b46a9de3917314f26019f0f71a133e66fe0';
+const SHELL_SHA256='45b0f25c7f10d93ef8a00dfb403112b91c362645ed60fd988f7c0d9733ee8d2c';
 const CACHE_NAME='moy-zikr-pro-v338';
 const CONSENT_DB = 'mzp-update-control';
 // Historic variants stay on their reviewed migration path.

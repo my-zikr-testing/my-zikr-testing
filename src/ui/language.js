@@ -44,6 +44,15 @@
   'Повышенная контрастность':['High contrast'],'Местоположение':['Location'],'Не задано':['Not set'],
   'Уведомления':['Notifications'],'Вкл.':['On'],'Выкл.':['Off'],'Авто':['Auto'],'Как установить AZKAR':['Install AZKAR'],
   'Имя':['Name'],'Электронная почта':['Email'],'Получить ссылку':['Get link'],
+  'Профиль создан':['Profile created','Profil yaratildi'],
+  'Вход выполнен':['Signed in','Hisobga kirildi'],
+  'Пароль':['Password','Parol'],'Введите пароль':['Enter password','Parolni kiriting'],
+  'Показать пароль':['Show password','Parolni koʻrsatish'],
+  'Войти по паролю':['Sign in with password','Parol bilan kirish'],
+  'Отправить ссылку для входа':['Send sign-in link','Kirish havolasini yuborish'],
+  'Тестовый пароль':['Test password','Sinov paroli'],
+  'Не вводите настоящий пароль.':['Do not enter your real password.','Haqiqiy parolingizni kiritmang.'],
+  'Проверьте почту и тестовый пароль.':['Check the email and test password.','Elektron pochta va sinov parolini tekshiring.'],
   'Тестовое письмо':['Test email'],'Подтвердить почту':['Confirm email'],
   'Тестовый режим. Письма не отправляются. Данные доступны только в этом браузере.':['Demo mode. No email will be sent. Data is only available in this browser.'],
   'Сначала зарегистрируйтесь на этом устройстве.':['Register on this device first.'],
@@ -89,7 +98,7 @@
  let lang='ru';try{const saved=localStorage.getItem(key);if(['ru','en'].includes(saved))lang=saved}catch(_){}
  let originalText=new WeakMap(),originalAttrs=new WeakMap();
  const attrs=['aria-label','placeholder','title'];
- const exclude='#ramadanCountdown,script,style,textarea,.arabic,[lang="ar"],[dir="rtl"],[contenteditable="true"]';
+ const exclude='.standAuth [translate="no"],#ramadanCountdown,script,style,textarea,.arabic,[lang="ar"],[dir="rtl"],[contenteditable="true"]';
  function toUzbekCyrillic(value){
   const pairs=[['oʻ','ў'],['oʼ','ў'],['gʻ','ғ'],['gʼ','ғ'],['sh','ш'],['ch','ч'],['yo','ё'],['yu','ю'],['ya','я']];
   let out=String(value);

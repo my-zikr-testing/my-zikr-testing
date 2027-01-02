@@ -228,3 +228,61 @@ html[data-density="2"]{--inset:12px;--space:8px;--row:44px}
  #page-settings #adminModuleNav .adminModuleArrow{width:10px!important}
  #page-settings #adminModuleNav .adminModuleTile:focus-visible{outline:2px solid var(--green)!important;outline-offset:-3px}
 }
+
+/* Stand account. Keep the two forms' email fields aligned during the switch. */
+@layer interface{
+ #page-settings .standAuth{
+  --auth-ok:#107453;--auth-error:#ae2941;
+  grid-template-columns:minmax(0,1fr);gap:12px
+ }
+ html[data-theme=dark] #page-settings .standAuth{--auth-ok:#7ce6bc;--auth-error:#ff9daf}
+ #page-settings .standAuth :is(.passwordCard,.demoLetter){
+  position:relative;min-width:0;padding:clamp(10px,3vw,18px);
+  border:1px solid var(--line);border-radius:22px;background:var(--panel)
+ }
+ html:not([data-high-contrast]) #page-settings .standAuth :is(.passwordCard,.demoLetter){
+  background:linear-gradient(145deg,color-mix(in srgb,var(--green) 8%,transparent),transparent 54%),
+   color-mix(in srgb,var(--panel) 76%,transparent);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  box-shadow:inset 0 1px 0 #ffffff35,0 8px 24px -16px #0e305346
+ }
+ #page-settings .standAuth .profileModes{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #page-settings .standAuth .profileModes button{
+  position:relative;min-width:0;min-height:44px;padding:4px;overflow-wrap:anywhere;background:none;box-shadow:none
+ }
+ .standAuth .profileModes::before{
+  content:"";position:absolute;inset:4px calc(50% + 3px) 4px 4px;border-radius:12px;
+  background:var(--panel);box-shadow:0 2px 6px #102e561c
+ }
+ .standAuth .profileModes:has(button:last-child[aria-pressed=true])::before{transform:translateX(calc(100% + 6px))}
+ #page-settings .standAuth .profileModes button[aria-pressed=true]{color:var(--green);font-weight:750}
+ #page-settings .standAuth .passwordCard input{
+  min-height:54px;border-color:color-mix(in srgb,var(--sub) 44%,var(--line))!important
+ }
+ #page-settings .standAuth input:focus{border-color:var(--green)!important;box-shadow:0 0 0 4px var(--pale)}
+ #page-settings .standAuth .passwordCard input[aria-invalid=true]{border-color:var(--auth-error)!important}
+ #page-settings .standAuth [role=alert]{color:var(--auth-error)!important;line-height:1.45}
+ #page-settings .standAuth .demoHint{margin:0;padding:3px 0;background:none;color:var(--sub)!important}
+ .standAuth .authSuccess:empty{display:none}
+ .standAuth .authSuccess{
+  display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;
+  color:var(--auth-ok);background:color-mix(in srgb,currentColor 9%,var(--panel));
+  border:1px solid currentColor;border-radius:14px;font-weight:650
+ }
+ .authSuccess::before{content:"";width:15px;height:8px;border:solid currentColor;border-width:0 0 2px 2px;transform:translateY(-2px) rotate(-45deg)}
+ .standAuth .authField{position:relative;min-width:0}
+ @media(prefers-reduced-motion:no-preference){
+  html:not([data-static]) .standAuth .profileModes::before{transition:transform .32s cubic-bezier(.22,1,.36,1)}
+  html:not([data-static]) .standAuth :is(.passwordCard,.demoLetter,.authSuccess){animation:authReveal .28s ease-out}
+  html:not([data-static]) .standAuth .authField::after{
+   content:"";position:absolute;inset:2px;pointer-events:none;border-radius:12px;
+   background:linear-gradient(90deg,transparent 35%,color-mix(in srgb,var(--green) 16%,transparent) 49%,var(--green) 50%,transparent 51%) no-repeat;
+   background-size:80% 100%;animation:authSweep .54s ease-in-out both
+  }
+  html:not([data-static]) #passwordSignIn .authField::after{animation-direction:reverse}
+  html:not([data-static]) .authSuccess::before{animation:authTick .35s .09s ease-out both}
+ }
+}
+@keyframes authReveal{from{opacity:0;transform:translateY(6px)}}
+@keyframes authSweep{from{background-position:-400% 0}to{background-position:500% 0}}
+@keyframes authTick{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}

@@ -2,37 +2,61 @@
 function mountStandAccount(){
  const key='azkar_demo_account_v1',root=$('personalCabinetSettings');
  const group=document.createElement('div');
- group.className='standProfiles';
+ group.className='standProfiles standAuth';
  group.innerHTML=`
-  <div class="profileModes"><button type="button">Войти</button><button type="button">Регистрация</button></div>
-  <form>
-   <label>Имя<input name="nickname" required maxlength="40" autocomplete="given-name" pattern=".*\\S.*"></label>
-   <label>Электронная почта<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="name@example.com"></label>
-   <p role="alert" class="small"></p>
+  <div class="profileModes">
+   <button type="button" aria-controls="passwordSignIn">Войти</button>
+   <button type="button" aria-controls="standRegistration">Регистрация</button>
+  </div>
+  <form id="standRegistration" class="passwordCard" method="post">
+   <label for="standEmail">Электронная почта</label>
+   <input id="standEmail" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="name@example.com">
+   <label for="standNickname">Имя</label>
+   <div class="authField"><input id="standNickname" name="nickname" required maxlength="40" autocomplete="given-name" pattern=".*\\S.*"></div>
    <button class="btn primary">Получить ссылку</button>
   </form>
   <section class="demoLetter" hidden>
-   <strong>Тестовое письмо</strong><small></small>
+   <strong>Тестовое письмо</strong><small translate="no"></small>
    <button class="btn primary">Подтвердить почту</button>
    <button class="btn">Назад</button>
   </section>
+  <div class="authSuccess" role="status" tabindex="-1"></div>
   <button class="btn" data-logout>Выйти</button>
   <button class="btn" data-delete>Удалить аккаунт</button>`;
  root.querySelector('.mzpCabinetProfileGroup').append(group);
  const signIn=$('passwordSignIn'),password=$('accountLoginPassword'),loginEmail=$('accountLoginEmail');
  const hint=document.createElement('p'),message=document.createElement('p');
  hint.className='demoHint';
- hint.textContent='Только для теста. После регистрации используйте пароль azkar-demo. Не вводите настоящий пароль.';
+ hint.innerHTML='<span>Тестовый пароль</span> — <code translate="no">azkar-demo</code>. <span>Не вводите настоящий пароль.</span>';
  message.setAttribute('role','alert');
- signIn.prepend(hint);
- signIn.append(message);
+ signIn.querySelector('.passwordField').classList.add('authField');
+ $('accountLoginButton').before(message);
+ loginEmail.required=true;
+ password.required=true;
  password.autocomplete=loginEmail.autocomplete='off';
  const modes=group.querySelector('.profileModes'),[login,register]=modes.children;
- const form=group.querySelector('form'),{nickname,email}=form.elements,error=form.querySelector('p');
+ signIn.append(hint);
+ const form=group.querySelector('form'),{nickname,email}=form.elements;
  form.after(signIn);
  const letter=group.querySelector('section'),[,address,verify,back]=letter.children;
  const logout=group.querySelector('[data-logout]'),remove=group.querySelector('[data-delete]');
+ const success=group.querySelector('.authSuccess');
  const read=()=>JSON.parse(profileStore.getItem(key)||'null');
+ function reject(input,text){
+  message.textContent=text;
+  input.setAttribute('aria-invalid','true');
+  input.focus();
+  if(preferredScroll()!=='instant')input.animate(
+   [0,-5,4,-3,2,0].map(x=>({transform:'translateX('+x+'px)'})),{duration:320});
+ }
+ message.id='standLoginError';
+ for(const field of [loginEmail,password])field.setAttribute('aria-describedby',message.id);
+ function clearError(){
+  message.textContent='';
+  loginEmail.removeAttribute('aria-invalid');
+  password.removeAttribute('aria-invalid');
+ }
+ group.addEventListener('input',clearError);
  $('mzpCabinetProfileStatus').textContent='Тестовый режим. Письма не отправляются. Данные доступны только в этом браузере.';
  function show(create=false){
   const account=read(),active=account?.active;
@@ -41,17 +65,17 @@ function mountStandAccount(){
   modes.hidden=!!account;
   register.setAttribute('aria-pressed',String(create));
   login.setAttribute('aria-pressed',String(!create));
-  nickname.disabled=nickname.parentElement.hidden=!create;
+  nickname.disabled=!create;
   letter.hidden=true;
   form.hidden=!!active||!create;
   signIn.hidden=!!active||create;
   signIn.reset();
-  message.textContent='';
+  clearError();
+  success.textContent='';
   logout.hidden=!active;
   remove.hidden=!account&&!db.profileName;
-  error.textContent='';
  }
- function save(account){
+ function save(account,created=false){
   if(account)profileStore.setItem(key,JSON.stringify(account));
   else profileStore.removeItem(key);
   db.profileName=account?.active?account.name:'';
@@ -59,33 +83,43 @@ function mountStandAccount(){
   root.dispatchEvent(new Event('profilechange'));
   form.reset();
   show();
+  if(account?.active){
+   success.textContent=created?'Профиль создан':'Вход выполнен';
+   success.focus();
+  }else loginEmail.focus();
  }
- login.onclick=()=>show();
- register.onclick=()=>show(true);
+ function switchMode(create){
+  if(create===signIn.hidden)return;
+  const mail=create?loginEmail.value:email.value;
+  show(create);
+  (create?email:loginEmail).value=mail;
+ }
+ login.onclick=()=>switchMode(false);
+ register.onclick=()=>switchMode(true);
  signIn.onsubmit=e=>{
   e.preventDefault();
   const account=read();
   const validDemo=password.value==='azkar-demo';
   password.value='';
   if(password.type==='text')signIn.querySelector('.passwordEye').click();
-  if(!account){message.textContent='Сначала зарегистрируйтесь на этом устройстве.';return}
+  if(!account)return reject(loginEmail,'Сначала зарегистрируйтесь на этом устройстве.');
   if(account.email!==loginEmail.value.trim().toLowerCase()||!validDemo){
-   message.textContent='Проверьте почту и тестовый пароль.';return
+   return reject(account.email===loginEmail.value.trim().toLowerCase()?password:loginEmail,'Проверьте почту и тестовый пароль.');
   }
   save({...account,active:true});
  };
  $('accountMagicLink').onclick=()=>{
-  if(!loginEmail.value.trim()){message.textContent='Укажите электронную почту.';loginEmail.focus();return}
+  clearError();
   if(!loginEmail.reportValidity())return;
   email.value=loginEmail.value;
   form.requestSubmit();
  };
  form.onsubmit=e=>{
   e.preventDefault();
-  const feedback=nickname.disabled?message:error;
+  clearError();
   const account=read(),mail=email.value.trim().toLowerCase();
-  if(!account&&nickname.disabled){feedback.textContent='Сначала зарегистрируйтесь на этом устройстве.';return}
-  if(account&&account.email!==mail){feedback.textContent='Введите почту текущего аккаунта.';return}
+  if(!account&&nickname.disabled)return reject(loginEmail,'Сначала зарегистрируйтесь на этом устройстве.');
+  if(account&&account.email!==mail)return reject(loginEmail,'Введите почту текущего аккаунта.');
   const pending=account||{name:nickname.value.trim().replace(/\s+/g,' '),email:mail};
   signIn.reset();
   signIn.hidden=modes.hidden=form.hidden=remove.hidden=true;
@@ -94,11 +128,16 @@ function mountStandAccount(){
   verify.onclick=()=>{
    const current=read();
    if(current?.email!==account?.email){show();return}
-   save({...pending,active:true});
+   save({...pending,active:true},!account);
   };
   verify.focus();
  };
- back.onclick=()=>show(!nickname.disabled);
+ back.onclick=()=>{
+  const create=!nickname.disabled;
+  show(create);
+  if(!create)loginEmail.value=email.value;
+  (create?email:loginEmail).focus();
+ };
  logout.onclick=()=>save({...read(),active:false});
  remove.onclick=()=>{
   if(confirm('Удалить имя и почту с этого устройства? Прогресс чтения сохранится.'))save(null);

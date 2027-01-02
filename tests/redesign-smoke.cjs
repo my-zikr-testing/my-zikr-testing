@@ -450,13 +450,39 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  assert(!await find(nickname).isVisible());
  assert.equal(await page.locator('#personalCabinetSettings .profileList').count(),0);
  await click('.mzpCabinetProfile');
+ await visible('#passwordSignIn');
+ await find('#accountLoginEmail').fill('test@example.com');
+ await find('#accountLoginPassword').fill('temporary');
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await click('.profileModes button:last-child');
+ assert.equal(await find(mail).inputValue(),'test@example.com');
+ assert.equal(await find('#accountLoginPassword').inputValue(),'');
+ assert.equal(await find('#standRegistration .authField').evaluate(el=>getComputedStyle(el,'::after').animationName),'none');
+ await click('.profileModes button:first-child');
+ assert.equal(await find('#accountLoginEmail').inputValue(),'test@example.com');
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ for(const width of [320,390]){
+  await page.setViewportSize({width,height:844});
+  for(const mode of ['last','first']){
+   await click('.profileModes button:'+mode+'-child');
+   await noOverflow();
+   assert(await find('.standAuth form:not([hidden])').evaluate(el=>
+    el.scrollWidth<=el.clientWidth+1&&[...el.querySelectorAll('input')].every(i=>i.labels.length)));
+   assert.equal(await page.locator('.standAuth input[autocomplete=one-time-code]').count(),0);
+  }
+  await click('#themeQuickToggle');
+ }
  await click('.profileModes button:last-child');
  await find(nickname).fill('Тест');
  await find(mail).fill('test@example.com');
  await click('.standProfiles form button');
  await visible('.demoLetter');
  assert.equal(await value('#mzpCabinetGreeting'),'Мой профиль');
+ await click('.demoLetter button:last-child');
+ assert.equal(await find(nickname).inputValue(),'Тест');
+ await click('#standRegistration .primary');
  await click('.demoLetter .primary');
+ assert.equal(await value('.authSuccess'),'Профиль создан');
  assert.equal(await accountTitle(),'Личный кабинет');
  assert.equal(await value('#mzpCabinetGreeting'),'Тест');
  assert.equal(await profileCount(),1);
@@ -468,13 +494,17 @@ const timings={Fajr:'05:32',Sunrise:'07:52',Dhuhr:'12:14',Asr:'15:35',Maghrib:'1
  await pw.fill('wrong');
  await pw.press('Enter');
  await visible('#passwordSignIn [role=alert]');
+ assert.equal(await pw.getAttribute('aria-invalid'),'true');
+ assert(await pw.evaluate(el=>document.activeElement===el));
  assert.equal(await pw.inputValue(),'');
  await pw.fill('azkar-demo');
+ assert.equal(await pw.getAttribute('aria-invalid'),null);
  await click('#passwordSignIn .passwordEye');
  assert.equal(await pw.getAttribute('type'),'text');
  await pw.press('Enter');
  assert.equal(await pw.inputValue(),'');
  assert.equal(await pw.getAttribute('type'),'password');
+ assert.equal(await value('.authSuccess'),'Вход выполнен');
  assert.equal(await value('#mzpCabinetPeriodZikr'),'1');
  assert(!await page.evaluate(()=>JSON.stringify(localStorage).includes('azkar-demo')));
  await click('[data-logout]');
