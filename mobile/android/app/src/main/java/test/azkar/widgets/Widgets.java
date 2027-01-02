@@ -48,6 +48,7 @@ public abstract class Widgets extends AppWidgetProvider {
             JSONObject item=list.optJSONObject(i);
             if(item!=null && item.optLong("at")>now) {event=item;break;}
         }
+        Scene scene=new Scene();
         for(String kind:types.keySet()) {
             ComponentName provider = new ComponentName(c,types.get(kind));
             for(int id:manager.getAppWidgetIds(provider)) {
@@ -61,13 +62,16 @@ public abstract class Widgets extends AppWidgetProvider {
                 String theme=themes==null?"auto":themes.optString(kind,"auto");
                 if(!"auto".equals(theme))dark="dark".equals(theme);
                 RemoteViews v=new RemoteViews(c.getPackageName(),R.layout.widget);
-                v.setInt(R.id.card,"setBackgroundResource",dark?R.drawable.night:R.drawable.sky);
+                int width=options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH,155);
+                int height=options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT,150);
+                v.setImageViewBitmap(R.id.scene,scene.render(c,data.optJSONObject("art"),kind,dark,width,height));
+                v.setViewVisibility(R.id.brand,height<145?View.GONE:View.VISIBLE);
                 int ink=Color.parseColor(dark?"#edf7ff":"#10335e");
-                for(int view:new int[]{R.id.title,R.id.value,R.id.detail,R.id.timer}) v.setTextColor(view,ink);
+                for(int view:new int[]{R.id.brand,R.id.title,R.id.value,R.id.detail,R.id.timer}) v.setTextColor(view,ink);
                 AppWidgetProviderInfo info=manager.getAppWidgetInfo(id);
                 if(info==null) continue;
                 String title=info.loadLabel(c.getPackageManager()).toString();
-                v.setTextViewText(R.id.title,"☾  "+title);
+                v.setTextViewText(R.id.title,height<145?"☾ "+title:title);
                 String value="AZKAR", detail="Открыть приложение";
                 boolean timer=false, bar=false;
                 if(kind.equals("prayer") || kind.equals("timer")) {
@@ -100,6 +104,7 @@ public abstract class Widgets extends AppWidgetProvider {
                         v.setProgressBar(R.id.bar,count.optInt("max"),count.optInt("value"),false);
                     }
                 }
+                if(height<115)bar=false;
                 v.setViewVisibility(R.id.bar,bar?View.VISIBLE:View.GONE);
                 v.setViewVisibility(R.id.timer,timer?View.VISIBLE:View.GONE);
                 v.setViewVisibility(R.id.value,timer?View.GONE:View.VISIBLE);
@@ -112,6 +117,7 @@ public abstract class Widgets extends AppWidgetProvider {
                 manager.updateAppWidget(id,v);
             }
         }
+        PrayerNotice.reconcile(c,event);
         AlarmManager alarms=c.getSystemService(AlarmManager.class);
         PendingIntent tick=PendingIntent.getBroadcast(c,0,new Intent(c,Prayer.class).setAction("test.azkar.TICK"),
             PendingIntent.FLAG_IMMUTABLE);

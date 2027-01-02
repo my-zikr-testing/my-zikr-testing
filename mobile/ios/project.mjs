@@ -23,11 +23,12 @@ const phase=(kind,refs,extra={})=>add('PBX'+kind+'BuildPhase',{
 });
 const app=file('App.swift'), widgets=file('Widgets.swift'), shared=file('Shared.swift');
 const names=file('../build/Catalog.swift'), web=file('../build/web','folder');
+const scenes=file('../build/Scenes','folder');
 const binary=file('AZKAR.app','wrapper.application','BUILT_PRODUCTS_DIR');
 const bundle=file('Widgets.appex','wrapper.app-extension','BUILT_PRODUCTS_DIR');
 const products=group([binary,bundle]);
 objects[products].name='Products';
-const mainGroup=group([app,widgets,shared,names,web,products]);
+const mainGroup=group([app,widgets,shared,names,web,scenes,products]);
 const base={
  SDKROOT:'iphoneos',IPHONEOS_DEPLOYMENT_TARGET:'16.0',TARGETED_DEVICE_FAMILY:'1,2',
  CLANG_ENABLE_MODULES:'YES',SWIFT_VERSION:'5.0',AZKAR_ID:'test.azkar.mobile',
@@ -35,7 +36,7 @@ const base={
 };
 function target(name,source,productReference,extension,dependencies){
  const buildPhases=[phase('Sources',[source,shared,names]),phase('Frameworks',[]),
-   phase('Resources',extension?[]:[web])];
+   phase('Resources',extension?[scenes]:[web])];
  if(!extension) buildPhases.push(phase('CopyFiles',[bundle],{
   name:'Embed App Extensions',dstPath:'',dstSubfolderSpec:13
  }));

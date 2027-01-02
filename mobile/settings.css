@@ -1,4 +1,4 @@
-#installInstructionsSettings,#manualAppUpdate,#widgetStudio [hidden]{display:none!important}
+#widgetStudio [hidden]{display:none!important}
 #widgetStudio{color:var(--ink);font-size:calc(15px * var(--text-scale,1));line-height:1.45;padding:16px!important}
 #widgetStudio :is(select,button,input:not([type=checkbox])){min-height:48px;min-width:0;width:100%;margin:0;font:inherit;border-radius:13px}
 #widgetStudio :is(select,input){background:var(--quiet);color:var(--ink);border:1px solid var(--line);padding:10px}
@@ -12,7 +12,7 @@
 #wStage{margin:18px 0;display:grid;place-items:center}
 #wPreview{width:100%;max-width:330px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:6px;border-radius:24px;padding:18px;background:linear-gradient(125deg,#eff8ff,#b9dfff);color:#10335e;text-align:left;overflow-wrap:anywhere}
 #wTitle{font-size:.92em;display:flex;align-items:center;gap:7px}
-#wTitle:before{content:"";width:13px;height:13px;border-radius:50%;box-shadow:-4px 3px 0 currentColor;transform:translate(3px,-2px);margin-right:4px}
+
 #wValue{font-size:1.95em;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.14}
 #wPreview.quote #wValue{font-size:1em;font-weight:500;line-height:1.3}
 #wDetail{font-size:.9em}
@@ -28,3 +28,38 @@
 #page-settings #widgetStudio :is(input:not([type=checkbox]),select){font-size:max(16px,1em);min-height:48px}
 #page-settings #widgetStudio button{min-width:0;height:auto}
 #wStage,#wPreview{box-sizing:border-box;min-width:0}
+
+html[data-native-azkar] :is(#installInstructionsSettings,#manualAppUpdate){display:none!important}
+#widgetStudio,#widgetStudio *{box-sizing:border-box}
+#widgetStudio :is(.wSwitch,select,textarea,button){max-width:100%}
+#widgetStudio .wSwitch>*{flex:1 1 0;min-width:0}
+#widgetStudio a{color:var(--green);font-weight:650;text-underline-offset:.18em}
+#widgetStudio ol{padding-inline-start:1.4em}
+#widgetStudio li{margin-block:10px}
+#widgetStudio h3{margin:18px 0 0;font-size:1.08em}
+#widgetStudio :is(.wAction,#wPin){display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;min-height:48px;line-height:1.35;white-space:normal;overflow-wrap:anywhere;border:0;border-radius:16px;background:linear-gradient(115deg,#1453c6,#185797);box-shadow:inset 0 1px #ffffff57,0 5px 16px #173a7322;color:#fff;text-decoration:none;font-weight:650}
+#widgetStudio :is(#wCaption,#wExportNote,#wInstalled){font-size:.87em;color:var(--sub)}
+#widgetStudio #wStop{margin-top:8px;color:var(--ink);border:1px solid var(--line);background:var(--quiet)}
+#widgetStudio #wCode{width:100%;margin-top:12px;font-size:16px}
+#widgetStudio button:disabled{opacity:.56}
+#wStage{isolation:isolate;overflow:hidden;padding:18px 10px;background:linear-gradient(130deg,#86bbd6,#5f79a9);border-radius:24px;gap:12px}
+#wDeviceTime{font:500 50px/1.1 system-ui;letter-spacing:-.05em;color:white}
+#wStage.lock{background:linear-gradient(#0b203347,#0b20338f),var(--sunset) 78% center/cover}
+#wStage #wPreview{position:relative;isolation:isolate;overflow:hidden;min-height:164px;gap:4px;padding:17px;border-radius:24px;box-shadow:0 10px 24px #09284f29,inset 0 1px 0 #ffffff60}
+#wStage #wPreview.square{max-width:174px;min-height:174px;padding:14px}
+#wBrand{font-size:.69em;font-weight:750;letter-spacing:.14em;margin-bottom:4px}
+#wPreview:before,#wPreview:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+#wStage:not(.lock) #wPreview:before{background:var(--day) right top/auto 300% no-repeat}
+#wStage:not(.lock) #wPreview[data-art="moon"]:before{background-position:right center}
+#wStage:not(.lock) #wPreview[data-art="beads"]:before{background-position:right bottom}
+#wStage:not(.lock) #wPreview[data-art="mosque"]:before{background:var(--sunset) right center/cover}
+#wStage:not(.lock) #wPreview[data-art="glass"]:before{background:none}
+#wStage:not(.lock) #wPreview:after{background:linear-gradient(105deg,#f1f8fffa,#edf6ffe0 46%,#edf6ff15 96%);border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff80}
+#wStage:not(.lock) #wPreview.night:after{background:linear-gradient(105deg,#071936fa,#0a2144df 46%,#0a21442b 96%)}
+#wStage:not(.lock) #wPreview:is(.quote,.square):after{background:linear-gradient(55deg,#f4fbfffa,#edf6ffc9 62%,#edf6ff44)}
+#wStage:not(.lock) #wPreview.night:is(.quote,.square):after{background:linear-gradient(55deg,#071936fa,#0a2144d1 62%,#0a214450)}
+#wStage.lock #wPreview{border-radius:16px;padding:10px;background:#102649ac}
+#wStage.lock :is(#wBrand,#wPreview:before,#wPreview:after){display:none}
+#wPreview #wBar{width:72%}
+@media (prefers-reduced-transparency:reduce){#wStage #wPreview:before,#wStage #wPreview:after{display:none}}
+html[data-high-contrast] #wStage #wPreview:before,html[data-high-contrast] #wStage #wPreview:after{display:none}

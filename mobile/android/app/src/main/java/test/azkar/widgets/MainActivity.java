@@ -16,6 +16,13 @@ public final class MainActivity extends Activity {
     private WebView web;
     private boolean ready;
     private String pending;
+    private Uri studio;
+    private void readRoute(Intent i) {
+        pending=i.getStringExtra("kind");
+        Uri u=i.getData();
+        studio=u!=null && u.isHierarchical() && "azkartest".equals(u.getScheme()) &&
+            "studio".equals(u.getHost()) && Widgets.types.containsKey(u.getLastPathSegment())?u:null;
+    }
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -62,7 +69,7 @@ public final class MainActivity extends Activity {
             }
         });
         web.addJavascriptInterface(new Bridge(),"AzkarWidgets");
-        pending=getIntent().getStringExtra("kind");
+        readRoute(getIntent());
         web.loadUrl(ORIGIN+"/index.html");
     }
     private static boolean local(Uri u) {
@@ -70,14 +77,23 @@ public final class MainActivity extends Activity {
             && u.getPath()!=null && u.getPath().matches("/(index.html|(icons|assets/immutable)/[A-Za-z0-9._-]+)");
     }
     private void route() {
-        if (ready && Widgets.types.containsKey(pending)) {
+        if (ready && studio!=null) {
+            // Only allow preset names. No data or commands from the link are executed.
+            JSONArray args=new JSONArray().put(studio.getLastPathSegment());
+            for(String key:new String[]{"place","art","theme"}){
+                String v=studio.getQueryParameter(key);
+                args.put(v!=null && v.matches("[a-z]{1,12}")?v:"");
+            }
+            web.evaluateJavascript("window.openWidgetStudio(..."+args+")",null);
+            studio=null;pending=null;
+        } else if (ready && Widgets.types.containsKey(pending)) {
             web.evaluateJavascript("window.openAzkarWidget("+JSONObject.quote(pending)+")",null);
             pending=null;
         }
     }
     @Override protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
-        pending=i.getStringExtra("kind");
+        readRoute(i);
         route();
     }
     @Override protected void onDestroy() {
@@ -85,15 +101,68 @@ public final class MainActivity extends Activity {
         web.destroy();
         super.onDestroy();
     }
+    private String status(String message) {
+        JSONArray installed=new JSONArray();
+        AppWidgetManager manager=AppWidgetManager.getInstance(this);
+        for(String kind:Widgets.types.keySet()){
+            ComponentName provider=new ComponentName(this,Widgets.types.get(kind));
+            for(int id:manager.getAppWidgetIds(provider)) {
+                int host=manager.getAppWidgetOptions(id).getInt(AppWidgetManager.OPTION_APPWIDGET_HOST_CATEGORY);
+                if(host==AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN)installed.put(kind+":home");
+                if(host==AppWidgetProviderInfo.WIDGET_CATEGORY_KEYGUARD)installed.put(kind+":lock");
+            }
+        }
+        try {
+            return new JSONObject().put("installed",installed).put("running",PrayerNotice.active(this))
+                .put("message",message).toString();
+        } catch(JSONException e){return "{}";}
+    }
+    private void showStatus(String message) {
+        web.postDelayed(()->{
+            if(!isDestroyed())web.evaluateJavascript("window.azkarWidgetStatus("+status(message)+")",null);
+        },350);
+    }
+    @Override public void onRequestPermissionsResult(int code,String[] permissions,int[] results){
+        super.onRequestPermissionsResult(code,permissions,results);
+        if(code==719)showStatus(results.length>0&&results[0]==0?PrayerNotice.start(this):"Доступ к уведомлениям не разрешён.");
+    }
+    @Override protected void onResume(){
+        super.onResume();
+        if(ready)showStatus("");
+    }
     private final class Bridge {
+        @JavascriptInterface public String widgetStatus(){return status("");}
+        @JavascriptInterface public void lockTimer(boolean start) {
+            runOnUiThread(()->{
+                if(!start){PrayerNotice.stop(MainActivity.this);showStatus("Таймер остановлен.");return;}
+                String permission=android.Manifest.permission.POST_NOTIFICATIONS;
+                if(android.os.Build.VERSION.SDK_INT>=33 && checkSelfPermission(permission)!=0){
+                    requestPermissions(new String[]{permission},719);
+                    return;
+                }
+                showStatus(PrayerNotice.start(MainActivity.this));
+            });
+        }
         @JavascriptInterface public boolean canPin() {
             return AppWidgetManager.getInstance(MainActivity.this).isRequestPinAppWidgetSupported();
         }
         @JavascriptInterface public boolean pin(String kind) {
             if (!canPin() || !Widgets.types.containsKey(kind)) return false;
             try {
+                int layout=switch(kind) {
+                    case "prayer" -> R.layout.preview_prayer;
+                    case "timer" -> R.layout.preview_timer;
+                    case "morning" -> R.layout.preview_morning;
+                    case "evening" -> R.layout.preview_evening;
+                    case "zikr" -> R.layout.preview_zikr;
+                    case "verse" -> R.layout.preview_verse;
+                    case "reading" -> R.layout.preview_reading;
+                    default -> R.layout.widget;
+                };
+                Bundle extras=new Bundle();
+                extras.putParcelable(AppWidgetManager.EXTRA_APPWIDGET_PREVIEW,new android.widget.RemoteViews(getPackageName(),layout));
                 return AppWidgetManager.getInstance(MainActivity.this).requestPinAppWidget(
-                    new ComponentName(MainActivity.this,Widgets.types.get(kind)),null,null);
+                    new ComponentName(MainActivity.this,Widgets.types.get(kind)),extras,null);
             } catch (IllegalStateException | SecurityException e) {return false;}
         }
         @JavascriptInterface public void sync(String json) {

@@ -18,6 +18,10 @@ const assert=require('node:assert/strict');
     for(const id of Object.keys(require('./catalog.json'))){
      await page.selectOption('#wKind',id);
      await page.click('#wHome');
+     await page.selectOption('#wArt','moon');
+     assert.equal(await page.evaluate(k=>window.payload.art[k],id),'moon');
+     await page.selectOption('#wTheme','dark');
+     assert.equal(await page.getAttribute('#wPreview','data-art'),'moon');
      await page.click('#wPin');
      assert.equal(await page.evaluate(()=>window.pinned),id);
      await page.click('#wLock');
@@ -39,7 +43,40 @@ const assert=require('node:assert/strict');
     }
     assert.equal(await page.evaluate(()=>window.violation),undefined);
     assert.deepEqual(errors,[]);
+    await page.evaluate(()=>window.openWidgetStudio('evening','home','dawn','light'));
+    await page.click('#wApply');
+    assert.equal(await page.evaluate(()=>window.payload.art.evening),'dawn');
+    assert.equal(await page.evaluate(()=>window.payload.themes.evening),'light');
     await page.close();
+
+    const site=await browser.newPage({viewport:{width,height:800},colorScheme});
+    site.on('pageerror',e=>errors.push(String(e)));
+    await site.addInitScript(()=>{
+     Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.copied=text}}});
+     document.addEventListener('securitypolicyviolation',e=>{window.violation=e.violatedDirective});
+    });
+    await site.goto('http://127.0.0.1:8081/?page=settings&widgets=reading');
+    await site.click('#wApple',{timeout:5000});
+    await site.fill('#wPage','42');
+    await site.click('#wSave');
+    await site.click('#wCopy');
+    await site.waitForFunction(()=>window.copied,{},{timeout:5000});
+    const code=await site.evaluate(()=>window.copied);
+    const model=s=>JSON.parse(s.split('await scriptableCard(').pop().split(');\nScript.complete')[0]);
+    assert.equal(model(code).count.value,42);
+    assert(model(code).image.startsWith('/9j/'));
+    assert(!code.includes('latitude'));
+    await site.click('#wLock');
+    await site.evaluate(()=>window.copied=null);
+    await site.click('#wCopy');
+    await site.waitForFunction(()=>window.copied,{},{timeout:5000});
+    assert.equal(model(await site.evaluate(()=>window.copied)).count,null);
+    assert(await site.locator('#widgetStudio').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+    await site.click('#wAndroid');
+    assert.match(await site.getAttribute('#wNative','href'),/^azkartest:\/\/studio\/reading\?place=lock/);
+    assert.equal(await site.evaluate(()=>window.violation),undefined);
+    assert.deepEqual(errors,[]);
+    await site.close();
    }
   }finally{await browser.close()}
  }

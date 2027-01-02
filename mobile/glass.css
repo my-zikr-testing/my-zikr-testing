@@ -1,0 +1,58 @@
+@layer azkarGlass {
+@media not (prefers-reduced-transparency: reduce) {
+html:not([data-high-contrast]){
+ --glass-sky:radial-gradient(ellipse at 9% 12%,#b4e1ff99,transparent 54%),radial-gradient(ellipse at 96% 44%,#c9bbff80,transparent 55%),radial-gradient(ellipse at 20% 88%,#99eed978,transparent 51%),#eef4ff;
+ --glass-face:linear-gradient(125deg,#ffffffdb,#ffffff96 62%,#f8fcffbf);
+ --glass-bar:linear-gradient(140deg,#ffffffed,#f3f8ffcf);
+ --glass-edge:#ffffffeb;
+ --glass-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px #ffffff90,0 6px 21px #1e407813,0 1px 3px #133e730b;
+ --glass-sheen:linear-gradient(145deg,#ffffff45,transparent 45%,#ffffff15);
+ --sub:#415471!important;
+}
+html[data-theme=dark]:not([data-high-contrast]){
+ --glass-sky:radial-gradient(ellipse at 4% 12%,#124471,transparent 54%),radial-gradient(ellipse at 96% 44%,#302856,transparent 55%),radial-gradient(ellipse at 15% 88%,#0d3945,transparent 52%),#070f20;
+ --glass-face:linear-gradient(125deg,#263953da,#101d36b8 62%,#1b2c47cf);
+ --glass-bar:linear-gradient(135deg,#20324cec,#0e192ede);
+ --glass-edge:#d6edff33;
+ --glass-shadow:inset 0 1px 0 #e6f5ff38,inset 0 0 0 1px #bfdfff18,0 7px 22px #03081638;
+ --glass-sheen:linear-gradient(145deg,#b3e1ff24,transparent 50%,#ffffff08);
+ --sub:#c0d1ea!important;
+}
+html:not([data-high-contrast]) body{
+ background:var(--glass-sky)!important;background-attachment:fixed!important;background-size:100% 100vh!important;background-repeat:repeat-y!important;
+}
+html:not([data-high-contrast]) :is(#azHeader,.bottomTabs,.surface,.card:not(.adminFullscreen,.readingProgress,.is-current),.zikrCard:not(.is-current),.adhkarItem:not(.is-current),.statsExpandCard,.dailyAyah,.adminChartCard,.mzpCabinetProfile,.lookCard,.passwordCard,.adminViewPanel,#adminModuleNav,.appModalPanel,#azPlaces,#fontList){
+ background:var(--glass-face)!important;border-color:var(--glass-edge)!important;box-shadow:var(--glass-shadow)!important
+}
+html:not([data-high-contrast]) :is(#azHeader,.bottomTabs,.appModalPanel,#azPlaces,#fontList){
+ background:var(--glass-bar)!important
+}
+html:not([data-high-contrast]) :is(.bottomTabs,.appModalPanel,#azPlaces,#fontList,#page-dashboard .surface,#wPreview){
+ -webkit-backdrop-filter:blur(19px) saturate(145%)!important;backdrop-filter:blur(19px) saturate(145%)!important
+}
+html:not([data-high-contrast]) .settingsGrid>details:not(.adminFullscreen)>:is(summary,.mzpSettingsBody){
+ background:transparent!important
+}
+html:not([data-high-contrast]) .settingsGrid>details:not(.adminFullscreen,[open],.mzpPersonalCabinet){
+ box-shadow:inset 1px 0 var(--glass-edge),inset -1px 0 var(--glass-edge)!important
+}
+html:not([data-high-contrast]) :is(.metric,.adhkarTabs,.btn.soft,.pill,.azIcon,.mzpSettingIcon,.adminModuleIcon,.round,.adminPeriodSwitch,.profileModes){
+ background-image:var(--glass-sheen)!important;box-shadow:inset 0 1px 0 var(--glass-edge),0 2px 6px #1234680a!important
+}
+html:not([data-high-contrast]) :is(.tile,.timer,.btn.primary,.prayer.next,.freeTasbihCounter .tapCircle,.bottomTabs button.active){
+ box-shadow:inset 0 1px 0 #ffffff66,inset 0 0 0 1px #ffffff2e,0 4px 12px #16396519!important
+}
+html:not([data-high-contrast]) #wStage:not(.lock){
+ padding:16px 12px;border-radius:22px;background:radial-gradient(ellipse at 85% 25%,#afa1f8,transparent 58%),linear-gradient(140deg,#78ceeb,#4479ad)
+}
+html:not([data-high-contrast]) #wStage #wPreview{
+ background:linear-gradient(135deg,#ffffffda,#dcf4ff99)!important;box-shadow:var(--glass-shadow)!important
+}
+html:not([data-high-contrast]) #wStage #wPreview.night{
+ background:linear-gradient(135deg,#193c63dc,#091833b8)!important
+}
+html:not([data-high-contrast]) #wStage.lock #wPreview{
+ background:linear-gradient(125deg,#10264999,#16263e66)!important;border-radius:16px;padding:10px
+}
+}
+}

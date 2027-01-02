@@ -1,16 +1,23 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
- android:id="@+id/card" android:layout_width="match_parent" android:layout_height="match_parent"
- android:gravity="center_vertical" android:orientation="vertical" android:padding="13dp" android:background="@drawable/sky">
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+ android:id="@+id/card" android:layout_width="match_parent" android:layout_height="match_parent">
+ <ImageView android:id="@+id/scene" android:layout_width="match_parent" android:layout_height="match_parent"
+  android:importantForAccessibility="no" android:scaleType="fitXY" android:src="@drawable/sky"/>
+ <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  android:gravity="center_vertical" android:orientation="vertical" android:padding="12dp">
+ <TextView android:id="@+id/brand" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  android:text="☾ ✦  AZKAR" android:textStyle="bold" android:letterSpacing="0.11" android:textSize="10sp" android:maxLines="1" android:textColor="#10335e"/>
  <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content"
-  android:text="☾  AZKAR" android:textStyle="bold" android:textSize="13sp" android:maxLines="2" android:textColor="#10335e"/>
+  android:text="Следующий намаз" android:textStyle="bold" android:textSize="13sp" android:maxLines="2" android:textColor="#10335e"/>
  <TextView android:id="@+id/value" android:layout_width="match_parent" android:layout_height="0dp"
   android:layout_weight="1" android:gravity="center_vertical" android:text="AZKAR" android:textColor="#10335e"
   android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12sp" android:autoSizeMaxTextSize="34sp" android:autoSizeStepGranularity="1sp"/>
  <Chronometer android:id="@+id/timer" android:layout_width="match_parent" android:layout_height="0dp"
-  android:layout_weight="1" android:gravity="center_vertical" android:textSize="22sp" android:visibility="gone"/>
+  android:layout_weight="1" android:gravity="center_vertical" android:textSize="22sp" android:singleLine="true" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12sp" android:autoSizeMaxTextSize="28sp" android:visibility="gone"/>
  <TextView android:id="@+id/detail" android:layout_width="match_parent" android:layout_height="wrap_content"
   android:textSize="13sp" android:maxLines="2" android:text="Открыть" android:textColor="#10335e"/>
  <ProgressBar android:id="@+id/bar" style="?android:attr/progressBarStyleHorizontal"
   android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginTop="5dp"
-  android:progressTint="#387fe6" android:visibility="gone"/>
+  android:progressTint="#528fea" android:visibility="gone"/>
 </LinearLayout>
+
+</FrameLayout>

@@ -12,12 +12,20 @@
   <label for="wKind">Содержимое</label>
   <select id="wKind"></select>
   <div id="wStage">
+   <div id="wDeviceTime" aria-hidden="true" hidden>09:41</div>
    <div id="wPreview" role="group" aria-label="Предпросмотр">
+    <span id="wBrand" aria-hidden="true">☾ ✦ AZKAR</span>
     <strong id="wTitle"></strong><span id="wValue"></span>
     <span id="wDetail"></span><progress id="wBar" aria-label="Прогресс"></progress>
    </div>
   </div>
   <div id="wAppearance">
+   <div id="wSizes" class="wSwitch" role="group" aria-label="Размер предпросмотра">
+    <button id="wSmall" type="button" aria-pressed="false">Квадрат</button>
+    <button id="wWide" type="button" aria-pressed="true">Широкий</button>
+   </div>
+   <label for="wArt">Иллюстрация</label>
+   <select id="wArt"><option value="auto">По содержимому</option><option value="mosque">Мечеть на закате</option><option value="dawn">Рассвет в горах</option><option value="moon">Лунная долина</option><option value="beads">Чётки</option><option value="glass">Чистое стекло</option></select>
    <label for="wTheme">Оформление виджета</label>
    <select id="wTheme"><option value="auto">Как на телефоне</option><option value="light">Небесное</option><option value="dark">Ночное</option></select>
   </div>
@@ -26,7 +34,38 @@
    <label for="wPage">Прочитано страниц из 604</label>
    <div class="wSwitch"><input type="number" inputmode="numeric" id="wPage" min="0" max="604" step="1" required><button type="button" id="wSave">Сохранить</button></div>
   </div>
+  <p id="wCaption"></p>
+  <button type="button" class="wAction" id="wApply" hidden>Применить оформление с сайта</button>
+  <div id="wPlatforms" class="wSwitch" role="group" aria-label="Телефон">
+   <button id="wAndroid" type="button" aria-pressed="true">Android</button>
+   <button id="wApple" type="button" aria-pressed="false">iPhone</button>
+  </div>
   <p id="wHelp"></p>
+  <div id="wBrowser" hidden>
+   <a id="wNative" class="wAction">Открыть в AZKAR Тест</a>
+   <div id="wInstall">
+    <p>Если приложения ещё нет, скачай архив AZKAR-test через GitHub, распакуй и установи APK на Android 8 или новее. Для скачивания нужен вход в GitHub. Тестовые данные сайта не переносятся.</p>
+    <a id="wBuild" href="https://github.com/my-zikr-testing/my-zikr-testing/actions/workflows/native-widgets.yml?query=branch%3Afeature%2Fnative-widgets" target="_blank" rel="noopener noreferrer">Сборки Android на GitHub ↗</a>
+   </div>
+   <div id="wScriptable" hidden>
+    <h3>На iPhone без сборки AZKAR</h3>
+    <ol>
+     <li>Установи <a href="https://apps.apple.com/app/id1405459188" target="_blank" rel="noopener noreferrer">Scriptable</a>. Скопируй код виджета ниже.</li>
+     <li><a href="scriptable:///add">Создай скрипт</a>, вставь код, назови его «<span id="wExportName"></span>» и сохрани.</li>
+     <li id="wScriptStep"></li>
+    </ol>
+    <p id="wExportNote"></p>
+    <p>Код с данными попадёт в буфер обмена и может синхронизироваться через iCloud. В нём нет паролей и координат.</p>
+    <button id="wCopy" type="button" class="wAction">Скопировать код виджета</button>
+    <textarea id="wCode" readonly hidden aria-label="Код для Scriptable" rows="4"></textarea>
+   </div>
+  </div>
+  <p id="wInstalled" hidden></p>
+  <div id="wLive" hidden>
+   <p id="wLiveInfo"></p>
+   <button type="button" class="wAction" id="wStart">Запустить на экране блокировки</button>
+   <button type="button" id="wStop">Остановить таймер</button>
+  </div>
   <button type="button" class="btn primary" id="wPin">Добавить на главный экран</button>
   <p id="wStatus" role="status"></p>
  </div>
